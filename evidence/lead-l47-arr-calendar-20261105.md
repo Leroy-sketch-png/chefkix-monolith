@@ -36,3 +36,14 @@ Reopened the official ARR dates page and sustainable-reviewing policy page. The 
 - ARR Sustainable Reviewing Policy, reopened 2026-11-15: <https://aclrollingreview.org/sustainable-reviewing-2026>.
 
 This is an official-calendar recheck only. No OpenReview account, email, submission record, contributor identity, or private profile was accessed. L47 remains OPEN; no venue, submission, author/service readiness, score, or C1–C5 acceptance is inferred. If the owner supplies a forum/receipt for an October submission, reconcile that event's actual outstanding obligations; otherwise take no October-cycle action and keep ACL 2027 provisional pending exact dates and HUMAN cycle direction.
+
+## Official-source recheck — 2026-11-30
+
+The official ACL 2027 main-conference call publishes an exact ARR submission deadline: **January 4, 2027, 11:59 p.m. UTC−12 (Anywhere on Earth)**. Its commitment deadline remains **TBA**. The ARR dates-and-venues page still lists ACL 2027 only as “January, 2027” and leaves the commitment date blank; use the venue's specific current call for the submission deadline, and do not infer a commitment date. This corrects the November 15 conclusion, which relied on the ARR dates page and missed the more specific ACL call. The strategy's Jan 4 target matches the published submission date, but that coincidence does not establish paper readiness, author/contributor eligibility, or a decision to submit.
+
+The ARR page schedules the October 2026 cycle's author response for November 24–30, 2026, with meta-reviews on December 17 and cycle end December 20. **Whether this project has an October-cycle submission is UNKNOWN**: no OpenReview account, forum, submission, or author response was accessed. Therefore this note does not claim a response was filed or missed. If such a submission exists, its response window closes on November 30; this is not a new-submission opportunity.
+
+- ACL 2027 Main Conference Call, checked 2026-11-30: <https://2027.aclweb.org/calls/main/>.
+- ARR Dates and Venues, checked 2026-11-30: <https://aclrollingreview.org/dates>.
+
+This changes only calendar evidence. L47 remains OPEN; venue selection, actual submission status, authorship/rights, author profiles, service-contributor qualification, paper readiness, and commitment remain unestablished. No private account was accessed and no submission or external contact occurred.
