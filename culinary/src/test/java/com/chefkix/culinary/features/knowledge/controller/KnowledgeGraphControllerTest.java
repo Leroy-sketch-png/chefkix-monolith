@@ -1,5 +1,6 @@
 package com.chefkix.culinary.features.knowledge.controller;
 
+import com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient;
 import com.chefkix.culinary.features.knowledge.dto.KnowledgeGraphResponse;
 import com.chefkix.culinary.features.knowledge.service.KnowledgeGraphService;
 import com.chefkix.shared.exception.AppException;
@@ -18,6 +19,31 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 class KnowledgeGraphControllerTest {
+    @Test
+    void exposesOptionalExplicitCulinaryUseTagsWithoutChangingLegacyFields() throws Exception {
+        var service = mock(KnowledgeGraphService.class);
+        var mvc = MockMvcBuilders.standaloneSetup(new KnowledgeGraphController(service)).build();
+        when(service.getSubstitutions("butter")).thenReturn(List.of(
+                KnowledgeIngredient.Substitution.builder()
+                        .alternative("coconut oil")
+                        .context("in baking")
+                        .ratio(1.0)
+                        .culinaryUses(List.of(KnowledgeIngredient.CulinaryUse.BAKING))
+                        .build(),
+                KnowledgeIngredient.Substitution.builder()
+                        .alternative("ghee")
+                        .context("general, lactose-free alternative")
+                        .ratio(1.0)
+                        .build()));
+
+        mvc.perform(get("/knowledge/ingredients/butter/substitutions"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data[0].alternative").value("coconut oil"))
+                .andExpect(jsonPath("$.data[0].culinaryUses[0]").value("BAKING"))
+                .andExpect(jsonPath("$.data[1].alternative").value("ghee"))
+                .andExpect(jsonPath("$.data[1].culinaryUses").doesNotExist());
+    }
+
     @Test
     void bindsBoundedGraphQueryAndSerializesCounts() throws Exception {
         var service = mock(KnowledgeGraphService.class);

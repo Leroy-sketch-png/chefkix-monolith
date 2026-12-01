@@ -41,19 +41,7 @@ public class KnowledgeGraphSeeder {
         log.info("[KG] Seeding kg_ingredients...");
 
         var ingredients = List.of(
-                KnowledgeIngredient.builder()
-                        .canonicalName("butter")
-                        .name("Butter")
-                        .aliases(List.of("unsalted butter", "salted butter", "sweet cream butter"))
-                        .category("dairy")
-                        .commonUnits(List.of("tbsp", "cup", "stick", "g", "oz"))
-                        .allergenFlags(List.of("dairy"))
-                        .substitutions(List.of(
-                                KnowledgeIngredient.Substitution.builder().alternative("olive oil").context("in saute and roasting").ratio(0.75).build(),
-                                KnowledgeIngredient.Substitution.builder().alternative("coconut oil").context("in baking").ratio(1.0).build(),
-                                KnowledgeIngredient.Substitution.builder().alternative("ghee").context("general, lactose-free alternative").ratio(1.0).build()
-                        ))
-                        .build(),
+                KnowledgeIngredientSeedCatalog.butter(),
 
                 KnowledgeIngredient.builder()
                         .canonicalName("eggs")

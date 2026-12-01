@@ -32,6 +32,42 @@ class KnowledgeGraphServiceTest {
     @InjectMocks KnowledgeGraphService service;
 
     @Test
+    void tagsOnlyAnExactUnchangedLegacyButterSeedOnRead() {
+        var legacyButter = legacyButterWithoutUseTags();
+        when(ingredientRepo.findByCanonicalName("butter")).thenReturn(Optional.of(legacyButter));
+
+        var substitutions = service.getSubstitutions(" Butter ");
+
+        assertThat(substitutions).extracting(KnowledgeIngredient.Substitution::getAlternative)
+                .containsExactly("olive oil", "coconut oil", "ghee");
+        assertThat(substitutions.get(0).getCulinaryUses()).containsExactly(
+                KnowledgeIngredient.CulinaryUse.SAUTEING,
+                KnowledgeIngredient.CulinaryUse.ROASTING);
+        assertThat(substitutions.get(1).getCulinaryUses())
+                .containsExactly(KnowledgeIngredient.CulinaryUse.BAKING);
+        assertThat(substitutions.get(2).getCulinaryUses()).isNull();
+        assertThat(legacyButter.getSubstitutions().get(0).getCulinaryUses()).isNull();
+
+        var freshSeed = KnowledgeIngredientSeedCatalog.butter();
+        assertThat(freshSeed.getSubstitutions().get(0).getCulinaryUses())
+                .containsExactly(KnowledgeIngredient.CulinaryUse.SAUTEING,
+                        KnowledgeIngredient.CulinaryUse.ROASTING);
+    }
+
+    @Test
+    void editedButterSeedRemainsUnclassifiedRatherThanReceivingSeedTags() {
+        var editedButter = legacyButterWithoutUseTags();
+        editedButter.getSubstitutions().get(2).setContext("edited note");
+        when(ingredientRepo.findByCanonicalName("butter")).thenReturn(Optional.of(editedButter));
+
+        var substitutions = service.getSubstitutions("butter");
+
+        assertThat(substitutions).allSatisfy(substitution ->
+                assertThat(substitution.getCulinaryUses()).isNull());
+        assertThat(substitutions.get(2).getContext()).isEqualTo("edited note");
+    }
+
+    @Test
     void initialPageIsBoundedAndRatioIsNotConfidence() {
         var butter = ingredient("butter", "coconut oil", 0.75);
         var coconut = ingredient("coconut oil", null, null);
@@ -205,6 +241,27 @@ class KnowledgeGraphServiceTest {
                 .substitutions(alternative == null ? List.of() : List.of(
                         KnowledgeIngredient.Substitution.builder()
                                 .alternative(alternative).context("recorded context").ratio(ratio).build()))
+                .build();
+    }
+
+    private static KnowledgeIngredient legacyButterWithoutUseTags() {
+        var authored = KnowledgeIngredientSeedCatalog.butter();
+        var substitutions = authored.getSubstitutions().stream()
+                .map(entry -> KnowledgeIngredient.Substitution.builder()
+                        .alternative(entry.getAlternative())
+                        .context(entry.getContext())
+                        .ratio(entry.getRatio())
+                        .build())
+                .toList();
+        return KnowledgeIngredient.builder()
+                .canonicalName(authored.getCanonicalName())
+                .name(authored.getName())
+                .aliases(authored.getAliases())
+                .category(authored.getCategory())
+                .commonUnits(authored.getCommonUnits())
+                .allergenFlags(authored.getAllergenFlags())
+                .substitutions(substitutions)
+                .isCommon(authored.getIsCommon())
                 .build();
     }
 

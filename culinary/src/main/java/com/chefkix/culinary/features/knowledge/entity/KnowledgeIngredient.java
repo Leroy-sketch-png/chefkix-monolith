@@ -58,5 +58,13 @@ List<String> allergenFlags;
         String alternative;
 String context;
 Double ratio;
+        List<CulinaryUse> culinaryUses;
+    }
+
+    /** Explicitly tagged contexts only; missing tags remain unclassified. */
+    public enum CulinaryUse {
+        BAKING,
+        SAUTEING,
+        ROASTING
     }
 }
