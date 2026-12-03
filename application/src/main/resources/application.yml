@@ -75,6 +75,8 @@ keycloak:
 # ── OTP Configuration (identity module) ──
 app:
   public-base-url: ${APP_PUBLIC_BASE_URL:http://localhost:3000}
+  typesense:
+    startup-sync-enabled: ${APP_TYPESENSE_STARTUP_SYNC_ENABLED:true}
   cookie:
     domain: ${APP_COOKIE_DOMAIN:localhost}
     secure: ${APP_COOKIE_SECURE:false}

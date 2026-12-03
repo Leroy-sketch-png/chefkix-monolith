@@ -6,11 +6,11 @@ import com.chefkix.culinary.common.enums.RecipeStatus;
 import java.util.*;
 import java.util.stream.Collectors;
 import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.bson.Document;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.event.EventListener;
 import org.springframework.core.annotation.Order;
 import org.springframework.data.mongodb.core.MongoTemplate;
@@ -21,18 +21,35 @@ import org.springframework.stereotype.Component;
 
 @Slf4j
 @Component
-@RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class TypesenseDataSyncer {
 
     TypesenseService typesenseService;
     MongoTemplate mongoTemplate;
     KnowledgeIngredientRepository knowledgeIngredientRepo;
+    boolean startupSyncEnabled;
+
+    public TypesenseDataSyncer(
+            TypesenseService typesenseService,
+            MongoTemplate mongoTemplate,
+            KnowledgeIngredientRepository knowledgeIngredientRepo,
+            @Value("${app.typesense.startup-sync-enabled:true}") boolean startupSyncEnabled
+    ) {
+        this.typesenseService = typesenseService;
+        this.mongoTemplate = mongoTemplate;
+        this.knowledgeIngredientRepo = knowledgeIngredientRepo;
+        this.startupSyncEnabled = startupSyncEnabled;
+    }
 
     @Async
     @Order(10)
     @EventListener(ApplicationReadyEvent.class)
     public void syncExistingData() {
+        if (!startupSyncEnabled) {
+            log.info("Typesense startup data sync is disabled; real-time recipe indexing remains enabled");
+            return;
+        }
+
         if (!typesenseService.isHealthy()) {
             log.warn("Typesense is not reachable -- skipping data sync");
             return;

@@ -36,7 +36,39 @@ class TypesenseDataSyncerTest {
 
     @BeforeEach
     void setUp() {
-        syncer = new TypesenseDataSyncer(typesenseService, mongoTemplate, knowledgeIngredientRepository);
+        syncer = new TypesenseDataSyncer(typesenseService, mongoTemplate, knowledgeIngredientRepository, true);
+    }
+
+    @Test
+    void disabledStartupSyncDoesNotReadMongoImportCollectionsOrPruneTypesenseDocuments() {
+        TypesenseDataSyncer disabledSyncer = new TypesenseDataSyncer(
+                typesenseService, mongoTemplate, knowledgeIngredientRepository, false);
+
+        disabledSyncer.syncExistingData();
+
+        verify(typesenseService, never()).isHealthy();
+        verify(typesenseService, never()).importDocuments(any(), any());
+        verify(typesenseService, never()).listDocumentIds(any());
+        verify(typesenseService, never()).deleteDocument(any(), any());
+        verify(mongoTemplate, never()).find(any(Query.class), eq(Document.class), any());
+        verify(knowledgeIngredientRepository, never()).findAll();
+    }
+
+    @Test
+    void enabledStartupSyncRetainsExistingStartupBehavior() {
+        when(typesenseService.isHealthy()).thenReturn(true);
+        when(mongoTemplate.find(any(Query.class), eq(Document.class), eq("recipes"))).thenReturn(List.of());
+        when(mongoTemplate.find(any(Query.class), eq(Document.class), eq("post"))).thenReturn(List.of());
+        when(mongoTemplate.find(any(Query.class), eq(Document.class), eq("user_profiles"))).thenReturn(List.of());
+        when(knowledgeIngredientRepository.findAll()).thenReturn(List.of());
+
+        syncer.syncExistingData();
+
+        verify(typesenseService).isHealthy();
+        verify(mongoTemplate).find(any(Query.class), eq(Document.class), eq("recipes"));
+        verify(mongoTemplate).find(any(Query.class), eq(Document.class), eq("post"));
+        verify(mongoTemplate).find(any(Query.class), eq(Document.class), eq("user_profiles"));
+        verify(knowledgeIngredientRepository).findAll();
     }
 
     @Test
@@ -140,7 +172,9 @@ class TypesenseDataSyncerTest {
     }
 
     @Test
-    void enrichesRealtimeRecipeDocumentsFromThePublicProfile() {
+    void realtimeRecipeEventsStillIndexWhenStartupBulkSyncIsDisabled() {
+        TypesenseDataSyncer stagingSyncer = new TypesenseDataSyncer(
+                typesenseService, mongoTemplate, knowledgeIngredientRepository, false);
         Recipe recipe = Recipe.builder()
                 .id("recipe-live")
                 .userId("cook-live")
@@ -157,7 +191,10 @@ class TypesenseDataSyncerTest {
                 .append("avatarUrl", "/avatars/anh.webp")
                 .append("verified", true));
 
-        syncer.indexRecipe(recipe);
+        when(typesenseService.isHealthy()).thenReturn(true);
+
+        stagingSyncer.onRecipeIndexEvent(
+                com.chefkix.culinary.features.recipe.events.RecipeIndexEvent.index(recipe));
 
         @SuppressWarnings("unchecked")
         ArgumentCaptor<Map<String, Object>> document = ArgumentCaptor.forClass(Map.class);
