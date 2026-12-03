@@ -287,12 +287,15 @@ public class AiIntegrationService {
                     .collect(Collectors.toList())
                 : List.of();
 
-        List<String> stepDescriptions = recipe.getSteps() != null
-                ? recipe.getSteps().stream()
-                    .map(Step::getDescription)
-                    .filter(desc -> desc != null && !desc.isBlank())
-                    .collect(Collectors.toList())
-                : List.of();
+        List<String> stepDescriptions = new ArrayList<>();
+        if (recipe.getSteps() != null) {
+            for (Step step : recipe.getSteps()) {
+                if (step.getDescription() != null && !step.getDescription().isBlank()) {
+                    stepDescriptions.add(step.getDescription());
+                }
+                stepDescriptions.addAll(variationReviewText(step));
+            }
+        }
 
         AIValidationRequest request = AIValidationRequest.builder()
                 .title(recipe.getTitle())
@@ -335,6 +338,9 @@ public class AiIntegrationService {
                 if (step.getTips() != null) {
                     textBuilder.append("Tips: ").append(step.getTips()).append("\n");
                 }
+                for (String variationText : variationReviewText(step)) {
+                    textBuilder.append(variationText).append("\n");
+                }
             }
         }
 
@@ -354,6 +360,17 @@ public class AiIntegrationService {
         log.info("Recipe {} passed moderation with explicit approval (confidence={})",
                 recipe.getId(), response.getConfidence());
         return response;
+    }
+
+    private List<String> variationReviewText(Step step) {
+        if (step.getVariations() == null) return List.of();
+        return step.getVariations().stream()
+                .filter(variation -> variation != null)
+                .map(variation -> "Creator-written step variation: original form: "
+                        + variation.getOriginalForm()
+                        + "; alternative form: " + variation.getAlternativeForm()
+                        + "; proposed instruction: " + variation.getInstruction())
+                .toList();
     }
 
     /**

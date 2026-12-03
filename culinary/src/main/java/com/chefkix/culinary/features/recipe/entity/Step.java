@@ -28,4 +28,5 @@ private String chefTip;
 
 private String goal;
 private List<String> microSteps;
+private List<StepVariation> variations;
 }

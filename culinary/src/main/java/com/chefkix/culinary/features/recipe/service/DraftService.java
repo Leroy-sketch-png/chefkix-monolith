@@ -9,6 +9,7 @@ import com.chefkix.culinary.features.recipe.dto.response.RecipeSummaryResponse;
 import com.chefkix.culinary.features.recipe.entity.Ingredient;
 import com.chefkix.culinary.features.recipe.entity.Recipe;
 import com.chefkix.culinary.features.recipe.entity.Step;
+import com.chefkix.culinary.features.recipe.entity.StepVariation;
 import com.chefkix.culinary.common.enums.RecipeStatus;
 import com.chefkix.culinary.features.ai.service.AiIntegrationService;
 import com.chefkix.shared.exception.AppException;
@@ -314,8 +315,20 @@ public class DraftService {
             copy.setEstimatedHandsOnTime(s.getEstimatedHandsOnTime());
             copy.setEquipmentNeeded(s.getEquipmentNeeded() != null ? new ArrayList<>(s.getEquipmentNeeded()) : null);
             copy.setVisualCues(s.getVisualCues());
+            copy.setVariations(s.getVariations() != null
+                    ? s.getVariations().stream().map(this::deepCopyVariation).toList()
+                    : null);
             return copy;
         }).collect(java.util.stream.Collectors.toList());
+    }
+
+    private StepVariation deepCopyVariation(StepVariation source) {
+        StepVariation copy = new StepVariation();
+        copy.setId(source.getId());
+        copy.setOriginalForm(source.getOriginalForm());
+        copy.setAlternativeForm(source.getAlternativeForm());
+        copy.setInstruction(source.getInstruction());
+        return copy;
     }
 
     /**
@@ -337,6 +350,22 @@ public class DraftService {
 
         if (recipe.getSteps() == null || recipe.getSteps().isEmpty()) {
             errors.add("At least one cooking step is required");
+        } else {
+            for (int stepIndex = 0; stepIndex < recipe.getSteps().size(); stepIndex++) {
+                Step step = recipe.getSteps().get(stepIndex);
+                if (step.getVariations() == null) continue;
+                for (int variationIndex = 0; variationIndex < step.getVariations().size(); variationIndex++) {
+                    StepVariation variation = step.getVariations().get(variationIndex);
+                    if (variation == null
+                            || !StringUtils.hasText(variation.getId())
+                            || !StringUtils.hasText(variation.getOriginalForm())
+                            || !StringUtils.hasText(variation.getAlternativeForm())
+                            || !StringUtils.hasText(variation.getInstruction())) {
+                        errors.add("Step " + (stepIndex + 1) + " variation " + (variationIndex + 1)
+                                + " must include both ingredient forms and its instruction");
+                    }
+                }
+            }
         }
 
         if (recipe.getServings() <= 0) {

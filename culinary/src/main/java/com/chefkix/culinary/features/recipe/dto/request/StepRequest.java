@@ -75,4 +75,8 @@ public class StepRequest {
 
     @Size(max = 5, message = "Maximum 5 micro-steps per step")
     private List<@Size(max = 500) String> microSteps;
+
+    @Valid
+    @Size(max = 5, message = "Maximum 5 creator-authored variations per step")
+    private List<StepVariationRequest> variations;
 }

@@ -33,4 +33,5 @@ public class StepResponse {
 
     private String goal;
     private List<String> microSteps;
+    private List<StepVariationResponse> variations;
 }

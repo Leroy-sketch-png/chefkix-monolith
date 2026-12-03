@@ -13,6 +13,10 @@ import com.chefkix.culinary.common.enums.RecipeStatus;
 import com.chefkix.culinary.common.helper.AsyncHelper;
 import com.chefkix.culinary.features.ai.service.AiIntegrationService;
 import com.chefkix.culinary.features.recipe.dto.request.RecipePublishRequest;
+import com.chefkix.culinary.features.recipe.dto.request.RecipeRequest;
+import com.chefkix.culinary.features.recipe.dto.request.StepRequest;
+import com.chefkix.culinary.features.recipe.dto.request.StepVariationRequest;
+import com.chefkix.culinary.features.recipe.dto.response.RecipeDetailResponse;
 import com.chefkix.culinary.features.recipe.dto.response.RecipeSummaryResponse;
 import com.chefkix.culinary.features.recipe.entity.Ingredient;
 import com.chefkix.culinary.features.recipe.entity.Recipe;
@@ -24,6 +28,7 @@ import com.chefkix.culinary.features.recipe.repository.RecipeRepository;
 import com.chefkix.shared.exception.AppException;
 import com.chefkix.shared.exception.ErrorCode;
 import java.util.List;
+import java.util.ArrayList;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import org.junit.jupiter.api.AfterEach;
@@ -103,6 +108,86 @@ class DraftServiceTest {
         verify(aiIntegrationService).validateRecipeForPublish(draft);
         verify(aiIntegrationService).moderateRecipeContent(draft);
         verify(aiIntegrationService, never()).scoreRecipeQuality(draft);
+        verify(recipeRepository, never()).save(draft);
+        verifyNoInteractions(eventPublisher);
+    }
+
+    @Test
+    void draftAutosavePreservesAnIncompleteVariationWhileTheCreatorIsEditing() {
+        SecurityContextHolder.getContext().setAuthentication(
+                new TestingAuthenticationToken("creator-1", null));
+        Recipe draft = Recipe.builder()
+                .id("draft-1")
+                .userId("creator-1")
+                .status(RecipeStatus.DRAFT)
+                .steps(new ArrayList<>())
+                .build();
+        StepRequest stepRequest = StepRequest.builder()
+                .stepNumber(1)
+                .description("Prepare the mushrooms.")
+                .variations(List.of(StepVariationRequest.builder()
+                        .id("variation-1")
+                        .originalForm("fresh shiitake")
+                        .build()))
+                .build();
+        com.chefkix.culinary.features.recipe.entity.StepVariation mappedVariation =
+                new com.chefkix.culinary.features.recipe.entity.StepVariation();
+        mappedVariation.setId("variation-1");
+        mappedVariation.setOriginalForm("fresh shiitake");
+        Step mappedStep = new Step();
+        mappedStep.setStepNumber(1);
+        mappedStep.setDescription("Prepare the mushrooms.");
+        mappedStep.setVariations(List.of(mappedVariation));
+        when(recipeRepository.findById("draft-1")).thenReturn(Optional.of(draft));
+        when(stepMapper.toStep(stepRequest)).thenReturn(mappedStep);
+        when(recipeRepository.save(draft)).thenReturn(draft);
+        when(recipeMapper.toRecipeDetailResponse(draft)).thenReturn(new RecipeDetailResponse());
+
+        service().autoSaveDraft("draft-1", RecipeRequest.builder()
+                .steps(List.of(stepRequest))
+                .build());
+
+        assertThat(draft.getSteps()).containsExactly(mappedStep);
+        assertThat(draft.getSteps().getFirst().getVariations()).hasSize(1);
+        assertThat(draft.getSteps().getFirst().getVariations().getFirst().getInstruction())
+                .isNull();
+        verify(recipeRepository).save(draft);
+    }
+
+    @Test
+    void publicationRejectsAnIncompleteCreatorAuthoredVariation() {
+        SecurityContextHolder.getContext().setAuthentication(
+                new TestingAuthenticationToken("creator-1", null));
+        com.chefkix.culinary.features.recipe.entity.StepVariation incompleteVariation =
+                new com.chefkix.culinary.features.recipe.entity.StepVariation();
+        incompleteVariation.setId("variation-1");
+        incompleteVariation.setOriginalForm("fresh shiitake");
+        incompleteVariation.setAlternativeForm("dried shiitake");
+        incompleteVariation.setInstruction(" ");
+        Step incompleteStep = new Step();
+        incompleteStep.setStepNumber(1);
+        incompleteStep.setDescription("Prepare the mushrooms.");
+        incompleteStep.setVariations(List.of(incompleteVariation));
+        Recipe draft = Recipe.builder()
+                .id("draft-1")
+                .userId("creator-1")
+                .status(RecipeStatus.DRAFT)
+                .title("Mushroom noodles")
+                .coverImageUrl(List.of("/cover.jpg"))
+                .fullIngredientList(List.of(new Ingredient("shiitake", "2", "cups")))
+                .steps(List.of(incompleteStep))
+                .servings(2)
+                .build();
+        when(recipeRepository.findById("draft-1")).thenReturn(Optional.of(draft));
+
+        assertThatThrownBy(() ->
+                        service().publishRecipe("draft-1", new RecipePublishRequest()))
+                .isInstanceOfSatisfying(
+                        AppException.class,
+                        error -> assertThat(error.getErrorCode())
+                                .isEqualTo(ErrorCode.DRAFT_VALIDATION_FAILED));
+
+        verifyNoInteractions(aiIntegrationService);
         verify(recipeRepository, never()).save(draft);
         verifyNoInteractions(eventPublisher);
     }
