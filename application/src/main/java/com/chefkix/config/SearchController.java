@@ -115,7 +115,8 @@ public class SearchController {
         Map<String, Object> results = new LinkedHashMap<>();
 
         if ("all".equals(type) || "recipes".equals(type)) {
-            results.put("recipes", searchCollectionOrEmpty("recipes", q, "title,ingredients", limit, 1));
+            results.put("recipes", typesenseService.searchOrEmpty(
+                    "recipes", recipeSearchParams(q, "title,ingredients", limit, 1)));
         }
         if ("all".equals(type) || "ingredients".equals(type)) {
             results.put("ingredients", searchCollectionOrEmpty("ingredients", q, "name,aliases", limit, 1));
@@ -177,6 +178,14 @@ public class SearchController {
         return params;
     }
 
+    private Map<String, String> recipeSearchParams(
+            String query, String queryBy, int perPage, int page) {
+        Map<String, String> params = searchParams(query, queryBy, perPage, page);
+        // A partial-token recipe hit is more misleading than an honest empty result.
+        params.put("drop_tokens_threshold", "0");
+        return params;
+    }
+
     /**
      */
     private Map<String, Object> searchRecipesWithVector(
@@ -185,7 +194,7 @@ public class SearchController {
 
         long wordCount = query.trim().split("\\s+").length;
         if (wordCount < NATURAL_LANGUAGE_WORD_THRESHOLD) {
-            Map<String, String> params = searchParams(query, queryBy, limit, page);
+            Map<String, String> params = recipeSearchParams(query, queryBy, limit, page);
             if (StringUtils.hasText(filterBy)) {
                 params.put("filter_by", filterBy);
             }
@@ -206,7 +215,7 @@ public class SearchController {
                     e.getClass().getSimpleName());
         }
 
-        Map<String, String> params = searchParams(query, queryBy, limit, page);
+        Map<String, String> params = recipeSearchParams(query, queryBy, limit, page);
         if (StringUtils.hasText(filterBy)) {
             params.put("filter_by", filterBy);
         }

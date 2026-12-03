@@ -302,6 +302,7 @@ public class TypesenseService {
         params.put("page", String.valueOf(page));
         params.put("highlight_full_fields", queryBy);
         params.put("num_typos", "2");
+        params.put("drop_tokens_threshold", "0");
 
         StringBuilder vectorStr = new StringBuilder("[");
         for (int i = 0; i < queryVector.length; i++) {

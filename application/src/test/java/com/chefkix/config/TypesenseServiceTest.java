@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.requestTo;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.method;
+import static org.springframework.test.web.client.match.MockRestRequestMatchers.jsonPath;
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withSuccess;
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withServerError;
 
@@ -69,6 +70,22 @@ class TypesenseServiceTest {
                         "recipes", "quick chicken dinner", "title,description", new float[] {0.5f}, 10));
 
         assertEquals(ErrorCode.SEARCH_SERVICE_UNAVAILABLE, error.getErrorCode());
+        server.verify();
+    }
+
+    @Test
+    void hybridRecipeSearchDoesNotDropQueryTokens() {
+        server.expect(requestTo("http://typesense.test/multi_search"))
+                .andExpect(method(HttpMethod.POST))
+                .andExpect(jsonPath("$.searches[0].drop_tokens_threshold").value("0"))
+                .andRespond(withSuccess(
+                        "{\"results\":[{\"found\":0,\"hits\":[]}]}",
+                        MediaType.APPLICATION_JSON));
+
+        Map<String, Object> result = service.hybridSearch(
+                "recipes", "Bánh xèo", "title,description", new float[] {0.5f}, 10);
+
+        assertEquals(0, result.get("found"));
         server.verify();
     }
 
