@@ -37,20 +37,25 @@ public final class KnowledgeIngredientSeedCatalog {
                                 .alternative("ghee")
                                 .context("general, lactose-free alternative")
                                 .ratio(1.0)
-                                .techniqueEvidence(KnowledgeIngredient.TechniqueEvidence.builder()
-                                        .sourceIngredientCanonicalName("butter")
-                                        .alternativeCanonicalName("ghee")
-                                        .job(KnowledgeIngredient.TechniqueJob.AROMATICS_BEFORE_TOMATO)
-                                        .kind(KnowledgeIngredient.EvidenceKind.SOURCE_EXAMPLE)
-                                        .sourceTitle("Indian Cooking at Home — Sur La Table")
-                                        .sourceUrl("https://www.surlatable.com/on/demandware.static/-/Sites/default/dw88a917fc/images/slt_at_home/Indian_Cooking_at_Home_FEB_2021.pdf#page=6")
-                                        .sourceLocation("Classic Butter Chicken, PDF page 6, step 2")
-                                        .sourceExample("A separate Butter Chicken recipe lists ghee or coconut oil for its sauce fat. Its step 2 heats ghee, cooks onion, then garlic and ginger before tomato paste.")
-                                        .sourceExampleVi("Một công thức Butter Chicken khác liệt kê ghee hoặc dầu dừa làm chất béo cho sốt. Ở bước 2, công thức làm nóng ghee, nấu hành, rồi thêm tỏi và gừng trước khi cho tương cà chua.")
-                                        .limitations("This is a source example in another recipe, not a direct butter-to-ghee test, conversion ratio, proof for this recipe's finishing step, or safety assessment.")
-                                        .limitationsVi("Đây là ví dụ từ một công thức khác, không phải phép thử thay bơ bằng ghee, tỉ lệ quy đổi, bằng chứng cho bước hoàn thiện của công thức này hay đánh giá an toàn.")
-                                        .build())
+                                .techniqueEvidence(butterGheeAromaticsSourceExample())
                                 .build()))
+                .build();
+    }
+
+    /** Source provenance kept separate from the saved substitution relation's own note. */
+    public static KnowledgeIngredient.TechniqueEvidence butterGheeAromaticsSourceExample() {
+        return KnowledgeIngredient.TechniqueEvidence.builder()
+                .sourceIngredientCanonicalName("butter")
+                .alternativeCanonicalName("ghee")
+                .job(KnowledgeIngredient.TechniqueJob.AROMATICS_BEFORE_TOMATO)
+                .kind(KnowledgeIngredient.EvidenceKind.SOURCE_EXAMPLE)
+                .sourceTitle("Indian Cooking at Home — Sur La Table")
+                .sourceUrl("https://www.surlatable.com/on/demandware.static/-/Sites/default/dw88a917fc/images/slt_at_home/Indian_Cooking_at_Home_FEB_2021.pdf#page=6")
+                .sourceLocation("Classic Butter Chicken, PDF page 6, step 2")
+                .sourceExample("A separate Butter Chicken recipe lists ghee or coconut oil for its sauce fat. Its step 2 heats ghee, cooks onion, then garlic and ginger before tomato paste.")
+                .sourceExampleVi("Một công thức Butter Chicken khác liệt kê ghee hoặc dầu dừa làm chất béo cho sốt. Ở bước 2, công thức làm nóng ghee, nấu hành, rồi thêm tỏi và gừng trước khi cho tương cà chua.")
+                .limitations("This is a source example in another recipe, not a direct butter-to-ghee test, conversion ratio, proof for this recipe's finishing step, or safety assessment.")
+                .limitationsVi("Đây là ví dụ từ một công thức khác, không phải phép thử thay bơ bằng ghee, tỉ lệ quy đổi, bằng chứng cho bước hoàn thiện của công thức này hay đánh giá an toàn.")
                 .build();
     }
 

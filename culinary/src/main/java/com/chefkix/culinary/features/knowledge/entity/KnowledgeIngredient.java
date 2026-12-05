@@ -51,7 +51,7 @@ List<String> allergenFlags;
     Instant updatedAt;
 
     @Data
-    @Builder
+    @Builder(toBuilder = true)
     @NoArgsConstructor
     @AllArgsConstructor
     public static class Substitution {

@@ -56,11 +56,15 @@ public class KnowledgeGraphService {
 
     public List<KnowledgeIngredient.Substitution> getSubstitutions(String ingredientName) {
         return ingredientRepo.findByCanonicalName(ingredientName.toLowerCase().trim())
-                .map(ingredient -> KnowledgeIngredientSeedCatalog
-                        .projectExactLegacyButter(ingredient)
-                        .orElseGet(() -> ingredient.getSubstitutions() == null
-                                ? Collections.emptyList()
-                                : ingredient.getSubstitutions()))
+                .map(ingredient -> {
+                    List<KnowledgeIngredient.Substitution> relations = KnowledgeIngredientSeedCatalog
+                            .projectExactLegacyButter(ingredient)
+                            .orElseGet(() -> ingredient.getSubstitutions() == null
+                                    ? Collections.emptyList()
+                                    : ingredient.getSubstitutions());
+                    return KnowledgeIngredientTechniqueEvidenceOverlay
+                            .projectReviewedButterGheeExample(ingredient, relations);
+                })
                 .orElse(Collections.emptyList());
     }
 

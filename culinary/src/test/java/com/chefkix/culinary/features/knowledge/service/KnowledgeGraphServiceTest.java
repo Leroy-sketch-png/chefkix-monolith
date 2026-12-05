@@ -84,6 +84,74 @@ class KnowledgeGraphServiceTest {
     }
 
     @Test
+    void projectsReviewedSourceForExactPublicGheeRelationWithoutChangingStoredRows() {
+        var publicButter = publicButterWithGheeRelation();
+        when(ingredientRepo.findByCanonicalName("butter")).thenReturn(Optional.of(publicButter));
+
+        var projected = service.getSubstitutions("butter");
+
+        assertThat(projected).extracting(KnowledgeIngredient.Substitution::getAlternative)
+                .containsExactly("Ghee", "Coconut oil");
+        assertThat(projected.get(0).getContext()).isEqualTo("for higher heat");
+        assertThat(projected.get(0).getRatio()).isEqualTo(1.0);
+        assertThat(projected.get(0).getCulinaryUses()).isNull();
+        assertThat(projected.get(0).getTechniqueEvidence().getJob())
+                .isEqualTo(KnowledgeIngredient.TechniqueJob.AROMATICS_BEFORE_TOMATO);
+        assertThat(projected.get(1).getTechniqueEvidence()).isNull();
+        assertThat(publicButter.getSubstitutions().get(0).getTechniqueEvidence()).isNull();
+        assertThat(publicButter.getSubstitutions().get(0).getContext()).isEqualTo("for higher heat");
+        assertThat(projected.get(1)).isSameAs(publicButter.getSubstitutions().get(1));
+    }
+
+    @Test
+    void evidenceOverlayFailsClosedForChangedDuplicateAliasedOrMissingRelations() {
+        var exact = publicButterWithGheeRelation();
+        var changedContext = publicButterWithGheeRelation();
+        changedContext.getSubstitutions().get(0).setContext("general alternative");
+        var changedRatio = publicButterWithGheeRelation();
+        changedRatio.getSubstitutions().get(0).setRatio(0.9);
+        var changedTags = publicButterWithGheeRelation();
+        changedTags.getSubstitutions().get(0).setCulinaryUses(List.of(KnowledgeIngredient.CulinaryUse.SAUTEING));
+        var changedAlternative = publicButterWithGheeRelation();
+        changedAlternative.getSubstitutions().get(0).setAlternative("clarified butter");
+        var duplicate = publicButterWithGheeRelation();
+        duplicate.getSubstitutions().add(KnowledgeIngredient.Substitution.builder()
+                .alternative("ghee").context("for higher heat").ratio(1.0).build());
+        var alias = publicButterWithGheeRelation();
+        alias.setCanonicalName("unsalted butter");
+        var missingIdentity = publicButterWithGheeRelation();
+        missingIdentity.setCanonicalName(null);
+
+        for (KnowledgeIngredient candidate : List.of(
+                changedContext, changedRatio, changedTags, changedAlternative,
+                duplicate, alias, missingIdentity)) {
+            var result = KnowledgeIngredientTechniqueEvidenceOverlay.projectReviewedButterGheeExample(
+                    candidate, candidate.getSubstitutions());
+            assertThat(result).allSatisfy(relation ->
+                    assertThat(relation.getTechniqueEvidence()).isNull());
+        }
+
+        var exactRelations = KnowledgeIngredientTechniqueEvidenceOverlay.projectReviewedButterGheeExample(
+                exact, exact.getSubstitutions());
+        assertThat(exactRelations.get(0).getTechniqueEvidence()).isNotNull();
+    }
+
+    @Test
+    void overlayPreservesAnyExistingEvidenceInsteadOfReplacingIt() {
+        var source = publicButterWithGheeRelation();
+        var existing = KnowledgeIngredient.TechniqueEvidence.builder()
+                .sourceTitle("Existing provenance")
+                .build();
+        source.getSubstitutions().get(0).setTechniqueEvidence(existing);
+
+        var projected = KnowledgeIngredientTechniqueEvidenceOverlay.projectReviewedButterGheeExample(
+                source, source.getSubstitutions());
+
+        assertThat(projected).isSameAs(source.getSubstitutions());
+        assertThat(projected.get(0).getTechniqueEvidence()).isSameAs(existing);
+    }
+
+    @Test
     void sourceExampleDoesNotProjectAcrossAChangedAlternativeOrDifferentSourceIngredient() {
         var changedButter = legacyButterWithoutUseTags();
         changedButter.getSubstitutions().get(2).setAlternative("clarified butter");
@@ -320,6 +388,26 @@ class KnowledgeGraphServiceTest {
                 .allergenFlags(authored.getAllergenFlags())
                 .substitutions(substitutions)
                 .isCommon(authored.getIsCommon())
+                .build();
+    }
+
+    /** Exact public GPD relation payload captured read-only; ID is public but not the cross-environment key. */
+    private static KnowledgeIngredient publicButterWithGheeRelation() {
+        return KnowledgeIngredient.builder()
+                .id("6afd5f0b3c6d3b37d144e64d")
+                .canonicalName("butter")
+                .name("Butter")
+                .substitutions(new java.util.ArrayList<>(List.of(
+                        KnowledgeIngredient.Substitution.builder()
+                                .alternative("Ghee")
+                                .context("for higher heat")
+                                .ratio(1.0)
+                                .build(),
+                        KnowledgeIngredient.Substitution.builder()
+                                .alternative("Coconut oil")
+                                .context("vegan baking")
+                                .ratio(1.0)
+                                .build())))
                 .build();
     }
 
