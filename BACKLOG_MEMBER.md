@@ -2,7 +2,7 @@
 
 ## Current Contract
 
-MEMBER owns complete implementation, experiment operations, integration, QA/demo and reproducibility packages in the work table. LEAD owns scientific/protocol decisions, major research questions, interpretation, thesis argument and final acceptance. An L-parent link does not return its engineering work to LEAD.
+MEMBER is accountable for executing and advancing assigned implementation, experiment, integration, QA/demo and reproducibility packages. LEAD owns backlog priorities, assignments, scope changes and acceptance, plus scientific/protocol decisions, major research questions, interpretation and thesis argument. Update progress and evidence in the assigned row; propose priority or scope changes to LEAD rather than making them unilaterally. An L-parent link does not return engineering execution to LEAD.
 
 Choose routine reversible implementation details inside the approved contract. Deliver code/artifacts, required checks and a usable evidence-linked result. Required independent review, real raters, source/access rules, resource assignment and human-only institutional/account actions retain their actual owners. Reconcile existing WIP before starting a duplicate package.
 
