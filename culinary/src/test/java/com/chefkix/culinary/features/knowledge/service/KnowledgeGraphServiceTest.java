@@ -1,5 +1,7 @@
 package com.chefkix.culinary.features.knowledge.service;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient;
 import com.chefkix.culinary.features.knowledge.repository.KnowledgeIngredientRepository;
 import com.chefkix.culinary.features.knowledge.repository.KnowledgeTechniqueRepository;
@@ -46,7 +48,20 @@ class KnowledgeGraphServiceTest {
         assertThat(substitutions.get(1).getCulinaryUses())
                 .containsExactly(KnowledgeIngredient.CulinaryUse.BAKING);
         assertThat(substitutions.get(2).getCulinaryUses()).isNull();
+        assertThat(substitutions.get(2).getTechniqueEvidence())
+                .satisfies(evidence -> {
+                    assertThat(evidence.getSourceIngredientCanonicalName()).isEqualTo("butter");
+                    assertThat(evidence.getAlternativeCanonicalName()).isEqualTo("ghee");
+                    assertThat(evidence.getJob())
+                            .isEqualTo(KnowledgeIngredient.TechniqueJob.AROMATICS_BEFORE_TOMATO);
+                    assertThat(evidence.getKind())
+                            .isEqualTo(KnowledgeIngredient.EvidenceKind.SOURCE_EXAMPLE);
+                    assertThat(evidence.getSourceLocation())
+                            .isEqualTo("Classic Butter Chicken, PDF page 6, step 2");
+                    assertThat(evidence.getLimitations()).contains("not a direct butter-to-ghee test");
+                });
         assertThat(legacyButter.getSubstitutions().get(0).getCulinaryUses()).isNull();
+        assertThat(legacyButter.getSubstitutions().get(2).getTechniqueEvidence()).isNull();
 
         var freshSeed = KnowledgeIngredientSeedCatalog.butter();
         assertThat(freshSeed.getSubstitutions().get(0).getCulinaryUses())
@@ -65,6 +80,49 @@ class KnowledgeGraphServiceTest {
         assertThat(substitutions).allSatisfy(substitution ->
                 assertThat(substitution.getCulinaryUses()).isNull());
         assertThat(substitutions.get(2).getContext()).isEqualTo("edited note");
+        assertThat(substitutions.get(2).getTechniqueEvidence()).isNull();
+    }
+
+    @Test
+    void sourceExampleDoesNotProjectAcrossAChangedAlternativeOrDifferentSourceIngredient() {
+        var changedButter = legacyButterWithoutUseTags();
+        changedButter.getSubstitutions().get(2).setAlternative("clarified butter");
+        when(ingredientRepo.findByCanonicalName("butter")).thenReturn(Optional.of(changedButter));
+
+        var changedPair = service.getSubstitutions("butter");
+
+        assertThat(changedPair.get(2).getTechniqueEvidence()).isNull();
+
+        var unrelatedSource = KnowledgeIngredient.builder()
+                .canonicalName("margarine")
+                .name("Margarine")
+                .substitutions(List.of(KnowledgeIngredient.Substitution.builder()
+                        .alternative("ghee").context("recorded context").ratio(1.0).build()))
+                .build();
+        when(ingredientRepo.findByCanonicalName("margarine")).thenReturn(Optional.of(unrelatedSource));
+
+        var unrelatedPair = service.getSubstitutions("margarine");
+
+        assertThat(unrelatedPair).hasSize(1);
+        assertThat(unrelatedPair.getFirst().getTechniqueEvidence()).isNull();
+    }
+
+    @Test
+    void techniqueEvidenceRoundTripsAsAnOptionalSavedRelationField() throws Exception {
+        var ghee = KnowledgeIngredientSeedCatalog.butter().getSubstitutions().get(2);
+        var mapper = new ObjectMapper();
+
+        JsonNode payload = mapper.readTree(mapper.writeValueAsBytes(ghee));
+        var decoded = mapper.treeToValue(payload, KnowledgeIngredient.Substitution.class);
+
+        assertThat(payload.path("alternative").asText()).isEqualTo("ghee");
+        assertThat(payload.path("techniqueEvidence").path("sourceIngredientCanonicalName").asText())
+                .isEqualTo("butter");
+        assertThat(payload.path("techniqueEvidence").path("alternativeCanonicalName").asText())
+                .isEqualTo("ghee");
+        assertThat(decoded.getTechniqueEvidence().getJob())
+                .isEqualTo(KnowledgeIngredient.TechniqueJob.AROMATICS_BEFORE_TOMATO);
+        assertThat(decoded.getTechniqueEvidence().getSourceUrl()).contains("surlatable.com");
     }
 
     @Test

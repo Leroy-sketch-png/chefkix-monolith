@@ -59,6 +59,35 @@ List<String> allergenFlags;
 String context;
 Double ratio;
         List<CulinaryUse> culinaryUses;
+        TechniqueEvidence techniqueEvidence;
+    }
+
+    /** A source example tied to one exact saved substitution relation and cooking job. */
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @FieldDefaults(level = AccessLevel.PRIVATE)
+    public static class TechniqueEvidence {
+        String sourceIngredientCanonicalName;
+        String alternativeCanonicalName;
+        TechniqueJob job;
+        EvidenceKind kind;
+        String sourceTitle;
+        String sourceUrl;
+        String sourceLocation;
+        String sourceExample;
+        String sourceExampleVi;
+        String limitations;
+        String limitationsVi;
+    }
+
+    public enum TechniqueJob {
+        AROMATICS_BEFORE_TOMATO
+    }
+
+    public enum EvidenceKind {
+        SOURCE_EXAMPLE
     }
 
     /** Explicitly tagged contexts only; missing tags remain unclassified. */
