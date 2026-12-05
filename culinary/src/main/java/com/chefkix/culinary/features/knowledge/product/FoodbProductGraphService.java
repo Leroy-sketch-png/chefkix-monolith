@@ -110,6 +110,45 @@ public class FoodbProductGraphService {
                 new Food(food.id(), food.name(), "Food"), relations, filtered);
     }
 
+    public ProductFoodsResponse getCompoundFoods(String compoundId, int limit, String excludeFoodId) {
+        if (compoundId == null || !SOURCE_ID.matcher(compoundId).matches()
+                || limit < 1 || limit > MAX_SEARCH_RESULTS
+                || (excludeFoodId != null && !SOURCE_ID.matcher(excludeFoodId).matches())) {
+            throw new IllegalArgumentException("invalid product graph source ID or limit");
+        }
+        LoadedGraph graph = graph();
+        String compoundNodeId = COMPOUND_PREFIX + compoundId;
+        CompoundNode compound = graph.compounds().get(compoundNodeId);
+        if (compound == null) {
+            return new ProductFoodsResponse(
+                    "UNKNOWN_OR_OUT_OF_SCOPE", graph.provenance(), null, List.of());
+        }
+
+        String excludedNodeId = excludeFoodId == null ? null : FOOD_PREFIX + excludeFoodId;
+        if (excludeFoodId != null) {
+            FoodNode anchor = graph.foods().get(excludedNodeId);
+            boolean grounded = anchor != null && anchor.exportToFoodb()
+                    && graph.edgesByFood().getOrDefault(excludedNodeId, List.of()).stream()
+                            .anyMatch(edge -> edge.target().equals(compoundNodeId) && edge.exportEligible());
+            if (!grounded) {
+                return new ProductFoodsResponse("NO_ELIGIBLE_RELATION_UNKNOWN",
+                        graph.provenance(), compound.id(), List.of());
+            }
+        }
+
+        List<FoodCandidate> candidates = graph.edgesByCompound().getOrDefault(compoundNodeId, List.of()).stream()
+                .filter(Edge::exportEligible)
+                .map(edge -> graph.foods().get(edge.source()))
+                .filter(food -> food != null && food.exportToFoodb())
+                .filter(food -> !food.id().equals(excludedNodeId))
+                .sorted(Comparator.comparing(FoodNode::name).thenComparing(FoodNode::id))
+                .limit(limit)
+                .map(food -> new FoodCandidate(food.id().substring(FOOD_PREFIX.length()), food.name()))
+                .toList();
+        String status = candidates.isEmpty() ? "NO_ELIGIBLE_RELATION_UNKNOWN" : "AVAILABLE";
+        return new ProductFoodsResponse(status, graph.provenance(), compound.id(), candidates);
+    }
+
     private LoadedGraph graph() {
         if (!properties.isEnabled()) {
             throw new ProductGraphUnavailableException();
@@ -185,6 +224,7 @@ public class FoodbProductGraphService {
 
         Map<String, List<Edge>> edgesByFood = parseEdges(edgesBytes, foods, compounds);
         if (edgesByFood.isEmpty()) throw new IOException("empty product relation set");
+        Map<String, List<Edge>> edgesByCompound = reverseEdges(edgesByFood);
 
         try (ZipFile zip = new ZipFile(archive.toFile())) {
             Map<Long, SourceName> foodNames = readSourceNames(
@@ -216,7 +256,7 @@ public class FoodbProductGraphService {
                 "CC BY-NC 4.0", "Top-255 profile scope; export-eligible edges only",
                 "Missing relations are unknown; presence is not quantity or substitution evidence.");
         return new LoadedGraph(Map.copyOf(foods), Map.copyOf(compounds),
-                immutableEdges(edgesByFood), provenance);
+                immutableEdges(edgesByFood), immutableEdgesBySource(edgesByCompound), provenance);
     }
 
     private static void parseNodes(byte[] bytes, Map<String, FoodNode> foods,
@@ -319,6 +359,20 @@ public class FoodbProductGraphService {
         return Map.copyOf(copy);
     }
 
+    private static Map<String, List<Edge>> reverseEdges(Map<String, List<Edge>> edgesByFood) {
+        Map<String, List<Edge>> reversed = new HashMap<>();
+        edgesByFood.values().forEach(edges -> edges.forEach(edge ->
+                reversed.computeIfAbsent(edge.target(), ignored -> new ArrayList<>()).add(edge)));
+        return reversed;
+    }
+
+    private static Map<String, List<Edge>> immutableEdgesBySource(Map<String, List<Edge>> edges) {
+        Map<String, List<Edge>> copy = new TreeMap<>();
+        edges.forEach((key, value) -> copy.put(key, value.stream()
+                .sorted(Comparator.comparing(Edge::source)).toList()));
+        return Map.copyOf(copy);
+    }
+
     private static Path requireSafeAbsolutePath(Path path, boolean directory) throws IOException {
         if (path == null || !path.isAbsolute()) throw new IOException("absolute path required");
         Path normalized = path.toAbsolutePath().normalize();
@@ -394,19 +448,23 @@ public class FoodbProductGraphService {
         private final Map<String, FoodNode> foods;
         private final Map<String, CompoundNode> compounds;
         private final Map<String, List<Edge>> edgesByFood;
+        private final Map<String, List<Edge>> edgesByCompound;
         private final Provenance provenance;
 
         private LoadedGraph(Map<String, FoodNode> foods, Map<String, CompoundNode> compounds,
-                            Map<String, List<Edge>> edgesByFood, Provenance provenance) {
+                            Map<String, List<Edge>> edgesByFood, Map<String, List<Edge>> edgesByCompound,
+                            Provenance provenance) {
             this.foods = foods;
             this.compounds = compounds;
             this.edgesByFood = edgesByFood;
+            this.edgesByCompound = edgesByCompound;
             this.provenance = provenance;
         }
 
         Map<String, FoodNode> foods() { return foods; }
         Map<String, CompoundNode> compounds() { return compounds; }
         Map<String, List<Edge>> edgesByFood() { return edgesByFood; }
+        Map<String, List<Edge>> edgesByCompound() { return edgesByCompound; }
         Provenance provenance() { return provenance; }
     }
 
@@ -429,6 +487,8 @@ public class FoodbProductGraphService {
     public record FoodCompositionResponse(String status, Provenance provenance, Food food,
                                           List<CompoundRelation> compounds,
                                           int filteredKnownRelationCount) {}
+    public record ProductFoodsResponse(String status, Provenance provenance, String compoundId,
+                                       List<FoodCandidate> foods) {}
 
     public static final class ProductGraphUnavailableException extends RuntimeException {
         private ProductGraphUnavailableException() {

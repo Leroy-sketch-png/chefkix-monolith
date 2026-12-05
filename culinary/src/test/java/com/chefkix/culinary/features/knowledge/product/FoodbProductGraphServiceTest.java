@@ -88,6 +88,63 @@ class FoodbProductGraphServiceTest {
     }
 
     @Test
+    void returnsOnlyEligibleReverseNeighborsInStableOrderAndHonorsExclusionAndCap() throws Exception {
+        var service = service(reverseFixture(tempDir.resolve("reverse")));
+
+        var response = service.getCompoundFoods("10", 4, "1");
+        assertEquals("AVAILABLE", response.status());
+        assertEquals("foodb:1.0:compound-id:10", response.compoundId());
+        assertEquals("CC BY-NC 4.0", response.provenance().license());
+        assertEquals(List.of("3", "2", "6", "7"),
+                response.foods().stream().map(FoodbProductGraphService.FoodCandidate::foodId).toList());
+        assertEquals(List.of("Alpha Food", "Beta Food", "Candidate 06", "Candidate 07"),
+                response.foods().stream().map(FoodbProductGraphService.FoodCandidate::name).toList());
+
+        var first = service.getCompoundFoods("10", 2, null);
+        var second = service.getCompoundFoods("10", 2, null);
+        assertEquals(List.of("3", "2"),
+                first.foods().stream().map(FoodbProductGraphService.FoodCandidate::foodId).toList());
+        assertEquals(first.foods(), second.foods());
+    }
+
+    @Test
+    void requiresAnEligibleRootEdgeBeforeUsingAnExclusionAnchor() throws Exception {
+        var service = service(reverseFixture(tempDir.resolve("ungrounded")));
+
+        var withheldAnchor = service.getCompoundFoods("10", 8, "4");
+        assertEquals("NO_ELIGIBLE_RELATION_UNKNOWN", withheldAnchor.status());
+        assertEquals("foodb:1.0:compound-id:10", withheldAnchor.compoundId());
+        assertTrue(withheldAnchor.foods().isEmpty());
+
+        var unrelatedAnchor = service.getCompoundFoods("11", 8, "1");
+        assertEquals("NO_ELIGIBLE_RELATION_UNKNOWN", unrelatedAnchor.status());
+        assertTrue(unrelatedAnchor.foods().isEmpty());
+    }
+
+    @Test
+    void distinguishesUnknownCompoundFromKnownCompoundWithoutEligibleRelations() throws Exception {
+        var service = service(reverseFixture(tempDir.resolve("unknown-compound")));
+
+        var unknown = service.getCompoundFoods("999", 8, null);
+        assertEquals("UNKNOWN_OR_OUT_OF_SCOPE", unknown.status());
+        assertEquals(null, unknown.compoundId());
+        assertTrue(unknown.foods().isEmpty());
+
+        var knownEmpty = service.getCompoundFoods("12", 8, null);
+        assertEquals("NO_ELIGIBLE_RELATION_UNKNOWN", knownEmpty.status());
+        assertEquals("foodb:1.0:compound-id:12", knownEmpty.compoundId());
+        assertTrue(knownEmpty.foods().isEmpty());
+    }
+
+    @Test
+    void rejectsNonCanonicalIdsAndOutOfRangeLimits() throws Exception {
+        var service = service(reverseFixture(tempDir.resolve("invalid")));
+        assertThrows(IllegalArgumentException.class, () -> service.getCompoundFoods("010", 8, null));
+        assertThrows(IllegalArgumentException.class, () -> service.getCompoundFoods("10", 8, "01"));
+        assertThrows(IllegalArgumentException.class, () -> service.getCompoundFoods("10", 21, null));
+    }
+
+    @Test
     void realPinnedFoodbBundleReturnsOneNonEmptyTypedSourceQueryWhenOptedIn() throws Exception {
         Assumptions.assumeTrue(Boolean.getBoolean("chefkix.productGraph.realArtifactTest"));
         Path workspace = findWorkspaceRoot();
@@ -152,6 +209,76 @@ class FoodbProductGraphServiceTest {
         byte[] manifestBytes = JSON.writeValueAsBytes(manifest);
         Files.write(bundle.resolve("manifest.json"), manifestBytes);
         return new Fixture(bundle, archive, sha256(manifestBytes));
+    }
+
+    private Fixture reverseFixture(Path root) throws Exception {
+        Path bundle = Files.createDirectories(root.resolve("bundle"));
+        Path archive = root.resolve("foodb.zip");
+        StringBuilder nodes = new StringBuilder();
+        StringBuilder foods = new StringBuilder();
+        for (int id = 1; id <= 30; id++) {
+            String name = switch (id) {
+                case 1 -> "Root Food";
+                case 2 -> "Beta Food";
+                case 3 -> "Alpha Food";
+                case 4 -> "Withheld Food";
+                case 5 -> "Out of Scope Food";
+                default -> "Candidate %02d".formatted(id);
+            };
+            boolean export = id != 5;
+            nodes.append("{\"node_id\":\"foodb:1.0:food-id:").append(id)
+                    .append("\",\"node_type\":\"Food\",\"export_to_foodb\":")
+                    .append(export).append("}\n");
+            foods.append("{\"id\":").append(id).append(",\"name\":\"").append(name)
+                    .append("\",\"export_to_foodb\":").append(export).append("}\n");
+        }
+        nodes.append("{\"node_id\":\"foodb:1.0:compound-id:10\",\"node_type\":\"Compound\"}\n")
+                .append("{\"node_id\":\"foodb:1.0:compound-id:11\",\"node_type\":\"Compound\"}\n")
+                .append("{\"node_id\":\"foodb:1.0:compound-id:12\",\"node_type\":\"Compound\"}\n");
+        StringBuilder edges = new StringBuilder();
+        appendEdge(edges, 1, 10, true);
+        appendEdge(edges, 2, 10, true);
+        appendEdge(edges, 3, 10, true);
+        appendEdge(edges, 4, 10, false);
+        appendEdge(edges, 5, 10, false);
+        for (int id = 6; id <= 30; id++) appendEdge(edges, id, 10, true);
+        appendEdge(edges, 3, 11, true);
+        byte[] nodeBytes = nodes.toString().getBytes(StandardCharsets.UTF_8);
+        byte[] edgeBytes = edges.toString().getBytes(StandardCharsets.UTF_8);
+        byte[] foodBytes = foods.toString().getBytes(StandardCharsets.UTF_8);
+        byte[] compoundBytes = ("{\"id\":10,\"name\":\"Shared Compound\"}\n"
+                + "{\"id\":11,\"name\":\"Other Compound\"}\n"
+                + "{\"id\":12,\"name\":\"No Relation Compound\"}\n")
+                .getBytes(StandardCharsets.UTF_8);
+        Files.write(bundle.resolve("nodes.jsonl"), nodeBytes);
+        Files.write(bundle.resolve("edges.jsonl"), edgeBytes);
+        writeZip(archive, Map.of(
+                "foodb_2020_04_07_json/Food.json", foodBytes,
+                "foodb_2020_04_07_json/Compound.json", compoundBytes));
+
+        Map<String, Object> manifest = new LinkedHashMap<>();
+        manifest.put("destination_graph", "graph_product_v4");
+        manifest.put("schema", "chefkix.graph_product_v4.foodb_native_snapshot.v1");
+        manifest.put("release", "FooDB 1.0 JSON 2020-04-07");
+        manifest.put("semantics", "presence only; no concentration, equivalence, flavor, nutrient, allergen, or safety inference");
+        manifest.put("absence_semantics", "not represented; missing relations remain UNKNOWN");
+        manifest.put("counts", Map.of("unique_native_food_compound_pairs", 31));
+        manifest.put("outputs", Map.of("nodes.jsonl", sha256(nodeBytes), "edges.jsonl", sha256(edgeBytes)));
+        manifest.put("inputs", Map.of(
+                "archive_sha256", sha256(Files.readAllBytes(archive)),
+                "archive_members_sha256", Map.of("Food.json", sha256(foodBytes), "Compound.json", sha256(compoundBytes))));
+        byte[] manifestBytes = JSON.writeValueAsBytes(manifest);
+        Files.write(bundle.resolve("manifest.json"), manifestBytes);
+        return new Fixture(bundle, archive, sha256(manifestBytes));
+    }
+
+    private void appendEdge(StringBuilder edges, int foodId, int compoundId, boolean eligible) {
+        edges.append("{\"source\":\"foodb:1.0:food-id:").append(foodId)
+                .append("\",\"target\":\"foodb:1.0:compound-id:").append(compoundId)
+                .append("\",\"content_row_support\":1,\"export_eligible_support\":")
+                .append(eligible ? 1 : 0)
+                .append(",\"export_filter_state\":\"").append(eligible ? "EXPORT_ELIGIBLE" : "WITHHELD")
+                .append("\",\"predicate\":\"has_compound\",\"presence\":\"PRESENT\"}\n");
     }
 
     private Path findWorkspaceRoot() {

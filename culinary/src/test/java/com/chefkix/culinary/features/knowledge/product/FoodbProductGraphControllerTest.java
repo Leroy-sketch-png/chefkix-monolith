@@ -1,0 +1,64 @@
+package com.chefkix.culinary.features.knowledge.product;
+
+import com.chefkix.shared.exception.GlobalExceptionHandler;
+import org.junit.jupiter.api.Test;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+
+import java.util.List;
+
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+class FoodbProductGraphControllerTest {
+    @Test
+    void reverseEndpointUsesAuthenticatedControllerAndSerializesTheAgreedContract() throws Exception {
+        var service = mock(FoodbProductGraphService.class);
+        var mvc = MockMvcBuilders.standaloneSetup(new FoodbProductGraphController(service)).build();
+        var response = new FoodbProductGraphService.ProductFoodsResponse(
+                "AVAILABLE",
+                new FoodbProductGraphService.Provenance("manifest", "nodes", "edges", "FooDB 1.0",
+                        "2020-04-07", "CC BY-NC 4.0", "Top-255", "Presence is not substitution evidence."),
+                "foodb:1.0:compound-id:10",
+                List.of(new FoodbProductGraphService.FoodCandidate("3", "Alpha Food")));
+        when(service.getCompoundFoods("10", 8, "1")).thenReturn(response);
+
+        mvc.perform(get("/knowledge/product/compounds/10/foods").param("excludeFoodId", "1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.status").value("AVAILABLE"))
+                .andExpect(jsonPath("$.data.compoundId").value("foodb:1.0:compound-id:10"))
+                .andExpect(jsonPath("$.data.provenance.manifestSha256").value("manifest"))
+                .andExpect(jsonPath("$.data.foods[0].foodId").value("3"))
+                .andExpect(jsonPath("$.data.foods[0].name").value("Alpha Food"));
+
+        verify(service).getCompoundFoods("10", 8, "1");
+        PreAuthorize authorization = FoodbProductGraphController.class.getAnnotation(PreAuthorize.class);
+        org.junit.jupiter.api.Assertions.assertEquals("isAuthenticated()", authorization.value());
+    }
+
+    @Test
+    void mapsInvalidIdsAndUnavailablePinnedGraphToExistingHttpConventions() throws Exception {
+        var invalidService = mock(FoodbProductGraphService.class);
+        when(invalidService.getCompoundFoods("010", 8, null))
+                .thenThrow(new IllegalArgumentException("invalid source ID"));
+        var invalidMvc = MockMvcBuilders.standaloneSetup(new FoodbProductGraphController(invalidService))
+                .setControllerAdvice(new GlobalExceptionHandler()).build();
+        invalidMvc.perform(get("/knowledge/product/compounds/010/foods"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.success").value(false));
+
+        var disabledProperties = new FoodbProductGraphProperties();
+        disabledProperties.setEnabled(false);
+        var unavailableService = new FoodbProductGraphService(disabledProperties);
+        var unavailableMvc = MockMvcBuilders.standaloneSetup(new FoodbProductGraphController(unavailableService))
+                .setControllerAdvice(new GlobalExceptionHandler()).build();
+        unavailableMvc.perform(get("/knowledge/product/compounds/10/foods"))
+                .andExpect(status().isServiceUnavailable())
+                .andExpect(jsonPath("$.message").value(
+                        "Product graph unavailable; no other graph was substituted"));
+    }
+}

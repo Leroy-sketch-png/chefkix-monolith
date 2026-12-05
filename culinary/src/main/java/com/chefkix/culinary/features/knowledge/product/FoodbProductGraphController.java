@@ -57,4 +57,23 @@ public class FoodbProductGraphController {
                     .build());
         }
     }
+
+    @GetMapping("/compounds/{compoundId}/foods")
+    public ResponseEntity<ApiResponse<FoodbProductGraphService.ProductFoodsResponse>> getCompoundFoods(
+            @PathVariable String compoundId,
+            @RequestParam(defaultValue = "8") @Min(1) @Max(20) int limit,
+            @RequestParam(required = false) String excludeFoodId) {
+        try {
+            var result = graphService.getCompoundFoods(compoundId, limit, excludeFoodId);
+            return ResponseEntity.ok(ApiResponse.<FoodbProductGraphService.ProductFoodsResponse>builder()
+                    .success(true).statusCode(200).data(result).build());
+        } catch (IllegalArgumentException invalid) {
+            return ResponseEntity.badRequest().body(ApiResponse.<FoodbProductGraphService.ProductFoodsResponse>builder()
+                    .success(false).statusCode(400).message("Invalid source ID or product graph limit").build());
+        } catch (FoodbProductGraphService.ProductGraphUnavailableException unavailable) {
+            return ResponseEntity.status(503).body(ApiResponse.<FoodbProductGraphService.ProductFoodsResponse>builder()
+                    .success(false).statusCode(503).message("Product graph unavailable; no other graph was substituted")
+                    .build());
+        }
+    }
 }
