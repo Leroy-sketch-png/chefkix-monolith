@@ -8,6 +8,8 @@ Choose routine reversible implementation details inside the approved contract. D
 
 ## Shared Delivery
 
+**Start here after midterm:** [Lead decisions and next actions for M-A, M-B, M-C and M-F](BACKLOG_LEAD.md#2026-12-06--current-handoff-after-midterm), based on the [December 6 Member report](evidence/member-mabc-progress-report-20261206.md). Use that dated block where older next-action text differs. Lead owns the USDA scope decision and the authorized identity snapshot input; Member can prepare the bounded M-A proposal, advance the M-C checks that have an accessible runtime, and continue M-G/M-H. Report a missing input by exact name and custodian, not as a block on unrelated work.
+
 1. Fetch the verified default branch at task start; inspect incoming changes and both current backlogs. Record the remote/default commit used in your checkpoint.
 2. Incorporate collaborator changes after checking local/index state; fast-forward/pull when safe, preserve unrelated work and reconcile overlaps. Never force-push shared history.
 3. Fetch again before integration/push. Publish coherent accepted commits promptly to the intended default branch, then fetch/verify publication and divergence. Respect actual branch protection; do not add mandatory feature branches/PR ceremony.
