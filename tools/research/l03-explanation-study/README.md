@@ -8,6 +8,18 @@ Compare interpretation of the exact same authored ChefKix substitution and recip
 
 The synthetic fixtures are invented test stimuli. They include no private compound rows, raw study data, licensed source excerpts, or assertions about real ingredient chemistry. The mock pair-scoped explanation is deliberately labeled authored test content and is not a real ChefKix record.
 
+## Evidence admission gate
+
+No reviewed receipt in this bounded check provides a same-pair chemical explanation with exact ChefKix original, alternative, recipe context, source identity, and pinned source manifest, plus a legitimate unavailable-provenance contrast for that same defined stimulus frame. The cited butter/ghee material is a separate technique example, not pair-scoped chemical evidence. It is excluded from the chemical condition. Do not substitute manual Compare output or generated explanation text.
+
+`admission_check.py` is a metadata-only, fail-closed desk check. A real case must bind exact `original`, `alternative`, `context`, stable `sourceId`, 64-character SHA-256 `manifestSha256`, chemical `scope=recorded_compound_presence`, and an evidence reference. The contrast requires `provenanceState=unavailable_verified` plus an explicit `unavailableBoundaryVerified=true` from an authorized completeness/lookup receipt; an empty response or absent row alone is not sufficient. Wrong pair/context/source/pin/scope and missing fields reject. Synthetic checks exercise wrong pair, wrong/missing pin, wrong source, unverified unavailable state, and wrong scope. Technique-only records can be retained as a separate qualitative desk fixture, but cannot enter the chemical explanation contrast. Passing this check only admits metadata for independent review; it does not prove truth, rights, or suitability.
+
+Dry-run the admission fixtures:
+
+```powershell
+python .\admission_check.py
+```
+
 ## Run locally
 
 Open `index.html` directly in a current browser. It is self-contained and does not make network requests. Use the condition selector to inspect both renderings; the data are fixed synthetic cases, not randomized participants.

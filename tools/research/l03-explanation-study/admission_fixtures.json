@@ -1,0 +1,102 @@
+{
+  "expected": {
+    "original": "Butter",
+    "alternative": "Ghee",
+    "context": "AROMATICS_BEFORE_TOMATO",
+    "sourceId": "foodb:1.0:manifest:synthetic-test/profile:butter-ghee",
+    "manifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "scope": "recorded_compound_presence"
+  },
+  "cases": [
+    {
+      "id": "TEST-ADMIT-CHEMISTRY",
+      "provenanceState": "present",
+      "original": "Butter",
+      "alternative": "Ghee",
+      "context": "AROMATICS_BEFORE_TOMATO",
+      "sourceId": "foodb:1.0:manifest:synthetic-test/profile:butter-ghee",
+      "manifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "scope": "recorded_compound_presence",
+      "evidenceRef": "synthetic-fixture-only:non-redistributable-source-content-omitted"
+    },
+    {
+      "id": "TEST-ADMIT-UNAVAILABLE",
+      "provenanceState": "unavailable_verified",
+      "original": "Butter",
+      "alternative": "Ghee",
+      "context": "AROMATICS_BEFORE_TOMATO",
+      "sourceId": "foodb:1.0:manifest:synthetic-test/profile:butter-ghee",
+      "manifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "scope": "recorded_compound_presence",
+      "evidenceRef": "synthetic-fixture-only:verified-lookup-boundary",
+      "unavailableBoundaryVerified": true
+    },
+    {
+      "id": "TEST-REJECT-WRONG-PAIR",
+      "provenanceState": "present",
+      "original": "Butter",
+      "alternative": "Coconut oil",
+      "context": "AROMATICS_BEFORE_TOMATO",
+      "sourceId": "foodb:1.0:manifest:synthetic-test/profile:butter-ghee",
+      "manifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "scope": "recorded_compound_presence",
+      "evidenceRef": "synthetic-fixture-only"
+    },
+    {
+      "id": "TEST-REJECT-MISSING-PIN",
+      "provenanceState": "present",
+      "original": "Butter",
+      "alternative": "Ghee",
+      "context": "AROMATICS_BEFORE_TOMATO",
+      "sourceId": "foodb:1.0:manifest:synthetic-test/profile:butter-ghee",
+      "manifestSha256": null,
+      "scope": "recorded_compound_presence",
+      "evidenceRef": "synthetic-fixture-only"
+    },
+    {
+      "id": "TEST-REJECT-WRONG-PIN",
+      "provenanceState": "present",
+      "original": "Butter",
+      "alternative": "Ghee",
+      "context": "AROMATICS_BEFORE_TOMATO",
+      "sourceId": "foodb:1.0:manifest:synthetic-test/profile:butter-ghee",
+      "manifestSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "scope": "recorded_compound_presence",
+      "evidenceRef": "synthetic-fixture-only"
+    },
+    {
+      "id": "TEST-REJECT-WRONG-SOURCE",
+      "provenanceState": "present",
+      "original": "Butter",
+      "alternative": "Ghee",
+      "context": "AROMATICS_BEFORE_TOMATO",
+      "sourceId": "foodb:1.0:manifest:other/profile:butter-ghee",
+      "manifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "scope": "recorded_compound_presence",
+      "evidenceRef": "synthetic-fixture-only"
+    },
+    {
+      "id": "TEST-REJECT-UNVERIFIED-UNAVAILABLE",
+      "provenanceState": "unavailable_verified",
+      "original": "Butter",
+      "alternative": "Ghee",
+      "context": "AROMATICS_BEFORE_TOMATO",
+      "sourceId": "foodb:1.0:manifest:synthetic-test/profile:butter-ghee",
+      "manifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "scope": "recorded_compound_presence",
+      "evidenceRef": "synthetic-fixture-only:claimed-not-verified",
+      "unavailableBoundaryVerified": false
+    },
+    {
+      "id": "TEST-REJECT-SCOPE",
+      "provenanceState": "present",
+      "original": "Butter",
+      "alternative": "Ghee",
+      "context": "AROMATICS_BEFORE_TOMATO",
+      "sourceId": "foodb:1.0:manifest:synthetic-test/profile:butter-ghee",
+      "manifestSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "scope": "technique_only",
+      "evidenceRef": "synthetic-fixture-only"
+    }
+  ]
+}
