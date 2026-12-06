@@ -2,7 +2,7 @@
 
 ## Status
 
-**ĐANG LÀM — typed consumer and fixture path implemented; FE tests/typecheck pass. Authenticated local UI verification and a real proposed-pair identity are still open.** This is a local integration fixture, not an AI proposal observed in a live recipe.
+**ĐANG LÀM — typed consumer and fixture path implemented; FE tests/typecheck pass; authenticated local UI/API comparison verified. A trusted identity for a real AI-proposed pair is still open.** The browser result is a fixed-pair graph comparison, not an AI proposal observed in a recipe.
 
 ## Change made
 
@@ -13,19 +13,18 @@
 
 ## Fixed-ID fixture evidence
 
-The chosen fixture is Butter → Coconut oil with FooDB 1.0 Food IDs `667` and `973`. They were selected in the authenticated deployed Explorer and are present in the preserved FooDB-native package. Rechecking the package files against their saved SHA-256 pins passed for manifest, nodes, and edges. Filtering its export-eligible `has_compound` presence edges by exact Food IDs produced 86 listed links for Butter, 17 for Coconut oil, 17 shared IDs, 69 Butter-only IDs, and 0 Coconut-oil-only IDs. This agrees with the live Explorer receipt. It remains a fixture, not a retained AI proposal or substitution validation.
+The chosen fixture is Butter → Coconut oil with FooDB 1.0 Food IDs `667` and `973`. They were selected in the authenticated local Explorer and are present in the preserved FooDB-native package. Rechecking the package files against their saved SHA-256 pins passed for manifest, nodes, and edges. The downloaded original FooDB JSON archive was verified against SHA-256 `3a37305b2a46d7fbd41969bdc5c3f9233bd837cde7c6f46e34316d08879a999c`; the pinned bundle and archive are mounted read-only in the local monolith. The authenticated local UI/API returned 17 shared listed compounds, 69 Butter-only IDs, and 0 Coconut-oil-only IDs. The UI warns that the source export withheld additional known links, so overlap may be incomplete. This agrees with the pinned package calculation. It remains a fixture, not a retained AI proposal or substitution validation.
 
 ## Verification
 
 - AI tests: **57 passed** across `tests/test_substitution_evidence_assessment.py`, `tests/test_substitution_free_route.py`, and `tests/test_allergen_safety_unit.py` (2 upstream warnings). The focused contract file contains 8 passing tests, including the unresolved default, valid fixed-ID pair, and rejection of partial, duplicate, or IDs attached to unresolved/ambiguous states.
 - Backend boundary check: the router constructs `Substitution` from explicitly selected model fields and does not copy an LLM-supplied `productGraphIdentity`; the response therefore keeps the safe unresolved default unless a trusted application source is added.
 - FE regressions passed: **21/21** across `productGraphService.test.ts` and `compound-evidence.test.tsx`. `tsc --noEmit` passed. Jest reports a non-failing haste-map name collision because `.next/standalone/package.json` shares the FE package name.
-- Local browser check: `/explore/graph?original=Butter&candidate=Coconut+oil` loads and renders Compare. The FE search request reaches the local monolith but returns **401**, as the product graph endpoints require authentication. The Docker monolith and AI containers are running. Container inspection found no FooDB/product-graph environment setting, command override, or bundle mount; `enabled` defaults to false. Thus login alone cannot produce the positive graph result: the local API must first be configured with the pinned bundle. No credentials were entered on localhost.
+- Local browser check: authenticated `/explore/graph?original=Butter&candidate=Coconut+oil` reaches the configured local monolith and returns the exact IDs `667`/`973`, 17 shared listed compounds, 69 Butter-only, and 0 Coconut-oil-only. The UI displays the incomplete-export warning and the limits of presence-only evidence. Container inspection confirms product graph is enabled and the pinned graph bundle plus original archive are bind-mounted read-only. The local-only compose override is untracked and is not part of the commit.
 - `git diff --check` passed for the FE and AI changes. Locale JSON parsed successfully.
-- No authenticated API or deployed UI test was made against this new code. The fixed 667/973 positive result remains fixture-only and is not an observed AI proposal.
+- The local authenticated UI/API path was verified against the fixed exact-ID fixture. No live AI proposal was bound to those IDs, so the consumer's positive path has not yet been observed on a real proposal and no substitution claim is established.
 
 ## Exact remaining work
 
-1. Configure a local API instance with the exact pinned FooDB bundle, then complete the authenticated browser check; record the exact UI/API result. The current local container has the graph disabled by default.
-2. Keep live AI suggestions explicitly unresolved until a trusted source can bind an actual proposal's original and alternative to two exact FooDB Food IDs. A pair-specific reviewed identity is enough to test the positive route; a catalog-wide `kg_ingredients` snapshot is not required to keep M-01 moving.
-3. On an authorized real ChefKix proposal, capture the proposal pair, exact IDs, pinned provenance, and visible result. Until then, the positive result is fixture-only and the real path correctly abstains.
+1. Keep live AI suggestions explicitly unresolved until a trusted source can bind an actual proposal's original and alternative to two exact FooDB Food IDs. A pair-specific reviewed identity is enough to test the positive route; a catalog-wide `kg_ingredients` snapshot is not required to keep M-01 moving.
+2. On an authorized real ChefKix proposal, capture the proposal pair, exact IDs, pinned provenance, and visible result. Until then, the positive result is fixture-only and the real path correctly abstains.
