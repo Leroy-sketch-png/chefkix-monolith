@@ -2,7 +2,7 @@
 
 ## Status
 
-**ĐANG LÀM — typed consumer and fixture path implemented; FE verification and a real proposed-pair identity are still open.** This is a local integration fixture, not an AI proposal observed in a live recipe.
+**ĐANG LÀM — typed consumer and fixture path implemented; FE tests/typecheck pass. Authenticated local UI verification and a real proposed-pair identity are still open.** This is a local integration fixture, not an AI proposal observed in a live recipe.
 
 ## Change made
 
@@ -19,13 +19,13 @@ The chosen fixture is Butter → Coconut oil with FooDB 1.0 Food IDs `667` and `
 
 - AI tests: **57 passed** across `tests/test_substitution_evidence_assessment.py`, `tests/test_substitution_free_route.py`, and `tests/test_allergen_safety_unit.py` (2 upstream warnings). The focused contract file contains 8 passing tests, including the unresolved default, valid fixed-ID pair, and rejection of partial, duplicate, or IDs attached to unresolved/ambiguous states.
 - Backend boundary check: the router constructs `Substitution` from explicitly selected model fields and does not copy an LLM-supplied `productGraphIdentity`; the response therefore keeps the safe unresolved default unless a trusted application source is added.
-- FE regressions were added for the fixed 667/973 pair, identical source-ID intersection (including same-name/different-ID controls), unresolved and ambiguous no-call behavior, and returned ID/name mismatches.
-- FE Jest could not run in this host. `pnpm test` attempted to bootstrap/install the missing FE dependencies, then failed with Windows `EPERM` while creating its project symlink. The FE checkout has no `node_modules` or lockfile; no dependency install was forced. TypeScript typecheck and browser integration of this new code therefore remain unverified.
-- `git diff --check` passed for the FE, AI, and report changes. Locale JSON parsed successfully.
-- No live API or deployed UI test was made against this new code. The local backend was unavailable in the prior UI check.
+- FE regressions passed: **21/21** across `productGraphService.test.ts` and `compound-evidence.test.tsx`. `tsc --noEmit` passed. Jest reports a non-failing haste-map name collision because `.next/standalone/package.json` shares the FE package name.
+- Local browser check: `/explore/graph?original=Butter&candidate=Coconut+oil` loads and renders Compare. The FE search request reaches the local monolith but returns **401**, as the product graph endpoints require authentication. The Docker monolith and AI containers are running. Container inspection found no FooDB/product-graph environment setting, command override, or bundle mount; `enabled` defaults to false. Thus login alone cannot produce the positive graph result: the local API must first be configured with the pinned bundle. No credentials were entered on localhost.
+- `git diff --check` passed for the FE and AI changes. Locale JSON parsed successfully.
+- No authenticated API or deployed UI test was made against this new code. The fixed 667/973 positive result remains fixture-only and is not an observed AI proposal.
 
 ## Exact remaining work
 
-1. Run the new FE Jest tests and TypeScript check in a checkout with the repository's pinned dependencies available.
+1. Configure a local API instance with the exact pinned FooDB bundle, then complete the authenticated browser check; record the exact UI/API result. The current local container has the graph disabled by default.
 2. Keep live AI suggestions explicitly unresolved until a trusted source can bind an actual proposal's original and alternative to two exact FooDB Food IDs. A pair-specific reviewed identity is enough to test the positive route; a catalog-wide `kg_ingredients` snapshot is not required to keep M-01 moving.
 3. On an authorized real ChefKix proposal, capture the proposal pair, exact IDs, pinned provenance, and visible result. Until then, the positive result is fixture-only and the real path correctly abstains.
