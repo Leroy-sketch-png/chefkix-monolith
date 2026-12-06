@@ -36,16 +36,24 @@ for case in cases:
     if case["explanation"]["status"] == "missing":
         assert case["explanation"]["text"] is None
 
-assert "unknown/missingness, not evidence" in html
-assert "No explanation shown" in html
-assert "synthetic" in html.lower()
+assert '<html lang="vi">' in html
+assert "?sequence=B" in html
+assert "conditionByCase=sequence===\"A\"?[\"shown\",\"not_shown\"]:[\"not_shown\",\"shown\"]" in html
+assert "id=\"case\"" not in html and "id=\"condition\"" not in html
+assert "id=\"skipButton\"" in html and "id=\"exitButton\"" in html
+assert "id=\"finishScreen\"" in html and "responses=[]" in html
+assert "không chứng minh" in html and "Không hiển thị giải thích" in html
+assert "chưa biết/thiếu dữ liệu" in html
+assert "giả lập" in html.lower()
 for forbidden in ("fetch(", "XMLHttpRequest", "navigator.sendBeacon", "localStorage", "sessionStorage", "indexedDB", "document.cookie"):
     assert forbidden not in html, f"unexpected collection/persistence mechanism: {forbidden}"
-assert "comprehension" in html.lower() and "usefulness" in html.lower()
+assert "hiểu giới hạn bằng chứng" in html.lower() and "mức hữu ích" in html.lower()
 assert "suitability" in html.lower() and "safety" in html.lower()
 assert len(primary_keys) == 1
 assert primary_stem in html and all(option in html for _, option in primary_options)
-assert "const recognitionOptions=" in html and "source-linked explanation is shown" in html
-assert "Provenance unavailable" in html and "does not reveal whether" in html
+assert "connect-src 'none'" in html and "form-action 'none'" in html
+assert "font-size:26px;letter-spacing:0" in html and ".panel{border-radius:8px}" in html
+assert "Bỏ qua tình huống" in html and "Thoát · xóa diễn tập" in html
+assert "Mức hữu ích · đánh giá riêng" in html
 
-print(f"L03_DRY_RUN_OK cases={len(cases)} counterbalance_rotations={len(cases)} conditions=2 primary_key_shared={len(primary_keys)==1} recognition=secondary collection_api=none")
+print(f"L03_DESK_REHEARSAL_OK cases={len(cases)} balanced_sequences=A/B same_primary_key={len(primary_keys)==1} skip_exit=true collection_api=none")

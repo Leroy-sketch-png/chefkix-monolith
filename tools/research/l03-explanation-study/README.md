@@ -22,7 +22,7 @@ python .\admission_check.py
 
 ## Run locally
 
-Open `index.html` directly in a current browser. It is self-contained and does not make network requests. Use the condition selector to inspect both renderings; the data are fixed synthetic cases, not randomized participants.
+Open `index.html?sequence=A` in a current browser for the desk-only Vietnamese rehearsal; use `index.html?sequence=B` for the complementary sequence. The operator selects A/B in the link before the walkthrough. During the run there is no case or condition picker, each synthetic case appears once, and responses remain in memory only. The page is self-contained, makes no network requests, and is not a participant study or result.
 
 Run the no-collection and scoring checks from this directory:
 

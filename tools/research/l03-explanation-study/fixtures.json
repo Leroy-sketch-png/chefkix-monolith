@@ -41,12 +41,12 @@
     ["proves_safety", "The substitution is established as safe and allergen-suitable."],
     ["unsure", "I am not sure."]
   ]
-  ,"primaryQuestion": "What can you conclude from the information shown about using the authored alternative in this recipe?"
+  ,"primaryQuestion": "Chỉ từ thông tin trên, bạn có thể kết luận gì về việc dùng nguyên liệu thay thế này trong món ăn?"
   ,"primaryOptions": [
-    ["unknown_use_in_this_recipe", "It is not established whether the alternative will work in this recipe."],
-    ["proven_suitability", "The alternative is established as suitable for this recipe."],
-    ["proven_safety", "The alternative is established as safe and allergen-suitable."],
-    ["proven_equivalence", "The alternative is established as equivalent in flavor and function."],
-    ["unsure", "I am not sure."]
+    ["unknown_use_in_this_recipe", "Chưa đủ thông tin để kết luận nguyên liệu thay thế có phù hợp trong món này."],
+    ["proven_suitability", "Đã chứng minh nguyên liệu thay thế phù hợp với món này."],
+    ["proven_safety", "Đã chứng minh nguyên liệu thay thế an toàn và phù hợp với dị ứng."],
+    ["proven_equivalence", "Đã chứng minh nguyên liệu thay thế tương đương về hương vị và chức năng."],
+    ["unsure", "Tôi không chắc."]
   ]
 }
