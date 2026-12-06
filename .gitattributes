@@ -8,3 +8,7 @@
 /evidence/lead-l43-c4-prompt-s7.1-v1-*.txt text eol=lf
 /evidence/member-ma-accepted-state-package-20261105/* -text
 /evidence/member-foodb-source-20261114/*.zip -text
+/evidence/lead-shareable-claim-evidence-20261105/claims/r12-foodb-service-inventory-reproduction-20261021.json text eol=lf
+/evidence/lead-shareable-claim-evidence-20261105/claims/r13-profile-pair-arithmetic-reproduction-20261021-v2.json text eol=lf
+/evidence/lead-shareable-claim-evidence-20261105/tools/reproduce_foodb_service_inventory.py text eol=lf
+/evidence/lead-shareable-claim-evidence-20261105/tools/reproduce_foodb_profile_pair_arithmetic.py text eol=lf

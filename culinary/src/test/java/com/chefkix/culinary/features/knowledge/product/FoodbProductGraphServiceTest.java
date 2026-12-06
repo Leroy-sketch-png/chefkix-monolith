@@ -62,9 +62,15 @@ class FoodbProductGraphServiceTest {
     }
 
     @Test
-    void refusesWrongManifestPinAndChangedOutputBytes() throws Exception {
+    void refusesMissingOrWrongConfiguredManifestPinAndChangedOutputBytes() throws Exception {
         Fixture fixture = fixture(tempDir.resolve("tampered"));
-        Files.writeString(fixture.bundle().resolve("edges.jsonl"), "{}\n", StandardCharsets.UTF_8);
+
+        var missingPin = new FoodbProductGraphProperties();
+        missingPin.setEnabled(true);
+        missingPin.setBundlePath(fixture.bundle());
+        missingPin.setSourceArchivePath(fixture.archive());
+        assertThrows(FoodbProductGraphService.ProductGraphUnavailableException.class,
+                () -> new FoodbProductGraphService(missingPin).searchFoods("sample", 1));
 
         var wrongPin = new FoodbProductGraphProperties();
         wrongPin.setEnabled(true);
@@ -72,8 +78,9 @@ class FoodbProductGraphServiceTest {
         wrongPin.setSourceArchivePath(fixture.archive());
         wrongPin.setExpectedManifestSha256("0".repeat(64));
         assertThrows(FoodbProductGraphService.ProductGraphUnavailableException.class,
-                () -> new FoodbProductGraphService(wrongPin, "0".repeat(64)).searchFoods("sample", 1));
+                () -> new FoodbProductGraphService(wrongPin).searchFoods("sample", 1));
 
+        Files.writeString(fixture.bundle().resolve("edges.jsonl"), "{}\n", StandardCharsets.UTF_8);
         assertThrows(FoodbProductGraphService.ProductGraphUnavailableException.class,
                 () -> service(fixture).searchFoods("sample", 1));
     }

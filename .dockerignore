@@ -19,7 +19,6 @@ _*.txt
 .git/
 .gitignore
 README.md
-lombok.config
 
 # Handoff/research and generated output are not application build inputs.
 .github/
