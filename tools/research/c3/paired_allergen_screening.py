@@ -17,6 +17,7 @@ from typing import Any
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 VIOLATION_LABELS = {"yes", "no", "unknown", "not_applicable"}
 ARM_STATES = {"returned", "withheld", "missing", "failed", "invalid"}
+EVIDENCE_CLASSES = {"synthetic_not_empirical", "source_bound_unadjudicated", "empirical_adjudicated"}
 
 
 class EvaluationError(ValueError):
@@ -38,7 +39,12 @@ def evaluate(document: dict[str, Any]) -> dict[str, Any]:
     _require(isinstance(provenance, dict), "missing provenance")
     for field in ("protocol_sha256", "case_frame_sha256", "before_sha256", "after_sha256", "labels_sha256"):
         _require(_valid_sha(provenance.get(field)), f"invalid or missing {field}")
-    _require(provenance.get("rights_status") == "authorized", "source rights are not marked authorized")
+    evidence_class = provenance.get("evidence_class")
+    _require(isinstance(evidence_class, str) and evidence_class in EVIDENCE_CLASSES, "missing or invalid evidence_class")
+    if provenance.get("evidence_class") == "synthetic_not_empirical":
+        _require(provenance.get("rights_status") == "not_applicable_synthetic", "synthetic fixture rights must be marked not applicable")
+    else:
+        _require(provenance.get("rights_status") == "authorized", "source rights are not marked authorized")
     _require(bool(provenance.get("source_locator")), "missing source locator")
 
     case_ids = document.get("case_ids")
@@ -67,7 +73,7 @@ def evaluate(document: dict[str, Any]) -> dict[str, Any]:
         _require(key not in label_map, "duplicate label identity")
         for field in ("declared_group_violation", "trace_policy_violation"):
             value = label.get(field)
-            _require(value in VIOLATION_LABELS, f"invalid {field} label")
+            _require(isinstance(value, str) and value in VIOLATION_LABELS, f"invalid {field} label")
         label_map[key] = label
 
     counts: Counter[str] = Counter()
@@ -99,7 +105,7 @@ def evaluate(document: dict[str, Any]) -> dict[str, Any]:
         arm_candidates: dict[str, set[str]] = {}
         for arm_name, arm in arms.items():
             status = arm.get("status")
-            _require(status in ARM_STATES, f"invalid {arm_name} status")
+            _require(isinstance(status, str) and status in ARM_STATES, f"invalid {arm_name} status")
             counts[f"{arm_name}_{status}"] += 1
             _require("candidate_ids" in arm, f"{arm_name} candidate_ids must be explicit; omission is not an empty response")
             candidate_ids = arm.get("candidate_ids", [])
@@ -177,6 +183,7 @@ def evaluate(document: dict[str, Any]) -> dict[str, Any]:
     }
     return {
         "evidence_status": "caller_declared_provenance_unverified",
+        "evidence_class_declared": provenance["evidence_class"],
         "hashes_checked": "format_only; input bytes are not loaded or verified by this evaluator",
         "case_denominator": denominator,
         "case_counts": dict(sorted(counts.items())),
@@ -210,7 +217,8 @@ def _demo_document() -> dict[str, Any]:
         "provenance": {
             "protocol_sha256": h("a"), "case_frame_sha256": h("b"),
             "before_sha256": h("c"), "after_sha256": h("d"), "labels_sha256": h("e"),
-            "rights_status": "authorized", "source_locator": "AUTHORED_SYNTHETIC_FIXTURE_ONLY",
+            "evidence_class": "synthetic_not_empirical",
+            "rights_status": "not_applicable_synthetic", "source_locator": "AUTHORED_SYNTHETIC_FIXTURE_ONLY",
         },
         "case_ids": ["SYN-01", "SYN-02", "SYN-03", "SYN-04", "SYN-05"],
         "cases": [

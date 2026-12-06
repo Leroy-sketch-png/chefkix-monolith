@@ -25,11 +25,40 @@ python -m pytest tools/research/c3/test_paired_allergen_screening.py -q
 python tools/research/c3/paired_allergen_screening.py --demo
 ```
 
-Focused tests: **14 passed**. The demo prints `SYNTHETIC_NOT_EMPIRICAL` and uses
+Focused scorer tests: **14 passed**. The demo prints `SYNTHETIC_NOT_EMPIRICAL` and uses
 five authored synthetic case aliases to exercise a known label, unknown label,
 failure, missing row, context mismatch, empty output, and explicit withholding.
 Its counts are test behavior only; they are not observations about ChefKix or any
 allergen system.
+
+`tools/research/c3/verified_allergen_manifest.py` is the local byte-verifying
+adapter. It resolves each relative artifact path under the manifest directory,
+hashes the actual bytes, binds before/after/labels envelopes to the exact protocol
+and case-frame hashes, and checks each arm/label context against the independent
+case-frame context IDs. It also binds an adjudication receipt to the exact labels
+artifact hash. Its classifications remain distinct: synthetic, source-bound but
+unadjudicated, and empirical with a byte-bound adjudication receipt. Those labels
+are still manifest declarations; byte verification does not establish the truth
+of a label or prove rights. Adapter tests: **9 passed** within the combined
+23-test run; one-byte tampering, scope/context/adjudication mismatch, and the CLI
+path are covered.
+
+For a future permitted input package, run:
+
+```powershell
+python -m tools.research.c3.verified_allergen_manifest <manifest.json>
+```
+
+The manifest binds relative paths and SHA-256 values for `protocol`, `case_frame`,
+`before`, `after`, and `labels`; scope binds the exact protocol hash, frame hash,
+and case-ID list. The case-frame JSON contains `case_ids` and one independent
+`context_ids` entry per case. Before/after/labels JSON envelopes repeat that exact
+scope. A source-bound package declares `evidence_class=source_bound_unadjudicated`,
+`rights_status=authorized`, and `adjudication_status=not_adjudicated`. An
+`empirical_adjudicated` declaration additionally requires a byte-bound
+adjudication artifact whose scope/status and labels hash match. These values are
+not self-authenticating authority or scientific review; the emitted receipt says
+what bytes were verified and what remains unvalidated.
 
 ## Scoring contract
 
@@ -61,6 +90,15 @@ allergen system.
 4. Versioned jurisdiction-specific FDA Big 9 and EU 14 group mappings plus
    coverage evidence, and a dated/jurisdiction-bound recall snapshot and coverage
    scope. Until these exist, those coverage cells remain unknown/not established.
+
+The inspected shareable record does not name the custodian of the protected
+Mistral raw collection; it only reports that collection as existing. The R19
+transfer explicitly excludes the 208 prompt/query identities and raw case data,
+and its copied receipt is only an aggregate protocol reproduction. The exact
+handoff needed is for the Lead to identify/authorize the collection custodian and
+obtain a permitted manifest locator plus rights/retention scope. The Chapter 8
+note separately says independent labels/adjudication have not been collected.
+No eligible case was read or scored in this task.
 
 No private rows, raw model text, provider call, product change, or safety claim is
 included in this deliverable.
