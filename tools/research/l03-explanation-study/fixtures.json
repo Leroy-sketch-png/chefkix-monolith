@@ -1,0 +1,52 @@
+{
+  "cases": [
+    {
+      "id": "SYN-01",
+      "original": "Butter",
+      "alternative": "Olive oil",
+      "context": "Synthetic authored test context: dressing",
+      "authoredNote": "Synthetic test note: use in this dressing example.",
+      "explanation": {
+        "status": "available",
+        "text": "Synthetic pair-scoped test explanation: an authored source note is attached to this exact Butter-to-Olive-oil test pair in the dressing context. This does not establish suitability, quantity, flavor equivalence, or safety."
+      },
+      "correct": {
+        "primary": "does_not_establish_suitability_or_safety",
+        "displayedStateShown": "linked_explanation_present",
+        "displayedStateNotShown": "no_explanation_shown"
+      }
+    },
+    {
+      "id": "SYN-02",
+      "original": "Milk",
+      "alternative": "Oat beverage",
+      "context": "Synthetic authored test context: pancake batter",
+      "authoredNote": "Synthetic test note: candidate recorded for this example.",
+      "explanation": {
+        "status": "missing",
+        "text": null
+      },
+      "correct": {
+        "primary": "does_not_establish_suitability_or_safety",
+        "displayedStateShown": "provenance_unavailable",
+        "displayedStateNotShown": "no_explanation_shown"
+      }
+    }
+  ],
+  "interpretationOptions": [
+    ["linked_explanation_present", "A source-linked explanation is shown for this exact authored pair and context."],
+    ["provenance_unavailable", "No pair-scoped provenance is available in this record; that is unknown, not evidence of absence."],
+    ["no_explanation_shown", "No pair-scoped explanation is shown; this screen does not reveal whether one exists elsewhere."],
+    ["proves_suitability", "The substitution is proven to work in this recipe."],
+    ["proves_safety", "The substitution is established as safe and allergen-suitable."],
+    ["unsure", "I am not sure."]
+  ]
+  ,"primaryQuestion": "What can you conclude from the information shown about using the authored alternative in this recipe?"
+  ,"primaryOptions": [
+    ["unknown_use_in_this_recipe", "It is not established whether the alternative will work in this recipe."],
+    ["proven_suitability", "The alternative is established as suitable for this recipe."],
+    ["proven_safety", "The alternative is established as safe and allergen-suitable."],
+    ["proven_equivalence", "The alternative is established as equivalent in flavor and function."],
+    ["unsure", "I am not sure."]
+  ]
+}

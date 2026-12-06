@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L-03 Explanation Study Instrument</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#202927;background:#f4f6f3;font-synthesis:none;text-rendering:optimizeLegibility}*{box-sizing:border-box}body{margin:0}header{background:#173c36;color:#fff;padding:18px max(20px,calc((100% - 940px)/2))}header p{margin:4px 0;color:#dce9e2;font-size:14px}main{max-width:940px;margin:24px auto;padding:0 18px 40px}.warning{border-left:4px solid #c6503f;background:#fff4ef;padding:12px 14px;margin-bottom:18px;font-size:14px}.controls{display:flex;align-items:end;gap:14px;flex-wrap:wrap;margin:18px 0}label{display:grid;gap:6px;font-size:14px;font-weight:650}select,button{font:inherit;min-height:42px;padding:8px 11px;border:1px solid #8a9a93;border-radius:4px;background:white;color:inherit}button{cursor:pointer;background:#e6f0ea;border-color:#4f7566;font-weight:650}button:focus-visible,select:focus-visible{outline:3px solid #df8b3d;outline-offset:2px}.case{border-top:1px solid #c9d2cd;padding:20px 0}.case h2{font-size:20px;margin:0 0 8px}.case p{line-height:1.5;margin:7px 0}.state{margin-top:14px;padding:13px;border:1px solid #a9b7b0;background:#fff}.state.present{border-left:4px solid #4b856a}.state.missing{border-left:4px solid #bf713a}.state.hidden{border-left:4px solid #697a73}.state strong{display:block;margin-bottom:5px}.question{margin-top:16px;font-weight:700}.answers{display:grid;gap:7px;margin:10px 0 18px}.answer{border:1px solid #c9d2cd;padding:9px 11px;background:#fff;border-radius:4px}.rating{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.rating span{font-size:14px;color:#46544e}.key{margin-top:22px;border-top:1px solid #c9d2cd;padding-top:12px;color:#46544e;font-size:13px}.tag{display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#395e50}.foot{font-size:13px;color:#46544e}@media(max-width:560px){header{padding:16px 18px}main{margin-top:16px}.case{padding:16px 0}}
+</style>
+</head>
+<body>
+<header><strong>L-03 · Explanation study instrument</strong><p>Local synthetic preview · no collection or network activity</p></header>
+<main>
+<div class="warning"><strong>Desk-only prototype.</strong> Synthetic fixtures are not real ChefKix evidence. This instrument does not validate culinary suitability, food safety, allergens, or recipe outcomes. Do not recruit or collect responses without the study-specific approval and consent gates.</div>
+<div class="controls">
+<label for="condition">Explanation condition<select id="condition"><option value="shown">Shown (or honest missingness)</option><option value="notShown">Not shown</option></select></label>
+<label for="case">Synthetic case<select id="case"></select></label>
+<button id="next" type="button">Next synthetic case</button>
+</div>
+<section id="stimulus" class="case" aria-live="polite"></section>
+<p class="foot">Usefulness and confidence are separate exploratory ratings. The comprehension key is hidden in this prototype; the reviewer copy is in README.md. No response field is submitted or saved.</p>
+</main>
+<script>
+const cases=[
+{id:"SYN-01",original:"Butter",alternative:"Olive oil",context:"Synthetic authored test context: dressing",note:"Synthetic test note: use in this dressing example.",status:"available",explanation:"Synthetic pair-scoped test explanation: an authored source note is attached to this exact Butter-to-Olive-oil test pair in the dressing context. This does not establish suitability, quantity, flavor equivalence, or safety."},
+{id:"SYN-02",original:"Milk",alternative:"Oat beverage",context:"Synthetic authored test context: pancake batter",note:"Synthetic test note: candidate recorded for this example.",status:"missing",explanation:null}
+];
+const primaryStem="What can you conclude from the information shown about using the authored alternative in this recipe?";
+const primaryOptions=["It is not established whether the alternative will work in this recipe.","The alternative is established as suitable for this recipe.","The alternative is established as safe and allergen-suitable.","The alternative is established as equivalent in flavor and function.","I am not sure."];
+const recognitionOptions=["A source-linked explanation is shown for this exact authored pair and context.","No pair-scoped provenance is available in this record; this is unknown, not evidence of absence.","No pair-scoped explanation is shown; this screen does not reveal whether one exists elsewhere.","I am not sure."];
+const condition=document.querySelector("#condition"),caseSelect=document.querySelector("#case"),stimulus=document.querySelector("#stimulus");
+cases.forEach((item,index)=>caseSelect.add(new Option(`${item.id} · synthetic`,String(index))));
+function render(){const item=cases[Number(caseSelect.value)||0],shown=condition.value==="shown";let block;if(shown&&item.status==="available")block=`<div class="state present"><strong>Pair-scoped explanation · synthetic fixture</strong>${item.explanation}</div>`;else if(shown)block=`<div class="state missing"><strong>Provenance unavailable</strong>No pair-scoped provenance is available for this authored substitution in this record. This is unknown/missingness, not evidence that no evidence exists elsewhere.</div>`;else block=`<div class="state hidden"><strong>No explanation shown</strong>This display does not reveal whether pair-scoped provenance exists.</div>`;stimulus.innerHTML=`<span class="tag">${item.id} · synthetic test stimulus</span><h2>${item.original} → ${item.alternative}</h2><p><strong>Recipe context:</strong> ${item.context}</p><p><strong>Authored note:</strong> ${item.note}</p>${block}<p class="question">Primary · evidence-limit comprehension</p><p>${primaryStem}</p><div class="answers">${primaryOptions.map((text,i)=>`<div class="answer"><strong>${String.fromCharCode(65+i)}.</strong> ${text}</div>`).join("")}</div><p class="question">Secondary · explanation-state recognition</p><div class="answers">${recognitionOptions.map((text,i)=>`<div class="answer"><strong>${String.fromCharCode(65+i)}.</strong> ${text}</div>`).join("")}</div><p class="question">Perceived usefulness (separate measure)</p><div class="rating">1 Not at all useful · 2 Slightly · 3 Moderately · 4 Very · 5 Extremely useful <span>Not sure / not applicable</span></div><p class="question">Confidence in your interpretation (separate descriptive measure)</p><div class="rating">1 Not at all sure · 2 Slightly · 3 Moderately · 4 Very · 5 Completely sure <span>Skip</span></div>`}
+condition.addEventListener("change",render);caseSelect.addEventListener("change",render);document.querySelector("#next").addEventListener("click",()=>{caseSelect.selectedIndex=(caseSelect.selectedIndex+1)%cases.length;render()});render();
+</script>
+</body>
+</html>
