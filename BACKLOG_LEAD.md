@@ -16,6 +16,8 @@ Do not requeue the already observed standalone Explorer interactions as new work
 
 ## Waiting or later
 
+**L-01 start state (2026-12-06):** LEAD has local weight bytes matching the [recorded mirror pin](evidence/lead-ma-kaggle-hgat-current-inventory-20261021.json), SHA-256 `05f2690a730cadd86d6339806eb63b67a03f45cb92e167750eb71927976fbd1f`. That is not v10 producer lineage or a matched comparator output. Do not repeat the [failed exact-version retrieval](evidence/lead-ma-kaggle-hgat-v10-versioned-retrieval-20261021.json) without a new recovery route or producer receipt. Start by binding the local artifact to a runnable, authorized configuration and checking whether both arms have results on the same cohort. If either arm is unbound or missing, prepare the comparison on authorized development inputs without treating historical weights as an eligible arm.
+
 | Blocked operation / owner | What opens it; what keeps moving |
 | --- | --- |
 | **New model training/scoring or protected input access · LEAD** | Record the exact arm/artifact, permitted input scope and current compute authorization before opening that run; do not use a historical quota as available capacity. Recover and inspect already-authorized outputs, prepare code and pin inputs meanwhile. No model or threshold choice on exposed test results. See [test exposure](evidence/member-mb-mf-test-partition-exposure-20261026.md). |

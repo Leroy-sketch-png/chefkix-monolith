@@ -12,6 +12,8 @@
 
 ## Waiting or later
 
+**M-01 start state (2026-12-06):** the [current suggestion contract](https://github.com/Leroy-sketch-png/chefkix-fe/blob/main/src/services/ai.ts) does not supply a typed pair of FooDB Food IDs. A suggestion ID is not a Food ID; the [identity snapshot receipt](evidence/member-mb-target-identity-snapshot-search-20261124.md) does not establish a runtime bridge. Start with a fixed-ID fixture for the explanation consumer and an unresolved-pair regression. To close the real positive path, bind both food concepts for one actual proposal using reviewed exact source evidence; do not infer identity from display names or wait for a catalog-wide map. If no pair qualifies, ship the honest unavailable path and leave the real positive check open.
+
 | Blocked operation / owner | What opens it; what keeps moving |
 | --- | --- |
 | **Real signed-in check or photo/latency runtime · MEMBER** | Only if unavailable: identify the exact permissible runner, access, or input and name its custodian. Keep local integration and regression work moving; do not wait for LEAD to select a case. |
