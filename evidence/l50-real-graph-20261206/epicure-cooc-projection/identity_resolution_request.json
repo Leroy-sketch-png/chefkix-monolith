@@ -1,0 +1,2147 @@
+{
+  "acceptance_rule": [
+    "each graph name returns either an Epicure vocabulary row or an explicit unresolved marker",
+    "a resolved alias names its evidence: FDC ID, FlavorDB ID, or a dated human adjudication",
+    "the reviewer records who adjudicated, when, and which source was used",
+    "the returned mapping covers all 93 names, preserving graph_node_index",
+    "no row is filled without a stated identity"
+  ],
+  "claim_eligible": false,
+  "counts": {
+    "exact_epicure_matches": 266,
+    "graph_nodes": 359,
+    "unmatched": 93,
+    "unmatched_by_status": {
+      "epicure_name_exact_cosine_below_one": 18,
+      "flavordb_name_absent_from_epicure_vocab": 64,
+      "no_miskg_processed_id": 1,
+      "processed_id_without_flavordb_row": 10
+    }
+  },
+  "inputs": {
+    "epicure_vocab_path": "D:\\chefkix-inputs\\epicure-cooc-03edd311\\vocab.json",
+    "epicure_vocab_sha256": "5a10278cd71eeb66051d23ef8621b917a60ecd493d4580f60d324623191f8005",
+    "flavordb_crosswalk_path": "D:\\code\\chefkix\\personal\\projects\\chefkix\\miskg_hf\\ingredient_to_flavordb.json",
+    "flavordb_crosswalk_sha256": "300946aaf02bddc0b9f4e0c8f4cfbcadc7fb8cd1fd1137a2bc4846e210a702d7",
+    "graph_names_path": "C:\\Users\\YOGA\\.codex\\worktrees\\lead-model-comparison\\chefkix-monolith\\evidence\\l50-real-graph-20261206\\names.json",
+    "graph_names_sha256": "d5ad64273eb9f487b07ba463672223c999a5f721cf8666d65c7ed161fb898d6c",
+    "substitution_pairs_path": "D:\\code\\chefkix\\personal\\projects\\chefkix\\miskg_hf\\substitution_pairs.json",
+    "substitution_pairs_sha256": "362b2ef5ae20597a9a326ce8754e2a05e20b806d775b8358a0280e4d1c349a45"
+  },
+  "limits": [
+    "this packet contains available context only; it is not an identity mapping",
+    "the FlavorDB crosswalk is a candidate bridge from MISKG, not ground truth",
+    "the Epicure vocabulary is lexical, so a missing row does not prove the food is absent from the embedding corpus",
+    "the nutrition/FDC mapping is a separate MEMBER item and is not included here"
+  ],
+  "record_type": "l50_epicure_identity_resolution_request",
+  "request": {
+    "not_requested": [
+      "do not fuzzy-match by string similarity",
+      "do not accept cosine similarity alone as identity",
+      "do not zero-fill missing rows",
+      "do not silently drop the 93 nodes"
+    ],
+    "owner": "MEMBER/JARVIS",
+    "scope": "resolve or explicitly mark unresolved the 93 graph names that have no exact Epicure vocabulary row",
+    "why_blocking": "the 359-node semantic matrix has 93 NaN rows; 0/184 sampled candidate slates are fully covered, so no honest full-catalog comparison exists"
+  },
+  "state": "OPEN_HANDOFF_TO_MEMBER_JARVIS_NO_ALIAS_APPLIED",
+  "unmatched_nodes": [
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            1.0000004768371582
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 61,
+          "flavordb_name": "agave",
+          "processed_ingredients": [
+            "agave"
+          ]
+        }
+      ],
+      "graph_name": "agave",
+      "graph_node_index": 4,
+      "miskg_processed_ids": [
+        "b7b7fc53"
+      ],
+      "normalized_name": "agave",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.868162214756012
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 71,
+          "flavordb_name": "albacore_tuna",
+          "processed_ingredients": [
+            "albacore tuna"
+          ]
+        }
+      ],
+      "graph_name": "albacore tuna",
+      "graph_node_index": 5,
+      "miskg_processed_ids": [
+        "c57d927d"
+      ],
+      "normalized_name": "albacore tuna",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.9999997615814209
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 145,
+          "flavordb_name": "angelica",
+          "processed_ingredients": [
+            "angelica"
+          ]
+        }
+      ],
+      "graph_name": "angelica",
+      "graph_node_index": 11,
+      "miskg_processed_ids": [
+        "57a76949"
+      ],
+      "normalized_name": "angelica",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.8801897168159485
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 241,
+          "flavordb_name": "baby_food",
+          "processed_ingredients": [
+            "baby food"
+          ]
+        }
+      ],
+      "graph_name": "baby food",
+      "graph_node_index": 21,
+      "miskg_processed_ids": [
+        "eb1a88b6"
+      ],
+      "normalized_name": "baby food",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the FlavorDB name matches Epicure exactly but the crosswalk cosine is not 1.0",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.8172541260719299
+          ],
+          "epicure_rows": [
+            {
+              "row": 1312,
+              "vocabulary_name": "radish"
+            }
+          ],
+          "flavordb_id": 5183,
+          "flavordb_name": "radish",
+          "processed_ingredients": [
+            "black radish"
+          ]
+        }
+      ],
+      "graph_name": "black radish",
+      "graph_node_index": 28,
+      "miskg_processed_ids": [
+        "4ba24d1f"
+      ],
+      "normalized_name": "black radish",
+      "status": "epicure_name_exact_cosine_below_one"
+    },
+    {
+      "detail": "the FlavorDB name matches Epicure exactly but the crosswalk cosine is not 1.0",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.9999998807907104
+          ],
+          "epicure_rows": [
+            {
+              "row": 1711,
+              "vocabulary_name": "walnut"
+            }
+          ],
+          "flavordb_id": 6775,
+          "flavordb_name": "walnut",
+          "processed_ingredients": [
+            "walnut"
+          ]
+        }
+      ],
+      "graph_name": "black walnut",
+      "graph_node_index": 30,
+      "miskg_processed_ids": [
+        "78f33f97"
+      ],
+      "normalized_name": "black walnut",
+      "status": "epicure_name_exact_cosine_below_one"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.8905925750732422
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 542,
+          "flavordb_name": "blue_crab",
+          "processed_ingredients": [
+            "blue crab"
+          ]
+        }
+      ],
+      "graph_name": "blue crab",
+      "graph_node_index": 33,
+      "miskg_processed_ids": [
+        "5adbad00"
+      ],
+      "normalized_name": "blue crab",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            1.0
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 762,
+          "flavordb_name": "buffalo",
+          "processed_ingredients": [
+            "buffalo"
+          ]
+        }
+      ],
+      "graph_name": "buffalo",
+      "graph_node_index": 40,
+      "miskg_processed_ids": [
+        "4ef29c43"
+      ],
+      "normalized_name": "buffalo",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.9999993443489075
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 779,
+          "flavordb_name": "burrito",
+          "processed_ingredients": [
+            "burrito"
+          ]
+        }
+      ],
+      "graph_name": "burrito",
+      "graph_node_index": 42,
+      "miskg_processed_ids": [
+        "91f645dc"
+      ],
+      "normalized_name": "burrito",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.8836981654167175
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 797,
+          "flavordb_name": "butter_substitute",
+          "processed_ingredients": [
+            "butter substitute"
+          ]
+        }
+      ],
+      "graph_name": "butter substitute",
+      "graph_node_index": 44,
+      "miskg_processed_ids": [
+        "87f2bcd4"
+      ],
+      "normalized_name": "butter substitute",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the FlavorDB name matches Epicure exactly but the crosswalk cosine is not 1.0",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.8664658069610596
+          ],
+          "epicure_rows": [
+            {
+              "row": 1106,
+              "vocabulary_name": "nut_butter"
+            }
+          ],
+          "flavordb_id": 4434,
+          "flavordb_name": "nut_butter",
+          "processed_ingredients": [
+            "butter nut"
+          ]
+        }
+      ],
+      "graph_name": "butternut",
+      "graph_node_index": 46,
+      "miskg_processed_ids": [
+        "85080960"
+      ],
+      "normalized_name": "butternut",
+      "status": "epicure_name_exact_cosine_below_one"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            1.0000001192092896
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 838,
+          "flavordb_name": "cake",
+          "processed_ingredients": [
+            "cake"
+          ]
+        }
+      ],
+      "graph_name": "cake",
+      "graph_node_index": 49,
+      "miskg_processed_ids": [
+        "0bf73583"
+      ],
+      "normalized_name": "cake",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.8710682988166809
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 885,
+          "flavordb_name": "candy_bar",
+          "processed_ingredients": [
+            "candy bar"
+          ]
+        }
+      ],
+      "graph_name": "candy bar",
+      "graph_node_index": 50,
+      "miskg_processed_ids": [
+        "5c8e8ff9"
+      ],
+      "normalized_name": "candy bar",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.8955733180046082
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 1014,
+          "flavordb_name": "cashew_nut",
+          "processed_ingredients": [
+            "cashew nut"
+          ]
+        }
+      ],
+      "graph_name": "cashew nut",
+      "graph_node_index": 56,
+      "miskg_processed_ids": [
+        "09e02244"
+      ],
+      "normalized_name": "cashew nut",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "processed ID(s) exist but none has an ingredient_to_flavordb row",
+      "flavordb_candidates": [],
+      "graph_name": "chanterelle",
+      "graph_node_index": 61,
+      "miskg_processed_ids": [
+        "6a5aaa55"
+      ],
+      "normalized_name": "chanterelle",
+      "status": "processed_id_without_flavordb_row"
+    },
+    {
+      "detail": "the FlavorDB name matches Epicure exactly but the crosswalk cosine is not 1.0",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.7070134282112122
+          ],
+          "epicure_rows": [
+            {
+              "row": 316,
+              "vocabulary_name": "chervil"
+            }
+          ],
+          "flavordb_id": 1128,
+          "flavordb_name": "chervil",
+          "processed_ingredients": [
+            "cherimoya"
+          ]
+        }
+      ],
+      "graph_name": "cherimoya",
+      "graph_node_index": 65,
+      "miskg_processed_ids": [
+        "a7f2575f"
+      ],
+      "normalized_name": "cherimoya",
+      "status": "epicure_name_exact_cosine_below_one"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.8548264503479004
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 1125,
+          "flavordb_name": "cherry_tomato",
+          "processed_ingredients": [
+            "cherry tomato"
+          ]
+        }
+      ],
+      "graph_name": "cherry tomato",
+      "graph_node_index": 66,
+      "miskg_processed_ids": [
+        "25157c3f"
+      ],
+      "normalized_name": "cherry tomato",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the FlavorDB name matches Epicure exactly but the crosswalk cosine is not 1.0",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.7336305379867554
+          ],
+          "epicure_rows": [
+            {
+              "row": 346,
+              "vocabulary_name": "chive"
+            }
+          ],
+          "flavordb_id": 1263,
+          "flavordb_name": "chive",
+          "processed_ingredients": [
+            "chia"
+          ]
+        }
+      ],
+      "graph_name": "chia",
+      "graph_node_index": 69,
+      "miskg_processed_ids": [
+        "78a8ba1c"
+      ],
+      "normalized_name": "chia",
+      "status": "epicure_name_exact_cosine_below_one"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            1.0000001192092896
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 1212,
+          "flavordb_name": "chili",
+          "processed_ingredients": [
+            "chili"
+          ]
+        }
+      ],
+      "graph_name": "chili",
+      "graph_node_index": 72,
+      "miskg_processed_ids": [
+        "ac7d884d"
+      ],
+      "normalized_name": "chili",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.8991400003433228
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 1234,
+          "flavordb_name": "chinese_cabbage",
+          "processed_ingredients": [
+            "chinese cabbage"
+          ]
+        }
+      ],
+      "graph_name": "chinese cabbage",
+      "graph_node_index": 74,
+      "miskg_processed_ids": [
+        "27bb5937"
+      ],
+      "normalized_name": "chinese cabbage",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the FlavorDB name matches Epicure exactly but the crosswalk cosine is not 1.0",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.780956506729126
+          ],
+          "epicure_rows": [
+            {
+              "row": 1400,
+              "vocabulary_name": "salmon"
+            }
+          ],
+          "flavordb_id": 5598,
+          "flavordb_name": "salmon",
+          "processed_ingredients": [
+            "chinook salmon"
+          ]
+        }
+      ],
+      "graph_name": "chinook salmon",
+      "graph_node_index": 75,
+      "miskg_processed_ids": [
+        "28865c49"
+      ],
+      "normalized_name": "chinook salmon",
+      "status": "epicure_name_exact_cosine_below_one"
+    },
+    {
+      "detail": "the FlavorDB name matches Epicure exactly but the crosswalk cosine is not 1.0",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.7839300632476807
+          ],
+          "epicure_rows": [
+            {
+              "row": 1400,
+              "vocabulary_name": "salmon"
+            }
+          ],
+          "flavordb_id": 5598,
+          "flavordb_name": "salmon",
+          "processed_ingredients": [
+            "chum salmon"
+          ]
+        }
+      ],
+      "graph_name": "chum salmon",
+      "graph_node_index": 77,
+      "miskg_processed_ids": [
+        "efdac46a"
+      ],
+      "normalized_name": "chum salmon",
+      "status": "epicure_name_exact_cosine_below_one"
+    },
+    {
+      "detail": "the FlavorDB name matches Epicure exactly but the crosswalk cosine is not 1.0",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.7392948865890503
+          ],
+          "epicure_rows": [
+            {
+              "row": 1400,
+              "vocabulary_name": "salmon"
+            }
+          ],
+          "flavordb_id": 5598,
+          "flavordb_name": "salmon",
+          "processed_ingredients": [
+            "coho salmon"
+          ]
+        }
+      ],
+      "graph_name": "coho salmon",
+      "graph_node_index": 87,
+      "miskg_processed_ids": [
+        "6902c394"
+      ],
+      "normalized_name": "coho salmon",
+      "status": "epicure_name_exact_cosine_below_one"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.8187463879585266
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 1576,
+          "flavordb_name": "cooking_oil",
+          "processed_ingredients": [
+            "cooking oil"
+          ]
+        }
+      ],
+      "graph_name": "cooking oil",
+      "graph_node_index": 90,
+      "miskg_processed_ids": [
+        "cdf9b3de"
+      ],
+      "normalized_name": "cooking oil",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.9062247276306152
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 1598,
+          "flavordb_name": "corn_chip",
+          "processed_ingredients": [
+            "corn chip"
+          ]
+        }
+      ],
+      "graph_name": "corn chip",
+      "graph_node_index": 93,
+      "miskg_processed_ids": [
+        "907bd132"
+      ],
+      "normalized_name": "corn chip",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the FlavorDB name matches Epicure exactly but the crosswalk cosine is not 1.0",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.7247136831283569
+          ],
+          "epicure_rows": [
+            {
+              "row": 414,
+              "vocabulary_name": "corn"
+            }
+          ],
+          "flavordb_id": 1595,
+          "flavordb_name": "corn",
+          "processed_ingredients": [
+            "corn salad"
+          ]
+        }
+      ],
+      "graph_name": "corn salad",
+      "graph_node_index": 95,
+      "miskg_processed_ids": [
+        "08e85d16"
+      ],
+      "normalized_name": "corn salad",
+      "status": "epicure_name_exact_cosine_below_one"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.9999995827674866
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 1794,
+          "flavordb_name": "cuttlefish",
+          "processed_ingredients": [
+            "cuttlefish"
+          ]
+        }
+      ],
+      "graph_name": "cuttlefish",
+      "graph_node_index": 106,
+      "miskg_processed_ids": [
+        "8d604b06"
+      ],
+      "normalized_name": "cuttlefish",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.9010839462280273
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 1795,
+          "flavordb_name": "daikon_radish",
+          "processed_ingredients": [
+            "daikon radish"
+          ]
+        }
+      ],
+      "graph_name": "daikon radish",
+      "graph_node_index": 107,
+      "miskg_processed_ids": [
+        "d09ecb8f"
+      ],
+      "normalized_name": "daikon radish",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.9999995827674866
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 1855,
+          "flavordb_name": "deer",
+          "processed_ingredients": [
+            "deer"
+          ]
+        }
+      ],
+      "graph_name": "deer",
+      "graph_node_index": 109,
+      "miskg_processed_ids": [
+        "525989d0"
+      ],
+      "normalized_name": "deer",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.8589144349098206
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 6247,
+          "flavordb_name": "sweet_dessert_wine",
+          "processed_ingredients": [
+            "dessert wine"
+          ]
+        }
+      ],
+      "graph_name": "dessert wine",
+      "graph_node_index": 110,
+      "miskg_processed_ids": [
+        "ab2143b4"
+      ],
+      "normalized_name": "dessert wine",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            1.000000238418579
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 2094,
+          "flavordb_name": "dripping",
+          "processed_ingredients": [
+            "dripping"
+          ]
+        }
+      ],
+      "graph_name": "dripping",
+      "graph_node_index": 112,
+      "miskg_processed_ids": [
+        "a311bd12"
+      ],
+      "normalized_name": "dripping",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.9016879200935364
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 2170,
+          "flavordb_name": "dungeness_crab",
+          "processed_ingredients": [
+            "dungeness crab"
+          ]
+        }
+      ],
+      "graph_name": "dungeness crab",
+      "graph_node_index": 114,
+      "miskg_processed_ids": [
+        "6271e413"
+      ],
+      "normalized_name": "dungeness crab",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "processed ID(s) exist but none has an ingredient_to_flavordb row",
+      "flavordb_candidates": [],
+      "graph_name": "emu",
+      "graph_node_index": 118,
+      "miskg_processed_ids": [
+        "0c71c048"
+      ],
+      "normalized_name": "emu",
+      "status": "processed_id_without_flavordb_row"
+    },
+    {
+      "detail": "the graph name has no processed ID in substitution_pairs.json",
+      "flavordb_candidates": [],
+      "graph_name": "freshwater eel",
+      "graph_node_index": 126,
+      "miskg_processed_ids": [],
+      "normalized_name": "freshwater eel",
+      "status": "no_miskg_processed_id"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.8751643896102905
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 2764,
+          "flavordb_name": "fruit_salad",
+          "processed_ingredients": [
+            "fruit salad"
+          ]
+        }
+      ],
+      "graph_name": "fruit salad",
+      "graph_node_index": 128,
+      "miskg_processed_ids": [
+        "f02adec5"
+      ],
+      "normalized_name": "fruit salad",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.8179365992546082
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 2977,
+          "flavordb_name": "green_apple",
+          "processed_ingredients": [
+            "green apple"
+          ]
+        }
+      ],
+      "graph_name": "green apple",
+      "graph_node_index": 137,
+      "miskg_processed_ids": [
+        "13461aa0"
+      ],
+      "normalized_name": "green apple",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.8185735940933228
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 2981,
+          "flavordb_name": "green_bell_pepper",
+          "processed_ingredients": [
+            "green bell pepper"
+          ]
+        }
+      ],
+      "graph_name": "green bell pepper",
+      "graph_node_index": 139,
+      "miskg_processed_ids": [
+        "8f2b564c"
+      ],
+      "normalized_name": "green bell pepper",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the FlavorDB name matches Epicure exactly but the crosswalk cosine is not 1.0",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.8923370838165283
+          ],
+          "epicure_rows": [
+            {
+              "row": 233,
+              "vocabulary_name": "cabbage"
+            }
+          ],
+          "flavordb_id": 823,
+          "flavordb_name": "cabbage",
+          "processed_ingredients": [
+            "green cabbage"
+          ]
+        }
+      ],
+      "graph_name": "green cabbage",
+      "graph_node_index": 140,
+      "miskg_processed_ids": [
+        "ae4549cf"
+      ],
+      "normalized_name": "green cabbage",
+      "status": "epicure_name_exact_cosine_below_one"
+    },
+    {
+      "detail": "the FlavorDB name matches Epicure exactly but the crosswalk cosine is not 1.0",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.8737958073616028
+          ],
+          "epicure_rows": [
+            {
+              "row": 718,
+              "vocabulary_name": "grape"
+            }
+          ],
+          "flavordb_id": 2947,
+          "flavordb_name": "grape",
+          "processed_ingredients": [
+            "green grape"
+          ]
+        }
+      ],
+      "graph_name": "green grape",
+      "graph_node_index": 141,
+      "miskg_processed_ids": [
+        "142cca40"
+      ],
+      "normalized_name": "green grape",
+      "status": "epicure_name_exact_cosine_below_one"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.8630455732345581
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 3016,
+          "flavordb_name": "green_onion",
+          "processed_ingredients": [
+            "green onion"
+          ]
+        }
+      ],
+      "graph_name": "green onion",
+      "graph_node_index": 142,
+      "miskg_processed_ids": [
+        "a7831a82"
+      ],
+      "normalized_name": "green onion",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            1.000000238418579
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 3169,
+          "flavordb_name": "hamburger",
+          "processed_ingredients": [
+            "hamburger"
+          ]
+        }
+      ],
+      "graph_name": "hamburger",
+      "graph_node_index": 146,
+      "miskg_processed_ids": [
+        "42b2de5b"
+      ],
+      "normalized_name": "hamburger",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "processed ID(s) exist but none has an ingredient_to_flavordb row",
+      "flavordb_candidates": [],
+      "graph_name": "horchata",
+      "graph_node_index": 149,
+      "miskg_processed_ids": [
+        "cd876241"
+      ],
+      "normalized_name": "horchata",
+      "status": "processed_id_without_flavordb_row"
+    },
+    {
+      "detail": "the FlavorDB name matches Epicure exactly but the crosswalk cosine is not 1.0",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.7094447612762451
+          ],
+          "epicure_rows": [
+            {
+              "row": 805,
+              "vocabulary_name": "horseradish"
+            }
+          ],
+          "flavordb_id": 3312,
+          "flavordb_name": "horseradish",
+          "processed_ingredients": [
+            "horse"
+          ]
+        }
+      ],
+      "graph_name": "horse",
+      "graph_node_index": 150,
+      "miskg_processed_ids": [
+        "d88cd5c5"
+      ],
+      "normalized_name": "horse",
+      "status": "epicure_name_exact_cosine_below_one"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.8927969932556152
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 3383,
+          "flavordb_name": "iceberg_lettuce",
+          "processed_ingredients": [
+            "iceberg lettuce"
+          ]
+        }
+      ],
+      "graph_name": "iceberg lettuce",
+      "graph_node_index": 154,
+      "miskg_processed_ids": [
+        "cdb03d8a"
+      ],
+      "normalized_name": "iceberg lettuce",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            1.0
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 3386,
+          "flavordb_name": "icing",
+          "processed_ingredients": [
+            "icing"
+          ]
+        }
+      ],
+      "graph_name": "icing",
+      "graph_node_index": 155,
+      "miskg_processed_ids": [
+        "a8d2540c"
+      ],
+      "normalized_name": "icing",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.904089093208313
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 3497,
+          "flavordb_name": "jalapeno_pepper",
+          "processed_ingredients": [
+            "jalapeno pepper"
+          ]
+        }
+      ],
+      "graph_name": "jalapeno pepper",
+      "graph_node_index": 157,
+      "miskg_processed_ids": [
+        "ed3207af"
+      ],
+      "normalized_name": "jalapeno pepper",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "processed ID(s) exist but none has an ingredient_to_flavordb row",
+      "flavordb_candidates": [],
+      "graph_name": "mamey sapote",
+      "graph_node_index": 179,
+      "miskg_processed_ids": [
+        "d3e181e6"
+      ],
+      "normalized_name": "mamey sapote",
+      "status": "processed_id_without_flavordb_row"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.9999998807907104
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 4129,
+          "flavordb_name": "meatball",
+          "processed_ingredients": [
+            "meatball"
+          ]
+        }
+      ],
+      "graph_name": "meatball",
+      "graph_node_index": 184,
+      "miskg_processed_ids": [
+        "0565c4dc"
+      ],
+      "normalized_name": "meatball",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            1.0000001192092896
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 4132,
+          "flavordb_name": "meatloaf",
+          "processed_ingredients": [
+            "meatloaf"
+          ]
+        }
+      ],
+      "graph_name": "meatloaf",
+      "graph_node_index": 185,
+      "miskg_processed_ids": [
+        "69ef26fc"
+      ],
+      "normalized_name": "meatloaf",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.8197528719902039
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 4537,
+          "flavordb_name": "orange_sweet_bell_pepper",
+          "processed_ingredients": [
+            "orange bell pepper"
+          ]
+        }
+      ],
+      "graph_name": "orange bell pepper",
+      "graph_node_index": 202,
+      "miskg_processed_ids": [
+        "58e1ebe2"
+      ],
+      "normalized_name": "orange bell pepper",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "processed ID(s) exist but none has an ingredient_to_flavordb row",
+      "flavordb_candidates": [],
+      "graph_name": "ostrich",
+      "graph_node_index": 204,
+      "miskg_processed_ids": [
+        "f4472f52"
+      ],
+      "normalized_name": "ostrich",
+      "status": "processed_id_without_flavordb_row"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.9143782258033752
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 4719,
+          "flavordb_name": "pecan_nut",
+          "processed_ingredients": [
+            "pecan nut"
+          ]
+        }
+      ],
+      "graph_name": "pecan nut",
+      "graph_node_index": 218,
+      "miskg_processed_ids": [
+        "d9f3ceeb"
+      ],
+      "normalized_name": "pecan nut",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.9999998211860657
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 4733,
+          "flavordb_name": "pepper",
+          "processed_ingredients": [
+            "pepper"
+          ]
+        }
+      ],
+      "graph_name": "pepper",
+      "graph_node_index": 220,
+      "miskg_processed_ids": [
+        "a2cb36e6"
+      ],
+      "normalized_name": "pepper",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.7608387470245361
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 4887,
+          "flavordb_name": "pistachio_nut",
+          "processed_ingredients": [
+            "pili nut"
+          ]
+        }
+      ],
+      "graph_name": "pili nut",
+      "graph_node_index": 228,
+      "miskg_processed_ids": [
+        "22950720"
+      ],
+      "normalized_name": "pili nut",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.8750587701797485
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 4875,
+          "flavordb_name": "pink_salmon",
+          "processed_ingredients": [
+            "pink salmon"
+          ]
+        }
+      ],
+      "graph_name": "pink salmon",
+      "graph_node_index": 231,
+      "miskg_processed_ids": [
+        "de4896cd"
+      ],
+      "normalized_name": "pink salmon",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.9999998211860657
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 4958,
+          "flavordb_name": "popcorn",
+          "processed_ingredients": [
+            "popcorn"
+          ]
+        }
+      ],
+      "graph_name": "popcorn",
+      "graph_node_index": 236,
+      "miskg_processed_ids": [
+        "045adbc5"
+      ],
+      "normalized_name": "popcorn",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.8841028213500977
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 5028,
+          "flavordb_name": "potato_bread",
+          "processed_ingredients": [
+            "potato bread"
+          ]
+        }
+      ],
+      "graph_name": "potato bread",
+      "graph_node_index": 239,
+      "miskg_processed_ids": [
+        "3c2e522a"
+      ],
+      "normalized_name": "potato bread",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.8917468786239624
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 5030,
+          "flavordb_name": "potato_chip",
+          "processed_ingredients": [
+            "potato chip"
+          ]
+        }
+      ],
+      "graph_name": "potato chip",
+      "graph_node_index": 240,
+      "miskg_processed_ids": [
+        "e70d926d"
+      ],
+      "normalized_name": "potato chip",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the FlavorDB name matches Epicure exactly but the crosswalk cosine is not 1.0",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.9999998807907104
+          ],
+          "epicure_rows": [
+            {
+              "row": 308,
+              "vocabulary_name": "cheese"
+            }
+          ],
+          "flavordb_id": 1089,
+          "flavordb_name": "cheese",
+          "processed_ingredients": [
+            "cheese"
+          ]
+        }
+      ],
+      "graph_name": "processed cheese",
+      "graph_node_index": 242,
+      "miskg_processed_ids": [
+        "f8c9cdc1"
+      ],
+      "normalized_name": "processed cheese",
+      "status": "epicure_name_exact_cosine_below_one"
+    },
+    {
+      "detail": "the FlavorDB name matches Epicure exactly but the crosswalk cosine is not 1.0",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.8895733952522278
+          ],
+          "epicure_rows": [
+            {
+              "row": 722,
+              "vocabulary_name": "grapeseed_oil"
+            }
+          ],
+          "flavordb_id": 2961,
+          "flavordb_name": "grapeseed_oil",
+          "processed_ingredients": [
+            "grapeseed oil"
+          ]
+        }
+      ],
+      "graph_name": "rapeseed oil",
+      "graph_node_index": 250,
+      "miskg_processed_ids": [
+        "2fbfafc1"
+      ],
+      "normalized_name": "rapeseed oil",
+      "status": "epicure_name_exact_cosine_below_one"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.9999997019767761
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 5203,
+          "flavordb_name": "rapini",
+          "processed_ingredients": [
+            "rapini"
+          ]
+        }
+      ],
+      "graph_name": "rapini",
+      "graph_node_index": 251,
+      "miskg_processed_ids": [
+        "ae65aee1"
+      ],
+      "normalized_name": "rapini",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.813812255859375
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 5339,
+          "flavordb_name": "red_sweet_bell_pepper",
+          "processed_ingredients": [
+            "red bell pepper"
+          ]
+        }
+      ],
+      "graph_name": "red bell pepper",
+      "graph_node_index": 252,
+      "miskg_processed_ids": [
+        "dc42deeb"
+      ],
+      "normalized_name": "red bell pepper",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the FlavorDB name matches Epicure exactly but the crosswalk cosine is not 1.0",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.8837628364562988
+          ],
+          "epicure_rows": [
+            {
+              "row": 718,
+              "vocabulary_name": "grape"
+            }
+          ],
+          "flavordb_id": 2947,
+          "flavordb_name": "grape",
+          "processed_ingredients": [
+            "red grape"
+          ]
+        }
+      ],
+      "graph_name": "red grape",
+      "graph_node_index": 253,
+      "miskg_processed_ids": [
+        "a0f3da91"
+      ],
+      "normalized_name": "red grape",
+      "status": "epicure_name_exact_cosine_below_one"
+    },
+    {
+      "detail": "the FlavorDB name matches Epicure exactly but the crosswalk cosine is not 1.0",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.7828662991523743
+          ],
+          "epicure_rows": [
+            {
+              "row": 718,
+              "vocabulary_name": "grape"
+            }
+          ],
+          "flavordb_id": 2947,
+          "flavordb_name": "grape",
+          "processed_ingredients": [
+            "red grape juice"
+          ]
+        }
+      ],
+      "graph_name": "red grape juice",
+      "graph_node_index": 254,
+      "miskg_processed_ids": [
+        "fb9597d2"
+      ],
+      "normalized_name": "red grape juice",
+      "status": "epicure_name_exact_cosine_below_one"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.7434262633323669
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 1972,
+          "flavordb_name": "dried_cranberry",
+          "processed_ingredients": [
+            "dried raspberry"
+          ]
+        }
+      ],
+      "graph_name": "red raspberry",
+      "graph_node_index": 256,
+      "miskg_processed_ids": [
+        "0860d1f8"
+      ],
+      "normalized_name": "red raspberry",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "processed ID(s) exist but none has an ingredient_to_flavordb row",
+      "flavordb_candidates": [],
+      "graph_name": "relish",
+      "graph_node_index": 259,
+      "miskg_processed_ids": [
+        "5ae8fb03"
+      ],
+      "normalized_name": "relish",
+      "status": "processed_id_without_flavordb_row"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.9171516299247742
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 5515,
+          "flavordb_name": "romaine_lettuce",
+          "processed_ingredients": [
+            "romaine lettuce"
+          ]
+        }
+      ],
+      "graph_name": "romaine lettuce",
+      "graph_node_index": 262,
+      "miskg_processed_ids": [
+        "c4d4ac69"
+      ],
+      "normalized_name": "romaine lettuce",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "processed ID(s) exist but none has an ingredient_to_flavordb row",
+      "flavordb_candidates": [],
+      "graph_name": "sablefish",
+      "graph_node_index": 267,
+      "miskg_processed_ids": [
+        "f41be478"
+      ],
+      "normalized_name": "sablefish",
+      "status": "processed_id_without_flavordb_row"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.9000815153121948
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 5625,
+          "flavordb_name": "salted_butter",
+          "processed_ingredients": [
+            "butter salted"
+          ]
+        }
+      ],
+      "graph_name": "salted butter",
+      "graph_node_index": 273,
+      "miskg_processed_ids": [
+        "58055a18"
+      ],
+      "normalized_name": "salted butter",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "processed ID(s) exist but none has an ingredient_to_flavordb row",
+      "flavordb_candidates": [],
+      "graph_name": "sapodilla",
+      "graph_node_index": 274,
+      "miskg_processed_ids": [
+        "6a629653"
+      ],
+      "normalized_name": "sapodilla",
+      "status": "processed_id_without_flavordb_row"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.9131936430931091
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 5662,
+          "flavordb_name": "savoy_cabbage",
+          "processed_ingredients": [
+            "savoy cabbage"
+          ]
+        }
+      ],
+      "graph_name": "savoy cabbage",
+      "graph_node_index": 276,
+      "miskg_processed_ids": [
+        "2ab13945"
+      ],
+      "normalized_name": "savoy cabbage",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "processed ID(s) exist but none has an ingredient_to_flavordb row",
+      "flavordb_candidates": [],
+      "graph_name": "sheepshead",
+      "graph_node_index": 281,
+      "miskg_processed_ids": [
+        "9d2ec2a4"
+      ],
+      "normalized_name": "sheepshead",
+      "status": "processed_id_without_flavordb_row"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.9999995231628418
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 5960,
+          "flavordb_name": "soup",
+          "processed_ingredients": [
+            "soup"
+          ]
+        }
+      ],
+      "graph_name": "soup",
+      "graph_node_index": 288,
+      "miskg_processed_ids": [
+        "c5c66ef1"
+      ],
+      "normalized_name": "soup",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.8675220012664795
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 5967,
+          "flavordb_name": "sour_cherry",
+          "processed_ingredients": [
+            "sour cherry"
+          ]
+        }
+      ],
+      "graph_name": "sour cherry",
+      "graph_node_index": 289,
+      "miskg_processed_ids": [
+        "cc1cd32d"
+      ],
+      "normalized_name": "sour cherry",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.7906556129455566
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 5972,
+          "flavordb_name": "sour_orange_juice",
+          "processed_ingredients": [
+            "sour orange"
+          ]
+        }
+      ],
+      "graph_name": "sour orange",
+      "graph_node_index": 291,
+      "miskg_processed_ids": [
+        "9d0167c5"
+      ],
+      "normalized_name": "sour orange",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the FlavorDB name matches Epicure exactly but the crosswalk cosine is not 1.0",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.8423991203308105
+          ],
+          "epicure_rows": [
+            {
+              "row": 930,
+              "vocabulary_name": "lobster"
+            }
+          ],
+          "flavordb_id": 3899,
+          "flavordb_name": "lobster",
+          "processed_ingredients": [
+            "spiny lobster"
+          ]
+        }
+      ],
+      "graph_name": "spiny lobster",
+      "graph_node_index": 299,
+      "miskg_processed_ids": [
+        "bb1b65d3"
+      ],
+      "normalized_name": "spiny lobster",
+      "status": "epicure_name_exact_cosine_below_one"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.7873231768608093
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 6538,
+          "flavordb_name": "turkey_stuffing",
+          "processed_ingredients": [
+            "stuffing"
+          ]
+        }
+      ],
+      "graph_name": "stuffing",
+      "graph_node_index": 303,
+      "miskg_processed_ids": [
+        "e50f2f34"
+      ],
+      "normalized_name": "stuffing",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.8908079862594604
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 6204,
+          "flavordb_name": "sugar_substitute",
+          "processed_ingredients": [
+            "sugar substitute"
+          ]
+        }
+      ],
+      "graph_name": "sugar substitute",
+      "graph_node_index": 306,
+      "miskg_processed_ids": [
+        "91041f9c"
+      ],
+      "normalized_name": "sugar substitute",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.9077810049057007
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 6212,
+          "flavordb_name": "summer_savory",
+          "processed_ingredients": [
+            "summer savory"
+          ]
+        }
+      ],
+      "graph_name": "summer savory",
+      "graph_node_index": 307,
+      "miskg_processed_ids": [
+        "c3b91428"
+      ],
+      "normalized_name": "summer savory",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            1.0000003576278687
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 6229,
+          "flavordb_name": "swede",
+          "processed_ingredients": [
+            "swede"
+          ]
+        }
+      ],
+      "graph_name": "swede",
+      "graph_node_index": 309,
+      "miskg_processed_ids": [
+        "e43682e0"
+      ],
+      "normalized_name": "swede",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.8585553765296936
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 6236,
+          "flavordb_name": "sweet_basil",
+          "processed_ingredients": [
+            "sweet basil"
+          ]
+        }
+      ],
+      "graph_name": "sweet basil",
+      "graph_node_index": 310,
+      "miskg_processed_ids": [
+        "9baaeab0"
+      ],
+      "normalized_name": "sweet basil",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the FlavorDB name matches Epicure exactly but the crosswalk cosine is not 1.0",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.9022195935249329
+          ],
+          "epicure_rows": [
+            {
+              "row": 310,
+              "vocabulary_name": "cherry"
+            }
+          ],
+          "flavordb_id": 1111,
+          "flavordb_name": "cherry",
+          "processed_ingredients": [
+            "sweet cherry"
+          ]
+        }
+      ],
+      "graph_name": "sweet cherry",
+      "graph_node_index": 311,
+      "miskg_processed_ids": [
+        "63e78de7"
+      ],
+      "normalized_name": "sweet cherry",
+      "status": "epicure_name_exact_cosine_below_one"
+    },
+    {
+      "detail": "processed ID(s) exist but none has an ingredient_to_flavordb row",
+      "flavordb_candidates": [],
+      "graph_name": "tinda",
+      "graph_node_index": 323,
+      "miskg_processed_ids": [
+        "f820f1e6"
+      ],
+      "normalized_name": "tinda",
+      "status": "processed_id_without_flavordb_row"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.9211057424545288
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 6476,
+          "flavordb_name": "tortilla_chip",
+          "processed_ingredients": [
+            "tortilla chip"
+          ]
+        }
+      ],
+      "graph_name": "tortilla chip",
+      "graph_node_index": 326,
+      "miskg_processed_ids": [
+        "55f47529"
+      ],
+      "normalized_name": "tortilla chip",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            1.0000004768371582
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 6477,
+          "flavordb_name": "tostada",
+          "processed_ingredients": [
+            "tostada"
+          ]
+        }
+      ],
+      "graph_name": "tostada",
+      "graph_node_index": 327,
+      "miskg_processed_ids": [
+        "01b2ee8a"
+      ],
+      "normalized_name": "tostada",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.7950089573860168
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 7624,
+          "flavordb_name": "Tridecane",
+          "processed_ingredients": [
+            "triticale"
+          ]
+        }
+      ],
+      "graph_name": "triticale",
+      "graph_node_index": 328,
+      "miskg_processed_ids": [
+        "7950afe9"
+      ],
+      "normalized_name": "triticale",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.9201313853263855
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 6838,
+          "flavordb_name": "white_bread",
+          "processed_ingredients": [
+            "white bread"
+          ]
+        }
+      ],
+      "graph_name": "white bread",
+      "graph_node_index": 346,
+      "miskg_processed_ids": [
+        "fb3eb9a5"
+      ],
+      "normalized_name": "white bread",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.908659815788269
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 6843,
+          "flavordb_name": "white_cabbage",
+          "processed_ingredients": [
+            "white cabbage"
+          ]
+        }
+      ],
+      "graph_name": "white cabbage",
+      "graph_node_index": 347,
+      "miskg_processed_ids": [
+        "a607a3ef"
+      ],
+      "normalized_name": "white cabbage",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.8688146471977234
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 6880,
+          "flavordb_name": "white_grape_juice",
+          "processed_ingredients": [
+            "white grape juice"
+          ]
+        }
+      ],
+      "graph_name": "white grape juice",
+      "graph_node_index": 348,
+      "miskg_processed_ids": [
+        "eea69e5f"
+      ],
+      "normalized_name": "white grape juice",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.923988401889801
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 7020,
+          "flavordb_name": "winter_savory",
+          "processed_ingredients": [
+            "winter savory"
+          ]
+        }
+      ],
+      "graph_name": "winter savory",
+      "graph_node_index": 353,
+      "miskg_processed_ids": [
+        "0de49549"
+      ],
+      "normalized_name": "winter savory",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.9235497117042542
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 7021,
+          "flavordb_name": "winter_squash",
+          "processed_ingredients": [
+            "winter squash"
+          ]
+        }
+      ],
+      "graph_name": "winter squash",
+      "graph_node_index": 354,
+      "miskg_processed_ids": [
+        "9dc7088a"
+      ],
+      "normalized_name": "winter squash",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.8707892894744873
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 7029,
+          "flavordb_name": "wonton_wrapper",
+          "processed_ingredients": [
+            "wonton wrapper"
+          ]
+        }
+      ],
+      "graph_name": "wonton wrapper",
+      "graph_node_index": 355,
+      "miskg_processed_ids": [
+        "5cecace4"
+      ],
+      "normalized_name": "wonton wrapper",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "detail": "the single FlavorDB candidate has no exact Epicure vocabulary row",
+      "flavordb_candidates": [
+        {
+          "cosine_similarities": [
+            0.8274995684623718
+          ],
+          "epicure_rows": [],
+          "flavordb_id": 7051,
+          "flavordb_name": "yellow_bell_pepper",
+          "processed_ingredients": [
+            "yellow bell pepper"
+          ]
+        }
+      ],
+      "graph_name": "yellow bell pepper",
+      "graph_node_index": 357,
+      "miskg_processed_ids": [
+        "2bfc055a"
+      ],
+      "normalized_name": "yellow bell pepper",
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    }
+  ]
+}

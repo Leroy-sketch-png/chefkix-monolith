@@ -1,0 +1,182 @@
+{
+  "chemical_coverage": {
+    "by_stratum": {
+      "repeated": {
+        "all_candidates_present": 174,
+        "candidate_slate_has_missing": 0,
+        "candidate_slots": 3654,
+        "cases": 174,
+        "max_missing_candidates_in_any_case": 0,
+        "missing_candidate_slots": 0,
+        "positive_missing": 0,
+        "positive_present": 174,
+        "source_and_positive_present": 174,
+        "source_missing": 0,
+        "source_or_positive_missing": 0,
+        "source_present": 174
+      },
+      "unseen": {
+        "all_candidates_present": 10,
+        "candidate_slate_has_missing": 0,
+        "candidate_slots": 210,
+        "cases": 10,
+        "max_missing_candidates_in_any_case": 0,
+        "missing_candidate_slots": 0,
+        "positive_missing": 0,
+        "positive_present": 10,
+        "source_and_positive_present": 10,
+        "source_missing": 0,
+        "source_or_positive_missing": 0,
+        "source_present": 10
+      }
+    },
+    "overall": {
+      "all_candidates_present": 184,
+      "candidate_slate_has_missing": 0,
+      "candidate_slots": 3864,
+      "cases": 184,
+      "max_missing_candidates_in_any_case": 0,
+      "missing_candidate_slots": 0,
+      "positive_missing": 0,
+      "positive_present": 184,
+      "source_and_positive_present": 184,
+      "source_missing": 0,
+      "source_or_positive_missing": 0,
+      "source_present": 184
+    }
+  },
+  "claim_eligible": false,
+  "dev_holdout": {
+    "candidate_slots_per_case": 21,
+    "counts": {
+      "test": 184,
+      "train": 1465,
+      "validation": 183
+    },
+    "definition": "random edge split from the local 1,832-pair MISKG development graph; not official Recipe1MSubs validation or test",
+    "seeds": {
+      "candidate_universe": 20261022,
+      "split": 20261021
+    }
+  },
+  "feature_presence": {
+    "chemical_missing_nodes": 0,
+    "chemical_present_nodes": 359,
+    "graph_nodes": 359,
+    "nutrition_block": "PROJECTED_FROM_HAND_AUTHORED_TABLE; not source-verified",
+    "nutrition_missing_nodes": 299,
+    "nutrition_present_nodes": 60,
+    "semantic_missing_nodes": 93,
+    "semantic_present_nodes": 266
+  },
+  "inputs": {
+    "build_receipt_sha256": "f0851cc6230540f39747c1cf6b8fd517f8dc26a487f9bbfd9b8c60541b144b42",
+    "chemical_mask_sha256": "ce5a80269ddce26dae54c1ac5379c133f82f88a2edba75dcc9ff6937f961e958",
+    "graph_sha256": "5ac1deed3ac1ae1241fbd832d4c7558ab8ccc097145d8127873c8563da9709e9",
+    "names_sha256": "d5ad64273eb9f487b07ba463672223c999a5f721cf8666d65c7ed161fb898d6c",
+    "nutrition_mask_sha256": "b2989ff7882d258ee149e71808448bcfaace6a648345f1efb8aee984f27f008c",
+    "semantic_mask_sha256": "32d85f88c7fd68942e8d6569c2238ab612cd8bad81e0ace818c64c0d09335773"
+  },
+  "interpretation_limits": [
+    "counts describe only the current local MISKG development holdout",
+    "not a cohort selection, benchmark result, or official test statement",
+    "same split is preserved; no seed sweep or model scoring was performed",
+    "missingness impact must be understood before any proposed case exclusion",
+    "nutrition projection comes from a hand-authored table with no FDC IDs or verified per-100g basis"
+  ],
+  "nutrition_coverage": {
+    "by_stratum": {
+      "repeated": {
+        "all_candidates_present": 0,
+        "candidate_slate_has_missing": 174,
+        "candidate_slots": 3654,
+        "cases": 174,
+        "max_missing_candidates_in_any_case": 21,
+        "missing_candidate_slots": 3018,
+        "positive_missing": 89,
+        "positive_present": 85,
+        "source_and_positive_present": 41,
+        "source_missing": 105,
+        "source_or_positive_missing": 133,
+        "source_present": 69
+      },
+      "unseen": {
+        "all_candidates_present": 0,
+        "candidate_slate_has_missing": 10,
+        "candidate_slots": 210,
+        "cases": 10,
+        "max_missing_candidates_in_any_case": 20,
+        "missing_candidate_slots": 188,
+        "positive_missing": 10,
+        "positive_present": 0,
+        "source_and_positive_present": 0,
+        "source_missing": 7,
+        "source_or_positive_missing": 10,
+        "source_present": 3
+      }
+    },
+    "overall": {
+      "all_candidates_present": 0,
+      "candidate_slate_has_missing": 184,
+      "candidate_slots": 3864,
+      "cases": 184,
+      "max_missing_candidates_in_any_case": 21,
+      "missing_candidate_slots": 3206,
+      "positive_missing": 99,
+      "positive_present": 85,
+      "source_and_positive_present": 41,
+      "source_missing": 112,
+      "source_or_positive_missing": 143,
+      "source_present": 72
+    }
+  },
+  "official_recipe1msubs_test_labels_loaded_by_this_run": false,
+  "record_type": "lead_l50_feature_coverage_audit",
+  "semantic_coverage": {
+    "by_stratum": {
+      "repeated": {
+        "all_candidates_present": 0,
+        "candidate_slate_has_missing": 174,
+        "candidate_slots": 3654,
+        "cases": 174,
+        "max_missing_candidates_in_any_case": 10,
+        "missing_candidate_slots": 935,
+        "positive_missing": 13,
+        "positive_present": 161,
+        "source_and_positive_present": 147,
+        "source_missing": 17,
+        "source_or_positive_missing": 27,
+        "source_present": 157
+      },
+      "unseen": {
+        "all_candidates_present": 0,
+        "candidate_slate_has_missing": 10,
+        "candidate_slots": 210,
+        "cases": 10,
+        "max_missing_candidates_in_any_case": 8,
+        "missing_candidate_slots": 52,
+        "positive_missing": 2,
+        "positive_present": 8,
+        "source_and_positive_present": 7,
+        "source_missing": 1,
+        "source_or_positive_missing": 3,
+        "source_present": 9
+      }
+    },
+    "overall": {
+      "all_candidates_present": 0,
+      "candidate_slate_has_missing": 184,
+      "candidate_slots": 3864,
+      "cases": 184,
+      "max_missing_candidates_in_any_case": 10,
+      "missing_candidate_slots": 987,
+      "positive_missing": 15,
+      "positive_present": 169,
+      "source_and_positive_present": 154,
+      "source_missing": 18,
+      "source_or_positive_missing": 30,
+      "source_present": 166
+    }
+  },
+  "state": "COVERAGE_ONLY_NO_SCORE_NO_COHORT_CHANGE"
+}

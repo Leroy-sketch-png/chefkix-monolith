@@ -1,0 +1,2331 @@
+{
+  "claim_eligible": false,
+  "limits": [
+    "a value match is evidence of provenance, not proof of identity",
+    "generic hand names collapse distinct foods and preparations; `egg` matches a hard-boiled entry",
+    "several rows match more than one FDC food; none is selected here",
+    "70 of 119 hand names have no exact lexical candidate in SR Legacy",
+    "this audit does not create, approve, or apply a member-owned FDC mapping",
+    "no model was trained or evaluated by this audit"
+  ],
+  "record_type": "l50_usda_hand_table_provenance_audit",
+  "rows": [
+    {
+      "closest_name_candidate": {
+        "description": "Agave, dried (Southwest)",
+        "fdc_id": "168993",
+        "l1_distance": 54.38,
+        "values": [
+          341.0,
+          0.69,
+          81.98,
+          1.71,
+          15.6
+        ]
+      },
+      "exact_name_candidate_count": 3,
+      "hand_name": "agave",
+      "status": "name_candidates_no_value_match",
+      "target_values": [
+        310.0,
+        0.5,
+        76.0,
+        0.1,
+        0.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "almond",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        579.0,
+        50.0,
+        21.6,
+        21.2,
+        12.5
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "almond milk",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        15.0,
+        1.0,
+        0.3,
+        0.5,
+        0.5
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "apple",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        52.0,
+        0.2,
+        13.8,
+        0.3,
+        2.4
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": {
+        "description": "Applesauce, canned, sweetened, without salt",
+        "fdc_id": "171696",
+        "l1_distance": 0.52,
+        "values": [
+          68.0,
+          0.17,
+          17.49,
+          0.16,
+          1.2
+        ]
+      },
+      "exact_name_candidate_count": 4,
+      "hand_name": "applesauce",
+      "status": "name_candidates_no_value_match",
+      "target_values": [
+        68.0,
+        0.1,
+        17.9,
+        0.2,
+        1.2
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "aquafaba",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        5.0,
+        0.0,
+        0.8,
+        0.5,
+        0.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": {
+        "description": "Arrowroot, raw",
+        "fdc_id": "168490",
+        "l1_distance": 372.95,
+        "values": [
+          65.0,
+          0.2,
+          13.39,
+          4.24,
+          1.3
+        ]
+      },
+      "exact_name_candidate_count": 1,
+      "hand_name": "arrowroot",
+      "status": "name_candidates_no_value_match",
+      "target_values": [
+        357.0,
+        0.1,
+        88.2,
+        0.3,
+        3.4
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "avocado",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        160.0,
+        14.7,
+        8.5,
+        2.0,
+        6.7
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "baking powder",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        53.0,
+        0.0,
+        27.7,
+        0.0,
+        0.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "baking soda",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "banana",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        89.0,
+        0.3,
+        23.0,
+        1.1,
+        2.6
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 1,
+      "hand_name": "basil",
+      "status": "unique_value_match",
+      "target_values": [
+        23.0,
+        0.6,
+        2.7,
+        3.2,
+        1.6
+      ],
+      "value_matches": [
+        {
+          "description": "Basil, fresh",
+          "fdc_id": "172232",
+          "values": [
+            23.0,
+            0.64,
+            2.65,
+            3.15,
+            1.6
+          ]
+        }
+      ]
+    },
+    {
+      "closest_name_candidate": {
+        "description": "Beans, pinto, mature seeds, raw (Includes foods for USDA's Food Distribution Program)",
+        "fdc_id": "175199",
+        "l1_distance": 0.26,
+        "values": [
+          347.0,
+          1.23,
+          62.55,
+          21.42,
+          15.5
+        ]
+      },
+      "exact_name_candidate_count": 113,
+      "hand_name": "beans",
+      "status": "name_candidates_no_value_match",
+      "target_values": [
+        347.0,
+        1.2,
+        62.4,
+        21.5,
+        15.5
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": {
+        "description": "Beef, ground, 75% lean meat / 25% fat, patty, cooked, pan-broiled",
+        "fdc_id": "174039",
+        "l1_distance": 2.81,
+        "values": [
+          248.0,
+          16.44,
+          0.0,
+          23.45,
+          0.0
+        ]
+      },
+      "exact_name_candidate_count": 960,
+      "hand_name": "beef",
+      "status": "name_candidates_no_value_match",
+      "target_values": [
+        250.0,
+        17.1,
+        0.0,
+        23.3,
+        0.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "beer",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        43.0,
+        0.0,
+        3.6,
+        0.5,
+        0.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "black bean",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        341.0,
+        1.4,
+        62.4,
+        21.6,
+        15.5
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": {
+        "description": "Bread, white, commercially prepared (includes soft bread crumbs)",
+        "fdc_id": "174924",
+        "l1_distance": 1.6,
+        "values": [
+          266.0,
+          3.33,
+          49.42,
+          8.85,
+          2.7
+        ]
+      },
+      "exact_name_candidate_count": 79,
+      "hand_name": "bread",
+      "status": "name_candidates_no_value_match",
+      "target_values": [
+        265.0,
+        3.2,
+        49.1,
+        9.0,
+        2.7
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 14,
+      "hand_name": "broccoli",
+      "status": "unique_value_match",
+      "target_values": [
+        34.0,
+        0.4,
+        6.6,
+        2.8,
+        2.6
+      ],
+      "value_matches": [
+        {
+          "description": "Broccoli, raw",
+          "fdc_id": "170379",
+          "values": [
+            34.0,
+            0.37,
+            6.64,
+            2.82,
+            2.6
+          ]
+        }
+      ]
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 6,
+      "hand_name": "butter",
+      "status": "multiple_value_matches",
+      "target_values": [
+        717.0,
+        81.1,
+        0.1,
+        0.9,
+        0.0
+      ],
+      "value_matches": [
+        {
+          "description": "Butter, salted",
+          "fdc_id": "173410",
+          "values": [
+            717.0,
+            81.11,
+            0.06,
+            0.85,
+            0.0
+          ]
+        },
+        {
+          "description": "Butter, without salt",
+          "fdc_id": "173430",
+          "values": [
+            717.0,
+            81.11,
+            0.06,
+            0.85,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "buttermilk",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        40.0,
+        0.9,
+        4.8,
+        3.3,
+        0.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "butternut squash",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        45.0,
+        0.1,
+        11.7,
+        1.0,
+        2.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "canola oil",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        884.0,
+        100.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": {
+        "description": "Carrot, dehydrated",
+        "fdc_id": "170500",
+        "l1_distance": 399.26,
+        "values": [
+          341.0,
+          1.49,
+          79.57,
+          8.1,
+          23.6
+        ]
+      },
+      "exact_name_candidate_count": 1,
+      "hand_name": "carrot",
+      "status": "name_candidates_no_value_match",
+      "target_values": [
+        41.0,
+        0.2,
+        9.6,
+        0.9,
+        2.8
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "cashew",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        553.0,
+        44.8,
+        30.2,
+        18.2,
+        3.3
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": {
+        "description": "Cauliflower, raw",
+        "fdc_id": "169986",
+        "l1_distance": 0.93,
+        "values": [
+          25.0,
+          0.28,
+          4.97,
+          1.92,
+          2.0
+        ]
+      },
+      "exact_name_candidate_count": 9,
+      "hand_name": "cauliflower",
+      "status": "name_candidates_no_value_match",
+      "target_values": [
+        25.0,
+        0.3,
+        5.3,
+        2.0,
+        2.5
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": {
+        "description": "Cheese, cheddar (Includes foods for USDA's Food Distribution Program)",
+        "fdc_id": "173414",
+        "l1_distance": 5.41,
+        "values": [
+          403.0,
+          33.31,
+          3.37,
+          22.87,
+          0.0
+        ]
+      },
+      "exact_name_candidate_count": 81,
+      "hand_name": "cheese",
+      "status": "name_candidates_no_value_match",
+      "target_values": [
+        402.0,
+        33.1,
+        1.3,
+        25.0,
+        0.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "chia seed",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        486.0,
+        30.7,
+        42.1,
+        16.5,
+        34.4
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": {
+        "description": "Chicken, broilers or fryers, meat and skin and giblets and neck, stewed",
+        "fdc_id": "171446",
+        "l1_distance": 1.5,
+        "values": [
+          216.0,
+          12.37,
+          0.06,
+          24.49,
+          0.0
+        ]
+      },
+      "exact_name_candidate_count": 204,
+      "hand_name": "chicken",
+      "status": "name_candidates_no_value_match",
+      "target_values": [
+        215.0,
+        12.6,
+        0.0,
+        24.7,
+        0.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "chickpea",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        164.0,
+        2.6,
+        27.4,
+        8.9,
+        7.6
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": {
+        "description": "Chocolate, dark, 45- 59% cacao solids",
+        "fdc_id": "170271",
+        "l1_distance": 1.81,
+        "values": [
+          546.0,
+          31.28,
+          61.17,
+          4.88,
+          7.0
+        ]
+      },
+      "exact_name_candidate_count": 3,
+      "hand_name": "chocolate",
+      "status": "name_candidates_no_value_match",
+      "target_values": [
+        546.0,
+        31.3,
+        59.4,
+        4.9,
+        7.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "cinnamon",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        247.0,
+        1.2,
+        80.6,
+        4.0,
+        53.1
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "cocoa powder",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        228.0,
+        13.7,
+        57.9,
+        19.6,
+        37.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "coconut aminos",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        40.0,
+        0.0,
+        8.0,
+        1.0,
+        0.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "coconut milk",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        230.0,
+        23.8,
+        5.5,
+        2.3,
+        2.2
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "coconut oil",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        862.0,
+        100.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": {
+        "description": "Corn, sweet, white, raw",
+        "fdc_id": "168538",
+        "l1_distance": 0.32,
+        "values": [
+          86.0,
+          1.18,
+          19.02,
+          3.22,
+          2.7
+        ]
+      },
+      "exact_name_candidate_count": 37,
+      "hand_name": "corn",
+      "status": "name_candidates_no_value_match",
+      "target_values": [
+        86.0,
+        1.4,
+        19.0,
+        3.3,
+        2.7
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 1,
+      "hand_name": "cornstarch",
+      "status": "unique_value_match",
+      "target_values": [
+        381.0,
+        0.1,
+        91.3,
+        0.3,
+        0.9
+      ],
+      "value_matches": [
+        {
+          "description": "Cornstarch",
+          "fdc_id": "169698",
+          "values": [
+            381.0,
+            0.05,
+            91.27,
+            0.26,
+            0.9
+          ]
+        }
+      ]
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 9,
+      "hand_name": "cream",
+      "status": "unique_value_match",
+      "target_values": [
+        340.0,
+        36.1,
+        2.8,
+        2.8,
+        0.0
+      ],
+      "value_matches": [
+        {
+          "description": "Cream, fluid, heavy whipping",
+          "fdc_id": "170859",
+          "values": [
+            340.0,
+            36.08,
+            2.84,
+            2.84,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "cream cheese",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        342.0,
+        34.2,
+        4.1,
+        6.2,
+        0.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "cumin",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        375.0,
+        22.3,
+        44.2,
+        17.8,
+        10.5
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "dark chocolate",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        546.0,
+        31.3,
+        59.4,
+        4.9,
+        7.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 2,
+      "hand_name": "edamame",
+      "status": "unique_value_match",
+      "target_values": [
+        121.0,
+        5.2,
+        8.9,
+        11.9,
+        5.2
+      ],
+      "value_matches": [
+        {
+          "description": "Edamame, frozen, prepared",
+          "fdc_id": "168411",
+          "values": [
+            121.0,
+            5.2,
+            8.91,
+            11.91,
+            5.2
+          ]
+        }
+      ]
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 25,
+      "hand_name": "egg",
+      "status": "unique_value_match",
+      "target_values": [
+        155.0,
+        10.6,
+        1.1,
+        12.6,
+        0.0
+      ],
+      "value_matches": [
+        {
+          "description": "Egg, whole, cooked, hard-boiled",
+          "fdc_id": "173424",
+          "values": [
+            155.0,
+            10.61,
+            1.12,
+            12.58,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 4,
+      "hand_name": "eggplant",
+      "status": "unique_value_match",
+      "target_values": [
+        25.0,
+        0.2,
+        5.9,
+        1.0,
+        3.0
+      ],
+      "value_matches": [
+        {
+          "description": "Eggplant, raw",
+          "fdc_id": "169228",
+          "values": [
+            25.0,
+            0.18,
+            5.88,
+            0.98,
+            3.0
+          ]
+        }
+      ]
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "fish sauce",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        35.0,
+        0.0,
+        3.6,
+        5.1,
+        0.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "flaxseed",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        534.0,
+        42.2,
+        28.9,
+        18.3,
+        27.3
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "flaxseed meal",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        534.0,
+        42.2,
+        28.9,
+        18.3,
+        27.3
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "flour",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        364.0,
+        1.0,
+        76.3,
+        10.3,
+        2.7
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 1,
+      "hand_name": "garlic",
+      "status": "unique_value_match",
+      "target_values": [
+        149.0,
+        0.5,
+        33.1,
+        6.4,
+        2.1
+      ],
+      "value_matches": [
+        {
+          "description": "Garlic, raw",
+          "fdc_id": "169230",
+          "values": [
+            149.0,
+            0.5,
+            33.06,
+            6.36,
+            2.1
+          ]
+        }
+      ]
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "ghee",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        900.0,
+        99.5,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "ginger",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        80.0,
+        0.8,
+        17.8,
+        1.8,
+        2.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": {
+        "description": "Hazelnuts, beaked (Northern Plains Indians)",
+        "fdc_id": "169827",
+        "l1_distance": 14.3,
+        "values": [
+          628.0,
+          52.99,
+          22.98,
+          14.89,
+          9.8
+        ]
+      },
+      "exact_name_candidate_count": 1,
+      "hand_name": "hazelnuts",
+      "status": "name_candidates_no_value_match",
+      "target_values": [
+        628.0,
+        60.8,
+        16.7,
+        15.0,
+        9.7
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "hemp seed",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        553.0,
+        48.8,
+        8.7,
+        31.6,
+        4.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 1,
+      "hand_name": "honey",
+      "status": "unique_value_match",
+      "target_values": [
+        304.0,
+        0.0,
+        82.4,
+        0.3,
+        0.2
+      ],
+      "value_matches": [
+        {
+          "description": "Honey",
+          "fdc_id": "169640",
+          "values": [
+            304.0,
+            0.0,
+            82.4,
+            0.3,
+            0.2
+          ]
+        }
+      ]
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 2,
+      "hand_name": "jackfruit",
+      "status": "unique_value_match",
+      "target_values": [
+        95.0,
+        0.6,
+        23.2,
+        1.7,
+        1.5
+      ],
+      "value_matches": [
+        {
+          "description": "Jackfruit, raw",
+          "fdc_id": "174687",
+          "values": [
+            95.0,
+            0.64,
+            23.25,
+            1.72,
+            1.5
+          ]
+        }
+      ]
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "ketchup",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        112.0,
+        0.2,
+        28.3,
+        1.5,
+        0.4
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "kidney bean",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        333.0,
+        0.8,
+        60.0,
+        22.5,
+        15.2
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "lemon",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        29.0,
+        0.3,
+        9.3,
+        1.1,
+        2.8
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "lentil",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        116.0,
+        0.4,
+        20.1,
+        9.0,
+        7.9
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "lime",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        30.0,
+        0.2,
+        10.5,
+        0.7,
+        2.8
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "maple syrup",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        260.0,
+        0.1,
+        67.0,
+        0.0,
+        0.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": {
+        "description": "Mayonnaise, reduced fat, with olive oil",
+        "fdc_id": "171443",
+        "l1_distance": 355.13,
+        "values": [
+          361.0,
+          40.0,
+          0.0,
+          0.37,
+          0.0
+        ]
+      },
+      "exact_name_candidate_count": 4,
+      "hand_name": "mayonnaise",
+      "status": "name_candidates_no_value_match",
+      "target_values": [
+        680.0,
+        74.9,
+        0.6,
+        1.0,
+        0.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 48,
+      "hand_name": "milk",
+      "status": "multiple_value_matches",
+      "target_values": [
+        61.0,
+        3.3,
+        4.8,
+        3.2,
+        0.0
+      ],
+      "value_matches": [
+        {
+          "description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+          "fdc_id": "171265",
+          "values": [
+            61.0,
+            3.25,
+            4.8,
+            3.15,
+            0.0
+          ]
+        },
+        {
+          "description": "Milk, whole, 3.25% milkfat, without added vitamin A and vitamin D",
+          "fdc_id": "172217",
+          "values": [
+            61.0,
+            3.27,
+            4.78,
+            3.15,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "closest_name_candidate": {
+        "description": "Miso",
+        "fdc_id": "172442",
+        "l1_distance": 2.93,
+        "values": [
+          198.0,
+          6.01,
+          25.37,
+          12.79,
+          5.4
+        ]
+      },
+      "exact_name_candidate_count": 1,
+      "hand_name": "miso",
+      "status": "name_candidates_no_value_match",
+      "target_values": [
+        199.0,
+        6.0,
+        26.5,
+        12.0,
+        5.4
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 1,
+      "hand_name": "molasses",
+      "status": "unique_value_match",
+      "target_values": [
+        290.0,
+        0.1,
+        74.7,
+        0.0,
+        0.0
+      ],
+      "value_matches": [
+        {
+          "description": "Molasses",
+          "fdc_id": "168820",
+          "values": [
+            290.0,
+            0.1,
+            74.73,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "mung bean",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        347.0,
+        1.2,
+        62.6,
+        23.9,
+        16.3
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 1,
+      "hand_name": "mushroom",
+      "status": "unique_value_match",
+      "target_values": [
+        22.0,
+        0.3,
+        3.3,
+        3.1,
+        1.0
+      ],
+      "value_matches": [
+        {
+          "description": "Mushroom, white, exposed to ultraviolet light, raw",
+          "fdc_id": "169376",
+          "values": [
+            22.0,
+            0.34,
+            3.26,
+            3.09,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "closest_name_candidate": {
+        "description": "Mustard, prepared, yellow",
+        "fdc_id": "172234",
+        "l1_distance": 9.27,
+        "values": [
+          60.0,
+          3.34,
+          5.83,
+          3.74,
+          4.0
+        ]
+      },
+      "exact_name_candidate_count": 1,
+      "hand_name": "mustard",
+      "status": "name_candidates_no_value_match",
+      "target_values": [
+        66.0,
+        3.6,
+        8.0,
+        3.7,
+        3.2
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "nutritional yeast",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        325.0,
+        5.3,
+        42.5,
+        50.0,
+        26.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "oat milk",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        47.0,
+        1.5,
+        6.6,
+        1.0,
+        0.8
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "olive oil",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        884.0,
+        100.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "onion",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        40.0,
+        0.1,
+        9.3,
+        1.1,
+        1.7
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "orange",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        47.0,
+        0.1,
+        11.8,
+        0.9,
+        2.4
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "oyster sauce",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        51.0,
+        0.3,
+        10.7,
+        2.2,
+        0.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "paprika",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        282.0,
+        12.9,
+        53.9,
+        14.1,
+        34.9
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": {
+        "description": "Pasta, gluten-free, corn, cooked",
+        "fdc_id": "168900",
+        "l1_distance": 13.65,
+        "values": [
+          126.0,
+          0.73,
+          27.91,
+          2.63,
+          4.8
+        ]
+      },
+      "exact_name_candidate_count": 24,
+      "hand_name": "pasta",
+      "status": "name_candidates_no_value_match",
+      "target_values": [
+        131.0,
+        1.1,
+        25.0,
+        5.0,
+        1.8
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": {
+        "description": "Peanut Butter, smooth (Includes foods for USDA's Food Distribution Program)",
+        "fdc_id": "174294",
+        "l1_distance": 4.31,
+        "values": [
+          588.0,
+          49.54,
+          23.98,
+          21.93,
+          5.7
+        ]
+      },
+      "exact_name_candidate_count": 9,
+      "hand_name": "peanut butter",
+      "status": "name_candidates_no_value_match",
+      "target_values": [
+        588.0,
+        50.4,
+        21.6,
+        22.7,
+        6.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "peanut oil",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        884.0,
+        100.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "pecans",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        691.0,
+        72.0,
+        13.9,
+        9.2,
+        9.6
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": {
+        "description": "Pepper, banana, raw",
+        "fdc_id": "169394",
+        "l1_distance": 316.04,
+        "values": [
+          27.0,
+          0.45,
+          5.35,
+          1.66,
+          3.4
+        ]
+      },
+      "exact_name_candidate_count": 1,
+      "hand_name": "pepper",
+      "status": "name_candidates_no_value_match",
+      "target_values": [
+        251.0,
+        3.3,
+        63.9,
+        10.4,
+        25.3
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "pinto bean",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        347.0,
+        1.2,
+        62.5,
+        21.4,
+        15.4
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "pistachio",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        562.0,
+        45.3,
+        27.5,
+        20.2,
+        10.6
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": {
+        "description": "Pork, fresh, variety meats and by-products, feet, cooked, simmered",
+        "fdc_id": "168290",
+        "l1_distance": 6.29,
+        "values": [
+          238.0,
+          16.05,
+          0.0,
+          21.94,
+          0.0
+        ]
+      },
+      "exact_name_candidate_count": 324,
+      "hand_name": "pork",
+      "status": "name_candidates_no_value_match",
+      "target_values": [
+        242.0,
+        17.4,
+        0.0,
+        21.0,
+        0.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "potato",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        77.0,
+        0.1,
+        17.6,
+        2.0,
+        2.2
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 6,
+      "hand_name": "pumpkin",
+      "status": "unique_value_match",
+      "target_values": [
+        26.0,
+        0.1,
+        6.5,
+        1.0,
+        0.5
+      ],
+      "value_matches": [
+        {
+          "description": "Pumpkin, raw",
+          "fdc_id": "168448",
+          "values": [
+            26.0,
+            0.1,
+            6.5,
+            1.0,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "pumpkin seed",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        559.0,
+        49.1,
+        10.7,
+        30.2,
+        6.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 29,
+      "hand_name": "rice",
+      "status": "multiple_value_matches",
+      "target_values": [
+        130.0,
+        0.3,
+        28.2,
+        2.7,
+        0.4
+      ],
+      "value_matches": [
+        {
+          "description": "Rice, white, long-grain, regular, enriched, cooked",
+          "fdc_id": "168878",
+          "values": [
+            130.0,
+            0.28,
+            28.17,
+            2.69,
+            0.4
+          ]
+        },
+        {
+          "description": "Rice, white, long-grain, regular, cooked, unenriched, with salt",
+          "fdc_id": "168935",
+          "values": [
+            130.0,
+            0.28,
+            28.17,
+            2.69,
+            0.4
+          ]
+        },
+        {
+          "description": "Rice, white, long-grain, regular, cooked, enriched, with salt",
+          "fdc_id": "169753",
+          "values": [
+            130.0,
+            0.28,
+            28.17,
+            2.69,
+            0.4
+          ]
+        },
+        {
+          "description": "Rice, white, long-grain, regular, unenriched, cooked without salt",
+          "fdc_id": "169757",
+          "values": [
+            130.0,
+            0.28,
+            28.17,
+            2.69,
+            0.4
+          ]
+        }
+      ]
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 1,
+      "hand_name": "rosemary",
+      "status": "unique_value_match",
+      "target_values": [
+        131.0,
+        5.9,
+        20.7,
+        3.3,
+        14.1
+      ],
+      "value_matches": [
+        {
+          "description": "Rosemary, fresh",
+          "fdc_id": "173473",
+          "values": [
+            131.0,
+            5.86,
+            20.7,
+            3.31,
+            14.1
+          ]
+        }
+      ]
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 1,
+      "hand_name": "salt",
+      "status": "unique_value_match",
+      "target_values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "value_matches": [
+        {
+          "description": "Salt, table",
+          "fdc_id": "173468",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "seitan",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        370.0,
+        1.8,
+        14.0,
+        75.2,
+        0.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "sesame oil",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        884.0,
+        100.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "silken tofu",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        55.0,
+        2.7,
+        2.4,
+        5.0,
+        0.1
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": {
+        "description": "Sour cream, imitation, cultured",
+        "fdc_id": "170869",
+        "l1_distance": 17.81,
+        "values": [
+          208.0,
+          19.52,
+          6.63,
+          2.4,
+          0.0
+        ]
+      },
+      "exact_name_candidate_count": 4,
+      "hand_name": "sour cream",
+      "status": "name_candidates_no_value_match",
+      "target_values": [
+        193.0,
+        20.0,
+        4.6,
+        2.1,
+        0.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "soy milk",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        54.0,
+        1.8,
+        6.3,
+        3.3,
+        0.5
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": {
+        "description": "Soy sauce, reduced sodium, made from hydrolyzed vegetable protein",
+        "fdc_id": "172474",
+        "l1_distance": 47.34,
+        "values": [
+          90.0,
+          0.31,
+          14.44,
+          8.19,
+          0.3
+        ]
+      },
+      "exact_name_candidate_count": 1,
+      "hand_name": "soy sauce",
+      "status": "name_candidates_no_value_match",
+      "target_values": [
+        53.0,
+        0.1,
+        4.9,
+        8.1,
+        0.8
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 9,
+      "hand_name": "spinach",
+      "status": "unique_value_match",
+      "target_values": [
+        23.0,
+        0.4,
+        3.6,
+        2.9,
+        2.2
+      ],
+      "value_matches": [
+        {
+          "description": "Spinach, raw",
+          "fdc_id": "168462",
+          "values": [
+            23.0,
+            0.39,
+            3.63,
+            2.86,
+            2.2
+          ]
+        }
+      ]
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "stevia",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": {
+        "description": "Sugar, turbinado",
+        "fdc_id": "170674",
+        "l1_distance": 112.2,
+        "values": [
+          399.0,
+          0.0,
+          99.8,
+          0.0,
+          null
+        ]
+      },
+      "exact_name_candidate_count": 1,
+      "hand_name": "sugar",
+      "status": "name_candidates_no_value_match",
+      "target_values": [
+        387.0,
+        0.0,
+        100.0,
+        0.0,
+        0.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "sunflower oil",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        884.0,
+        100.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "sunflower seed",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        584.0,
+        51.5,
+        20.0,
+        20.8,
+        8.6
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 13,
+      "hand_name": "sweet potato",
+      "status": "unique_value_match",
+      "target_values": [
+        86.0,
+        0.1,
+        20.1,
+        1.6,
+        3.0
+      ],
+      "value_matches": [
+        {
+          "description": "Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)",
+          "fdc_id": "168482",
+          "values": [
+            86.0,
+            0.05,
+            20.12,
+            1.57,
+            3.0
+          ]
+        }
+      ]
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "tahini",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        595.0,
+        53.8,
+        21.2,
+        17.0,
+        9.3
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "tamari",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        61.0,
+        0.1,
+        5.6,
+        10.5,
+        0.8
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": {
+        "description": "Tempeh, cooked",
+        "fdc_id": "172467",
+        "l1_distance": 102.19,
+        "values": [
+          195.0,
+          11.38,
+          7.62,
+          19.91,
+          null
+        ]
+      },
+      "exact_name_candidate_count": 2,
+      "hand_name": "tempeh",
+      "status": "name_candidates_no_value_match",
+      "target_values": [
+        195.0,
+        11.4,
+        9.4,
+        20.3,
+        0.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 1,
+      "hand_name": "thyme",
+      "status": "unique_value_match",
+      "target_values": [
+        101.0,
+        1.7,
+        24.5,
+        5.6,
+        14.0
+      ],
+      "value_matches": [
+        {
+          "description": "Thyme, fresh",
+          "fdc_id": "173470",
+          "values": [
+            101.0,
+            1.68,
+            24.45,
+            5.56,
+            14.0
+          ]
+        }
+      ]
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 12,
+      "hand_name": "tofu",
+      "status": "unique_value_match",
+      "target_values": [
+        76.0,
+        4.8,
+        1.9,
+        8.1,
+        0.3
+      ],
+      "value_matches": [
+        {
+          "description": "Tofu, raw, regular, prepared with calcium sulfate",
+          "fdc_id": "172476",
+          "values": [
+            76.0,
+            4.78,
+            1.87,
+            8.08,
+            0.3
+          ]
+        }
+      ]
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "tomato",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        18.0,
+        0.2,
+        3.9,
+        0.9,
+        1.2
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "turmeric",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        312.0,
+        3.3,
+        67.1,
+        9.7,
+        22.7
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "vanilla",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        288.0,
+        0.1,
+        12.7,
+        0.1,
+        0.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": {
+        "description": "Vegetable oil, palm kernel",
+        "fdc_id": "171422",
+        "l1_distance": 22.0,
+        "values": [
+          862.0,
+          100.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "exact_name_candidate_count": 1,
+      "hand_name": "vegetable oil",
+      "status": "name_candidates_no_value_match",
+      "target_values": [
+        884.0,
+        100.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 4,
+      "hand_name": "vinegar",
+      "status": "unique_value_match",
+      "target_values": [
+        21.0,
+        0.0,
+        0.9,
+        0.0,
+        0.0
+      ],
+      "value_matches": [
+        {
+          "description": "Vinegar, cider",
+          "fdc_id": "173469",
+          "values": [
+            21.0,
+            0.0,
+            0.93,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "walnuts",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        654.0,
+        65.2,
+        13.7,
+        15.2,
+        6.7
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "whipping cream",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        340.0,
+        36.1,
+        2.8,
+        2.8,
+        0.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "white chocolate",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        539.0,
+        32.0,
+        59.2,
+        5.9,
+        0.2
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "wine",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        82.0,
+        0.0,
+        2.6,
+        0.1,
+        0.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "worcestershire",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        78.0,
+        0.0,
+        19.5,
+        2.7,
+        0.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "xanthan gum",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": {
+        "description": "Yogurt, Greek, plain, nonfat (Includes foods for USDA's Food Distribution Program)",
+        "fdc_id": "170894",
+        "l1_distance": 2.92,
+        "values": [
+          59.0,
+          0.39,
+          3.6,
+          10.19,
+          0.0
+        ]
+      },
+      "exact_name_candidate_count": 50,
+      "hand_name": "yogurt",
+      "status": "name_candidates_no_value_match",
+      "target_values": [
+        59.0,
+        3.3,
+        3.6,
+        10.2,
+        0.0
+      ],
+      "value_matches": []
+    },
+    {
+      "closest_name_candidate": null,
+      "exact_name_candidate_count": 0,
+      "hand_name": "zucchini",
+      "status": "no_exact_name_candidate",
+      "target_values": [
+        17.0,
+        0.3,
+        3.1,
+        1.2,
+        1.0
+      ],
+      "value_matches": []
+    }
+  ],
+  "source": {
+    "fdc_dir": "D:\\code\\chefkix\\personal\\projects\\chefkix\\usda_fdc\\source\\sr_legacy_2018_04\\FoodData_Central_sr_legacy_food_csv_2018-04",
+    "fdc_release": "FoodData Central SR Legacy 2018-04 CSV",
+    "food_csv_sha256": "de8b0390058db4f102368c9fbdfde144790b480ff4cb0507c0e060ef99805dee",
+    "food_nutrient_csv_sha256": "6d07e6fc062b09750c4d95112be5a5cdb56a2346efcfd0c96b7a7d705812d4bd",
+    "match_tolerance": {
+      "calories_kcal": 1.0,
+      "carbs_g": 0.051,
+      "fiber_g": 0.051,
+      "protein_g": 0.051,
+      "total_fat_g": 0.051
+    },
+    "name_rule": "NFKC, strip, casefold, underscore-to-space, whitespace collapse; full description or first comma segment only; no fuzzy matching",
+    "nutrient_ids": {
+      "calories_kcal": "1008",
+      "carbs_g": "1005",
+      "fiber_g": "1079",
+      "protein_g": "1003",
+      "total_fat_g": "1004"
+    },
+    "source_script": "D:\\code\\chefkix\\personal\\projects\\chefkix\\kaggle_deploy_sag\\chefkix_hgat_sag.py",
+    "source_script_sha256": "53c2d778ba231079cc726530c7c6abae060a504f50fbb9a1fefd5e7fbfc6cc61",
+    "sr_legacy_food_rows": 7793,
+    "table_rows": 119,
+    "table_sha256": "38db9f2a542410926dff7fb2eba1f5bcde805e18c6062d2ee63c9b26a8e3005f"
+  },
+  "state": "INFERRED_PROVENANCE_ONLY_NOT_IDENTITY_MAPPING",
+  "summary": {
+    "multiple_value_matches": 3,
+    "name_candidates_no_value_match": 26,
+    "no_exact_name_candidate": 70,
+    "rows_with_any_name_candidate": 49,
+    "unique_value_match": 20
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "alignment": {
+    "ambiguous_graph_name_matches": 0,
+    "candidate_chemical_dim": 206,
+    "fingerprint_rows_matched_to_graph_names": 359,
+    "graph_nodes_unmatched": 0,
+    "matched_compound_ids": 206,
+    "name_transform": "NFKC, strip, casefold, underscore-to-space, whitespace collapse; no fuzzy aliases",
+    "official_dimensions": 255,
+    "selected_compound_nodes": 206
+  },
+  "claim_eligible": false,
+  "graph": {
+    "names_path": "C:\\Users\\YOGA\\.codex\\worktrees\\lead-model-comparison\\chefkix-monolith\\evidence\\l50-real-graph-20261206\\names.json",
+    "names_sha256": "d5ad64273eb9f487b07ba463672223c999a5f721cf8666d65c7ed161fb898d6c",
+    "node_count": 359
+  },
+  "limits": [
+    "the 206 native compound selection belongs to graph_product_v4; no source links it to the old model's exact feature order",
+    "candidate map is not an approved replacement for the feature contract",
+    "FooDB is CC BY-NC 4.0; use only with attribution and non-commercially",
+    "the product graph package's own publication/redistribution boundary remains narrower",
+    "no model was trained or evaluated by this projection"
+  ],
+  "output": {
+    "column_map_path": "evidence/l50-real-graph-20261206/foodb-206-projection\\fooDB_206_column_map.json",
+    "column_map_sha256": "f4044e285e4372e29501ddaa5f2c524a7210db609676e55196f33ead38cfe1c2",
+    "features_path": "evidence/l50-real-graph-20261206/foodb-206-projection\\chemical_features.npy",
+    "features_sha256": "6275e15ab4e3081c207a675bb74ffba09b5d3dc526896bacc393497c1257bb6c",
+    "is_binary": true,
+    "missing_values_are_nan": true,
+    "present_path": "evidence/l50-real-graph-20261206/foodb-206-projection\\chemical_present.npy",
+    "present_sha256": "ce5a80269ddce26dae54c1ac5379c133f82f88a2edba75dcc9ff6937f961e958",
+    "shape": [
+      359,
+      206
+    ]
+  },
+  "record_type": "l50_foodb_206_dimension_projection",
+  "source": {
+    "fingerprints_sha256": "e4940b6f3c6092fa32f061da4011dd446caa58122f563afdad83ce7e1cf5b3e1",
+    "fooDB_release": "FooDB 1.0 official JSON download",
+    "license": "CC BY-NC 4.0; commercial use requires permission from FooDB authors",
+    "native_manifest_sha256": "a187fe108dc2e716169344f3cb120c881a8e481b923351acfd49881cf5a6a01f",
+    "native_nodes_sha256": "ca26f6001a50c0ebe668019541fe392e6aee87cecd78c89b2429c3090ddbac94",
+    "selection": "206 native resolved compound IDs, projected in the original official 255-dimension order"
+  },
+  "state": "CANDIDATE_FEATURE_PREPARATION_NOT_MODEL_CONTRACT_APPROVAL"
+}

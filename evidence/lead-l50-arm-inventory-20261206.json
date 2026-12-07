@@ -1,0 +1,204 @@
+{
+  "ai_service_head": "0b623133f45cb2c2d82ab4035394c587b2eeebc8",
+  "ai_service_root": "D:\\code\\chefkix\\chefkix-ai-service",
+  "artifacts": [
+    {
+      "actual_sha256": "05f2690a730cadd86d6339806eb63b67a03f45cb92e167750eb71927976fbd1f",
+      "bytes": 253163,
+      "exists": true,
+      "expected_sha256": "05f2690a730cadd86d6339806eb63b67a03f45cb92e167750eb71927976fbd1f",
+      "hash_matches": true,
+      "kind": "checkpoint",
+      "path": "models/hgat_weights.pt",
+      "recorded_by": "evidence/lead-ma-kaggle-hgat-current-inventory-20261021.json"
+    },
+    {
+      "actual_sha256": "70005b57e835b9d18a4445d05c83bfdfeb44c8e4fcc73b03cc74944688f0125f",
+      "bytes": 438262421,
+      "exists": true,
+      "expected_sha256": "70005b57e835b9d18a4445d05c83bfdfeb44c8e4fcc73b03cc74944688f0125f",
+      "hash_matches": true,
+      "kind": "graph",
+      "path": "models/substitution_subgraph.pt",
+      "recorded_by": "evidence/lead-ma-kaggle-hgat-current-inventory-20261021.json"
+    }
+  ],
+  "blockers": [
+    "weights_only_load_failed:models/hgat_weights.pt",
+    "signal_layout_mismatch:graph=560:builder=560:gated_model=511",
+    "embedding_collapse:unique=1145/195600:modal_share=0.9886",
+    "feature_matrix_is_uniform_noise:mean=0.4979..0.5023:std=0.2878..0.2897",
+    "features_do_not_reach_embeddings:perturbation_change=0.0",
+    "graph_has_no_ingredient_identifiers",
+    "contracted_multisource_graph_absent"
+  ],
+  "contracted_graph": {
+    "available": false,
+    "found": [],
+    "searched": [
+      "models/contracted_graph.pt",
+      "models/multisource_graph.pt",
+      "models/miskg_graph.pt"
+    ]
+  },
+  "degeneracy": {
+    "degenerate": true,
+    "edges_both_endpoints_modal": 0,
+    "edges_both_endpoints_modal_share": 0.0,
+    "edges_either_endpoint_modal": 2722,
+    "edges_either_endpoint_modal_share": 0.375603698081965,
+    "measured": true,
+    "modal_edge_score": 2.726674,
+    "modal_edge_score_share": 0.15813440044156202,
+    "modal_embedding_share": 0.9886094069529653,
+    "modal_group_size": 193372,
+    "n_edges": 7247,
+    "n_embedding_groups": 1145,
+    "n_nodes": 195600,
+    "n_unique_edge_scores": 2928,
+    "n_unique_embeddings": 1145,
+    "nodes_in_any_substitution_edge": 3786,
+    "unique_embedding_fraction": 0.005853783231083844
+  },
+  "feature_provenance": {
+    "column_mean_range": [
+      0.49793365597724915,
+      0.5023130178451538
+    ],
+    "column_std_range": [
+      0.2877749502658844,
+      0.28968170285224915
+    ],
+    "columns_with_any_zero": 560,
+    "embeddings_depend_on_features": false,
+    "feature_perturbation_max_embedding_change": 0.0,
+    "has_ingredient_identifiers": false,
+    "histogram_max_relative_deviation": 0.004068251533742331,
+    "isolated_nodes_unique_embeddings": 1,
+    "mean_z_score_max": 3.5436761989287793,
+    "measured": true,
+    "n_features": 560,
+    "n_nodes": 195600,
+    "node_attribute_keys": [
+      "x"
+    ],
+    "nodes_without_any_edge": 191814,
+    "nodes_without_any_edge_share": 0.9806441717791411,
+    "probe_nodes": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "std_z_score_max": 2.180887567310385,
+    "uniform_like": true
+  },
+  "load_chain": {
+    "loads": true,
+    "serving_call_compatible": false,
+    "steps": [
+      {
+        "ok": true,
+        "step": "import_torch",
+        "version": "2.9.0+cpu"
+      },
+      {
+        "edge_types": [
+          "ingredient|substitutes|ingredient"
+        ],
+        "feature_width": 560,
+        "node_types": [
+          "ingredient"
+        ],
+        "num_edges": 7247,
+        "num_nodes": 195600,
+        "ok": true,
+        "step": "load_graph"
+      },
+      {
+        "file": "D:\\code\\chefkix\\personal\\projects\\chefkix\\knowledge_graph\\hgat_model.py",
+        "ok": true,
+        "step": "import_serving_module"
+      },
+      {
+        "key_prefixes": [
+          "edge_predictor",
+          "han1",
+          "han2",
+          "ingredient_lin",
+          "recipe_lin"
+        ],
+        "ok": true,
+        "step": "instantiate"
+      },
+      {
+        "error": "UnpicklingError",
+        "ok": false,
+        "step": "torch_load_weights_only"
+      },
+      {
+        "n_tensors": 22,
+        "ok": true,
+        "step": "torch_load_allowlisted"
+      },
+      {
+        "missing": [],
+        "ok": true,
+        "step": "load_state_dict",
+        "unexpected": []
+      },
+      {
+        "embedding_shape": [
+          195600,
+          64
+        ],
+        "ok": true,
+        "step": "forward"
+      }
+    ]
+  },
+  "md_arm_package": {
+    "available": false,
+    "blocks_contracted_comparison": false,
+    "found": [],
+    "note": "GISMo/lookup arm outputs, not the contracted HGAT comparison",
+    "searched": [
+      "D:\\code\\chefkix\\ai\\out\\senath-m-d-arm-outputs-v1",
+      "C:\\Users\\YOGA\\.codex\\worktrees\\lead-model-comparison\\chefkix-monolith\\ai\\out\\senath-m-d-arm-outputs-v1"
+    ]
+  },
+  "record_type": "lead_l50_arm_inventory",
+  "repo_head": "e0be2386d899f953ad8e2ad66802e3676209d00b",
+  "serving_import": {
+    "kg_root": "D:\\code\\chefkix\\personal\\projects\\chefkix\\knowledge_graph",
+    "module_path": "D:\\code\\chefkix\\personal\\projects\\chefkix\\knowledge_graph\\hgat_model.py",
+    "resolved": true,
+    "searched": [
+      "C:\\Users\\YOGA\\.codex\\worktrees\\lead-model-comparison\\personal\\projects\\chefkix\\knowledge_graph",
+      "D:\\code\\chefkix\\personal\\projects\\chefkix\\knowledge_graph"
+    ]
+  },
+  "signal_layout": {
+    "builder_declared_width": 560,
+    "builder_documented_composition": "Epicure (300), FooDB (256), and USDA (4) = 560 dimensions",
+    "gated_model_declared_width": 511,
+    "gated_model_slices": {
+      "chemical": [
+        305,
+        511
+      ],
+      "nutritional": [
+        300,
+        305
+      ],
+      "semantic": [
+        0,
+        300
+      ]
+    },
+    "graph_width": 560,
+    "widths_agree": false
+  },
+  "state": "ARMS_UNAVAILABLE"
+}

@@ -1,0 +1,1444 @@
+[
+  {
+    "model_candidate_column": 0,
+    "official_fingerprint_column": 0,
+    "foodb_compound_id": 14507,
+    "foodb_public_id": "FDB014504",
+    "name": "Folic acid"
+  },
+  {
+    "model_candidate_column": 1,
+    "official_fingerprint_column": 1,
+    "foodb_compound_id": 13831,
+    "foodb_public_id": "FDB013828",
+    "name": "Retinol"
+  },
+  {
+    "model_candidate_column": 2,
+    "official_fingerprint_column": 3,
+    "foodb_compound_id": 565,
+    "foodb_public_id": "FDB000565",
+    "name": "alpha-Tocopherol"
+  },
+  {
+    "model_candidate_column": 3,
+    "official_fingerprint_column": 4,
+    "foodb_compound_id": 1014,
+    "foodb_public_id": "FDB001014",
+    "name": "Nicotinic acid"
+  },
+  {
+    "model_candidate_column": 4,
+    "official_fingerprint_column": 5,
+    "foodb_compound_id": 1224,
+    "foodb_public_id": "FDB001224",
+    "name": "L-Ascorbic acid"
+  },
+  {
+    "model_candidate_column": 5,
+    "official_fingerprint_column": 6,
+    "foodb_compound_id": 13267,
+    "foodb_public_id": "FDB013264",
+    "name": "Cyanocobalamin"
+  },
+  {
+    "model_candidate_column": 6,
+    "official_fingerprint_column": 7,
+    "foodb_compound_id": 3514,
+    "foodb_public_id": "FDB003513",
+    "name": "Calcium"
+  },
+  {
+    "model_candidate_column": 7,
+    "official_fingerprint_column": 9,
+    "foodb_compound_id": 3522,
+    "foodb_public_id": "FDB003521",
+    "name": "Potassium"
+  },
+  {
+    "model_candidate_column": 8,
+    "official_fingerprint_column": 10,
+    "foodb_compound_id": 13272,
+    "foodb_public_id": "FDB013269",
+    "name": "Cholesterol"
+  },
+  {
+    "model_candidate_column": 9,
+    "official_fingerprint_column": 11,
+    "foodb_compound_id": 16258,
+    "foodb_public_id": "FDB016251",
+    "name": "Iron"
+  },
+  {
+    "model_candidate_column": 10,
+    "official_fingerprint_column": 12,
+    "foodb_compound_id": 3524,
+    "foodb_public_id": "FDB003523",
+    "name": "Sodium"
+  },
+  {
+    "model_candidate_column": 11,
+    "official_fingerprint_column": 13,
+    "foodb_compound_id": 21596,
+    "foodb_public_id": "FDB021586",
+    "name": "Vitamin D"
+  },
+  {
+    "model_candidate_column": 12,
+    "official_fingerprint_column": 14,
+    "foodb_compound_id": 574,
+    "foodb_public_id": "FDB000574",
+    "name": "Pyridoxine"
+  },
+  {
+    "model_candidate_column": 13,
+    "official_fingerprint_column": 16,
+    "foodb_compound_id": 12163,
+    "foodb_public_id": "FDB012160",
+    "name": "Riboflavine"
+  },
+  {
+    "model_candidate_column": 14,
+    "official_fingerprint_column": 17,
+    "foodb_compound_id": 3730,
+    "foodb_public_id": "FDB003729",
+    "name": "Zinc"
+  },
+  {
+    "model_candidate_column": 15,
+    "official_fingerprint_column": 18,
+    "foodb_compound_id": 3583,
+    "foodb_public_id": "FDB003582",
+    "name": "Copper"
+  },
+  {
+    "model_candidate_column": 16,
+    "official_fingerprint_column": 22,
+    "foodb_compound_id": 3521,
+    "foodb_public_id": "FDB003520",
+    "name": "Phosphorus"
+  },
+  {
+    "model_candidate_column": 17,
+    "official_fingerprint_column": 24,
+    "foodb_compound_id": 13403,
+    "foodb_public_id": "FDB013400",
+    "name": "Selenium"
+  },
+  {
+    "model_candidate_column": 18,
+    "official_fingerprint_column": 25,
+    "foodb_compound_id": 3637,
+    "foodb_public_id": "FDB003636",
+    "name": "Manganese"
+  },
+  {
+    "model_candidate_column": 19,
+    "official_fingerprint_column": 26,
+    "foodb_compound_id": 3011,
+    "foodb_public_id": "FDB003010",
+    "name": "Dodecanoic acid"
+  },
+  {
+    "model_candidate_column": 20,
+    "official_fingerprint_column": 27,
+    "foodb_compound_id": 8425,
+    "foodb_public_id": "FDB008424",
+    "name": "Thiamine"
+  },
+  {
+    "model_candidate_column": 21,
+    "official_fingerprint_column": 29,
+    "foodb_compound_id": 12002,
+    "foodb_public_id": "FDB011999",
+    "name": "L-Threonine"
+  },
+  {
+    "model_candidate_column": 22,
+    "official_fingerprint_column": 30,
+    "foodb_compound_id": 446,
+    "foodb_public_id": "FDB000446",
+    "name": "L-Tyrosine"
+  },
+  {
+    "model_candidate_column": 23,
+    "official_fingerprint_column": 31,
+    "foodb_compound_id": 12686,
+    "foodb_public_id": "FDB012683",
+    "name": "L-Methionine"
+  },
+  {
+    "model_candidate_column": 24,
+    "official_fingerprint_column": 32,
+    "foodb_compound_id": 2257,
+    "foodb_public_id": "FDB002257",
+    "name": "Arginine"
+  },
+  {
+    "model_candidate_column": 25,
+    "official_fingerprint_column": 33,
+    "foodb_compound_id": 11859,
+    "foodb_public_id": "FDB011856",
+    "name": "L-Histidine"
+  },
+  {
+    "model_candidate_column": 26,
+    "official_fingerprint_column": 34,
+    "foodb_compound_id": 556,
+    "foodb_public_id": "FDB000556",
+    "name": "L-Alanine"
+  },
+  {
+    "model_candidate_column": 27,
+    "official_fingerprint_column": 35,
+    "foodb_compound_id": 484,
+    "foodb_public_id": "FDB000484",
+    "name": "Glycine"
+  },
+  {
+    "model_candidate_column": 28,
+    "official_fingerprint_column": 36,
+    "foodb_compound_id": 12742,
+    "foodb_public_id": "FDB012739",
+    "name": "L-Serine"
+  },
+  {
+    "model_candidate_column": 29,
+    "official_fingerprint_column": 37,
+    "foodb_compound_id": 14616,
+    "foodb_public_id": "FDB014613",
+    "name": "beta-Carotene"
+  },
+  {
+    "model_candidate_column": 30,
+    "official_fingerprint_column": 38,
+    "foodb_compound_id": 8323,
+    "foodb_public_id": "FDB008322",
+    "name": "Pantothenic acid"
+  },
+  {
+    "model_candidate_column": 31,
+    "official_fingerprint_column": 39,
+    "foodb_compound_id": 3337,
+    "foodb_public_id": "FDB003336",
+    "name": "Octanoic acid"
+  },
+  {
+    "model_candidate_column": 32,
+    "official_fingerprint_column": 40,
+    "foodb_compound_id": 3004,
+    "foodb_public_id": "FDB003003",
+    "name": "Doconexent"
+  },
+  {
+    "model_candidate_column": 33,
+    "official_fingerprint_column": 41,
+    "foodb_compound_id": 13900,
+    "foodb_public_id": "FDB013897",
+    "name": "Hexanoic acid"
+  },
+  {
+    "model_candidate_column": 34,
+    "official_fingerprint_column": 42,
+    "foodb_compound_id": 3103,
+    "foodb_public_id": "FDB003102",
+    "name": "Eicosapentaenoic acid"
+  },
+  {
+    "model_candidate_column": 35,
+    "official_fingerprint_column": 44,
+    "foodb_compound_id": 1946,
+    "foodb_public_id": "FDB001946",
+    "name": "L-Leucine"
+  },
+  {
+    "model_candidate_column": 36,
+    "official_fingerprint_column": 45,
+    "foodb_compound_id": 3716,
+    "foodb_public_id": "FDB003715",
+    "name": "Sugars"
+  },
+  {
+    "model_candidate_column": 37,
+    "official_fingerprint_column": 46,
+    "foodb_compound_id": 1131,
+    "foodb_public_id": "FDB001131",
+    "name": "Sucrose"
+  },
+  {
+    "model_candidate_column": 38,
+    "official_fingerprint_column": 47,
+    "foodb_compound_id": 570,
+    "foodb_public_id": "FDB000570",
+    "name": "L-Proline"
+  },
+  {
+    "model_candidate_column": 39,
+    "official_fingerprint_column": 48,
+    "foodb_compound_id": 12360,
+    "foodb_public_id": "FDB012357",
+    "name": "Phytomenadione"
+  },
+  {
+    "model_candidate_column": 40,
+    "official_fingerprint_column": 49,
+    "foodb_compound_id": 753,
+    "foodb_public_id": "FDB000753",
+    "name": "Ethanol"
+  },
+  {
+    "model_candidate_column": 41,
+    "official_fingerprint_column": 50,
+    "foodb_compound_id": 12566,
+    "foodb_public_id": "FDB012563",
+    "name": "L-Cystine"
+  },
+  {
+    "model_candidate_column": 42,
+    "official_fingerprint_column": 53,
+    "foodb_compound_id": 12030,
+    "foodb_public_id": "FDB012027",
+    "name": "Decanoic acid"
+  },
+  {
+    "model_candidate_column": 43,
+    "official_fingerprint_column": 54,
+    "foodb_compound_id": 474,
+    "foodb_public_id": "FDB000474",
+    "name": "L-Lysine"
+  },
+  {
+    "model_candidate_column": 44,
+    "official_fingerprint_column": 55,
+    "foodb_compound_id": 12400,
+    "foodb_public_id": "FDB012397",
+    "name": "L-Isoleucine"
+  },
+  {
+    "model_candidate_column": 45,
+    "official_fingerprint_column": 56,
+    "foodb_compound_id": 2250,
+    "foodb_public_id": "FDB002250",
+    "name": "L-Tryptophan"
+  },
+  {
+    "model_candidate_column": 46,
+    "official_fingerprint_column": 57,
+    "foodb_compound_id": 12570,
+    "foodb_public_id": "FDB012567",
+    "name": "L-Aspartic acid"
+  },
+  {
+    "model_candidate_column": 47,
+    "official_fingerprint_column": 58,
+    "foodb_compound_id": 12538,
+    "foodb_public_id": "FDB012535",
+    "name": "L-Glutamic acid"
+  },
+  {
+    "model_candidate_column": 48,
+    "official_fingerprint_column": 59,
+    "foodb_compound_id": 14537,
+    "foodb_public_id": "FDB014534",
+    "name": "Lycopene"
+  },
+  {
+    "model_candidate_column": 49,
+    "official_fingerprint_column": 60,
+    "foodb_compound_id": 455,
+    "foodb_public_id": "FDB000455",
+    "name": "Theobromine"
+  },
+  {
+    "model_candidate_column": 50,
+    "official_fingerprint_column": 61,
+    "foodb_compound_id": 710,
+    "foodb_public_id": "FDB000710",
+    "name": "Choline"
+  },
+  {
+    "model_candidate_column": 51,
+    "official_fingerprint_column": 62,
+    "foodb_compound_id": 2100,
+    "foodb_public_id": "FDB002100",
+    "name": "Caffeine"
+  },
+  {
+    "model_candidate_column": 52,
+    "official_fingerprint_column": 63,
+    "foodb_compound_id": 13719,
+    "foodb_public_id": "FDB013716",
+    "name": "alpha-Carotene"
+  },
+  {
+    "model_candidate_column": 53,
+    "official_fingerprint_column": 64,
+    "foodb_compound_id": 12022,
+    "foodb_public_id": "FDB012019",
+    "name": "beta-Cryptoxanthin"
+  },
+  {
+    "model_candidate_column": 54,
+    "official_fingerprint_column": 66,
+    "foodb_compound_id": 12465,
+    "foodb_public_id": "FDB012462",
+    "name": "alpha-Linolenic acid"
+  },
+  {
+    "model_candidate_column": 55,
+    "official_fingerprint_column": 67,
+    "foodb_compound_id": 10035,
+    "foodb_public_id": "FDB010033",
+    "name": "Pentadecanoic acid"
+  },
+  {
+    "model_candidate_column": 56,
+    "official_fingerprint_column": 68,
+    "foodb_compound_id": 12531,
+    "foodb_public_id": "FDB012528",
+    "name": "D-Fructose"
+  },
+  {
+    "model_candidate_column": 57,
+    "official_fingerprint_column": 69,
+    "foodb_compound_id": 12533,
+    "foodb_public_id": "FDB012530",
+    "name": "D-Glucose"
+  },
+  {
+    "model_candidate_column": 58,
+    "official_fingerprint_column": 70,
+    "foodb_compound_id": 12735,
+    "foodb_public_id": "FDB012732",
+    "name": "Vitamin D3"
+  },
+  {
+    "model_candidate_column": 59,
+    "official_fingerprint_column": 72,
+    "foodb_compound_id": 14513,
+    "foodb_public_id": "FDB014510",
+    "name": "Biotin"
+  },
+  {
+    "model_candidate_column": 60,
+    "official_fingerprint_column": 73,
+    "foodb_compound_id": 12814,
+    "foodb_public_id": "FDB012811",
+    "name": "Ergocalciferol"
+  },
+  {
+    "model_candidate_column": 61,
+    "official_fingerprint_column": 74,
+    "foodb_compound_id": 2953,
+    "foodb_public_id": "FDB002952",
+    "name": "Vaccenic acid"
+  },
+  {
+    "model_candidate_column": 62,
+    "official_fingerprint_column": 75,
+    "foodb_compound_id": 8052,
+    "foodb_public_id": "FDB008051",
+    "name": "Heptanoic acid"
+  },
+  {
+    "model_candidate_column": 63,
+    "official_fingerprint_column": 76,
+    "foodb_compound_id": 9021,
+    "foodb_public_id": "FDB009020",
+    "name": "Betaine"
+  },
+  {
+    "model_candidate_column": 64,
+    "official_fingerprint_column": 77,
+    "foodb_compound_id": 1145,
+    "foodb_public_id": "FDB001145",
+    "name": "Lactose"
+  },
+  {
+    "model_candidate_column": 65,
+    "official_fingerprint_column": 78,
+    "foodb_compound_id": 4288,
+    "foodb_public_id": "FDB004287",
+    "name": "Erucic acid"
+  },
+  {
+    "model_candidate_column": 66,
+    "official_fingerprint_column": 80,
+    "foodb_compound_id": 3636,
+    "foodb_public_id": "FDB003635",
+    "name": "Iodine"
+  },
+  {
+    "model_candidate_column": 67,
+    "official_fingerprint_column": 81,
+    "foodb_compound_id": 1193,
+    "foodb_public_id": "FDB001193",
+    "name": "Maltose"
+  },
+  {
+    "model_candidate_column": 68,
+    "official_fingerprint_column": 82,
+    "foodb_compound_id": 3517,
+    "foodb_public_id": "FDB003516",
+    "name": "Chromium"
+  },
+  {
+    "model_candidate_column": 69,
+    "official_fingerprint_column": 83,
+    "foodb_compound_id": 13447,
+    "foodb_public_id": "FDB013444",
+    "name": "Nickel"
+  },
+  {
+    "model_candidate_column": 70,
+    "official_fingerprint_column": 84,
+    "foodb_compound_id": 12763,
+    "foodb_public_id": "FDB012760",
+    "name": "(Z,Z)-9,12-Octadecadienoic acid"
+  },
+  {
+    "model_candidate_column": 71,
+    "official_fingerprint_column": 85,
+    "foodb_compound_id": 2431,
+    "foodb_public_id": "FDB002431",
+    "name": "gamma-Tocopherol"
+  },
+  {
+    "model_candidate_column": 72,
+    "official_fingerprint_column": 86,
+    "foodb_compound_id": 2251,
+    "foodb_public_id": "FDB002251",
+    "name": "(±)-Tryptophan"
+  },
+  {
+    "model_candidate_column": 73,
+    "official_fingerprint_column": 87,
+    "foodb_compound_id": 11875,
+    "foodb_public_id": "FDB011872",
+    "name": "Arachidonic acid"
+  },
+  {
+    "model_candidate_column": 74,
+    "official_fingerprint_column": 88,
+    "foodb_compound_id": 12636,
+    "foodb_public_id": "FDB012633",
+    "name": "Myristoleic acid"
+  },
+  {
+    "model_candidate_column": 75,
+    "official_fingerprint_column": 90,
+    "foodb_compound_id": 3772,
+    "foodb_public_id": "FDB003771",
+    "name": "Gadoleic acid"
+  },
+  {
+    "model_candidate_column": 76,
+    "official_fingerprint_column": 92,
+    "foodb_compound_id": 2943,
+    "foodb_public_id": "FDB002942",
+    "name": "Stearidonic acid"
+  },
+  {
+    "model_candidate_column": 77,
+    "official_fingerprint_column": 93,
+    "foodb_compound_id": 1128,
+    "foodb_public_id": "FDB001128",
+    "name": "Starch"
+  },
+  {
+    "model_candidate_column": 78,
+    "official_fingerprint_column": 95,
+    "foodb_compound_id": 16140,
+    "foodb_public_id": "FDB016133",
+    "name": "Maltodextrin"
+  },
+  {
+    "model_candidate_column": 79,
+    "official_fingerprint_column": 96,
+    "foodb_compound_id": 633,
+    "foodb_public_id": "FDB000633",
+    "name": "Kaempferol"
+  },
+  {
+    "model_candidate_column": 80,
+    "official_fingerprint_column": 97,
+    "foodb_compound_id": 2432,
+    "foodb_public_id": "FDB002432",
+    "name": "d-Tocopherol"
+  },
+  {
+    "model_candidate_column": 81,
+    "official_fingerprint_column": 98,
+    "foodb_compound_id": 22570,
+    "foodb_public_id": "FDB022407",
+    "name": "D-Sedoheptulose 7-phosphate"
+  },
+  {
+    "model_candidate_column": 82,
+    "official_fingerprint_column": 99,
+    "foodb_compound_id": 31018,
+    "foodb_public_id": "FDB030855",
+    "name": "Fe2+"
+  },
+  {
+    "model_candidate_column": 83,
+    "official_fingerprint_column": 100,
+    "foodb_compound_id": 31419,
+    "foodb_public_id": "FDB031256",
+    "name": "Zn2+"
+  },
+  {
+    "model_candidate_column": 84,
+    "official_fingerprint_column": 101,
+    "foodb_compound_id": 24096,
+    "foodb_public_id": "FDB023933",
+    "name": "D-Aspartic acid"
+  },
+  {
+    "model_candidate_column": 85,
+    "official_fingerprint_column": 102,
+    "foodb_compound_id": 11907,
+    "foodb_public_id": "FDB011904",
+    "name": "Quercetin"
+  },
+  {
+    "model_candidate_column": 86,
+    "official_fingerprint_column": 103,
+    "foodb_compound_id": 21989,
+    "foodb_public_id": "FDB021831",
+    "name": "7Z,10Z,13Z,16Z,19Z-Docosapentaenoic acid"
+  },
+  {
+    "model_candidate_column": 87,
+    "official_fingerprint_column": 104,
+    "foodb_compound_id": 12727,
+    "foodb_public_id": "FDB012724",
+    "name": "Myricetin"
+  },
+  {
+    "model_candidate_column": 88,
+    "official_fingerprint_column": 105,
+    "foodb_compound_id": 13258,
+    "foodb_public_id": "FDB013255",
+    "name": "Luteolin"
+  },
+  {
+    "model_candidate_column": 89,
+    "official_fingerprint_column": 106,
+    "foodb_compound_id": 12861,
+    "foodb_public_id": "FDB012858",
+    "name": "Oleic acid"
+  },
+  {
+    "model_candidate_column": 90,
+    "official_fingerprint_column": 107,
+    "foodb_compound_id": 2798,
+    "foodb_public_id": "FDB002798",
+    "name": "Apigenin"
+  },
+  {
+    "model_candidate_column": 91,
+    "official_fingerprint_column": 108,
+    "foodb_compound_id": 12706,
+    "foodb_public_id": "FDB012703",
+    "name": "D-Galactose"
+  },
+  {
+    "model_candidate_column": 92,
+    "official_fingerprint_column": 109,
+    "foodb_compound_id": 1936,
+    "foodb_public_id": "FDB001936",
+    "name": "Stigmasterol"
+  },
+  {
+    "model_candidate_column": 93,
+    "official_fingerprint_column": 110,
+    "foodb_compound_id": 12524,
+    "foodb_public_id": "FDB012521",
+    "name": "Campesterol"
+  },
+  {
+    "model_candidate_column": 94,
+    "official_fingerprint_column": 112,
+    "foodb_compound_id": 21939,
+    "foodb_public_id": "FDB021782",
+    "name": "25-Hydroxycholecalciferol"
+  },
+  {
+    "model_candidate_column": 95,
+    "official_fingerprint_column": 114,
+    "foodb_compound_id": 13408,
+    "foodb_public_id": "FDB013405",
+    "name": "2',3'-Dihydro-phytomenadione"
+  },
+  {
+    "model_candidate_column": 96,
+    "official_fingerprint_column": 116,
+    "foodb_compound_id": 23049,
+    "foodb_public_id": "FDB022886",
+    "name": "Cobalamin"
+  },
+  {
+    "model_candidate_column": 97,
+    "official_fingerprint_column": 117,
+    "foodb_compound_id": 13401,
+    "foodb_public_id": "FDB013398",
+    "name": "Nitrogen"
+  },
+  {
+    "model_candidate_column": 98,
+    "official_fingerprint_column": 118,
+    "foodb_compound_id": 678,
+    "foodb_public_id": "FDB000678",
+    "name": "(S)-Naringenin"
+  },
+  {
+    "model_candidate_column": 99,
+    "official_fingerprint_column": 119,
+    "foodb_compound_id": 21950,
+    "foodb_public_id": "FDB021793",
+    "name": "24,25-Dihydroxyvitamin D3"
+  },
+  {
+    "model_candidate_column": 100,
+    "official_fingerprint_column": 120,
+    "foodb_compound_id": 3307,
+    "foodb_public_id": "FDB003306",
+    "name": "Nonanoic acid"
+  },
+  {
+    "model_candidate_column": 101,
+    "official_fingerprint_column": 123,
+    "foodb_compound_id": 2935,
+    "foodb_public_id": "FDB002934",
+    "name": "Nervonic acid"
+  },
+  {
+    "model_candidate_column": 102,
+    "official_fingerprint_column": 124,
+    "foodb_compound_id": 12429,
+    "foodb_public_id": "FDB012426",
+    "name": "Pelargonidin"
+  },
+  {
+    "model_candidate_column": 103,
+    "official_fingerprint_column": 126,
+    "foodb_compound_id": 8069,
+    "foodb_public_id": "FDB008068",
+    "name": "Hexanal"
+  },
+  {
+    "model_candidate_column": 104,
+    "official_fingerprint_column": 127,
+    "foodb_compound_id": 4677,
+    "foodb_public_id": "FDB004676",
+    "name": "Heptadecanoic acid"
+  },
+  {
+    "model_candidate_column": 105,
+    "official_fingerprint_column": 128,
+    "foodb_compound_id": 13514,
+    "foodb_public_id": "FDB013511",
+    "name": "4-Hydroxyproline"
+  },
+  {
+    "model_candidate_column": 106,
+    "official_fingerprint_column": 129,
+    "foodb_compound_id": 14664,
+    "foodb_public_id": "FDB014661",
+    "name": "Benzaldehyde"
+  },
+  {
+    "model_candidate_column": 107,
+    "official_fingerprint_column": 130,
+    "foodb_compound_id": 16357,
+    "foodb_public_id": "FDB016350",
+    "name": "(E)-2-Phenyl-2-butenal"
+  },
+  {
+    "model_candidate_column": 108,
+    "official_fingerprint_column": 131,
+    "foodb_compound_id": 8298,
+    "foodb_public_id": "FDB008297",
+    "name": "Acetaldehyde"
+  },
+  {
+    "model_candidate_column": 109,
+    "official_fingerprint_column": 132,
+    "foodb_compound_id": 12174,
+    "foodb_public_id": "FDB012171",
+    "name": "Eugenol"
+  },
+  {
+    "model_candidate_column": 110,
+    "official_fingerprint_column": 133,
+    "foodb_compound_id": 21947,
+    "foodb_public_id": "FDB021790",
+    "name": "beta-Lactose"
+  },
+  {
+    "model_candidate_column": 111,
+    "official_fingerprint_column": 134,
+    "foodb_compound_id": 12890,
+    "foodb_public_id": "FDB012887",
+    "name": "epsilon-Polylysine"
+  },
+  {
+    "model_candidate_column": 112,
+    "official_fingerprint_column": 135,
+    "foodb_compound_id": 12177,
+    "foodb_public_id": "FDB012174",
+    "name": "Urea"
+  },
+  {
+    "model_candidate_column": 113,
+    "official_fingerprint_column": 136,
+    "foodb_compound_id": 2427,
+    "foodb_public_id": "FDB002427",
+    "name": "Rosmarinic acid"
+  },
+  {
+    "model_candidate_column": 114,
+    "official_fingerprint_column": 138,
+    "foodb_compound_id": 12126,
+    "foodb_public_id": "FDB012123",
+    "name": "(±)-erythro-Isoleucine"
+  },
+  {
+    "model_candidate_column": 115,
+    "official_fingerprint_column": 139,
+    "foodb_compound_id": 2520,
+    "foodb_public_id": "FDB002520",
+    "name": "(R)-Oxypeucedanin"
+  },
+  {
+    "model_candidate_column": 116,
+    "official_fingerprint_column": 141,
+    "foodb_compound_id": 10326,
+    "foodb_public_id": "FDB010324",
+    "name": "Starch, pregelatinized"
+  },
+  {
+    "model_candidate_column": 117,
+    "official_fingerprint_column": 142,
+    "foodb_compound_id": 12599,
+    "foodb_public_id": "FDB012596",
+    "name": "Histamine"
+  },
+  {
+    "model_candidate_column": 118,
+    "official_fingerprint_column": 143,
+    "foodb_compound_id": 787,
+    "foodb_public_id": "FDB000787",
+    "name": "L-Asparagine"
+  },
+  {
+    "model_candidate_column": 119,
+    "official_fingerprint_column": 144,
+    "foodb_compound_id": 1931,
+    "foodb_public_id": "FDB001931",
+    "name": "Succinic acid"
+  },
+  {
+    "model_candidate_column": 120,
+    "official_fingerprint_column": 145,
+    "foodb_compound_id": 10549,
+    "foodb_public_id": "FDB010547",
+    "name": "Myo-Inositol"
+  },
+  {
+    "model_candidate_column": 121,
+    "official_fingerprint_column": 146,
+    "foodb_compound_id": 31128,
+    "foodb_public_id": "FDB030965",
+    "name": "L-glutamine"
+  },
+  {
+    "model_candidate_column": 122,
+    "official_fingerprint_column": 147,
+    "foodb_compound_id": 8125,
+    "foodb_public_id": "FDB008124",
+    "name": "Methanol"
+  },
+  {
+    "model_candidate_column": 123,
+    "official_fingerprint_column": 148,
+    "foodb_compound_id": 11889,
+    "foodb_public_id": "FDB011886",
+    "name": "Methanethiol"
+  },
+  {
+    "model_candidate_column": 124,
+    "official_fingerprint_column": 149,
+    "foodb_compound_id": 19148,
+    "foodb_public_id": "FDB019141",
+    "name": "Phosphatidylcholine"
+  },
+  {
+    "model_candidate_column": 125,
+    "official_fingerprint_column": 150,
+    "foodb_compound_id": 12241,
+    "foodb_public_id": "FDB012238",
+    "name": "Phenylacetaldehyde"
+  },
+  {
+    "model_candidate_column": 126,
+    "official_fingerprint_column": 151,
+    "foodb_compound_id": 3362,
+    "foodb_public_id": "FDB003361",
+    "name": "2-Oxopentanedioic acid"
+  },
+  {
+    "model_candidate_column": 127,
+    "official_fingerprint_column": 152,
+    "foodb_compound_id": 14898,
+    "foodb_public_id": "FDB014895",
+    "name": "(3E,6E)-alpha-Farnesene"
+  },
+  {
+    "model_candidate_column": 128,
+    "official_fingerprint_column": 153,
+    "foodb_compound_id": 7412,
+    "foodb_public_id": "FDB007411",
+    "name": "Uridine"
+  },
+  {
+    "model_candidate_column": 129,
+    "official_fingerprint_column": 154,
+    "foodb_compound_id": 13383,
+    "foodb_public_id": "FDB013380",
+    "name": "Phosphoric acid"
+  },
+  {
+    "model_candidate_column": 130,
+    "official_fingerprint_column": 155,
+    "foodb_compound_id": 12499,
+    "foodb_public_id": "FDB012496",
+    "name": "Brassicasterol"
+  },
+  {
+    "model_candidate_column": 131,
+    "official_fingerprint_column": 156,
+    "foodb_compound_id": 8746,
+    "foodb_public_id": "FDB008745",
+    "name": "Benzyl alcohol"
+  },
+  {
+    "model_candidate_column": 132,
+    "official_fingerprint_column": 157,
+    "foodb_compound_id": 1494,
+    "foodb_public_id": "FDB001494",
+    "name": "Putrescine"
+  },
+  {
+    "model_candidate_column": 133,
+    "official_fingerprint_column": 158,
+    "foodb_compound_id": 3379,
+    "foodb_public_id": "FDB003378",
+    "name": "Butanal"
+  },
+  {
+    "model_candidate_column": 134,
+    "official_fingerprint_column": 161,
+    "foodb_compound_id": 16485,
+    "foodb_public_id": "FDB016478",
+    "name": "Astragalin"
+  },
+  {
+    "model_candidate_column": 135,
+    "official_fingerprint_column": 162,
+    "foodb_compound_id": 12488,
+    "foodb_public_id": "FDB012485",
+    "name": "Nicotinamide"
+  },
+  {
+    "model_candidate_column": 136,
+    "official_fingerprint_column": 163,
+    "foodb_compound_id": 8417,
+    "foodb_public_id": "FDB008416",
+    "name": "Thiamine hydrochloride"
+  },
+  {
+    "model_candidate_column": 137,
+    "official_fingerprint_column": 164,
+    "foodb_compound_id": 917,
+    "foodb_public_id": "FDB000917",
+    "name": "Tryptamine"
+  },
+  {
+    "model_candidate_column": 138,
+    "official_fingerprint_column": 166,
+    "foodb_compound_id": 11827,
+    "foodb_public_id": "FDB011824",
+    "name": "beta-D-Glucopyranose"
+  },
+  {
+    "model_candidate_column": 139,
+    "official_fingerprint_column": 167,
+    "foodb_compound_id": 12086,
+    "foodb_public_id": "FDB012083",
+    "name": "Propanal"
+  },
+  {
+    "model_candidate_column": 140,
+    "official_fingerprint_column": 168,
+    "foodb_compound_id": 12011,
+    "foodb_public_id": "FDB012008",
+    "name": "Indole"
+  },
+  {
+    "model_candidate_column": 141,
+    "official_fingerprint_column": 169,
+    "foodb_compound_id": 22855,
+    "foodb_public_id": "FDB022692",
+    "name": "Phosphorylcholine"
+  },
+  {
+    "model_candidate_column": 142,
+    "official_fingerprint_column": 170,
+    "foodb_compound_id": 1512,
+    "foodb_public_id": "FDB001512",
+    "name": "1,2-Benzenediol"
+  },
+  {
+    "model_candidate_column": 143,
+    "official_fingerprint_column": 174,
+    "foodb_compound_id": 12269,
+    "foodb_public_id": "FDB012266",
+    "name": "Adenine"
+  },
+  {
+    "model_candidate_column": 144,
+    "official_fingerprint_column": 175,
+    "foodb_compound_id": 21967,
+    "foodb_public_id": "FDB021809",
+    "name": "Cytidine"
+  },
+  {
+    "model_candidate_column": 145,
+    "official_fingerprint_column": 177,
+    "foodb_compound_id": 1613,
+    "foodb_public_id": "FDB001613",
+    "name": "Allantoin"
+  },
+  {
+    "model_candidate_column": 146,
+    "official_fingerprint_column": 178,
+    "foodb_compound_id": 3633,
+    "foodb_public_id": "FDB003632",
+    "name": "Guanosine"
+  },
+  {
+    "model_candidate_column": 147,
+    "official_fingerprint_column": 179,
+    "foodb_compound_id": 1493,
+    "foodb_public_id": "FDB001493",
+    "name": "Cadaverine"
+  },
+  {
+    "model_candidate_column": 148,
+    "official_fingerprint_column": 180,
+    "foodb_compound_id": 11805,
+    "foodb_public_id": "FDB011802",
+    "name": "Inosine"
+  },
+  {
+    "model_candidate_column": 149,
+    "official_fingerprint_column": 181,
+    "foodb_compound_id": 1977,
+    "foodb_public_id": "FDB001977",
+    "name": "Xanthine"
+  },
+  {
+    "model_candidate_column": 150,
+    "official_fingerprint_column": 182,
+    "foodb_compound_id": 3555,
+    "foodb_public_id": "FDB003554",
+    "name": "Adenosine"
+  },
+  {
+    "model_candidate_column": 151,
+    "official_fingerprint_column": 184,
+    "foodb_compound_id": 3226,
+    "foodb_public_id": "FDB003225",
+    "name": "Spermine"
+  },
+  {
+    "model_candidate_column": 152,
+    "official_fingerprint_column": 185,
+    "foodb_compound_id": 3294,
+    "foodb_public_id": "FDB003293",
+    "name": "D-Lactic acid"
+  },
+  {
+    "model_candidate_column": 153,
+    "official_fingerprint_column": 186,
+    "foodb_compound_id": 1044,
+    "foodb_public_id": "FDB001044",
+    "name": "L-Malic acid"
+  },
+  {
+    "model_candidate_column": 154,
+    "official_fingerprint_column": 187,
+    "foodb_compound_id": 12681,
+    "foodb_public_id": "FDB012678",
+    "name": "L-Cysteine"
+  },
+  {
+    "model_candidate_column": 155,
+    "official_fingerprint_column": 188,
+    "foodb_compound_id": 12805,
+    "foodb_public_id": "FDB012802",
+    "name": "trans-Ferulic acid"
+  },
+  {
+    "model_candidate_column": 156,
+    "official_fingerprint_column": 189,
+    "foodb_compound_id": 567,
+    "foodb_public_id": "FDB000567",
+    "name": "L-DOPA"
+  },
+  {
+    "model_candidate_column": 157,
+    "official_fingerprint_column": 190,
+    "foodb_compound_id": 15784,
+    "foodb_public_id": "FDB015780",
+    "name": "Squalene"
+  },
+  {
+    "model_candidate_column": 158,
+    "official_fingerprint_column": 191,
+    "foodb_compound_id": 6427,
+    "foodb_public_id": "FDB006426",
+    "name": "Uracil"
+  },
+  {
+    "model_candidate_column": 159,
+    "official_fingerprint_column": 192,
+    "foodb_compound_id": 22284,
+    "foodb_public_id": "FDB022121",
+    "name": "PC(16:0/16:0)"
+  },
+  {
+    "model_candidate_column": 160,
+    "official_fingerprint_column": 193,
+    "foodb_compound_id": 22296,
+    "foodb_public_id": "FDB022133",
+    "name": "PC(18:1(9Z)/18:1(9Z))"
+  },
+  {
+    "model_candidate_column": 161,
+    "official_fingerprint_column": 194,
+    "foodb_compound_id": 11172,
+    "foodb_public_id": "FDB011169",
+    "name": "Pyridoxal"
+  },
+  {
+    "model_candidate_column": 162,
+    "official_fingerprint_column": 195,
+    "foodb_compound_id": 3950,
+    "foodb_public_id": "FDB003949",
+    "name": "Hypoxanthine"
+  },
+  {
+    "model_candidate_column": 163,
+    "official_fingerprint_column": 196,
+    "foodb_compound_id": 15354,
+    "foodb_public_id": "FDB015350",
+    "name": "Uric acid"
+  },
+  {
+    "model_candidate_column": 164,
+    "official_fingerprint_column": 197,
+    "foodb_compound_id": 12044,
+    "foodb_public_id": "FDB012041",
+    "name": "1-Hydroxy-2-propanone"
+  },
+  {
+    "model_candidate_column": 165,
+    "official_fingerprint_column": 198,
+    "foodb_compound_id": 756,
+    "foodb_public_id": "FDB000756",
+    "name": "Glycerol"
+  },
+  {
+    "model_candidate_column": 166,
+    "official_fingerprint_column": 199,
+    "foodb_compound_id": 1196,
+    "foodb_public_id": "FDB001196",
+    "name": "Maltotriose"
+  },
+  {
+    "model_candidate_column": 167,
+    "official_fingerprint_column": 200,
+    "foodb_compound_id": 8135,
+    "foodb_public_id": "FDB008134",
+    "name": "3-Methyl-2-butenal"
+  },
+  {
+    "model_candidate_column": 168,
+    "official_fingerprint_column": 201,
+    "foodb_compound_id": 30840,
+    "foodb_public_id": "FDB030677",
+    "name": "AMP"
+  },
+  {
+    "model_candidate_column": 169,
+    "official_fingerprint_column": 202,
+    "foodb_compound_id": 31364,
+    "foodb_public_id": "FDB031201",
+    "name": "thymidine"
+  },
+  {
+    "model_candidate_column": 170,
+    "official_fingerprint_column": 203,
+    "foodb_compound_id": 12649,
+    "foodb_public_id": "FDB012646",
+    "name": "Allantoic acid"
+  },
+  {
+    "model_candidate_column": 171,
+    "official_fingerprint_column": 204,
+    "foodb_compound_id": 1976,
+    "foodb_public_id": "FDB001976",
+    "name": "L-Cystathionine"
+  },
+  {
+    "model_candidate_column": 172,
+    "official_fingerprint_column": 206,
+    "foodb_compound_id": 3909,
+    "foodb_public_id": "FDB003908",
+    "name": "Ammonia"
+  },
+  {
+    "model_candidate_column": 173,
+    "official_fingerprint_column": 207,
+    "foodb_compound_id": 4223,
+    "foodb_public_id": "FDB004222",
+    "name": "Guanine"
+  },
+  {
+    "model_candidate_column": 174,
+    "official_fingerprint_column": 208,
+    "foodb_compound_id": 13805,
+    "foodb_public_id": "FDB013802",
+    "name": "Lanosterol"
+  },
+  {
+    "model_candidate_column": 175,
+    "official_fingerprint_column": 209,
+    "foodb_compound_id": 22308,
+    "foodb_public_id": "FDB022145",
+    "name": "D-Ribulose 5-phosphate"
+  },
+  {
+    "model_candidate_column": 176,
+    "official_fingerprint_column": 211,
+    "foodb_compound_id": 2239,
+    "foodb_public_id": "FDB002239",
+    "name": "(E)-Zeatin"
+  },
+  {
+    "model_candidate_column": 177,
+    "official_fingerprint_column": 213,
+    "foodb_compound_id": 12253,
+    "foodb_public_id": "FDB012250",
+    "name": "3-Methyl-2-oxobutanoic acid"
+  },
+  {
+    "model_candidate_column": 178,
+    "official_fingerprint_column": 215,
+    "foodb_compound_id": 3299,
+    "foodb_public_id": "FDB003298",
+    "name": "Hydroxyacetic acid"
+  },
+  {
+    "model_candidate_column": 179,
+    "official_fingerprint_column": 217,
+    "foodb_compound_id": 11679,
+    "foodb_public_id": "FDB011676",
+    "name": "D-Glucitol"
+  },
+  {
+    "model_candidate_column": 180,
+    "official_fingerprint_column": 218,
+    "foodb_compound_id": 30846,
+    "foodb_public_id": "FDB030683",
+    "name": "ATP"
+  },
+  {
+    "model_candidate_column": 181,
+    "official_fingerprint_column": 219,
+    "foodb_compound_id": 22522,
+    "foodb_public_id": "FDB022359",
+    "name": "dCTP"
+  },
+  {
+    "model_candidate_column": 182,
+    "official_fingerprint_column": 220,
+    "foodb_compound_id": 22033,
+    "foodb_public_id": "FDB021870",
+    "name": "Deoxyuridine"
+  },
+  {
+    "model_candidate_column": 183,
+    "official_fingerprint_column": 221,
+    "foodb_compound_id": 31343,
+    "foodb_public_id": "FDB031180",
+    "name": "sn-glycerol-3-phosphate"
+  },
+  {
+    "model_candidate_column": 184,
+    "official_fingerprint_column": 222,
+    "foodb_compound_id": 11549,
+    "foodb_public_id": "FDB011546",
+    "name": "24-Methylenelophenol"
+  },
+  {
+    "model_candidate_column": 185,
+    "official_fingerprint_column": 225,
+    "foodb_compound_id": 1498,
+    "foodb_public_id": "FDB001498",
+    "name": "Glutathione"
+  },
+  {
+    "model_candidate_column": 186,
+    "official_fingerprint_column": 226,
+    "foodb_compound_id": 3812,
+    "foodb_public_id": "FDB003811",
+    "name": "Nitrate"
+  },
+  {
+    "model_candidate_column": 187,
+    "official_fingerprint_column": 228,
+    "foodb_compound_id": 1147,
+    "foodb_public_id": "FDB001147",
+    "name": "Galactinol"
+  },
+  {
+    "model_candidate_column": 188,
+    "official_fingerprint_column": 231,
+    "foodb_compound_id": 22034,
+    "foodb_public_id": "FDB021871",
+    "name": "Deoxycytidine"
+  },
+  {
+    "model_candidate_column": 189,
+    "official_fingerprint_column": 232,
+    "foodb_compound_id": 31302,
+    "foodb_public_id": "FDB031139",
+    "name": "pseudouridine"
+  },
+  {
+    "model_candidate_column": 190,
+    "official_fingerprint_column": 233,
+    "foodb_compound_id": 21978,
+    "foodb_public_id": "FDB021820",
+    "name": "Pyridoxal 5'-phosphate"
+  },
+  {
+    "model_candidate_column": 191,
+    "official_fingerprint_column": 234,
+    "foodb_compound_id": 21977,
+    "foodb_public_id": "FDB021819",
+    "name": "Pyridoxamine"
+  },
+  {
+    "model_candidate_column": 192,
+    "official_fingerprint_column": 235,
+    "foodb_compound_id": 21979,
+    "foodb_public_id": "FDB021821",
+    "name": "Pyridoxamine 5'-phosphate"
+  },
+  {
+    "model_candidate_column": 193,
+    "official_fingerprint_column": 236,
+    "foodb_compound_id": 29091,
+    "foodb_public_id": "FDB028928",
+    "name": "UDP-L-rhamnose"
+  },
+  {
+    "model_candidate_column": 194,
+    "official_fingerprint_column": 237,
+    "foodb_compound_id": 23312,
+    "foodb_public_id": "FDB023149",
+    "name": "L-Dihydroorotic acid"
+  },
+  {
+    "model_candidate_column": 195,
+    "official_fingerprint_column": 240,
+    "foodb_compound_id": 22560,
+    "foodb_public_id": "FDB022397",
+    "name": "D-Fructose 1,6-bisphosphate"
+  },
+  {
+    "model_candidate_column": 196,
+    "official_fingerprint_column": 241,
+    "foodb_compound_id": 23336,
+    "foodb_public_id": "FDB023173",
+    "name": "L-Histidinol"
+  },
+  {
+    "model_candidate_column": 197,
+    "official_fingerprint_column": 242,
+    "foodb_compound_id": 22064,
+    "foodb_public_id": "FDB021901",
+    "name": "Inosinic acid"
+  },
+  {
+    "model_candidate_column": 198,
+    "official_fingerprint_column": 245,
+    "foodb_compound_id": 21945,
+    "foodb_public_id": "FDB021788",
+    "name": "beta-D-Galactose"
+  },
+  {
+    "model_candidate_column": 199,
+    "official_fingerprint_column": 246,
+    "foodb_compound_id": 12496,
+    "foodb_public_id": "FDB012493",
+    "name": "D5-Avenasterol"
+  },
+  {
+    "model_candidate_column": 200,
+    "official_fingerprint_column": 249,
+    "foodb_compound_id": 1400,
+    "foodb_public_id": "FDB001400",
+    "name": "Dihydrozeatin"
+  },
+  {
+    "model_candidate_column": 201,
+    "official_fingerprint_column": 250,
+    "foodb_compound_id": 1604,
+    "foodb_public_id": "FDB001604",
+    "name": "Xanthosine"
+  },
+  {
+    "model_candidate_column": 202,
+    "official_fingerprint_column": 251,
+    "foodb_compound_id": 3604,
+    "foodb_public_id": "FDB003603",
+    "name": "gamma-Glutamyl-cysteine"
+  },
+  {
+    "model_candidate_column": 203,
+    "official_fingerprint_column": 252,
+    "foodb_compound_id": 30537,
+    "foodb_public_id": "FDB030374",
+    "name": "24-methylenecholesterol"
+  },
+  {
+    "model_candidate_column": 204,
+    "official_fingerprint_column": 253,
+    "foodb_compound_id": 31233,
+    "foodb_public_id": "FDB031070",
+    "name": "oleate"
+  },
+  {
+    "model_candidate_column": 205,
+    "official_fingerprint_column": 254,
+    "foodb_compound_id": 31235,
+    "foodb_public_id": "FDB031072",
+    "name": "orotate"
+  }
+]

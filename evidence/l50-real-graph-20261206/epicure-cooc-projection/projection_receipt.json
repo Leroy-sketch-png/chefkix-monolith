@@ -1,0 +1,89 @@
+{
+  "claim_eligible": false,
+  "graph": {
+    "graph_path": "C:\\Users\\YOGA\\.codex\\worktrees\\lead-model-comparison\\chefkix-monolith\\evidence\\l50-real-graph-20261206\\graph.pt",
+    "graph_sha256": "5ac1deed3ac1ae1241fbd832d4c7558ab8ccc097145d8127873c8563da9709e9",
+    "names_path": "C:\\Users\\YOGA\\.codex\\worktrees\\lead-model-comparison\\chefkix-monolith\\evidence\\l50-real-graph-20261206\\names.json",
+    "names_sha256": "d5ad64273eb9f487b07ba463672223c999a5f721cf8666d65c7ed161fb898d6c"
+  },
+  "limits": [
+    "the 300-D table is one feature block only; nutrition/chemistry remain absent",
+    "identity projection is lexical after the recorded transform, not semantic equivalence",
+    "no model was trained or evaluated by this projection step",
+    "MISKG-derived labels and Recipe1MSubs rights remain separate acceptance gates",
+    "the official Recipe1MSubs test partition was not read"
+  ],
+  "name_match": {
+    "counts": {
+      "ambiguous_graph_nodes": 0,
+      "ambiguous_vocab_nodes": 0,
+      "coverage_fraction": 0.7409470752089137,
+      "graph_nodes": 359,
+      "matched_one_to_one": 266,
+      "normalized_graph_name_collisions": 0,
+      "normalized_vocab_collisions": 0,
+      "unmatched": 93
+    },
+    "fuzzy_aliases_used": false,
+    "method": "exact equality after NFKC, strip, casefold, underscore-to-space, whitespace collapse"
+  },
+  "output": {
+    "embedding_row_map_path": "evidence/l50-real-graph-20261206/epicure-cooc-projection\\epicure_row_by_graph_node.npy",
+    "embedding_row_map_sha256": "dccf5fccbc73072a53ebf587f2721b210b945e1b281c45baf67d96abef247e5f",
+    "features_path": "evidence/l50-real-graph-20261206/epicure-cooc-projection\\semantic_features.npy",
+    "features_sha256": "69b28070e8fd14c97982d5ce9cf0af28daf76b0054a0306d1a1ba115bc1f36b9",
+    "missing_values_are_nan": true,
+    "missingness_is_not_imputed": true,
+    "presence_mask_path": "evidence/l50-real-graph-20261206/epicure-cooc-projection\\semantic_present.npy",
+    "presence_mask_sha256": "32d85f88c7fd68942e8d6569c2238ab612cd8bad81e0ace818c64c0d09335773",
+    "shape": [
+      359,
+      300
+    ]
+  },
+  "record_type": "l50_epicure_identity_projection",
+  "source": {
+    "config": {
+      "d_model": 300,
+      "schema": "cooc",
+      "vocab_size": 1790
+    },
+    "files": {
+      "LICENSE": "e0f98edf56915e4617dca4ac7684c9352b569764a6bb2d1d965bed2a58af8c15",
+      "config.json": "8fd5ed3de8295d33240b4fbf16a3a84788c916bcb09ab450434b8b0a1dfd6853",
+      "embeddings.safetensors": "5ce3bdd03deb8cc8e30bd2a574e04a997b9990422d9203dac4f148949b701a87",
+      "vocab.json": "5a10278cd71eeb66051d23ef8621b917a60ecd493d4580f60d324623191f8005"
+    },
+    "hub_tree_verification": {
+      "checked_files": {
+        "LICENSE": {
+          "digest": "734ec24be762c6a4a1fbe8b3b84a057e57a71401",
+          "digest_algorithm": "git-blob-sha1",
+          "size": 936
+        },
+        "config.json": {
+          "digest": "f776978ad256689e9060a3c7ef516803a282702c",
+          "digest_algorithm": "git-blob-sha1",
+          "size": 1053
+        },
+        "embeddings.safetensors": {
+          "digest": "5ce3bdd03deb8cc8e30bd2a574e04a997b9990422d9203dac4f148949b701a87",
+          "digest_algorithm": "sha256-lfs",
+          "size": 2148088
+        },
+        "vocab.json": {
+          "digest": "f4ccd94fd3ac9cbb1dbb31f18036112888c8fb7a",
+          "digest_algorithm": "git-blob-sha1",
+          "size": 35104
+        }
+      },
+      "revision": "03edd311adde6e39a2eb6f9f3fa78f7396be6b53",
+      "tree_manifest_sha256": "febb2ff7618888e96f4941cdc830759cff14b7366bc3eb292c71977d00fd7913"
+    },
+    "license": "CC-BY-4.0",
+    "repo_id": "Kaikaku/epicure-cooc",
+    "revision": "03edd311adde6e39a2eb6f9f3fa78f7396be6b53",
+    "signal_kind": "ingredient-ingredient NPMI recipe-context walks only; no chemistry signal"
+  },
+  "state": "FEATURE_PREPARATION_ONLY_NOT_MODEL_INPUT_APPROVAL"
+}

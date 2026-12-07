@@ -1,0 +1,123 @@
+{
+  "claim_eligible": false,
+  "contract_deviation": "the 511-D model contract is not met: the nutrition block is omitted, so this is a 506-D eligible-input comparison, not the 511-D contract comparison",
+  "edges": {
+    "ingredient|co_occurs|ingredient": {
+      "after": 776,
+      "before": 1126,
+      "dropped": 350
+    },
+    "ingredient|substitutes|ingredient": {
+      "after": 1440,
+      "before": 1832,
+      "dropped": 392
+    }
+  },
+  "exact_input_still_missing": [
+    "approved USDA ingredient-to-FDC identity/form/unit mapping covering all 359 graph nodes",
+    "approved FooDB 206-column manifest proving the model's original feature selection",
+    "the contracted six-source graph",
+    "candidate-level labels independent of MISKG"
+  ],
+  "feature_layout": {
+    "chemical": [
+      300,
+      506
+    ],
+    "semantic": [
+      0,
+      300
+    ]
+  },
+  "feature_scaling": {
+    "blocks": {
+      "chemical": {
+        "columns": 206,
+        "constant_columns_zeroed": 0,
+        "max_abs_after": 8.093226432800293,
+        "row_l2_after_mean": 13.638801574707031,
+        "row_l2_before_mean": 11.589905738830566
+      },
+      "semantic": {
+        "columns": 300,
+        "constant_columns_zeroed": 0,
+        "max_abs_after": 5.5173773765563965,
+        "row_l2_after_mean": 17.066572189331055,
+        "row_l2_before_mean": 1.69109046459198
+      }
+    },
+    "mode": "per_block_zscore_over_eligible_nodes",
+    "note": "statistics are computed over all 266 eligible nodes, including test nodes; this uses node features only, never labels",
+    "transductive": true
+  },
+  "feature_width": 506,
+  "included_blocks": [
+    "semantic: Epicure-Cooc 300-D",
+    "chemical: FooDB 206-D"
+  ],
+  "inputs": {
+    "chemical_features_sha256": "6275e15ab4e3081c207a675bb74ffba09b5d3dc526896bacc393497c1257bb6c",
+    "chemical_present_sha256": "ce5a80269ddce26dae54c1ac5379c133f82f88a2edba75dcc9ff6937f961e958",
+    "graph_sha256": "5ac1deed3ac1ae1241fbd832d4c7558ab8ccc097145d8127873c8563da9709e9",
+    "identity_request_sha256": "69e8a71eccbe823ca886658e7f66008e8b6cb01409b88a502c89bec1bd29a0cd",
+    "names_sha256": "d5ad64273eb9f487b07ba463672223c999a5f721cf8666d65c7ed161fb898d6c",
+    "semantic_features_sha256": "69b28070e8fd14c97982d5ce9cf0af28daf76b0054a0306d1a1ba115bc1f36b9",
+    "semantic_present_sha256": "32d85f88c7fd68942e8d6569c2238ab612cd8bad81e0ace818c64c0d09335773"
+  },
+  "limits": [
+    "the eligible cohort is smaller than the graph; it is not the full catalog",
+    "no nutrition signal is present, so no claim about USDA is possible from this graph",
+    "the semantic block is Epicure-Cooc, a context-NPMI embedding, not Epicure-Core",
+    "per-block z-scoring uses all eligible nodes, including test nodes; it is transductive feature scaling, not label leakage"
+  ],
+  "missingness_rule": "a node is eligible only if every included feature block is present; no imputation, no zero fill, no fuzzy identity; nodes without a block are excluded from the catalog and every edge touching them is dropped",
+  "nodes": {
+    "eligible": 266,
+    "excluded": 93,
+    "excluded_by_status": {
+      "epicure_name_exact_cosine_below_one": 18,
+      "flavordb_name_absent_from_epicure_vocab": 64,
+      "no_miskg_processed_id": 1,
+      "processed_id_without_flavordb_row": 10
+    },
+    "excluded_names_first_20": [
+      "agave",
+      "albacore tuna",
+      "angelica",
+      "baby food",
+      "black radish",
+      "black walnut",
+      "blue crab",
+      "buffalo",
+      "burrito",
+      "butter substitute",
+      "butternut",
+      "cake",
+      "candy bar",
+      "cashew nut",
+      "chanterelle",
+      "cherimoya",
+      "cherry tomato",
+      "chia",
+      "chili",
+      "chinese cabbage"
+    ],
+    "total": 359
+  },
+  "omitted_blocks": [
+    {
+      "block": "nutritional: USDA 5-D",
+      "reason": "60/359 nodes present from a hand-authored 119-row table; no approved ingredient-to-FDC identity, form or unit mapping"
+    }
+  ],
+  "outputs": {
+    "graph_sha256": "296c77534863e35732d1f4a3d7a0e8631ec3c9cf254cb3cbceda3c9e250efb19",
+    "names_sha256": "798a3c5bee0848254e37f26d966b18236bce7fb1d09cd125eac917278923e78d"
+  },
+  "record_type": "l50_eligible_graph_build",
+  "state": "ELIGIBLE_TWO_BLOCK_COHORT_NO_NUTRITION_BLOCK",
+  "substitution_cases": {
+    "directed_edges": 1440,
+    "unique_undirected_pairs": 1137
+  }
+}

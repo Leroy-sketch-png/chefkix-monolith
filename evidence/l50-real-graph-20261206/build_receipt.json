@@ -1,0 +1,96 @@
+{
+  "record_type": "l50_real_graph_build",
+  "state": "BUILT_FROM_MEASURED_SOURCES",
+  "graph_path": "C:/Users/YOGA/.codex/worktrees/lead-model-comparison/chefkix-monolith/evidence/l50-real-graph-20261206/graph.pt",
+  "graph_sha256": "5ac1deed3ac1ae1241fbd832d4c7558ab8ccc097145d8127873c8563da9709e9",
+  "names_path": "C:/Users/YOGA/.codex/worktrees/lead-model-comparison/chefkix-monolith/evidence/l50-real-graph-20261206/names.json",
+  "names_sha256": "d5ad64273eb9f487b07ba463672223c999a5f721cf8666d65c7ed161fb898d6c",
+  "nodes": 359,
+  "feature_width": 319,
+  "feature_layout": {
+    "semantic": [
+      0,
+      64
+    ],
+    "chemical": [
+      64,
+      319
+    ]
+  },
+  "edge_counts": {
+    "substitutes": 1832,
+    "co_occurs": 1126
+  },
+  "sources": [
+    {
+      "role": "foodb_compound_fingerprint",
+      "path": "personal/projects/chefkix/kaggle_datasets/foodb_official_fingerprints/foodb_fingerprints.json",
+      "sha256": "e4940b6f3c6092fa32f061da4011dd446caa58122f563afdad83ce7e1cf5b3e1",
+      "declared_dim": 255,
+      "provenance": {
+        "authority": "FooDB 1.0 official JSON download",
+        "download_url": "https://www.foodb.ca/public/system/downloads/foodb_2020_04_07_json.zip",
+        "license": "CC BY-NC 4.0; commercial use requires permission from FooDB authors",
+        "archive_sha256": "3a37305b2a46d7fbd41969bdc5c3f9233bd837cde7c6f46e34316d08879a999c",
+        "food_json_sha256": "c8a0bcd193ea37b11f7a2e5ade6306fe27309a4bda2e390924548483ec7c881e",
+        "compound_json_sha256": "c0ae95bfb179336299fb2d3e54b49336abb86cb01af4aafc65495f6f926de072",
+        "content_json_sha256": "d0b9b151d54ec5491b53a1b2166d2a3e2d93c111953c82e828778a8c496968ed",
+        "fingerprint_semantics": "binary presence of the 255 most frequently documented compounds",
+        "food_count": 992,
+        "compound_count": 70477,
+        "fingerprinted_food_count": 975
+      }
+    },
+    {
+      "role": "miskg_substitution_pairs",
+      "path": "personal/projects/chefkix/miskg_hf/substitution_pairs.json",
+      "sha256": "362b2ef5ae20597a9a326ce8754e2a05e20b806d775b8358a0280e4d1c349a45",
+      "raw_rows": 80044,
+      "license": "CC BY-NC 4.0",
+      "license_source": "https://github.com/kanak8278/MISKG/blob/f2cdd1715d5d119da3546c3aa081ea4fb2da8e11/LICENSE.md",
+      "license_blob_sha1": "83811726a29354fdbeccaebd96b782ca1391299d",
+      "acquisition_mirror": "Rajarshi-Roy-research/MISKG",
+      "mirror_revision": "14004f161f904d04f040bc80617a8f0039e469fb",
+      "local_bytes_match_mirror_lfs_sha256": true,
+      "mirror_to_original_release_lineage": "CLAIMED_BY_MIRROR_README_NOT_INDEPENDENTLY_VERIFIED",
+      "usage_boundary": "attributed non-commercial research/education only; no commercial use"
+    },
+    {
+      "role": "flavorgraph_nodes",
+      "path": "personal/projects/chefkix/lead_recipe1msubs/flavorgraph/input/nodes_191120.csv",
+      "sha256": "9be483480fe5f71221f96438f0e375d9cf62bb0693a4ce38eb892f17564b1a3d"
+    },
+    {
+      "role": "flavorgraph_edges",
+      "path": "personal/projects/chefkix/lead_recipe1msubs/flavorgraph/input/edges_191120.csv",
+      "sha256": "8e1e03f8fa10588dec933753eee2a445fd98cfba82bdbbcfc4db7d3592100cd5",
+      "raw_ingr_ingr_edges": 111355
+    }
+  ],
+  "block_definition": {
+    "semantic": "64-dim symmetric-normalised spectral embedding of the FlavorGraph ingr-ingr co-occurrence graph restricted to the node set; signs fixed; z-scored per column",
+    "chemical": "255-dim FooDB 1.0 binary compound-presence fingerprint; z-scored per column"
+  },
+  "substitution_degree": {
+    "min": 1,
+    "median": 6,
+    "max": 97,
+    "nodes_with_zero": 0
+  },
+  "cooccurrence_degree": {
+    "min": 1,
+    "median": 6,
+    "max": 27,
+    "nodes_with_zero": 56
+  },
+  "limits": [
+    "359 nodes and 1832 substitution edges is small; Wilson intervals will be wide",
+    "the semantic block is a spectral embedding of co-occurrence, not Epicure",
+    "no nutritional block: USDA name matching was not performed",
+    "labels come from the same MISKG source as the training edges",
+    "local MISKG file SHA-256 matches the pinned Hugging Face mirror object; mirror-to-original-release lineage is still only source-claimed",
+    "MISKG terms permit attributed non-commercial research/education only; no commercial use",
+    "FooDB is CC BY-NC 4.0; use only with attribution and non-commercially",
+    "this is not the contracted six-source graph or a cleared product artifact"
+  ]
+}

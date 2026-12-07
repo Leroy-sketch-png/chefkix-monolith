@@ -1,0 +1,428 @@
+{
+  "catalog": {
+    "candidate_slots_per_case": 21,
+    "full_catalog_nodes": 359,
+    "missing_slot_share": 0.2554347826086957,
+    "note": "restricting the catalog to 266 nodes removes the candidate slots that the 93 missing nodes occupy; Hit@K on the reduced catalog is not on the same denominator as Hit@K on the 359-node catalog",
+    "null_hit1_full_catalog": 0.002785515320334262,
+    "null_hit1_reduced_catalog": 0.0037593984962406013,
+    "reduced_catalog_nodes": 266,
+    "semantic_candidate_slots": 3864,
+    "semantic_missing_candidate_slots": 987
+  },
+  "claim_eligible": false,
+  "inputs": {
+    "build_receipt_sha256": "f0851cc6230540f39747c1cf6b8fd517f8dc26a487f9bbfd9b8c60541b144b42",
+    "coverage_sha256": "a81ef3a62c76b7c0fa1acbec839d88d2ee925d54e4cbfc8a6a6f425c02fef3ea",
+    "decisiveness_sha256": "681d237cb5d932877678258271d974c60612a4d5e2b0284b24b3986a8f125b9f",
+    "graph_sha256": "5ac1deed3ac1ae1241fbd832d4c7558ab8ccc097145d8127873c8563da9709e9",
+    "sweep_path": "C:\\Users\\YOGA\\.codex\\worktrees\\lead-model-comparison\\chefkix-monolith\\evidence\\l50-real-graph-20261206\\seed-sweep.json",
+    "sweep_sha256": "02885f8fc5515ac02424ee2526feda9ac838b14542937958ca8f654d6067d934"
+  },
+  "limits": [
+    "no model was trained and no score was produced",
+    "power figures are approximations, not exact McNemar power",
+    "the 5-fold design is a proposal; it has not been implemented or run",
+    "the 1,832 directed cases include 351 reciprocal duplicates, so 1,481 unique undirected pairs is the conservative case count; the k-fold detectable difference is a lower bound, not a promise",
+    "the observed delta is from a different feature stack and is not a contract prior",
+    "a low-power result is a limit of the design, not evidence that gating does nothing"
+  ],
+  "observed_paired": {
+    "alpha": 0.05,
+    "per_seed": [
+      {
+        "baseline_only_hits": 20,
+        "comparator": "gated_vs_concat",
+        "delta_hit1": 0.05172413793103448,
+        "discordance_rate": 0.28160919540229884,
+        "discordant_pairs": 49,
+        "gated_only_hits": 29,
+        "mcnemar_exact_p": 0.2528697301676033,
+        "n": 174,
+        "seed": 20261021,
+        "stratum": "repeated"
+      },
+      {
+        "baseline_only_hits": 17,
+        "comparator": "gated_vs_semantic_only",
+        "delta_hit1": -0.005747126436781609,
+        "discordance_rate": 0.1896551724137931,
+        "discordant_pairs": 33,
+        "gated_only_hits": 16,
+        "mcnemar_exact_p": 1.0,
+        "n": 174,
+        "seed": 20261021,
+        "stratum": "repeated"
+      },
+      {
+        "baseline_only_hits": 18,
+        "comparator": "gated_vs_concat",
+        "delta_hit1": 0.06896551724137931,
+        "discordance_rate": 0.27586206896551724,
+        "discordant_pairs": 48,
+        "gated_only_hits": 30,
+        "mcnemar_exact_p": 0.11140289106101875,
+        "n": 174,
+        "seed": 20261022,
+        "stratum": "repeated"
+      },
+      {
+        "baseline_only_hits": 17,
+        "comparator": "gated_vs_semantic_only",
+        "delta_hit1": -0.034482758620689655,
+        "discordance_rate": 0.16091954022988506,
+        "discordant_pairs": 28,
+        "gated_only_hits": 11,
+        "mcnemar_exact_p": 0.34492845088243484,
+        "n": 174,
+        "seed": 20261022,
+        "stratum": "repeated"
+      },
+      {
+        "baseline_only_hits": 14,
+        "comparator": "gated_vs_concat",
+        "delta_hit1": 0.04597701149425287,
+        "discordance_rate": 0.20689655172413793,
+        "discordant_pairs": 36,
+        "gated_only_hits": 22,
+        "mcnemar_exact_p": 0.2429849540349096,
+        "n": 174,
+        "seed": 20261023,
+        "stratum": "repeated"
+      },
+      {
+        "baseline_only_hits": 15,
+        "comparator": "gated_vs_semantic_only",
+        "delta_hit1": 0.005747126436781609,
+        "discordance_rate": 0.1781609195402299,
+        "discordant_pairs": 31,
+        "gated_only_hits": 16,
+        "mcnemar_exact_p": 1.0,
+        "n": 174,
+        "seed": 20261023,
+        "stratum": "repeated"
+      },
+      {
+        "baseline_only_hits": 14,
+        "comparator": "gated_vs_concat",
+        "delta_hit1": 0.06321839080459771,
+        "discordance_rate": 0.22413793103448276,
+        "discordant_pairs": 39,
+        "gated_only_hits": 25,
+        "mcnemar_exact_p": 0.10812902140605729,
+        "n": 174,
+        "seed": 20261024,
+        "stratum": "repeated"
+      },
+      {
+        "baseline_only_hits": 27,
+        "comparator": "gated_vs_semantic_only",
+        "delta_hit1": -0.022988505747126436,
+        "discordance_rate": 0.28735632183908044,
+        "discordant_pairs": 50,
+        "gated_only_hits": 23,
+        "mcnemar_exact_p": 0.6718110337653656,
+        "n": 174,
+        "seed": 20261024,
+        "stratum": "repeated"
+      },
+      {
+        "baseline_only_hits": 22,
+        "comparator": "gated_vs_concat",
+        "delta_hit1": 0.017241379310344827,
+        "discordance_rate": 0.27011494252873564,
+        "discordant_pairs": 47,
+        "gated_only_hits": 25,
+        "mcnemar_exact_p": 0.7708669945730264,
+        "n": 174,
+        "seed": 20261025,
+        "stratum": "repeated"
+      },
+      {
+        "baseline_only_hits": 22,
+        "comparator": "gated_vs_semantic_only",
+        "delta_hit1": -0.022988505747126436,
+        "discordance_rate": 0.22988505747126436,
+        "discordant_pairs": 40,
+        "gated_only_hits": 18,
+        "mcnemar_exact_p": 0.6358280026288412,
+        "n": 174,
+        "seed": 20261025,
+        "stratum": "repeated"
+      }
+    ],
+    "summary": {
+      "gated_vs_concat": {
+        "max_delta_hit1": 0.06896551724137931,
+        "mean_delta_hit1": 0.04942528735632184,
+        "mean_discordance_rate": 0.2517241379310345,
+        "min_delta_hit1": 0.017241379310344827,
+        "seeds": 5,
+        "seeds_with_exact_p_below_0_05": 0,
+        "seeds_with_positive_delta": 5
+      },
+      "gated_vs_semantic_only": {
+        "max_delta_hit1": 0.005747126436781609,
+        "mean_delta_hit1": -0.016091954022988506,
+        "mean_discordance_rate": 0.20919540229885056,
+        "min_delta_hit1": -0.034482758620689655,
+        "seeds": 5,
+        "seeds_with_exact_p_below_0_05": 0,
+        "seeds_with_positive_delta": 1
+      }
+    }
+  },
+  "power": {
+    "alpha_two_sided": 0.05,
+    "assumptions": [
+      "paired binary hit outcomes on the same cases",
+      "discordance rate pi_d known or assumed, not estimated from the future run",
+      "one analysis, no interim peeking, no optional stopping",
+      "the effect is a constant shift, not heterogeneous across strata"
+    ],
+    "designs": [
+      {
+        "catalog_nodes": 359,
+        "description": "the existing frozen split, repeated stratum only",
+        "design": "frozen_single_split_repeated",
+        "n_pairs": 174
+      },
+      {
+        "catalog_nodes": 359,
+        "description": "the existing frozen split, repeated plus unseen",
+        "design": "frozen_single_split_all",
+        "n_pairs": 184
+      },
+      {
+        "catalog_nodes": 266,
+        "description": "reduced 266-node catalog, repeated cases with source+positive present",
+        "design": "D1_reduced_catalog_repeated_eligible",
+        "n_pairs": 147
+      },
+      {
+        "catalog_nodes": 266,
+        "description": "reduced 266-node catalog, all cases with source+positive present",
+        "design": "D1_reduced_catalog_all_eligible",
+        "n_pairs": 154
+      },
+      {
+        "catalog_nodes": 359,
+        "description": "proposal: 5-fold cross-fitting over all directed MISKG cases, pooled paired predictions",
+        "design": "D5_kfold_pooled_5fold",
+        "n_pairs": 1832
+      },
+      {
+        "catalog_nodes": 359,
+        "description": "proposal: same folds, but one case per undirected pair (drops reciprocal duplicates)",
+        "design": "D5_kfold_unique_undirected",
+        "n_pairs": 1481
+      }
+    ],
+    "method": "McNemar normal approximation; delta = (z_alpha/2 + z_beta) * sqrt(pi_d / n)",
+    "table": [
+      {
+        "design": "frozen_single_split_repeated",
+        "discordance_assumption": 0.2517241379310345,
+        "minimum_detectable_delta_pp": 10.655937001614584,
+        "n_pairs": 174,
+        "power_at_observed_gated_minus_concat": 0.255021975172965
+      },
+      {
+        "design": "frozen_single_split_repeated",
+        "discordance_assumption": 0.1,
+        "minimum_detectable_delta_pp": 6.716286490345469,
+        "n_pairs": 174,
+        "power_at_observed_gated_minus_concat": 0.5405426909402172
+      },
+      {
+        "design": "frozen_single_split_repeated",
+        "discordance_assumption": 0.2,
+        "minimum_detectable_delta_pp": 9.498263443429757,
+        "n_pairs": 174,
+        "power_at_observed_gated_minus_concat": 0.3081045823084332
+      },
+      {
+        "design": "frozen_single_split_repeated",
+        "discordance_assumption": 0.3,
+        "minimum_detectable_delta_pp": 11.632949439466811,
+        "n_pairs": 174,
+        "power_at_observed_gated_minus_concat": 0.221570684546751
+      },
+      {
+        "design": "frozen_single_split_all",
+        "discordance_assumption": 0.2517241379310345,
+        "minimum_detectable_delta_pp": 10.362328523921846,
+        "n_pairs": 184,
+        "power_at_observed_gated_minus_concat": 0.26690571158106974
+      },
+      {
+        "design": "frozen_single_split_all",
+        "discordance_assumption": 0.1,
+        "minimum_detectable_delta_pp": 6.531229216463329,
+        "n_pairs": 184,
+        "power_at_observed_gated_minus_concat": 0.5636389454960131
+      },
+      {
+        "design": "frozen_single_split_all",
+        "discordance_assumption": 0.2,
+        "minimum_detectable_delta_pp": 9.236552936889842,
+        "n_pairs": 184,
+        "power_at_observed_gated_minus_concat": 0.32273457574002157
+      },
+      {
+        "design": "frozen_single_split_all",
+        "discordance_assumption": 0.3,
+        "minimum_detectable_delta_pp": 11.312420838792752,
+        "n_pairs": 184,
+        "power_at_observed_gated_minus_concat": 0.23161634154741
+      },
+      {
+        "design": "D1_reduced_catalog_repeated_eligible",
+        "discordance_assumption": 0.2517241379310345,
+        "minimum_detectable_delta_pp": 11.593314062096635,
+        "n_pairs": 147,
+        "power_at_observed_gated_minus_concat": 0.22276860037877022
+      },
+      {
+        "design": "D1_reduced_catalog_repeated_eligible",
+        "discordance_assumption": 0.1,
+        "minimum_detectable_delta_pp": 7.307102003492874,
+        "n_pairs": 147,
+        "power_at_observed_gated_minus_concat": 0.4741568780643297
+      },
+      {
+        "design": "D1_reduced_catalog_repeated_eligible",
+        "discordance_assumption": 0.2,
+        "minimum_detectable_delta_pp": 10.333802754983239,
+        "n_pairs": 147,
+        "power_at_observed_gated_minus_concat": 0.2681121860057752
+      },
+      {
+        "design": "D1_reduced_catalog_repeated_eligible",
+        "discordance_assumption": 0.3,
+        "minimum_detectable_delta_pp": 12.656271926137993,
+        "n_pairs": 147,
+        "power_at_observed_gated_minus_concat": 0.19440453716490202
+      },
+      {
+        "design": "D1_reduced_catalog_all_eligible",
+        "discordance_assumption": 0.2517241379310345,
+        "minimum_detectable_delta_pp": 11.326765465020049,
+        "n_pairs": 154,
+        "power_at_observed_gated_minus_concat": 0.23114878441230707
+      },
+      {
+        "design": "D1_reduced_catalog_all_eligible",
+        "discordance_assumption": 0.1,
+        "minimum_detectable_delta_pp": 7.1391001899222095,
+        "n_pairs": 154,
+        "power_at_observed_gated_minus_concat": 0.49192003941574625
+      },
+      {
+        "design": "D1_reduced_catalog_all_eligible",
+        "discordance_assumption": 0.2,
+        "minimum_detectable_delta_pp": 10.096212311728328,
+        "n_pairs": 154,
+        "power_at_observed_gated_minus_concat": 0.27854108846168757
+      },
+      {
+        "design": "D1_reduced_catalog_all_eligible",
+        "discordance_assumption": 0.3,
+        "minimum_detectable_delta_pp": 12.365284249269887,
+        "n_pairs": 154,
+        "power_at_observed_gated_minus_concat": 0.2014500957128687
+      },
+      {
+        "design": "D5_kfold_pooled_5fold",
+        "discordance_assumption": 0.2517241379310345,
+        "minimum_detectable_delta_pp": 3.284002913467437,
+        "n_pairs": 1832,
+        "power_at_observed_gated_minus_concat": 0.9879806701787693
+      },
+      {
+        "design": "D5_kfold_pooled_5fold",
+        "discordance_assumption": 0.1,
+        "minimum_detectable_delta_pp": 2.069860623109403,
+        "n_pairs": 1832,
+        "power_at_observed_gated_minus_concat": 0.9999988763916849
+      },
+      {
+        "design": "D5_kfold_pooled_5fold",
+        "discordance_assumption": 0.2,
+        "minimum_detectable_delta_pp": 2.9272249654233433,
+        "n_pairs": 1832,
+        "power_at_observed_gated_minus_concat": 0.9972008484060297
+      },
+      {
+        "design": "D5_kfold_pooled_5fold",
+        "discordance_assumption": 0.3,
+        "minimum_detectable_delta_pp": 3.585103763811661,
+        "n_pairs": 1832,
+        "power_at_observed_gated_minus_concat": 0.9714394653584377
+      },
+      {
+        "design": "D5_kfold_unique_undirected",
+        "discordance_assumption": 0.2517241379310345,
+        "minimum_detectable_delta_pp": 3.6524875070124163,
+        "n_pairs": 1481,
+        "power_at_observed_gated_minus_concat": 0.9664592707583824
+      },
+      {
+        "design": "D5_kfold_unique_undirected",
+        "discordance_assumption": 0.1,
+        "minimum_detectable_delta_pp": 2.3021112545791276,
+        "n_pairs": 1481,
+        "power_at_observed_gated_minus_concat": 0.9999749234913019
+      },
+      {
+        "design": "D5_kfold_unique_undirected",
+        "discordance_assumption": 0.2,
+        "minimum_detectable_delta_pp": 3.255676958317543,
+        "n_pairs": 1481,
+        "power_at_observed_gated_minus_concat": 0.9890816428677545
+      },
+      {
+        "design": "D5_kfold_unique_undirected",
+        "discordance_assumption": 0.3,
+        "minimum_detectable_delta_pp": 3.9873736576071788,
+        "n_pairs": 1481,
+        "power_at_observed_gated_minus_concat": 0.9348254833337628
+      }
+    ],
+    "target_power": 0.8
+  },
+  "prior_measurement": {
+    "explicit_note": "the measured delta came from a 64-D FlavorGraph spectral block plus 255 FooDB columns; it is not Epicure, not USDA, and not the 511-D contract. It may not be used as an expected effect size for a contract run.",
+    "feature_layout": {
+      "chemical": [
+        64,
+        319
+      ],
+      "semantic": [
+        0,
+        64
+      ]
+    },
+    "feature_width": 319,
+    "substitution_cases": {
+      "directed_edges": 1832,
+      "reciprocal_duplicates": 351,
+      "unique_undirected_pairs": 1481
+    }
+  },
+  "record_type": "l50_design_feasibility",
+  "state": "ANALYSIS_OF_STORED_ARTIFACTS_NO_SCORE_RUN",
+  "verdict": {
+    "kfold_directed_case_mde_pp": 3.284002913467437,
+    "kfold_directed_case_power": 0.9879806701787693,
+    "kfold_mde_pp_at_observed_discordance": 3.6524875070124163,
+    "kfold_power_at_observed_delta": 0.9664592707583824,
+    "kfold_unique_pair_mde_pp": 3.6524875070124163,
+    "kfold_unique_pair_power": 0.9664592707583824,
+    "not_a_prior": "the measured delta came from a 64-D FlavorGraph spectral block plus 255 FooDB columns; it is not Epicure, not USDA, and not the 511-D contract. It may not be used as an expected effect size for a contract run.",
+    "single_split_can_detect": false,
+    "single_split_mde_pp_at_observed_discordance": 10.655937001614584,
+    "single_split_power_at_observed_delta": 0.255021975172965,
+    "statement": "At the observed discordance, a single 174-case repeated split can only resolve differences of about 10.7 percentage points or more at 80% power. The measured gated-minus-concat delta was 4.94 pp, giving about 26% power. Pooling 5-fold out-of-fold predictions over 1832 directed cases lowers the detectable difference to about 3.3 pp; counting only the 1481 unique undirected pairs, which removes 351 reciprocal duplicates, gives about 3.7 pp. Power at the same delta is about 99% and 97% respectively."
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "alignment": {
+    "ambiguous_table_name_matches": 0,
+    "graph_nodes_matched": 60,
+    "graph_nodes_missing": 299,
+    "matched_fraction": 0.167131,
+    "name_transform": "NFKC, strip, casefold, underscore-to-space, whitespace collapse; no fuzzy aliases",
+    "table_rows": 119,
+    "table_rows_without_graph_node": 59
+  },
+  "claim_eligible": false,
+  "diagnostics": {
+    "all_zero_row_count": 4,
+    "all_zero_table_rows": [
+      "baking soda",
+      "salt",
+      "stevia",
+      "xanthan gum"
+    ],
+    "distinct_table_rows_used_by_graph": 60,
+    "historical_lookup_zero_fills_absent_names": true,
+    "table_rows_never_used_by_graph": 59
+  },
+  "graph": {
+    "names_path": "C:\\Users\\YOGA\\.codex\\worktrees\\lead-model-comparison\\chefkix-monolith\\evidence\\l50-real-graph-20261206\\names.json",
+    "names_sha256": "d5ad64273eb9f487b07ba463672223c999a5f721cf8666d65c7ed161fb898d6c",
+    "node_count": 359
+  },
+  "limits": [
+    "the table is hand-authored and has no FDC IDs, per-row source, or verified serving basis",
+    "299 of 359 graph nodes have no nutrition vector, so this cannot serve as a complete model input",
+    "the historical lookup returned zeros for absent names; this projection preserves missingness instead",
+    "raw per-100g values are stored; the historical normalization scale is recorded but not applied",
+    "no model was trained or evaluated by this projection"
+  ],
+  "output": {
+    "features_path": "evidence/l50-real-graph-20261206/usda-5d-projection\\nutrition_features_raw.npy",
+    "features_sha256": "e816acfc024bf4a200c148034eac76a0e8e1baed5b2725e41f83f2e584e3f697",
+    "missing_values_are_nan": true,
+    "present_path": "evidence/l50-real-graph-20261206/usda-5d-projection\\nutrition_present.npy",
+    "present_sha256": "b2989ff7882d258ee149e71808448bcfaace6a648345f1efb8aee984f27f008c",
+    "raw_per_100g_values": true,
+    "row_map_path": "evidence/l50-real-graph-20261206/usda-5d-projection\\usda_row_map.npy",
+    "row_map_sha256": "3a430e6dda16ba39a0981495d45db2261232bf1d65fc6ea6df2ba9db2193645a",
+    "shape": [
+      359,
+      5
+    ],
+    "table_path": "evidence/l50-real-graph-20261206/usda-5d-projection\\usda_table.json",
+    "table_path_sha256": "8f1cc9aeed3b8f7238023064b48531f667635b56a24b23cfd13ce648065901ec"
+  },
+  "record_type": "l50_usda_5d_hand_authored_projection",
+  "source": {
+    "basis_verified": false,
+    "claimed_basis": "per 100 g, as stated by the source comment",
+    "fdc_ids_present": false,
+    "field_order": [
+      "calories_kcal",
+      "total_fat_g",
+      "carbs_g",
+      "protein_g",
+      "fiber_g"
+    ],
+    "hand_authored": true,
+    "hand_authored_label_found_in_source": true,
+    "historical_scale": [
+      1000.0,
+      100.0,
+      100.0,
+      100.0,
+      60.0
+    ],
+    "historical_scale_applied_here": false,
+    "license": "UNKNOWN",
+    "per_row_source_present": false,
+    "provenance": "hand-authored table in historical Kaggle prototype scripts",
+    "row_count": 119,
+    "source_script": "D:\\code\\chefkix\\personal\\projects\\chefkix\\kaggle_deploy_sag\\chefkix_hgat_sag.py",
+    "source_script_sha256": "53c2d778ba231079cc726530c7c6abae060a504f50fbb9a1fefd5e7fbfc6cc61",
+    "table_sha256": "38db9f2a542410926dff7fb2eba1f5bcde805e18c6062d2ee63c9b26a8e3005f"
+  },
+  "state": "CANDIDATE_FEATURE_PREPARATION_HAND_AUTHORED_TABLE_NOT_SOURCE_VERIFIED"
+}

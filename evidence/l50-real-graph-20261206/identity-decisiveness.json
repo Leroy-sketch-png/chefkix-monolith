@@ -1,0 +1,1331 @@
+{
+  "baseline": {
+    "by_stratum": {
+      "repeated": {
+        "cases": 174,
+        "full_sampled_slates": 0,
+        "source_and_positive_present": 147
+      },
+      "unseen": {
+        "cases": 10,
+        "full_sampled_slates": 0,
+        "source_and_positive_present": 7
+      }
+    },
+    "cases": 184,
+    "full_sampled_slates": 0,
+    "positive_present": 169,
+    "source_and_positive_present": 154,
+    "source_present": 166
+  },
+  "by_status": {
+    "epicure_name_exact_cosine_below_one": {
+      "nodes": 18,
+      "resolved_all": {
+        "by_stratum": {
+          "repeated": {
+            "cases": 174,
+            "full_sampled_slates": 0,
+            "source_and_positive_present": 149
+          },
+          "unseen": {
+            "cases": 10,
+            "full_sampled_slates": 0,
+            "source_and_positive_present": 7
+          }
+        },
+        "cases": 184,
+        "full_sampled_slates": 0,
+        "positive_present": 169,
+        "source_and_positive_present": 156,
+        "source_present": 168
+      }
+    },
+    "flavordb_name_absent_from_epicure_vocab": {
+      "nodes": 64,
+      "resolved_all": {
+        "by_stratum": {
+          "repeated": {
+            "cases": 174,
+            "full_sampled_slates": 29,
+            "source_and_positive_present": 169
+          },
+          "unseen": {
+            "cases": 10,
+            "full_sampled_slates": 3,
+            "source_and_positive_present": 9
+          }
+        },
+        "cases": 184,
+        "full_sampled_slates": 32,
+        "positive_present": 182,
+        "source_and_positive_present": 178,
+        "source_present": 180
+      }
+    },
+    "no_miskg_processed_id": {
+      "nodes": 1,
+      "resolved_all": {
+        "by_stratum": {
+          "repeated": {
+            "cases": 174,
+            "full_sampled_slates": 0,
+            "source_and_positive_present": 147
+          },
+          "unseen": {
+            "cases": 10,
+            "full_sampled_slates": 0,
+            "source_and_positive_present": 7
+          }
+        },
+        "cases": 184,
+        "full_sampled_slates": 0,
+        "positive_present": 169,
+        "source_and_positive_present": 154,
+        "source_present": 166
+      }
+    },
+    "processed_id_without_flavordb_row": {
+      "nodes": 10,
+      "resolved_all": {
+        "by_stratum": {
+          "repeated": {
+            "cases": 174,
+            "full_sampled_slates": 0,
+            "source_and_positive_present": 150
+          },
+          "unseen": {
+            "cases": 10,
+            "full_sampled_slates": 0,
+            "source_and_positive_present": 8
+          }
+        },
+        "cases": 184,
+        "full_sampled_slates": 0,
+        "positive_present": 171,
+        "source_and_positive_present": 158,
+        "source_present": 168
+      }
+    }
+  },
+  "claim_eligible": false,
+  "decisive_node_count": 23,
+  "decisive_nodes": [
+    {
+      "appears_in_sampled_slates": 11,
+      "as_positive": 3,
+      "as_source": 2,
+      "graph_name": "green onion",
+      "graph_node_index": 142,
+      "marginal_eligible_cases": 4,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 12,
+      "as_positive": 0,
+      "as_source": 2,
+      "graph_name": "emu",
+      "graph_node_index": 118,
+      "marginal_eligible_cases": 2,
+      "marginal_full_slates": 0,
+      "status": "processed_id_without_flavordb_row"
+    },
+    {
+      "appears_in_sampled_slates": 12,
+      "as_positive": 0,
+      "as_source": 2,
+      "graph_name": "cooking oil",
+      "graph_node_index": 90,
+      "marginal_eligible_cases": 2,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 8,
+      "as_positive": 1,
+      "as_source": 1,
+      "graph_name": "triticale",
+      "graph_node_index": 328,
+      "marginal_eligible_cases": 2,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 8,
+      "as_positive": 1,
+      "as_source": 1,
+      "graph_name": "red bell pepper",
+      "graph_node_index": 252,
+      "marginal_eligible_cases": 2,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 8,
+      "as_positive": 1,
+      "as_source": 1,
+      "graph_name": "angelica",
+      "graph_node_index": 11,
+      "marginal_eligible_cases": 2,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 6,
+      "as_positive": 0,
+      "as_source": 2,
+      "graph_name": "pepper",
+      "graph_node_index": 220,
+      "marginal_eligible_cases": 2,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 16,
+      "as_positive": 1,
+      "as_source": 0,
+      "graph_name": "ostrich",
+      "graph_node_index": 204,
+      "marginal_eligible_cases": 1,
+      "marginal_full_slates": 0,
+      "status": "processed_id_without_flavordb_row"
+    },
+    {
+      "appears_in_sampled_slates": 14,
+      "as_positive": 1,
+      "as_source": 0,
+      "graph_name": "yellow bell pepper",
+      "graph_node_index": 357,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 14,
+      "as_positive": 0,
+      "as_source": 1,
+      "graph_name": "popcorn",
+      "graph_node_index": 236,
+      "marginal_eligible_cases": 1,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 13,
+      "as_positive": 0,
+      "as_source": 1,
+      "graph_name": "processed cheese",
+      "graph_node_index": 242,
+      "marginal_eligible_cases": 1,
+      "marginal_full_slates": 0,
+      "status": "epicure_name_exact_cosine_below_one"
+    },
+    {
+      "appears_in_sampled_slates": 13,
+      "as_positive": 0,
+      "as_source": 1,
+      "graph_name": "potato chip",
+      "graph_node_index": 240,
+      "marginal_eligible_cases": 1,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 13,
+      "as_positive": 1,
+      "as_source": 0,
+      "graph_name": "chanterelle",
+      "graph_node_index": 61,
+      "marginal_eligible_cases": 1,
+      "marginal_full_slates": 0,
+      "status": "processed_id_without_flavordb_row"
+    },
+    {
+      "appears_in_sampled_slates": 12,
+      "as_positive": 0,
+      "as_source": 1,
+      "graph_name": "cherimoya",
+      "graph_node_index": 65,
+      "marginal_eligible_cases": 1,
+      "marginal_full_slates": 0,
+      "status": "epicure_name_exact_cosine_below_one"
+    },
+    {
+      "appears_in_sampled_slates": 12,
+      "as_positive": 0,
+      "as_source": 1,
+      "graph_name": "cashew nut",
+      "graph_node_index": 56,
+      "marginal_eligible_cases": 1,
+      "marginal_full_slates": 1,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 11,
+      "as_positive": 1,
+      "as_source": 0,
+      "graph_name": "white grape juice",
+      "graph_node_index": 348,
+      "marginal_eligible_cases": 1,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 11,
+      "as_positive": 1,
+      "as_source": 0,
+      "graph_name": "white bread",
+      "graph_node_index": 346,
+      "marginal_eligible_cases": 1,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 11,
+      "as_positive": 1,
+      "as_source": 0,
+      "graph_name": "orange bell pepper",
+      "graph_node_index": 202,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 11,
+      "as_positive": 1,
+      "as_source": 0,
+      "graph_name": "meatball",
+      "graph_node_index": 184,
+      "marginal_eligible_cases": 1,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 11,
+      "as_positive": 1,
+      "as_source": 0,
+      "graph_name": "iceberg lettuce",
+      "graph_node_index": 154,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 10,
+      "as_positive": 1,
+      "as_source": 0,
+      "graph_name": "buffalo",
+      "graph_node_index": 40,
+      "marginal_eligible_cases": 1,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 9,
+      "as_positive": 0,
+      "as_source": 1,
+      "graph_name": "romaine lettuce",
+      "graph_node_index": 262,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 8,
+      "as_positive": 0,
+      "as_source": 1,
+      "graph_name": "green bell pepper",
+      "graph_node_index": 139,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    }
+  ],
+  "if_all_18_candidate_rows_resolved": {
+    "by_stratum": {
+      "repeated": {
+        "cases": 174,
+        "full_sampled_slates": 0,
+        "source_and_positive_present": 149
+      },
+      "unseen": {
+        "cases": 10,
+        "full_sampled_slates": 0,
+        "source_and_positive_present": 7
+      }
+    },
+    "cases": 184,
+    "full_sampled_slates": 0,
+    "nodes": 18,
+    "positive_present": 169,
+    "source_and_positive_present": 156,
+    "source_present": 168
+  },
+  "if_all_93_resolved": {
+    "by_stratum": {
+      "repeated": {
+        "cases": 174,
+        "full_sampled_slates": 174,
+        "source_and_positive_present": 174
+      },
+      "unseen": {
+        "cases": 10,
+        "full_sampled_slates": 10,
+        "source_and_positive_present": 10
+      }
+    },
+    "cases": 184,
+    "full_sampled_slates": 184,
+    "positive_present": 184,
+    "source_and_positive_present": 184,
+    "source_present": 184
+  },
+  "inputs": {
+    "build_receipt_sha256": "f0851cc6230540f39747c1cf6b8fd517f8dc26a487f9bbfd9b8c60541b144b42",
+    "graph_sha256": "5ac1deed3ac1ae1241fbd832d4c7558ab8ccc097145d8127873c8563da9709e9",
+    "identity_request_sha256": "69e8a71eccbe823ca886658e7f66008e8b6cb01409b88a502c89bec1bd29a0cd",
+    "names_sha256": "d5ad64273eb9f487b07ba463672223c999a5f721cf8666d65c7ed161fb898d6c",
+    "semantic_present_sha256": "32d85f88c7fd68942e8d6569c2238ab612cd8bad81e0ace818c64c0d09335773"
+  },
+  "limits": [
+    "counts describe the frozen 184-case development holdout only",
+    "marginal counts are one-node-at-a-time and do not sum to the group effect",
+    "no identity, alias, or vector was assigned",
+    "a resolved row is assumed present; the real row still needs review"
+  ],
+  "per_node": [
+    {
+      "appears_in_sampled_slates": 11,
+      "as_positive": 3,
+      "as_source": 2,
+      "graph_name": "green onion",
+      "graph_node_index": 142,
+      "marginal_eligible_cases": 4,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 12,
+      "as_positive": 0,
+      "as_source": 2,
+      "graph_name": "emu",
+      "graph_node_index": 118,
+      "marginal_eligible_cases": 2,
+      "marginal_full_slates": 0,
+      "status": "processed_id_without_flavordb_row"
+    },
+    {
+      "appears_in_sampled_slates": 12,
+      "as_positive": 0,
+      "as_source": 2,
+      "graph_name": "cooking oil",
+      "graph_node_index": 90,
+      "marginal_eligible_cases": 2,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 8,
+      "as_positive": 1,
+      "as_source": 1,
+      "graph_name": "triticale",
+      "graph_node_index": 328,
+      "marginal_eligible_cases": 2,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 8,
+      "as_positive": 1,
+      "as_source": 1,
+      "graph_name": "red bell pepper",
+      "graph_node_index": 252,
+      "marginal_eligible_cases": 2,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 8,
+      "as_positive": 1,
+      "as_source": 1,
+      "graph_name": "angelica",
+      "graph_node_index": 11,
+      "marginal_eligible_cases": 2,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 6,
+      "as_positive": 0,
+      "as_source": 2,
+      "graph_name": "pepper",
+      "graph_node_index": 220,
+      "marginal_eligible_cases": 2,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 16,
+      "as_positive": 1,
+      "as_source": 0,
+      "graph_name": "ostrich",
+      "graph_node_index": 204,
+      "marginal_eligible_cases": 1,
+      "marginal_full_slates": 0,
+      "status": "processed_id_without_flavordb_row"
+    },
+    {
+      "appears_in_sampled_slates": 14,
+      "as_positive": 1,
+      "as_source": 0,
+      "graph_name": "yellow bell pepper",
+      "graph_node_index": 357,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 14,
+      "as_positive": 0,
+      "as_source": 1,
+      "graph_name": "popcorn",
+      "graph_node_index": 236,
+      "marginal_eligible_cases": 1,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 13,
+      "as_positive": 0,
+      "as_source": 1,
+      "graph_name": "processed cheese",
+      "graph_node_index": 242,
+      "marginal_eligible_cases": 1,
+      "marginal_full_slates": 0,
+      "status": "epicure_name_exact_cosine_below_one"
+    },
+    {
+      "appears_in_sampled_slates": 13,
+      "as_positive": 0,
+      "as_source": 1,
+      "graph_name": "potato chip",
+      "graph_node_index": 240,
+      "marginal_eligible_cases": 1,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 13,
+      "as_positive": 1,
+      "as_source": 0,
+      "graph_name": "chanterelle",
+      "graph_node_index": 61,
+      "marginal_eligible_cases": 1,
+      "marginal_full_slates": 0,
+      "status": "processed_id_without_flavordb_row"
+    },
+    {
+      "appears_in_sampled_slates": 12,
+      "as_positive": 0,
+      "as_source": 1,
+      "graph_name": "cherimoya",
+      "graph_node_index": 65,
+      "marginal_eligible_cases": 1,
+      "marginal_full_slates": 0,
+      "status": "epicure_name_exact_cosine_below_one"
+    },
+    {
+      "appears_in_sampled_slates": 12,
+      "as_positive": 0,
+      "as_source": 1,
+      "graph_name": "cashew nut",
+      "graph_node_index": 56,
+      "marginal_eligible_cases": 1,
+      "marginal_full_slates": 1,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 11,
+      "as_positive": 1,
+      "as_source": 0,
+      "graph_name": "white grape juice",
+      "graph_node_index": 348,
+      "marginal_eligible_cases": 1,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 11,
+      "as_positive": 1,
+      "as_source": 0,
+      "graph_name": "white bread",
+      "graph_node_index": 346,
+      "marginal_eligible_cases": 1,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 11,
+      "as_positive": 1,
+      "as_source": 0,
+      "graph_name": "orange bell pepper",
+      "graph_node_index": 202,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 11,
+      "as_positive": 1,
+      "as_source": 0,
+      "graph_name": "meatball",
+      "graph_node_index": 184,
+      "marginal_eligible_cases": 1,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 11,
+      "as_positive": 1,
+      "as_source": 0,
+      "graph_name": "iceberg lettuce",
+      "graph_node_index": 154,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 10,
+      "as_positive": 1,
+      "as_source": 0,
+      "graph_name": "buffalo",
+      "graph_node_index": 40,
+      "marginal_eligible_cases": 1,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 9,
+      "as_positive": 0,
+      "as_source": 1,
+      "graph_name": "romaine lettuce",
+      "graph_node_index": 262,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 8,
+      "as_positive": 0,
+      "as_source": 1,
+      "graph_name": "green bell pepper",
+      "graph_node_index": 139,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 22,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "candy bar",
+      "graph_node_index": 50,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 16,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "sheepshead",
+      "graph_node_index": 281,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "processed_id_without_flavordb_row"
+    },
+    {
+      "appears_in_sampled_slates": 15,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "stuffing",
+      "graph_node_index": 303,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 15,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "mamey sapote",
+      "graph_node_index": 179,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "processed_id_without_flavordb_row"
+    },
+    {
+      "appears_in_sampled_slates": 15,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "horse",
+      "graph_node_index": 150,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "epicure_name_exact_cosine_below_one"
+    },
+    {
+      "appears_in_sampled_slates": 15,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "dripping",
+      "graph_node_index": 112,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 15,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "corn salad",
+      "graph_node_index": 95,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "epicure_name_exact_cosine_below_one"
+    },
+    {
+      "appears_in_sampled_slates": 15,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "corn chip",
+      "graph_node_index": 93,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 15,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "cherry tomato",
+      "graph_node_index": 66,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 15,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "albacore tuna",
+      "graph_node_index": 5,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 14,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "wonton wrapper",
+      "graph_node_index": 355,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 14,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "hamburger",
+      "graph_node_index": 146,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 14,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "freshwater eel",
+      "graph_node_index": 126,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "no_miskg_processed_id"
+    },
+    {
+      "appears_in_sampled_slates": 13,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "tostada",
+      "graph_node_index": 327,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 13,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "rapini",
+      "graph_node_index": 251,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 13,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "horchata",
+      "graph_node_index": 149,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "processed_id_without_flavordb_row"
+    },
+    {
+      "appears_in_sampled_slates": 13,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "butter substitute",
+      "graph_node_index": 44,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 12,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "winter squash",
+      "graph_node_index": 354,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 12,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "white cabbage",
+      "graph_node_index": 347,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 12,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "sweet basil",
+      "graph_node_index": 310,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 12,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "pili nut",
+      "graph_node_index": 228,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 12,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "fruit salad",
+      "graph_node_index": 128,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 12,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "dessert wine",
+      "graph_node_index": 110,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 12,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "deer",
+      "graph_node_index": 109,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 12,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "daikon radish",
+      "graph_node_index": 107,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 12,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "chinese cabbage",
+      "graph_node_index": 74,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 12,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "black radish",
+      "graph_node_index": 28,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "epicure_name_exact_cosine_below_one"
+    },
+    {
+      "appears_in_sampled_slates": 11,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "sweet cherry",
+      "graph_node_index": 311,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "epicure_name_exact_cosine_below_one"
+    },
+    {
+      "appears_in_sampled_slates": 11,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "swede",
+      "graph_node_index": 309,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 11,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "summer savory",
+      "graph_node_index": 307,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 11,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "savoy cabbage",
+      "graph_node_index": 276,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 11,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "pink salmon",
+      "graph_node_index": 231,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 11,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "green cabbage",
+      "graph_node_index": 140,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "epicure_name_exact_cosine_below_one"
+    },
+    {
+      "appears_in_sampled_slates": 11,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "coho salmon",
+      "graph_node_index": 87,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "epicure_name_exact_cosine_below_one"
+    },
+    {
+      "appears_in_sampled_slates": 11,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "cake",
+      "graph_node_index": 49,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 10,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "winter savory",
+      "graph_node_index": 353,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 10,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "sugar substitute",
+      "graph_node_index": 306,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 10,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "rapeseed oil",
+      "graph_node_index": 250,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "epicure_name_exact_cosine_below_one"
+    },
+    {
+      "appears_in_sampled_slates": 10,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "dungeness crab",
+      "graph_node_index": 114,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 10,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "chia",
+      "graph_node_index": 69,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "epicure_name_exact_cosine_below_one"
+    },
+    {
+      "appears_in_sampled_slates": 10,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "burrito",
+      "graph_node_index": 42,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 10,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "blue crab",
+      "graph_node_index": 33,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 9,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "tinda",
+      "graph_node_index": 323,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "processed_id_without_flavordb_row"
+    },
+    {
+      "appears_in_sampled_slates": 9,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "sapodilla",
+      "graph_node_index": 274,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "processed_id_without_flavordb_row"
+    },
+    {
+      "appears_in_sampled_slates": 9,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "relish",
+      "graph_node_index": 259,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "processed_id_without_flavordb_row"
+    },
+    {
+      "appears_in_sampled_slates": 9,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "red raspberry",
+      "graph_node_index": 256,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 9,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "potato bread",
+      "graph_node_index": 239,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 9,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "green apple",
+      "graph_node_index": 137,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 9,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "black walnut",
+      "graph_node_index": 30,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "epicure_name_exact_cosine_below_one"
+    },
+    {
+      "appears_in_sampled_slates": 9,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "baby food",
+      "graph_node_index": 21,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 8,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "sour orange",
+      "graph_node_index": 291,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 8,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "sour cherry",
+      "graph_node_index": 289,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 8,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "salted butter",
+      "graph_node_index": 273,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 8,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "pecan nut",
+      "graph_node_index": 218,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 8,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "icing",
+      "graph_node_index": 155,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 8,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "cuttlefish",
+      "graph_node_index": 106,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 7,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "tortilla chip",
+      "graph_node_index": 326,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 7,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "soup",
+      "graph_node_index": 288,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 7,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "sablefish",
+      "graph_node_index": 267,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "processed_id_without_flavordb_row"
+    },
+    {
+      "appears_in_sampled_slates": 7,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "red grape",
+      "graph_node_index": 253,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "epicure_name_exact_cosine_below_one"
+    },
+    {
+      "appears_in_sampled_slates": 7,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "jalapeno pepper",
+      "graph_node_index": 157,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 7,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "green grape",
+      "graph_node_index": 141,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "epicure_name_exact_cosine_below_one"
+    },
+    {
+      "appears_in_sampled_slates": 6,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "spiny lobster",
+      "graph_node_index": 299,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "epicure_name_exact_cosine_below_one"
+    },
+    {
+      "appears_in_sampled_slates": 6,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "red grape juice",
+      "graph_node_index": 254,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "epicure_name_exact_cosine_below_one"
+    },
+    {
+      "appears_in_sampled_slates": 6,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "meatloaf",
+      "graph_node_index": 185,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 5,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "chum salmon",
+      "graph_node_index": 77,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "epicure_name_exact_cosine_below_one"
+    },
+    {
+      "appears_in_sampled_slates": 5,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "chili",
+      "graph_node_index": 72,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 5,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "butternut",
+      "graph_node_index": 46,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "epicure_name_exact_cosine_below_one"
+    },
+    {
+      "appears_in_sampled_slates": 5,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "agave",
+      "graph_node_index": 4,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "flavordb_name_absent_from_epicure_vocab"
+    },
+    {
+      "appears_in_sampled_slates": 3,
+      "as_positive": 0,
+      "as_source": 0,
+      "graph_name": "chinook salmon",
+      "graph_node_index": 75,
+      "marginal_eligible_cases": 0,
+      "marginal_full_slates": 0,
+      "status": "epicure_name_exact_cosine_below_one"
+    }
+  ],
+  "record_type": "l50_identity_decisiveness",
+  "state": "COVERAGE_DIAGNOSTIC_ONLY_NO_IDENTITY_ASSIGNED"
+}

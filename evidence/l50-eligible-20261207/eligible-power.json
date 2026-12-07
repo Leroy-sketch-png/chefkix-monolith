@@ -1,0 +1,64 @@
+{
+  "claim_eligible": false,
+  "cross_fitting_directed_cases": {
+    "mde_pp_at_80pct_power": 1.481683149853515,
+    "n": 1440,
+    "power_at_observed_delta": 0.9270273386928207
+  },
+  "cross_fitting_unique_pairs": {
+    "mde_pp_at_80pct_power": 1.6674635748583755,
+    "n": 1137,
+    "power_at_observed_delta": 0.8585074060145748
+  },
+  "inputs": {
+    "build_receipt_sha256": "a6113d068f767dd92128237ef3a1376352d97bc90597c807531548f668b2eb74",
+    "comparison_sha256": "08f4fd76a1ffd8e2a7db689e01e57748ebbf1bdcbf3b43932e1c3a8cc8f1c349"
+  },
+  "limits": [
+    "discordance and delta are estimated from 144 cases and are themselves uncertain",
+    "discordance is gated-vs-concat disagreement, not positive-vs-catalog difficulty",
+    "the mapping to recipe-level pairs assumes cases are exchangeable, which they are not",
+    "the eligible cohort is 266 nodes, not the 359-node graph or a contracted cohort"
+  ],
+  "observed": {
+    "discordance_mean": 0.04027777777777778,
+    "discordance_per_seed": [
+      0.04861111111111111,
+      0.027777777777777776,
+      0.034722222222222224,
+      0.0763888888888889,
+      0.013888888888888888
+    ],
+    "gated_minus_concat_hit@1_mean": -0.018055555555555554,
+    "model_seeds": [
+      20261021,
+      20261022,
+      20261023,
+      20261024,
+      20261025
+    ],
+    "only_concat_hits": [
+      6,
+      3,
+      4,
+      7,
+      1
+    ],
+    "only_gated_hits": [
+      1,
+      1,
+      1,
+      4,
+      1
+    ],
+    "test_cases": 144
+  },
+  "reading": "the observed delta is negative, so power here is the chance of detecting a difference of that magnitude, not evidence that gating helps. A negative delta at the observed discordance needs the same case count to be called a loss.",
+  "record_type": "lead_l50_eligible_power_plan",
+  "single_split": {
+    "mde_pp_at_80pct_power": 4.685493524229687,
+    "n": 144,
+    "power_at_observed_delta": 0.1905133465660393
+  },
+  "state": "PLANNING_ARITHMETIC_ON_OBSERVED_144_CASE_SPLIT"
+}
