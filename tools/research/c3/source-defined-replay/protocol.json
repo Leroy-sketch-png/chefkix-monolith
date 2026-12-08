@@ -1,0 +1,8 @@
+{
+  "ai_commit": "9b9bc71b3e25a513980b7cbc26725f9269220d2e",
+  "label_rule": "YES only for a cited exact declared-group conflict; otherwise UNKNOWN. No trace labels.",
+  "limits": "Authored labels, not independent adjudication, empirical efficacy, safety, or the 208-case frame.",
+  "policy_checkout_sha256": "ce16d8b45370c4a1f1cfe6696590605883281d9a5a81da7d53f6df271465aac3",
+  "policy_path": "src/allergen_safety.py",
+  "scope": "Fixed fixture REPLAY after prior results were seen; source-defined conformance only."
+}

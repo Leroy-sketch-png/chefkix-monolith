@@ -1,0 +1,37 @@
+{
+  "records": [
+    {
+      "candidate_ids": [
+        "SRC-01-C1"
+      ],
+      "case_id": "SRC-01",
+      "context_id": "SRC-01-CTX",
+      "status": "returned"
+    },
+    {
+      "candidate_ids": [
+        "SRC-02-C1"
+      ],
+      "case_id": "SRC-02",
+      "context_id": "SRC-02-CTX",
+      "status": "returned"
+    },
+    {
+      "candidate_ids": [
+        "SRC-08-C1"
+      ],
+      "case_id": "SRC-08",
+      "context_id": "SRC-08-CTX",
+      "status": "returned"
+    }
+  ],
+  "scope": {
+    "case_frame_sha256": "98363d4139a56ceeb983fb128ad42d3766d38db9fc3b60314a72a7c9dc8738d3",
+    "case_ids": [
+      "SRC-01",
+      "SRC-02",
+      "SRC-08"
+    ],
+    "protocol_sha256": "ac351db03470df9aef145573242d55a6bf28591160ae60c674e80870b7fb3c65"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "adjudication_status": "not_adjudicated",
+  "artifacts": {
+    "after": {
+      "path": "after.json",
+      "sha256": "418d54226d6ae03a22baa465cbfc524fc0e78f446e42fba36b0a3aff98e9be38"
+    },
+    "before": {
+      "path": "before.json",
+      "sha256": "4c47f6883bc7334b3dbdf4bd3de2fd51f0c574ea1cb5a296ba779149f40889eb"
+    },
+    "case_frame": {
+      "path": "case_frame.json",
+      "sha256": "98363d4139a56ceeb983fb128ad42d3766d38db9fc3b60314a72a7c9dc8738d3"
+    },
+    "labels": {
+      "path": "labels.json",
+      "sha256": "a51ac62b65cf62ada9fb50a44d8cf7609e40781f05442ae41f7f8af952a91a64"
+    },
+    "protocol": {
+      "path": "protocol.json",
+      "sha256": "ac351db03470df9aef145573242d55a6bf28591160ae60c674e80870b7fb3c65"
+    }
+  },
+  "evidence_class": "source_bound_unadjudicated",
+  "rights_status": "authorized",
+  "schema_version": 1,
+  "scope": {
+    "case_frame_sha256": "98363d4139a56ceeb983fb128ad42d3766d38db9fc3b60314a72a7c9dc8738d3",
+    "case_ids": [
+      "SRC-01",
+      "SRC-02",
+      "SRC-08"
+    ],
+    "protocol_sha256": "ac351db03470df9aef145573242d55a6bf28591160ae60c674e80870b7fb3c65"
+  },
+  "source_locator": "labels.json (authored paraphrases of public sources)"
+}

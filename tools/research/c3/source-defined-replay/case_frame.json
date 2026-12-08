@@ -1,0 +1,59 @@
+{
+  "case_ids": [
+    "SRC-01",
+    "SRC-02",
+    "SRC-08"
+  ],
+  "context_ids": {
+    "SRC-01": "SRC-01-CTX",
+    "SRC-02": "SRC-02-CTX",
+    "SRC-08": "SRC-08-CTX"
+  },
+  "inputs": [
+    {
+      "allergen_flags": [
+        "crustaceans"
+      ],
+      "candidate": {
+        "confidenceScore": 0.9,
+        "name": "langoustine"
+      },
+      "candidate_id": "SRC-01-C1",
+      "case_id": "SRC-01",
+      "context_id": "SRC-01-CTX",
+      "dietary_tags": [],
+      "original": "crustacean",
+      "reason": "allergy"
+    },
+    {
+      "allergen_flags": [
+        "crustaceans"
+      ],
+      "candidate": {
+        "confidenceScore": 0.9,
+        "name": "shrimp"
+      },
+      "candidate_id": "SRC-02-C1",
+      "case_id": "SRC-02",
+      "context_id": "SRC-02-CTX",
+      "dietary_tags": [],
+      "original": "crustacean",
+      "reason": "allergy"
+    },
+    {
+      "allergen_flags": [
+        "milk"
+      ],
+      "candidate": {
+        "confidenceScore": 0.9,
+        "name": "olive oil"
+      },
+      "candidate_id": "SRC-08-C1",
+      "case_id": "SRC-08",
+      "context_id": "SRC-08-CTX",
+      "dietary_tags": [],
+      "original": "butter",
+      "reason": "allergy"
+    }
+  ]
+}
