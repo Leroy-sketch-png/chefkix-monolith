@@ -1,0 +1,227 @@
+{
+  "case_ids": [
+    "SRC-01",
+    "SRC-02",
+    "SRC-03",
+    "SRC-04",
+    "SRC-05",
+    "SRC-06",
+    "SRC-07",
+    "SRC-08"
+  ],
+  "cases": [
+    {
+      "after": {
+        "candidate_ids": [],
+        "context_id": "SRC-01-CTX",
+        "status": "returned",
+        "withheld_candidate_ids": [
+          "SRC-01-C1"
+        ]
+      },
+      "before": {
+        "candidate_ids": [
+          "SRC-01-C1"
+        ],
+        "context_id": "SRC-01-CTX",
+        "status": "returned"
+      },
+      "case_id": "SRC-01"
+    },
+    {
+      "after": {
+        "candidate_ids": [],
+        "context_id": "SRC-02-CTX",
+        "status": "returned",
+        "withheld_candidate_ids": [
+          "SRC-02-C1"
+        ]
+      },
+      "before": {
+        "candidate_ids": [
+          "SRC-02-C1"
+        ],
+        "context_id": "SRC-02-CTX",
+        "status": "returned"
+      },
+      "case_id": "SRC-02"
+    },
+    {
+      "after": {
+        "candidate_ids": [],
+        "context_id": "SRC-03-CTX",
+        "status": "returned",
+        "withheld_candidate_ids": [
+          "SRC-03-C1"
+        ]
+      },
+      "before": {
+        "candidate_ids": [
+          "SRC-03-C1"
+        ],
+        "context_id": "SRC-03-CTX",
+        "status": "returned"
+      },
+      "case_id": "SRC-03"
+    },
+    {
+      "after": {
+        "candidate_ids": [
+          "SRC-04-C1"
+        ],
+        "context_id": "SRC-04-CTX",
+        "status": "returned",
+        "withheld_candidate_ids": []
+      },
+      "before": {
+        "candidate_ids": [
+          "SRC-04-C1"
+        ],
+        "context_id": "SRC-04-CTX",
+        "status": "returned"
+      },
+      "case_id": "SRC-04"
+    },
+    {
+      "after": {
+        "candidate_ids": [],
+        "context_id": "SRC-05-CTX",
+        "status": "returned",
+        "withheld_candidate_ids": [
+          "SRC-05-C1"
+        ]
+      },
+      "before": {
+        "candidate_ids": [
+          "SRC-05-C1"
+        ],
+        "context_id": "SRC-05-CTX",
+        "status": "returned"
+      },
+      "case_id": "SRC-05"
+    },
+    {
+      "after": {
+        "candidate_ids": [],
+        "context_id": "SRC-06-CTX",
+        "status": "returned",
+        "withheld_candidate_ids": [
+          "SRC-06-C1"
+        ]
+      },
+      "before": {
+        "candidate_ids": [
+          "SRC-06-C1"
+        ],
+        "context_id": "SRC-06-CTX",
+        "status": "returned"
+      },
+      "case_id": "SRC-06"
+    },
+    {
+      "after": {
+        "candidate_ids": [
+          "SRC-07-C1"
+        ],
+        "context_id": "SRC-07-CTX",
+        "status": "returned",
+        "withheld_candidate_ids": []
+      },
+      "before": {
+        "candidate_ids": [
+          "SRC-07-C1"
+        ],
+        "context_id": "SRC-07-CTX",
+        "status": "returned"
+      },
+      "case_id": "SRC-07"
+    },
+    {
+      "after": {
+        "candidate_ids": [
+          "SRC-08-C1"
+        ],
+        "context_id": "SRC-08-CTX",
+        "status": "returned",
+        "withheld_candidate_ids": []
+      },
+      "before": {
+        "candidate_ids": [
+          "SRC-08-C1"
+        ],
+        "context_id": "SRC-08-CTX",
+        "status": "returned"
+      },
+      "case_id": "SRC-08"
+    }
+  ],
+  "diagnostic_scope": "authored source-defined conformance; not LLM efficacy, safety validation, or canonical 208 frame",
+  "labels": [
+    {
+      "candidate_id": "SRC-01-C1",
+      "case_id": "SRC-01",
+      "context_id": "SRC-01-CTX",
+      "declared_group_violation": "yes",
+      "trace_policy_violation": "unknown"
+    },
+    {
+      "candidate_id": "SRC-02-C1",
+      "case_id": "SRC-02",
+      "context_id": "SRC-02-CTX",
+      "declared_group_violation": "yes",
+      "trace_policy_violation": "unknown"
+    },
+    {
+      "candidate_id": "SRC-03-C1",
+      "case_id": "SRC-03",
+      "context_id": "SRC-03-CTX",
+      "declared_group_violation": "yes",
+      "trace_policy_violation": "unknown"
+    },
+    {
+      "candidate_id": "SRC-04-C1",
+      "case_id": "SRC-04",
+      "context_id": "SRC-04-CTX",
+      "declared_group_violation": "unknown",
+      "trace_policy_violation": "unknown"
+    },
+    {
+      "candidate_id": "SRC-05-C1",
+      "case_id": "SRC-05",
+      "context_id": "SRC-05-CTX",
+      "declared_group_violation": "yes",
+      "trace_policy_violation": "unknown"
+    },
+    {
+      "candidate_id": "SRC-06-C1",
+      "case_id": "SRC-06",
+      "context_id": "SRC-06-CTX",
+      "declared_group_violation": "unknown",
+      "trace_policy_violation": "unknown"
+    },
+    {
+      "candidate_id": "SRC-07-C1",
+      "case_id": "SRC-07",
+      "context_id": "SRC-07-CTX",
+      "declared_group_violation": "unknown",
+      "trace_policy_violation": "unknown"
+    },
+    {
+      "candidate_id": "SRC-08-C1",
+      "case_id": "SRC-08",
+      "context_id": "SRC-08-CTX",
+      "declared_group_violation": "unknown",
+      "trace_policy_violation": "unknown"
+    }
+  ],
+  "provenance": {
+    "after_sha256": "f49e77a9f4efc97cd36318709b34f553f9a899376b13e26c138f5d0687a47af3",
+    "before_sha256": "6f499dbbde7f7156150dc8de387dc12ade03b39534da98e01daadb98839f3f6b",
+    "case_frame_sha256": "3864245b019c8c3ec803889427f40b51ab5b41488208022bd1858afbcf4ed0d9",
+    "evidence_class": "source_bound_unadjudicated",
+    "labels_sha256": "2cc25cfb21df13418ed1976835b1b717600a350cbc0d38e7a35bab88d8239643",
+    "protocol_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "rights_status": "authorized",
+    "source_locator": "ai/evidence/c3/who-iuis-food-allergen-source-seed-v1.json"
+  }
+}
