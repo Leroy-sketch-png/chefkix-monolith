@@ -65,10 +65,11 @@ This section records the later deployed-site run and supersedes the earlier note
 | `chefkix-fe` | Full Jest suite (`node_modules/.bin/jest.cmd --runInBand`) | **305 suites passed, 1 skipped; 1,478 tests passed, 1 skipped; 0 failed.** The suite included `PhotoIngredientGraphSubstitution` context-change, abort, and late-response regressions. Jest emitted a non-blocking haste-name collision for `.next/standalone/package.json`. |
 | `chefkix-fe` | TypeScript (`node_modules/.bin/tsc.cmd --noEmit`) | **Passed.** |
 | `chefkix-ai-service` | Full pytest suite (`python -m pytest -q`) | **754 passed, 16 skipped; 0 failed; 76% total coverage.** The PyTorch graph-loader tests were 2 passed, 1 skipped. |
+| `chefkix-monolith` | Full Maven reactor (`mvn -B test`, Maven 3.9.9 + Temurin Java 21 container) | **BUILD SUCCESS across all 10 modules: 614 tests, 0 failures, 0 errors, 4 skipped (610 passed).** Surefire XML totals were aggregated from all module reports. |
 
 The AI suite exposed that the detector runtime pins PyTorch 2.4.1, which has `add_safe_globals` but not the scoped `safe_globals` context manager. The loader now allowlists only the trusted PyG container types on 2.4.1 and keeps `weights_only=True`; newer PyTorch versions continue using the scoped context manager. No unrestricted pickle fallback was added. The repository checkpoint currently matches the pinned SHA-256 `06e0965c4ab1530a3e2e82914c204556f4e3f9ad653775874e1e46344272311f` (155,624,177 bytes). The deployed UI did not expose its image or checkpoint hash, so this does not prove that the live deployment used that exact checkpoint.
 
-Monolith Java tests were not run: this machine has no Java runtime or Maven on `PATH`, and the Docker CLI could not access the Docker Desktop named pipe from this environment.
+Correction to the earlier note: Java/Maven were unavailable on the host `PATH`, but Docker Desktop was available with elevation, and the local Maven image contained Temurin Java 21. The full monolith suite was run with `docker run --rm ... maven:3.9.9-eclipse-temurin-21 mvn -B test`; it completed successfully in about 9 minutes. Test results: 614 total, 610 passed, 4 skipped, 0 failures/errors. The skipped cases are `FoodbProductGraphServiceTest` (1) and application tests (3). This verifies the automated suite on the current local source; it is not a live production integration test.
 
 ### M-01 — deployed Cook Now proposals
 
