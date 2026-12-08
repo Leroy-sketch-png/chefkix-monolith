@@ -3,6 +3,7 @@ package com.chefkix.culinary.features.knowledge.service;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient;
+import com.chefkix.culinary.features.knowledge.dto.PhotoSubstitutionRequest;
 import com.chefkix.culinary.features.knowledge.repository.KnowledgeIngredientRepository;
 import com.chefkix.culinary.features.knowledge.repository.KnowledgeTechniqueRepository;
 import com.chefkix.shared.exception.AppException;
@@ -32,6 +33,81 @@ class KnowledgeGraphServiceTest {
     @Mock KnowledgeIngredientRepository ingredientRepo;
     @Mock KnowledgeTechniqueRepository techniqueRepo;
     @InjectMocks KnowledgeGraphService service;
+
+    @Test
+    void photoGraphCandidateCarriesExactFooDbCrosswalkForBothResolvedNodes() {
+        var butter = ingredient("butter", "coconut oil", 1.0);
+        var coconutOil = ingredient("coconut oil", null, null);
+        when(ingredientRepo.searchByNameOrAlias("^" + Pattern.quote("butter") + "$"))
+                .thenReturn(List.of(butter));
+        when(ingredientRepo.searchByNameOrAlias("^" + Pattern.quote("coconut oil") + "$"))
+                .thenReturn(List.of(coconutOil));
+
+        var result = service.resolvePhotoSubstitutions(new PhotoSubstitutionRequest(
+                "butter", "cake", List.of("butter"), List.of(), List.of()));
+
+        assertThat(result.status()).isEqualTo("recommendations");
+        assertThat(result.candidates()).singleElement().satisfies(candidate -> {
+            assertThat(candidate.targetResolved()).isTrue();
+            assertThat(candidate.productGraphIdentity().status()).isEqualTo("resolved");
+            assertThat(candidate.productGraphIdentity().originalFoodId()).isEqualTo("667");
+            assertThat(candidate.productGraphIdentity().originalFoodName()).isEqualTo("Butter");
+            assertThat(candidate.productGraphIdentity().originalFoodPublicId()).isEqualTo("FOOD00648");
+            assertThat(candidate.productGraphIdentity().candidateFoodId()).isEqualTo("973");
+            assertThat(candidate.productGraphIdentity().candidateFoodName()).isEqualTo("Coconut oil");
+            assertThat(candidate.productGraphIdentity().candidateFoodPublicId()).isEqualTo("FOOD00941");
+            assertThat(candidate.productGraphIdentity().sourceFoodJsonSha256())
+                    .isEqualTo("c8a0bcd193ea37b11f7a2e5ade6306fe27309a4bda2e390924548483ec7c881e");
+        });
+    }
+
+    @Test
+    void photoGraphCandidateKeepsExactFoodbIdentityWhenTargetNodeIsMissingFromKnowledgeGraph() {
+        var butter = ingredient("butter", "coconut oil", 1.0);
+        when(ingredientRepo.searchByNameOrAlias("^" + Pattern.quote("butter") + "$"))
+                .thenReturn(List.of(butter));
+        when(ingredientRepo.searchByNameOrAlias("^" + Pattern.quote("coconut oil") + "$"))
+                .thenReturn(List.of());
+
+        var result = service.resolvePhotoSubstitutions(new PhotoSubstitutionRequest(
+                "butter", "cake", List.of("butter"), List.of(), List.of()));
+
+        assertThat(result.candidates()).singleElement().satisfies(candidate -> {
+            assertThat(candidate.targetResolved()).isFalse();
+            assertThat(candidate.productGraphIdentity().status()).isEqualTo("resolved");
+            assertThat(candidate.productGraphIdentity().originalFoodId()).isEqualTo("667");
+            assertThat(candidate.productGraphIdentity().candidateFoodId()).isEqualTo("973");
+            assertThat(candidate.productGraphIdentity().candidateFoodName()).isEqualTo("Coconut oil");
+            assertThat(candidate.productGraphIdentity().candidateFoodPublicId()).isEqualTo("FOOD00941");
+        });
+    }
+
+    @Test
+    void graphCandidateDoesNotReuseFooDbIdentityFromRelatedKgAlias() {
+        var lemon = KnowledgeIngredient.builder()
+                .canonicalName("lemon")
+                .name("Lemon")
+                .aliases(List.of("lemon juice"))
+                .substitutions(List.of(KnowledgeIngredient.Substitution.builder()
+                        .alternative("white vinegar").context("for acidity only").ratio(0.5).build()))
+                .build();
+        when(ingredientRepo.searchByNameOrAlias("^" + Pattern.quote("lemon juice") + "$"))
+                .thenReturn(List.of(lemon));
+
+        var result = service.resolvePhotoSubstitutions(new PhotoSubstitutionRequest(
+                "lemon juice", "dressing", List.of("lemon juice"), List.of(), List.of()));
+
+        assertThat(result.status()).isEqualTo("recommendations");
+        assertThat(result.candidates()).singleElement().satisfies(candidate -> {
+            assertThat(candidate.alternative()).isEqualTo("white vinegar");
+            assertThat(candidate.targetResolved()).isFalse();
+            assertThat(candidate.productGraphIdentity().status()).isEqualTo("unresolved");
+            assertThat(candidate.productGraphIdentity().originalFoodId()).isNull();
+            assertThat(candidate.productGraphIdentity().originalFoodName()).isNull();
+            assertThat(candidate.productGraphIdentity().candidateFoodId()).isNull();
+            assertThat(candidate.productGraphIdentity().candidateFoodName()).isNull();
+        });
+    }
 
     @Test
     void tagsOnlyAnExactUnchangedLegacyButterSeedOnRead() {

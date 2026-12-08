@@ -1,10 +1,13 @@
 package com.chefkix.culinary.features.knowledge.product;
 
 import com.chefkix.shared.dto.ApiResponse;
+import com.chefkix.culinary.features.knowledge.dto.PhotoSubstitutionResponse;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Size;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -13,7 +16,11 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/knowledge/product")
@@ -22,6 +29,22 @@ import org.springframework.web.bind.annotation.RestController;
 @PreAuthorize("isAuthenticated()")
 public class FoodbProductGraphController {
     private final FoodbProductGraphService graphService;
+
+    /**
+     * Attach trusted FooDB identities to names already proposed by a caller.
+     * This endpoint performs exact crosswalk lookup only; it does not search or infer IDs.
+     */
+    @PostMapping("/pair-identities")
+    public ResponseEntity<ApiResponse<PairIdentityResponse>> resolvePairIdentities(
+            @Valid @RequestBody PairIdentityRequest request) {
+        List<PairIdentityCandidate> candidates = request.candidateIngredients().stream()
+                .map(name -> new PairIdentityCandidate(name,
+                        FoodbIngredientIdentityCatalog.resolvePair(request.originalIngredient(), name)))
+                .toList();
+        var result = new PairIdentityResponse(request.originalIngredient(), candidates);
+        return ResponseEntity.ok(ApiResponse.<PairIdentityResponse>builder()
+                .success(true).statusCode(200).data(result).build());
+    }
 
     @GetMapping("/foods")
     public ResponseEntity<ApiResponse<FoodbProductGraphService.FoodSearchResponse>> searchFoods(
@@ -76,4 +99,14 @@ public class FoodbProductGraphController {
                     .build());
         }
     }
+
+    public record PairIdentityRequest(
+            @NotBlank @Size(max = 120) String originalIngredient,
+            @NotEmpty @Size(max = 20) List<@NotBlank @Size(max = 120) String> candidateIngredients) {}
+
+    public record PairIdentityResponse(String originalIngredient, List<PairIdentityCandidate> candidates) {}
+
+    public record PairIdentityCandidate(
+            String candidateIngredient,
+            PhotoSubstitutionResponse.ProductGraphPairIdentity productGraphIdentity) {}
 }

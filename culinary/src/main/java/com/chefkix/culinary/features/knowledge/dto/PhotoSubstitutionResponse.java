@@ -12,6 +12,20 @@ public record PhotoSubstitutionResponse(
         int blockedCount,
         String graphScope) {
 
-    public record Candidate(String alternative, String context, Double ratio, boolean targetResolved) {
+    public record Candidate(String alternative, String context, Double ratio, boolean targetResolved,
+                            ProductGraphPairIdentity productGraphIdentity) {
+    }
+
+    /** Exact crosswalk result. Partial IDs remain visible when only one endpoint is mapped. */
+    public record ProductGraphPairIdentity(
+            String status,
+            String originalFoodId,
+            String originalFoodName,
+            String originalFoodPublicId,
+            String candidateFoodId,
+            String candidateFoodName,
+            String candidateFoodPublicId,
+            String sourceRelease,
+            String sourceFoodJsonSha256) {
     }
 }

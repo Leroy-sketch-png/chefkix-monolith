@@ -10,11 +10,42 @@ import java.util.List;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.hamcrest.Matchers.nullValue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.http.MediaType.APPLICATION_JSON;
 
 class FoodbProductGraphControllerTest {
+    @Test
+    void resolvesCookingProposalPairsOnlyThroughTheExactPinnedCrosswalk() throws Exception {
+        var service = mock(FoodbProductGraphService.class);
+        var mvc = MockMvcBuilders.standaloneSetup(new FoodbProductGraphController(service)).build();
+
+        mvc.perform(post("/knowledge/product/pair-identities")
+                        .contentType(APPLICATION_JSON)
+                        .content("""
+                                {"originalIngredient":"butter","candidateIngredients":["coconut oil","ghee"]}
+                                """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.originalIngredient").value("butter"))
+                .andExpect(jsonPath("$.data.candidates[0].candidateIngredient").value("coconut oil"))
+                .andExpect(jsonPath("$.data.candidates[0].productGraphIdentity.status").value("resolved"))
+                .andExpect(jsonPath("$.data.candidates[0].productGraphIdentity.originalFoodId").value("667"))
+                .andExpect(jsonPath("$.data.candidates[0].productGraphIdentity.candidateFoodId").value("973"))
+                .andExpect(jsonPath("$.data.candidates[0].productGraphIdentity.candidateFoodPublicId")
+                        .value("FOOD00941"))
+                .andExpect(jsonPath("$.data.candidates[0].productGraphIdentity.sourceFoodJsonSha256")
+                        .value(FoodbIngredientIdentityCatalog.FOOD_JSON_SHA256))
+                .andExpect(jsonPath("$.data.candidates[1].candidateIngredient").value("ghee"))
+                .andExpect(jsonPath("$.data.candidates[1].productGraphIdentity.status").value("unresolved"))
+                .andExpect(jsonPath("$.data.candidates[1].productGraphIdentity.candidateFoodId").value(nullValue()));
+
+        PreAuthorize authorization = FoodbProductGraphController.class.getAnnotation(PreAuthorize.class);
+        org.junit.jupiter.api.Assertions.assertEquals("isAuthenticated()", authorization.value());
+    }
+
     @Test
     void reverseEndpointUsesAuthenticatedControllerAndSerializesTheAgreedContract() throws Exception {
         var service = mock(FoodbProductGraphService.class);
