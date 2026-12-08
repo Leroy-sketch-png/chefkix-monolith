@@ -10,6 +10,8 @@ public class GraphEvidenceProperties {
     private boolean enabled = false;
     private Path bundlePath;
     private String expectedManifestSha256;
+    private String crosswalkPath;
+    private String expectedCrosswalkSha256;
 
     public boolean isEnabled() {
         return enabled;
@@ -33,5 +35,21 @@ public class GraphEvidenceProperties {
 
     public void setExpectedManifestSha256(String expectedManifestSha256) {
         this.expectedManifestSha256 = expectedManifestSha256;
+    }
+
+    public String getCrosswalkPath() {
+        return crosswalkPath;
+    }
+
+    public void setCrosswalkPath(String crosswalkPath) {
+        this.crosswalkPath = crosswalkPath;
+    }
+
+    public String getExpectedCrosswalkSha256() {
+        return expectedCrosswalkSha256;
+    }
+
+    public void setExpectedCrosswalkSha256(String expectedCrosswalkSha256) {
+        this.expectedCrosswalkSha256 = expectedCrosswalkSha256;
     }
 }

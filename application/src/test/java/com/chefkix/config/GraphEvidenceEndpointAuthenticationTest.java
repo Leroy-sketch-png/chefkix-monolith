@@ -2,6 +2,7 @@ package com.chefkix.config;
 
 import com.chefkix.culinary.features.knowledge.evidence.GraphEvidenceConfiguration;
 import com.chefkix.culinary.features.knowledge.evidence.GraphEvidenceController;
+import com.chefkix.culinary.features.knowledge.evidence.FooDbGraphEvidenceJoinController;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
@@ -43,6 +44,10 @@ class GraphEvidenceEndpointAuthenticationTest {
             // The external URL includes the servlet context path; the controller mapping does not.
             mvc.perform(get("/api/v1/graph/evidence").contextPath("/api/v1"))
                     .andExpect(status().isUnauthorized());
+            mvc.perform(get("/api/v1/graph/evidence/foodb-pair").contextPath("/api/v1")
+                            .param("sourceFoodId", "667")
+                            .param("candidateFoodId", "973"))
+                    .andExpect(status().isUnauthorized());
             mvc.perform(get("/api/v1/graph/evidence").contextPath("/api/v1")
                             .param("sourceIngredientId", "1")
                             .param("candidateIngredientId", "2")
@@ -71,7 +76,8 @@ class GraphEvidenceEndpointAuthenticationTest {
     @Import({
         SecurityConfig.class,
         GraphEvidenceConfiguration.class,
-        GraphEvidenceController.class
+        GraphEvidenceController.class,
+        FooDbGraphEvidenceJoinController.class
     })
     static class SecurityTestApplication {
         @Bean

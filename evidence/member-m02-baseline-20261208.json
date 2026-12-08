@@ -1,0 +1,1200 @@
+{
+  "protocol": "member-m02-frozen-cohort-20261208",
+  "threshold": 0.2,
+  "records": [
+    {
+      "file": "Glass-and-bottle-of-milk-fe0997a.jpg",
+      "sha256": "EE092911347A6DCCD740F90CB1B0597C53CEBE471A76C4A23B7487244EEB2506",
+      "expected": [],
+      "oos": "milk",
+      "status": 200,
+      "elapsed_ms": 434,
+      "detections": [],
+      "meta": {
+        "source": "real",
+        "model": "yolov8_food_ingredients",
+        "count": 0,
+        "speed": {
+          "preprocess_ms": 4.78,
+          "inference_ms": 281.74,
+          "postprocess_ms": 1.4,
+          "total_ms": 310.95
+        }
+      }
+    },
+    {
+      "file": "Soya-Bean-Milk-2W.jpg",
+      "sha256": "470978F9D1F6C110BFB1C1ED1FCD63E5A323D5CA1930ECA99A39481D47D8CAF3",
+      "expected": [],
+      "oos": "soy milk and soybeans",
+      "status": 200,
+      "elapsed_ms": 190,
+      "detections": [
+        {
+          "name": "tofu",
+          "confidence": 0.4338,
+          "boundingBox": {
+            "x": 0.4335,
+            "y": 0.2191,
+            "width": 0.5113,
+            "height": 0.572
+          }
+        }
+      ],
+      "meta": {
+        "source": "real",
+        "model": "yolov8_food_ingredients",
+        "count": 1,
+        "speed": {
+          "preprocess_ms": 1.15,
+          "inference_ms": 172.3,
+          "postprocess_ms": 1.0,
+          "total_ms": 178.11
+        }
+      }
+    },
+    {
+      "file": "apple-cider-vinegar.jpg",
+      "sha256": "10D608D909B854E0BCC04893F58B7770149CE535CCC3971BC47EFA54D56A7B0E",
+      "expected": [
+        "apple"
+      ],
+      "oos": "apple cider vinegar",
+      "status": 200,
+      "elapsed_ms": 184,
+      "detections": [
+        {
+          "name": "apple",
+          "confidence": 0.9131,
+          "boundingBox": {
+            "x": 0.6338,
+            "y": 0.4333,
+            "width": 0.2884,
+            "height": 0.3799
+          }
+        },
+        {
+          "name": "apple",
+          "confidence": 0.8025,
+          "boundingBox": {
+            "x": 0.8752,
+            "y": 0.3726,
+            "width": 0.1248,
+            "height": 0.3547
+          }
+        },
+        {
+          "name": "apple",
+          "confidence": 0.7958,
+          "boundingBox": {
+            "x": 0.0,
+            "y": 0.3939,
+            "width": 0.2396,
+            "height": 0.3882
+          }
+        },
+        {
+          "name": "apple",
+          "confidence": 0.6912,
+          "boundingBox": {
+            "x": 0.6623,
+            "y": 0.2705,
+            "width": 0.2833,
+            "height": 0.2541
+          }
+        },
+        {
+          "name": "apple",
+          "confidence": 0.6443,
+          "boundingBox": {
+            "x": 0.5121,
+            "y": 0.1934,
+            "width": 0.2434,
+            "height": 0.352
+          }
+        },
+        {
+          "name": "apple",
+          "confidence": 0.3573,
+          "boundingBox": {
+            "x": 0.9696,
+            "y": 0.5707,
+            "width": 0.0304,
+            "height": 0.3005
+          }
+        },
+        {
+          "name": "apple",
+          "confidence": 0.2862,
+          "boundingBox": {
+            "x": 0.9516,
+            "y": 0.1734,
+            "width": 0.0481,
+            "height": 0.2295
+          }
+        },
+        {
+          "name": "apple",
+          "confidence": 0.2508,
+          "boundingBox": {
+            "x": 0.9675,
+            "y": 0.5228,
+            "width": 0.0325,
+            "height": 0.4523
+          }
+        }
+      ],
+      "meta": {
+        "source": "real",
+        "model": "yolov8_food_ingredients",
+        "count": 8,
+        "speed": {
+          "preprocess_ms": 0.7,
+          "inference_ms": 171.98,
+          "postprocess_ms": 1.0,
+          "total_ms": 175.65
+        }
+      }
+    },
+    {
+      "file": "images (4).jpg",
+      "sha256": "2ECEBAE97D060C2030A4DF1C3BFB892DCFF9A9EC90F4B7767091407760CA38A2",
+      "expected": [],
+      "oos": "ghee and butter",
+      "status": 200,
+      "elapsed_ms": 203,
+      "detections": [
+        {
+          "name": "lemon",
+          "confidence": 0.4929,
+          "boundingBox": {
+            "x": 0.4165,
+            "y": 0.3459,
+            "width": 0.3273,
+            "height": 0.4408
+          }
+        }
+      ],
+      "meta": {
+        "source": "real",
+        "model": "yolov8_food_ingredients",
+        "count": 1,
+        "speed": {
+          "preprocess_ms": 0.95,
+          "inference_ms": 193.61,
+          "postprocess_ms": 0.47,
+          "total_ms": 196.32
+        }
+      }
+    },
+    {
+      "file": "Health-GettyImages-1826614930-72c08b81b4474af9a9f86438e5f78485.jpg",
+      "sha256": "CB50505D3E63380A67C0F01AB3A88BC64543F920ABAB19350D536C44D32827B7",
+      "expected": [
+        "lemon"
+      ],
+      "oos": "",
+      "status": 200,
+      "elapsed_ms": 166,
+      "detections": [
+        {
+          "name": "lemon",
+          "confidence": 0.9331,
+          "boundingBox": {
+            "x": 0.0385,
+            "y": 0.3487,
+            "width": 0.3741,
+            "height": 0.4566
+          }
+        },
+        {
+          "name": "lemon",
+          "confidence": 0.8964,
+          "boundingBox": {
+            "x": 0.353,
+            "y": 0.4413,
+            "width": 0.3009,
+            "height": 0.449
+          }
+        },
+        {
+          "name": "lemon",
+          "confidence": 0.855,
+          "boundingBox": {
+            "x": 0.5276,
+            "y": 0.3151,
+            "width": 0.3956,
+            "height": 0.4618
+          }
+        }
+      ],
+      "meta": {
+        "source": "real",
+        "model": "yolov8_food_ingredients",
+        "count": 3,
+        "speed": {
+          "preprocess_ms": 1.17,
+          "inference_ms": 144.9,
+          "postprocess_ms": 0.57,
+          "total_ms": 152.32
+        }
+      }
+    },
+    {
+      "file": "images (3).jpg",
+      "sha256": "3060AFA504F8651D8121511206037AB651F3E1177B81C37A52C562F5DF82A2B5",
+      "expected": [],
+      "oos": "salt and seasonings",
+      "status": 200,
+      "elapsed_ms": 162,
+      "detections": [
+        {
+          "name": "rice",
+          "confidence": 0.9324,
+          "boundingBox": {
+            "x": 0.6345,
+            "y": 0.156,
+            "width": 0.3444,
+            "height": 0.4277
+          }
+        }
+      ],
+      "meta": {
+        "source": "real",
+        "model": "yolov8_food_ingredients",
+        "count": 1,
+        "speed": {
+          "preprocess_ms": 1.1,
+          "inference_ms": 149.51,
+          "postprocess_ms": 0.6,
+          "total_ms": 153.21
+        }
+      }
+    },
+    {
+      "file": "how-to-properly-store-spices.jpg",
+      "sha256": "D51E67C1B61438DC7B13D3DD7748DA38CE2A382BAA73C0486E892AD43A097FF6",
+      "expected": [],
+      "oos": "ground spices",
+      "status": 200,
+      "elapsed_ms": 179,
+      "detections": [],
+      "meta": {
+        "source": "real",
+        "model": "yolov8_food_ingredients",
+        "count": 0,
+        "speed": {
+          "preprocess_ms": 1.1,
+          "inference_ms": 144.36,
+          "postprocess_ms": 0.28,
+          "total_ms": 148.57
+        }
+      }
+    },
+    {
+      "file": "5-Vegetables-That-Are-Healthier-Cooked-8c1c0fcf83684bca8d11a189ad8a0373.jpg",
+      "sha256": "E5712C311276F028356BEB0466B3B2001350B5396FC1EED5CA2A9611F9E04E46",
+      "expected": [
+        "carrot",
+        "eggplant",
+        "onion"
+      ],
+      "oos": "",
+      "status": 200,
+      "elapsed_ms": 199,
+      "detections": [
+        {
+          "name": "eggplant",
+          "confidence": 0.8707,
+          "boundingBox": {
+            "x": 0.3964,
+            "y": 0.0,
+            "width": 0.5535,
+            "height": 1.0
+          }
+        },
+        {
+          "name": "carrot",
+          "confidence": 0.6697,
+          "boundingBox": {
+            "x": 0.0,
+            "y": 0.0,
+            "width": 0.7219,
+            "height": 0.9974
+          }
+        },
+        {
+          "name": "onion",
+          "confidence": 0.5781,
+          "boundingBox": {
+            "x": 0.0469,
+            "y": 0.3758,
+            "width": 0.4066,
+            "height": 0.6066
+          }
+        },
+        {
+          "name": "carrot",
+          "confidence": 0.521,
+          "boundingBox": {
+            "x": 0.265,
+            "y": 0.0,
+            "width": 0.6886,
+            "height": 1.0
+          }
+        }
+      ],
+      "meta": {
+        "source": "real",
+        "model": "yolov8_food_ingredients",
+        "count": 4,
+        "speed": {
+          "preprocess_ms": 1.27,
+          "inference_ms": 157.25,
+          "postprocess_ms": 0.65,
+          "total_ms": 165.44
+        }
+      }
+    },
+    {
+      "file": "images (2).jpg",
+      "sha256": "9FD9F26D86E5EA8E76BA754768EED4A3222AC95FBB5F776101B546AE7708721F",
+      "expected": [
+        "bell pepper",
+        "carrot",
+        "tomato"
+      ],
+      "oos": "broccoli",
+      "status": 200,
+      "elapsed_ms": 148,
+      "detections": [
+        {
+          "name": "bell pepper",
+          "confidence": 0.7738,
+          "boundingBox": {
+            "x": 0.2335,
+            "y": 0.3487,
+            "width": 0.2869,
+            "height": 0.6447
+          }
+        },
+        {
+          "name": "tomato",
+          "confidence": 0.7721,
+          "boundingBox": {
+            "x": 0.545,
+            "y": 0.5036,
+            "width": 0.2164,
+            "height": 0.3732
+          }
+        },
+        {
+          "name": "tomato",
+          "confidence": 0.7465,
+          "boundingBox": {
+            "x": 0.5951,
+            "y": 0.0,
+            "width": 0.2186,
+            "height": 0.2598
+          }
+        },
+        {
+          "name": "carrot",
+          "confidence": 0.6636,
+          "boundingBox": {
+            "x": 0.0035,
+            "y": 0.0,
+            "width": 0.3994,
+            "height": 0.2259
+          }
+        },
+        {
+          "name": "bell pepper",
+          "confidence": 0.5821,
+          "boundingBox": {
+            "x": 0.0001,
+            "y": 0.3594,
+            "width": 0.2417,
+            "height": 0.5594
+          }
+        },
+        {
+          "name": "tomato",
+          "confidence": 0.5216,
+          "boundingBox": {
+            "x": 0.4227,
+            "y": 0.1678,
+            "width": 0.1767,
+            "height": 0.4096
+          }
+        },
+        {
+          "name": "tomato",
+          "confidence": 0.4787,
+          "boundingBox": {
+            "x": 0.5745,
+            "y": 0.1748,
+            "width": 0.1849,
+            "height": 0.364
+          }
+        },
+        {
+          "name": "carrot",
+          "confidence": 0.2697,
+          "boundingBox": {
+            "x": 0.0,
+            "y": 0.045,
+            "width": 0.546,
+            "height": 0.4285
+          }
+        }
+      ],
+      "meta": {
+        "source": "real",
+        "model": "yolov8_food_ingredients",
+        "count": 8,
+        "speed": {
+          "preprocess_ms": 0.97,
+          "inference_ms": 135.77,
+          "postprocess_ms": 0.76,
+          "total_ms": 139.86
+        }
+      }
+    },
+    {
+      "file": "Health-GettyImages-932322578-0ca6dcbbd61c44ee9ec5c593250e3060.jpg",
+      "sha256": "1A3E0756EBBB166DF0D38F70F7FAA0AF5D69E3A23964EF47D9DEE01097C298CE",
+      "expected": [
+        "garlic"
+      ],
+      "oos": "",
+      "status": 200,
+      "elapsed_ms": 264,
+      "detections": [
+        {
+          "name": "garlic",
+          "confidence": 0.9593,
+          "boundingBox": {
+            "x": 0.1118,
+            "y": 0.0886,
+            "width": 0.2871,
+            "height": 0.4191
+          }
+        },
+        {
+          "name": "garlic",
+          "confidence": 0.4379,
+          "boundingBox": {
+            "x": 0.1261,
+            "y": 0.7448,
+            "width": 0.2085,
+            "height": 0.1877
+          }
+        },
+        {
+          "name": "garlic",
+          "confidence": 0.3591,
+          "boundingBox": {
+            "x": 0.0748,
+            "y": 0.4941,
+            "width": 0.1588,
+            "height": 0.1785
+          }
+        },
+        {
+          "name": "garlic",
+          "confidence": 0.3104,
+          "boundingBox": {
+            "x": 0.377,
+            "y": 0.6475,
+            "width": 0.1664,
+            "height": 0.1777
+          }
+        },
+        {
+          "name": "garlic",
+          "confidence": 0.2319,
+          "boundingBox": {
+            "x": 0.2665,
+            "y": 0.5281,
+            "width": 0.1798,
+            "height": 0.1533
+          }
+        }
+      ],
+      "meta": {
+        "source": "real",
+        "model": "yolov8_food_ingredients",
+        "count": 5,
+        "speed": {
+          "preprocess_ms": 1.83,
+          "inference_ms": 149.73,
+          "postprocess_ms": 1.28,
+          "total_ms": 196.73
+        }
+      }
+    },
+    {
+      "file": "images (1).jpg",
+      "sha256": "39B2F5B5C7FA7BEE0B057B79E3E2A54B4619F2A9B68F78933F67ED4C6A5F5B75",
+      "expected": [],
+      "oos": "butter",
+      "status": 200,
+      "elapsed_ms": 158,
+      "detections": [
+        {
+          "name": "tofu",
+          "confidence": 0.8417,
+          "boundingBox": {
+            "x": 0.0435,
+            "y": 0.0193,
+            "width": 0.9243,
+            "height": 0.8307
+          }
+        }
+      ],
+      "meta": {
+        "source": "real",
+        "model": "yolov8_food_ingredients",
+        "count": 1,
+        "speed": {
+          "preprocess_ms": 0.84,
+          "inference_ms": 149.32,
+          "postprocess_ms": 0.74,
+          "total_ms": 151.71
+        }
+      }
+    },
+    {
+      "file": "Ot_Da_Lat_1.jpg",
+      "sha256": "6A89DCD444DFE0A6EC71B5976FAF3982A235C00C49601063AB46843ACD344D8E",
+      "expected": [
+        "chili"
+      ],
+      "oos": "fresh red chili form",
+      "status": 200,
+      "elapsed_ms": 231,
+      "detections": [
+        {
+          "name": "chili",
+          "confidence": 0.8503,
+          "boundingBox": {
+            "x": 0.3011,
+            "y": 0.6202,
+            "width": 0.0996,
+            "height": 0.1279
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.8387,
+          "boundingBox": {
+            "x": 0.4481,
+            "y": 0.5228,
+            "width": 0.0802,
+            "height": 0.1373
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.8206,
+          "boundingBox": {
+            "x": 0.5224,
+            "y": 0.5364,
+            "width": 0.0796,
+            "height": 0.1433
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.7805,
+          "boundingBox": {
+            "x": 0.5434,
+            "y": 0.1676,
+            "width": 0.0899,
+            "height": 0.1156
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.7352,
+          "boundingBox": {
+            "x": 0.2861,
+            "y": 0.685,
+            "width": 0.0521,
+            "height": 0.0945
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.6852,
+          "boundingBox": {
+            "x": 0.5878,
+            "y": 0.1844,
+            "width": 0.1288,
+            "height": 0.1298
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.6806,
+          "boundingBox": {
+            "x": 0.897,
+            "y": 0.5854,
+            "width": 0.099,
+            "height": 0.1113
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.6689,
+          "boundingBox": {
+            "x": 0.9484,
+            "y": 0.411,
+            "width": 0.0516,
+            "height": 0.1391
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.6605,
+          "boundingBox": {
+            "x": 0.088,
+            "y": 0.4975,
+            "width": 0.1208,
+            "height": 0.0882
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.5953,
+          "boundingBox": {
+            "x": 0.6245,
+            "y": 0.3533,
+            "width": 0.1405,
+            "height": 0.1107
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.5669,
+          "boundingBox": {
+            "x": 0.3749,
+            "y": 0.6201,
+            "width": 0.1244,
+            "height": 0.106
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.5312,
+          "boundingBox": {
+            "x": 0.8725,
+            "y": 0.3747,
+            "width": 0.0693,
+            "height": 0.1127
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.5292,
+          "boundingBox": {
+            "x": 0.1573,
+            "y": 0.6481,
+            "width": 0.1639,
+            "height": 0.0795
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.5053,
+          "boundingBox": {
+            "x": 0.4192,
+            "y": 0.6862,
+            "width": 0.1099,
+            "height": 0.0638
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.5043,
+          "boundingBox": {
+            "x": 0.7446,
+            "y": 0.2583,
+            "width": 0.1104,
+            "height": 0.1134
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.4902,
+          "boundingBox": {
+            "x": 0.2873,
+            "y": 0.2997,
+            "width": 0.1265,
+            "height": 0.0585
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.4887,
+          "boundingBox": {
+            "x": 0.3905,
+            "y": 0.0957,
+            "width": 0.0539,
+            "height": 0.1228
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.4855,
+          "boundingBox": {
+            "x": 0.7141,
+            "y": 0.5604,
+            "width": 0.0649,
+            "height": 0.097
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.4816,
+          "boundingBox": {
+            "x": 0.5069,
+            "y": 0.4483,
+            "width": 0.1764,
+            "height": 0.1078
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.475,
+          "boundingBox": {
+            "x": 0.4886,
+            "y": 0.3285,
+            "width": 0.0573,
+            "height": 0.0681
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.4731,
+          "boundingBox": {
+            "x": 0.7761,
+            "y": 0.3253,
+            "width": 0.121,
+            "height": 0.0964
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.4692,
+          "boundingBox": {
+            "x": 0.8051,
+            "y": 0.607,
+            "width": 0.1145,
+            "height": 0.1057
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.4545,
+          "boundingBox": {
+            "x": 0.6453,
+            "y": 0.2486,
+            "width": 0.0744,
+            "height": 0.078
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.4275,
+          "boundingBox": {
+            "x": 0.7593,
+            "y": 0.4312,
+            "width": 0.0781,
+            "height": 0.0749
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.4227,
+          "boundingBox": {
+            "x": 0.5526,
+            "y": 0.6623,
+            "width": 0.1882,
+            "height": 0.097
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.4082,
+          "boundingBox": {
+            "x": 0.7329,
+            "y": 0.4948,
+            "width": 0.039,
+            "height": 0.1038
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.4077,
+          "boundingBox": {
+            "x": 0.008,
+            "y": 0.5627,
+            "width": 0.0621,
+            "height": 0.0895
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.4014,
+          "boundingBox": {
+            "x": 0.5701,
+            "y": 0.4747,
+            "width": 0.1421,
+            "height": 0.1346
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.4014,
+          "boundingBox": {
+            "x": 0.8371,
+            "y": 0.4705,
+            "width": 0.1016,
+            "height": 0.1052
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.3937,
+          "boundingBox": {
+            "x": 0.3645,
+            "y": 0.3074,
+            "width": 0.1506,
+            "height": 0.1605
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.3883,
+          "boundingBox": {
+            "x": 0.7581,
+            "y": 0.6071,
+            "width": 0.0627,
+            "height": 0.0629
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.3735,
+          "boundingBox": {
+            "x": 0.5744,
+            "y": 0.3582,
+            "width": 0.0973,
+            "height": 0.0762
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.3628,
+          "boundingBox": {
+            "x": 0.1715,
+            "y": 0.2769,
+            "width": 0.0326,
+            "height": 0.1073
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.3607,
+          "boundingBox": {
+            "x": 0.2821,
+            "y": 0.2376,
+            "width": 0.2039,
+            "height": 0.0718
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.3523,
+          "boundingBox": {
+            "x": 0.8281,
+            "y": 0.3917,
+            "width": 0.0711,
+            "height": 0.0754
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.333,
+          "boundingBox": {
+            "x": 0.2314,
+            "y": 0.3265,
+            "width": 0.0706,
+            "height": 0.0988
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.3279,
+          "boundingBox": {
+            "x": 0.3485,
+            "y": 0.5404,
+            "width": 0.0811,
+            "height": 0.0825
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.32,
+          "boundingBox": {
+            "x": 0.9653,
+            "y": 0.5912,
+            "width": 0.0347,
+            "height": 0.0772
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.3119,
+          "boundingBox": {
+            "x": 0.2713,
+            "y": 0.306,
+            "width": 0.2453,
+            "height": 0.1621
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.3114,
+          "boundingBox": {
+            "x": 0.1414,
+            "y": 0.5393,
+            "width": 0.083,
+            "height": 0.0909
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.3114,
+          "boundingBox": {
+            "x": 0.7134,
+            "y": 0.4868,
+            "width": 0.0639,
+            "height": 0.1718
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.3094,
+          "boundingBox": {
+            "x": 0.5507,
+            "y": 0.6534,
+            "width": 0.3124,
+            "height": 0.1126
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.2849,
+          "boundingBox": {
+            "x": 0.3375,
+            "y": 0.7433,
+            "width": 0.065,
+            "height": 0.0499
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.2823,
+          "boundingBox": {
+            "x": 0.254,
+            "y": 0.2168,
+            "width": 0.0474,
+            "height": 0.0622
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.2821,
+          "boundingBox": {
+            "x": 0.6278,
+            "y": 0.305,
+            "width": 0.0986,
+            "height": 0.098
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.2804,
+          "boundingBox": {
+            "x": 0.6654,
+            "y": 0.5691,
+            "width": 0.048,
+            "height": 0.0668
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.2776,
+          "boundingBox": {
+            "x": 0.5499,
+            "y": 0.4053,
+            "width": 0.2269,
+            "height": 0.3338
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.2765,
+          "boundingBox": {
+            "x": 0.9121,
+            "y": 0.5359,
+            "width": 0.0879,
+            "height": 0.0624
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.2728,
+          "boundingBox": {
+            "x": 0.5833,
+            "y": 0.0952,
+            "width": 0.021,
+            "height": 0.1125
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.2629,
+          "boundingBox": {
+            "x": 0.0558,
+            "y": 0.0439,
+            "width": 0.1249,
+            "height": 0.1535
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.2567,
+          "boundingBox": {
+            "x": 0.8178,
+            "y": 0.3378,
+            "width": 0.0811,
+            "height": 0.086
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.253,
+          "boundingBox": {
+            "x": 0.0384,
+            "y": 0.5221,
+            "width": 0.0661,
+            "height": 0.0348
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.2275,
+          "boundingBox": {
+            "x": 0.0881,
+            "y": 0.3052,
+            "width": 0.1504,
+            "height": 0.1246
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.2145,
+          "boundingBox": {
+            "x": 0.0,
+            "y": 0.0,
+            "width": 0.0487,
+            "height": 0.2089
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.2132,
+          "boundingBox": {
+            "x": 0.2972,
+            "y": 0.7837,
+            "width": 0.077,
+            "height": 0.0328
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.2114,
+          "boundingBox": {
+            "x": 0.2848,
+            "y": 0.3175,
+            "width": 0.1456,
+            "height": 0.133
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.2069,
+          "boundingBox": {
+            "x": 0.2133,
+            "y": 0.7116,
+            "width": 0.0655,
+            "height": 0.0599
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.2009,
+          "boundingBox": {
+            "x": 0.962,
+            "y": 0.4165,
+            "width": 0.038,
+            "height": 0.113
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.2005,
+          "boundingBox": {
+            "x": 0.3513,
+            "y": 0.5191,
+            "width": 0.075,
+            "height": 0.0594
+          }
+        },
+        {
+          "name": "chili",
+          "confidence": 0.2002,
+          "boundingBox": {
+            "x": 0.0733,
+            "y": 0.3893,
+            "width": 0.0788,
+            "height": 0.1129
+          }
+        }
+      ],
+      "meta": {
+        "source": "real",
+        "model": "yolov8_food_ingredients",
+        "count": 60,
+        "speed": {
+          "preprocess_ms": 1.63,
+          "inference_ms": 135.3,
+          "postprocess_ms": 0.61,
+          "total_ms": 169.25
+        }
+      }
+    }
+  ],
+  "metrics": {
+    "image_class_tp": 10,
+    "image_class_fp": 4,
+    "image_class_fn": 0,
+    "abstentions": 2,
+    "failed": 0,
+    "oos_only_inputs": 6
+  }
+}

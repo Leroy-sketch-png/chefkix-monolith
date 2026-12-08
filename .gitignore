@@ -49,4 +49,5 @@ cp.txt
 __pycache__/
 *.py[cod]
 .git-worktrees/
+evidence/local-only/
 *.bak*

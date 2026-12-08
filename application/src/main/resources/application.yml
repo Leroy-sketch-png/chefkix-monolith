@@ -143,3 +143,5 @@ chefkix:
       enabled: ${GRAPH_EVIDENCE_ENABLED:true}
       bundle-path: ${GRAPH_EVIDENCE_BUNDLE_PATH:D:/code/chefkix/ai/out/graph_eval_v4_clean}
       expected-manifest-sha256: ${GRAPH_EVIDENCE_EXPECTED_MANIFEST_SHA256:ade85c3312b8d72c851c525d34869e70d759aec144b0d1c2d6d2be6f114c1ef1}
+      crosswalk-path: ${GRAPH_EVIDENCE_CROSSWALK_PATH:}
+      expected-crosswalk-sha256: ${GRAPH_EVIDENCE_CROSSWALK_SHA256:}

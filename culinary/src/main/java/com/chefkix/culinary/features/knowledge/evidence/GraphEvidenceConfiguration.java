@@ -23,6 +23,11 @@ public class GraphEvidenceConfiguration {
         return new ManifestBackedGraphEvidenceProvider(properties, new VerifiedGraphArtifactLoader());
     }
 
+    @Bean
+    FooDbT395CrosswalkResolver fooDbT395CrosswalkResolver(GraphEvidenceProperties properties) {
+        return new FooDbT395CrosswalkResolver(properties);
+    }
+
     static final class ValidGraphArtifactConfiguration implements Condition {
         private static final Pattern SHA256 = Pattern.compile("(?i)[0-9a-f]{64}");
 
