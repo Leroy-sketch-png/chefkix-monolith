@@ -250,7 +250,7 @@ class ReportAggregationTests(unittest.TestCase):
         report = compute_h4_report(summaries)
         self.assertTrue(report.planned_floor_met)
         self.assertEqual(report.complete_count, 24)
-        self.assertEqual(report.status, "COMPLETE_EVALUATION_PASS")
+        self.assertEqual(report.status, "ESTIMATE_AVAILABLE")
         self.assertIsNotNone(report.mean_accuracy_difference)
         self.assertIsNotNone(report.ci95_lower)
         self.assertIsNotNone(report.ci95_upper)

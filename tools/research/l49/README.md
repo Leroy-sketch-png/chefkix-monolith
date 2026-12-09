@@ -26,6 +26,7 @@ This package implements and verifies the mathematical counterbalance design and 
    - Displayed contradiction: Option 2 (`ABSENCE`) is a misread/contradiction, not an overread.
    - Exact one-sided 95% binomial upper bound for zero observed events.
 8. **Planned Floor:** Requires $\ge 20$ complete participants; shortfalls fail closed as `BELOW_FLOOR_INCONCLUSIVE`.
+   `ESTIMATE_AVAILABLE` means only that an estimate was computed. Report the point estimate, interval, missingness, and observed over-reading separately; neither the status nor zero observed overreads proves a benefit or safety.
 
 ## Execution
 

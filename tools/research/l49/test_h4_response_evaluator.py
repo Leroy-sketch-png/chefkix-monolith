@@ -157,24 +157,9 @@ class TestH4ResponseEvaluator(unittest.TestCase):
         # bound upper: (5+1)/6 - 6/6 = 0.0
         self.assertAlmostEqual(rec.bound_upper, 0.0)
 
-    def test_cohort_evaluation_all_complete_no_harm(self):
+    def test_zero_difference_is_not_an_h4_success_label(self):
         participants = []
         for i in range(24):
-            # Each participant has displayed acc = 5/6, withheld acc = 3/6 -> diff = 2/6 = 0.3333
-            trials = [
-                SingleTrialResponse(t, StimulusCondition.DISPLAYED, H4ResponseCode.PRESENCE_ONLY if t < 5 else H4ResponseCode.UNKNOWN_NOT_SHOWN)
-                for t in range(6)
-            ] + [
-                SingleTrialResponse(t + 6, StimulusCondition.WITHHELD, H4ResponseCode.UNKNOWN_NOT_SHOWN if t < 3 else H4ResponseCode.UNKNOWN_NOT_SHOWN) # actually lets put non-keys that aren't harmful
-                for t in range(6)
-            ]
-            # to make 3/6 correct:
-            trials[6] = SingleTrialResponse(6, StimulusCondition.WITHHELD, H4ResponseCode.UNKNOWN_NOT_SHOWN)
-            trials[7] = SingleTrialResponse(7, StimulusCondition.WITHHELD, H4ResponseCode.UNKNOWN_NOT_SHOWN)
-            trials[8] = SingleTrialResponse(8, StimulusCondition.WITHHELD, H4ResponseCode.UNKNOWN_NOT_SHOWN)
-            # trials 9, 10, 11 are non-keys (let's say a non-harmful code doesn't exist other than unknown, but if it was missing or let's say incomplete)
-            # Wait, any non-key in withheld is either harmful or not? If we put PRESENCE_ONLY it's harmful.
-            # But in our test, let's keep all 6 withheld correct for clean diff:
             p_trials = [
                 SingleTrialResponse(t, StimulusCondition.DISPLAYED, H4ResponseCode.PRESENCE_ONLY)
                 for t in range(6)
@@ -189,8 +174,7 @@ class TestH4ResponseEvaluator(unittest.TestCase):
         self.assertEqual(res.complete_participants_count, 24)
         self.assertTrue(res.meets_planned_floor)
         self.assertAlmostEqual(res.primary_mean_difference, 0.0)
-        self.assertTrue(res.favorable_interpretation_allowed)
-        self.assertEqual(res.status_summary, "SUPPORT_H4_ESTIMAND")
+        self.assertEqual(res.status_summary, "ESTIMATE_AVAILABLE")
         self.assertEqual(res.participants_with_overread_count, 0)
         self.assertIsNotNone(res.binomial_zero_event_upper_bound)
 
@@ -214,9 +198,8 @@ class TestH4ResponseEvaluator(unittest.TestCase):
         self.assertFalse(res.meets_planned_floor)
         self.assertIsNone(res.primary_mean_difference)
         self.assertEqual(res.status_summary, "BELOW_FLOOR_INCONCLUSIVE")
-        self.assertFalse(res.favorable_interpretation_allowed)
 
-    def test_cohort_evaluation_disqualified_by_overreading(self):
+    def test_negative_estimate_and_overreading_are_separate_outputs(self):
         participants = []
         for i in range(24):
             has_harmful = (i == 0)
@@ -234,8 +217,9 @@ class TestH4ResponseEvaluator(unittest.TestCase):
         self.assertEqual(res.complete_participants_count, 24)
         self.assertTrue(res.meets_planned_floor)
         self.assertEqual(res.participants_with_overread_count, 1)
-        self.assertFalse(res.favorable_interpretation_allowed)
-        self.assertEqual(res.status_summary, "HARMFUL_OVERREAD_DETECTED")
+        self.assertLess(res.primary_mean_difference, 0)
+        self.assertEqual(res.status_summary, "ESTIMATE_AVAILABLE")
+        self.assertEqual(res.total_overread_trials_displayed, 1)
         self.assertIsNone(res.binomial_zero_event_upper_bound)
 
     def test_overread_counts_and_missingness_overlap(self):
@@ -264,7 +248,7 @@ class TestH4ResponseEvaluator(unittest.TestCase):
         self.assertEqual(res.participants_with_missing_count, 1)
         self.assertAlmostEqual(res.overread_event_rate_upper_bound, 1 / 24)
         self.assertAlmostEqual(res.binomial_zero_event_upper_bound, 1 - 0.05 ** (1 / 23))
-        self.assertFalse(res.favorable_interpretation_allowed)
+        self.assertEqual(res.status_summary, "ESTIMATE_AVAILABLE")
 
     def test_rejects_wrong_cohort_denominator_and_duplicate_assignments(self):
         from dataclasses import replace

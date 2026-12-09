@@ -39,7 +39,7 @@ class OperatorScoringTest(unittest.TestCase):
             self.assertEqual(result.complete_participants_count, 22)
             self.assertEqual(result.participants_with_missing_count, 2)
             self.assertEqual(result.total_overread_trials_withheld, 6)
-            self.assertFalse(result.favorable_interpretation_allowed)
+            self.assertEqual(result.status_summary, "ESTIMATE_AVAILABLE")
 
             altered = [replace(cases[0], record="CHANGED"), *cases[1:]]
             with self.assertRaisesRegex(ValueError, "ledger_assignment_mismatch"):

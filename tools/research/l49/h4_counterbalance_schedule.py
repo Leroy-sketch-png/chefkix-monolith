@@ -403,7 +403,7 @@ def compute_h4_report(
         ci_lower = mean_diff - (t_crit * se_diff)
         ci_upper = mean_diff + (t_crit * se_diff)
         t_stat = (mean_diff / se_diff) if se_diff > 0 else 0.0
-        status = "COMPLETE_EVALUATION_PASS"
+        status = "ESTIMATE_AVAILABLE"
     elif not floor_met:
         status = "BELOW_FLOOR_INCONCLUSIVE"
     else:

@@ -8,7 +8,7 @@ contract under BACKLOG_LEAD.md L49:
 4. Full-assigned-cohort worst/best-case missingness bounds (N=24 fixed).
 5. Harmful over-reading detection and assigned-cohort event-rate bounds.
 6. Exact one-sided 95% binomial upper bound on zero events for complete cases.
-7. Fail-closed disqualification on observed harmful over-reading.
+7. Neutral estimate-availability status, separate from observed over-reading.
 """
 from __future__ import annotations
 
@@ -98,7 +98,6 @@ class H4EvaluationResult:
     overread_event_rate_lower_bound: float  # O / 24
     overread_event_rate_upper_bound: float  # participants with an event or missing responses / 24
     binomial_zero_event_upper_bound: float | None  # If O == 0 among completes
-    favorable_interpretation_allowed: bool
     status_summary: str
 
 
@@ -300,14 +299,7 @@ def evaluate_cohort_responses(
     else:
         binom_upper = None
 
-    favorable_allowed = (overread_participants == 0) and meets_floor
-
-    if not meets_floor:
-        status = "BELOW_FLOOR_INCONCLUSIVE"
-    elif overread_participants > 0:
-        status = "HARMFUL_OVERREAD_DETECTED"
-    else:
-        status = "SUPPORT_H4_ESTIMAND"
+    status = "ESTIMATE_AVAILABLE" if mean_diff is not None else "BELOW_FLOOR_INCONCLUSIVE"
 
     return H4EvaluationResult(
         total_randomized=total_assigned_n,
@@ -325,6 +317,5 @@ def evaluate_cohort_responses(
         overread_event_rate_lower_bound=event_rate_lower,
         overread_event_rate_upper_bound=event_rate_upper,
         binomial_zero_event_upper_bound=binom_upper,
-        favorable_interpretation_allowed=favorable_allowed,
         status_summary=status,
     )
