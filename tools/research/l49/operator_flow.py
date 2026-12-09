@@ -97,7 +97,7 @@ class FlowStore:
         return {"status": "saved", "caseId": case_id}
 
 
-def make_handler(store: FlowStore):
+def make_handler(store: FlowStore, *, sequential_only: bool = False):
     class Handler(BaseHTTPRequestHandler):
         def _json(self, status: int, body: dict[str, Any]) -> None:
             raw = json.dumps(body, separators=(",", ":")).encode()
@@ -138,6 +138,8 @@ document.querySelector('#f').onsubmit=async e=>{e.preventDefault();let d=Object.
                 item = store.next_case(parts[1])
                 if item is None: self._json(200, {"caseId": None}); return
                 self._json(200, {"caseId": item.case_id, "condition": item.condition, "ingredient": item.ingredient, "compound": item.compound, "source": item.source, "record": item.record if item.condition == "displayed" else None}); return
+            if sequential_only:
+                self._json(404, {"error": "not_found"}); return
             if len(parts) != 5 or parts[:3] != ["case", parts[1], "assigned"]:
                 self._json(404, {"error": "not_found"}); return
             participant, _, case_id, condition = parts[1], parts[2], parts[3], parts[4]
@@ -150,6 +152,12 @@ document.querySelector('#f').onsubmit=async e=>{e.preventDefault();let d=Object.
                              "record": item.record if item.condition == "displayed" else None})
 
         def do_POST(self) -> None:  # noqa: N802
+            if sequential_only:
+                origin = self.headers.get("Origin")
+                if self.headers.get_content_type() != "application/json" or origin not in (
+                    None, f"http://127.0.0.1:{self.server.server_port}",
+                ):
+                    self._json(403, {"error": "invalid_request_origin_or_type"}); return
             parts = self.path.strip("/").split("/")
             if len(parts) == 2 and parts[0] == "answer":
                 participant = parts[1]
@@ -161,7 +169,7 @@ document.querySelector('#f').onsubmit=async e=>{e.preventDefault();let d=Object.
                 except (ValueError, json.JSONDecodeError) as exc:
                     self._json(403, {"error": str(exc)}); return
                 self._json(200, result); return
-            if len(parts) != 5 or parts[0] != "case" or parts[2] != "answer":
+            if sequential_only or len(parts) != 5 or parts[0] != "case" or parts[2] != "answer":
                 self._json(404, {"error": "not_found"}); return
             participant, case_id, condition = parts[1], parts[3], parts[4]
             try:
@@ -178,7 +186,7 @@ document.querySelector('#f').onsubmit=async e=>{e.preventDefault();let d=Object.
     return Handler
 
 
-def serve(store: FlowStore) -> HTTPServer:
-    server = HTTPServer(("127.0.0.1", 0), make_handler(store))
+def serve(store: FlowStore, *, sequential_only: bool = False) -> HTTPServer:
+    server = HTTPServer(("127.0.0.1", 0), make_handler(store, sequential_only=sequential_only))
     Thread(target=server.serve_forever, daemon=True).start()
     return server

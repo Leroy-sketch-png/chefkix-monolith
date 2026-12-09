@@ -33,3 +33,13 @@ This package implements and verifies the mathematical counterbalance design and 
 python -m unittest discover -s tools/research/l49 -p "test_*.py" -v
 ```
 
+## Local operator
+
+From the monolith root, run the following with the reviewed local inventory, its exact SHA-256, the frozen schedule seed and SHA-256, and an existing private response directory. Keep the inventory and ledger outside Git. A successful run prints a localhost browser URL for the first coded participant; the `p` query selects the operator-assigned code.
+
+```text
+python -m tools.research.l49.operator_cli serve --inventory <file> --inventory-sha256 <sha256> --seed <seed> --schedule-sha256 <sha256> --ledger <private-directory>/responses.jsonl
+```
+
+Stop with Ctrl+C. Use the same arguments with `score` in place of `serve` to reload the ledger and print aggregate scoring output. Do not run this against a real participant until the exact stimuli, translations, consent and data-handling workflow are cleared. Use a separate disposable ledger for scripted checks; never merge it into study data.
+
