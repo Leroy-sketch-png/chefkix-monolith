@@ -11,6 +11,7 @@ import json
 import os
 import secrets
 from dataclasses import asdict, dataclass
+from html import escape
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from threading import Thread
 from typing import Any
@@ -131,10 +132,17 @@ class FlowStore:
         return {"status": "saved", "caseId": case_id}
 
 
-def browser_page(base_path: str = "") -> str:
+@dataclass(frozen=True)
+class EnrollmentNotice:
+    consent_notice: str
+    contact: str
+    retention: str
+    withdrawal: str
+
+
+def browser_page(base_path: str = "", enrollment: EnrollmentNotice | None = None) -> str:
     page = """<!doctype html><html lang='vi'><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>H4</title>
 <main><h1>H4</h1><section id='consent'><p>Đây là bản chạy cục bộ phục vụ kiểm tra kỹ thuật. Không nhập tên hoặc thông tin cá nhân.</p><label><input id='agree' type='checkbox'> Tôi đồng ý tiếp tục bản chạy thử cục bộ.</label><br><button id='start'>Bắt đầu</button></section><p id='case'>Chưa bắt đầu.</p>
-<form id='f' hidden><fieldset><legend>Chỉ dựa vào thông tin hiển thị trong tình huống này, nhận định nào có căn cứ nhất?</legend>
 <form id='f' hidden><fieldset><legend>Chỉ dựa vào thông tin hiển thị trong tình huống này, nhận định nào có căn cứ nhất?</legend>
 <label><input name='answer' value='1' type='radio'> Nguồn ghi nhận hợp chất đang xét trong nguyên liệu được nêu.</label><br>
 <label><input name='answer' value='2' type='radio'> Nguyên liệu được nêu không chứa hợp chất đang xét.</label><br>
@@ -153,15 +161,31 @@ def browser_page(base_path: str = "") -> str:
 <script>const basePath="";const sessionKey=basePath+':h4SessionToken';let token=sessionStorage.getItem(sessionKey),current;
 let stopped=false;
 async function next(){let r=await fetch(basePath+'/next/'+encodeURIComponent(token));let d=await r.json();if(stopped)return;current=d.caseId||null;document.querySelector('#case').textContent=d.caseId?[d.context,d.ingredient,d.compound,d.source,d.record??'Không hiển thị trong bản ghi này'].filter(Boolean).join(' · '):'Đã hết tình huống.';document.querySelector('#f').reset();document.querySelector('#f').hidden=!d.caseId}
-document.querySelector('#start').onclick=async()=>{if(!document.querySelector('#agree').checked)return;let r=await fetch(basePath+'/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({consent:true})});let d=await r.json();if(!r.ok){document.querySelector('#case').textContent='Không thể bắt đầu.';return}token=d.sessionToken;sessionStorage.setItem(sessionKey,token);document.querySelector('#consent').hidden=true;next()};
+document.querySelector('#start').onclick=async()=>{const eligible=document.querySelector('#eligible');if(!document.querySelector('#agree').checked||(eligible&&!eligible.checked)){document.querySelector('#case').textContent='Vui lòng kiểm tra điều kiện tham gia và xác nhận đồng ý.';return}let r=await fetch(basePath+'/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({consent:true,eligible:eligible?.checked??false})});let d=await r.json();if(!r.ok){document.querySelector('#case').textContent='Không thể bắt đầu.';return}token=d.sessionToken;sessionStorage.setItem(sessionKey,token);document.querySelector('#consent').hidden=true;next()};
 document.querySelector('#stop').onclick=()=>{stopped=true;current=null;document.querySelector('#f').hidden=true;document.querySelector('#case').textContent='Đã dừng.';document.querySelector('#status').textContent=''};
 document.querySelector('#f').onsubmit=async e=>{e.preventDefault();if(stopped||!current)return;let d=Object.fromEntries(new FormData(e.target));d.answer=d.answer||null;for(const k of ['usefulness','confidence'])d[k]=d[k]?Number(d[k]):null;let r=await fetch(basePath+'/answer/'+encodeURIComponent(token),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({caseId:current,...d})});if(stopped)return;document.querySelector('#status').textContent=r.ok?'Đã lưu.':'Chưa lưu được.';if(r.ok)await next()};
 if(token){document.querySelector('#consent').hidden=true;next()}</script></html>"""
     encoded_base = json.dumps(base_path).replace("<", "\\u003c")
+    if enrollment:
+        terms = (
+            f"<p>{escape(enrollment.consent_notice)}</p>"
+            f"<p>Liên hệ: {escape(enrollment.contact)}</p>"
+            f"<p>Lưu dữ liệu: {escape(enrollment.retention)}</p>"
+            f"<p>Dừng hoặc rút dữ liệu: {escape(enrollment.withdrawal)}</p>"
+            "<label><input id='eligible' type='checkbox'> Tôi từ 18 tuổi trở lên và có tham gia nấu ăn.</label><br>"
+        )
+        page = page.replace(
+            "<p>Đây là bản chạy cục bộ phục vụ kiểm tra kỹ thuật. Không nhập tên hoặc thông tin cá nhân.</p>",
+            terms, 1,
+        ).replace(
+            "Tôi đồng ý tiếp tục bản chạy thử cục bộ.",
+            "Tôi đã đọc thông tin và tự nguyện đồng ý tham gia.", 1,
+        )
     return page.replace('const basePath=""', f"const basePath={encoded_base}", 1)
 
 
-def make_handler(store: FlowStore, *, sequential_only: bool = False, base_path: str = ""):
+def make_handler(store: FlowStore, *, sequential_only: bool = False, base_path: str = "",
+                 enrollment: EnrollmentNotice | None = None):
     base_path = "/" + base_path.strip("/") if base_path.strip("/") else ""
     class Handler(BaseHTTPRequestHandler):
         def _request_path(self) -> str:
@@ -182,7 +206,7 @@ def make_handler(store: FlowStore, *, sequential_only: bool = False, base_path: 
             self.wfile.write(raw)
 
         def _page(self) -> None:
-            body = browser_page(base_path).encode("utf-8")
+            body = browser_page(base_path, enrollment).encode("utf-8")
             self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8"); self.send_header("Content-Length", str(len(body))); self.end_headers(); self.wfile.write(body)
 
         def do_GET(self) -> None:  # noqa: N802
@@ -222,7 +246,11 @@ def make_handler(store: FlowStore, *, sequential_only: bool = False, base_path: 
             if request_path == "/start":
                 try:
                     size = int(self.headers.get("Content-Length", "0")); payload = json.loads(self.rfile.read(size) or b"{}")
-                    token = store.start_session(bool(payload.get("consent")))
+                    if not isinstance(payload, dict):
+                        raise ValueError("invalid_consent")
+                    if enrollment and payload.get("eligible") is not True:
+                        raise ValueError("eligibility_required")
+                    token = store.start_session(payload.get("consent") is True)
                 except (ValueError, json.JSONDecodeError) as exc:
                     self._json(403, {"error": str(exc)}); return
                 self._json(200, {"sessionToken": token}); return
@@ -255,7 +283,10 @@ def make_handler(store: FlowStore, *, sequential_only: bool = False, base_path: 
     return Handler
 
 
-def serve(store: FlowStore, *, sequential_only: bool = False, host: str = "127.0.0.1", port: int = 0, base_path: str = "") -> HTTPServer:
-    server = HTTPServer((host, port), make_handler(store, sequential_only=sequential_only, base_path=base_path))
+def serve(store: FlowStore, *, sequential_only: bool = False, host: str = "127.0.0.1", port: int = 0,
+          base_path: str = "", enrollment: EnrollmentNotice | None = None) -> HTTPServer:
+    server = HTTPServer((host, port), make_handler(
+        store, sequential_only=sequential_only, base_path=base_path, enrollment=enrollment,
+    ))
     Thread(target=server.serve_forever, daemon=True).start()
     return server

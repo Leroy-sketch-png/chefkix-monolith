@@ -8,7 +8,7 @@ from pathlib import Path
 from threading import Event
 
 from .operator_cli import load_cases
-from .operator_flow import serve
+from .operator_flow import EnrollmentNotice, serve
 from .operator_scoring import assigned_store
 
 
@@ -29,6 +29,7 @@ def main() -> None:
         parser.error("synthetic service must bind loopback")
     if not args.state_dir.is_dir():
         parser.error("state_dir_must_exist_and_be_private")
+    notice = None
     if args.mode == "enrollment":
         if os.environ.get("H4_ENABLE_ENROLLMENT") != "true":
             parser.error("enrollment_disabled_by_default")
@@ -39,15 +40,19 @@ def main() -> None:
         except (OSError, json.JSONDecodeError):
             parser.error("enrollment_config_invalid")
         required = ("consent_notice", "contact", "retention", "withdrawal", "study_pin", "inventory_sha256", "schedule_sha256")
-        if any(not isinstance(config.get(key), str) or not config[key].strip() for key in required):
+        if not isinstance(config, dict) or any(
+            not isinstance(config.get(key), str) or not config[key].strip() for key in required
+        ):
             parser.error("enrollment_config_incomplete")
         if config["inventory_sha256"].lower() != args.inventory_sha256.lower() or config["schedule_sha256"].lower() != args.schedule_sha256.lower():
             parser.error("enrollment_pin_mismatch")
+        notice = EnrollmentNotice(*(config[key] for key in required[:4]))
     cases = load_cases(args.inventory, args.inventory_sha256)
     ledger = args.state_dir / ("responses.jsonl" if args.mode == "enrollment" else "preview-responses.jsonl")
     store = assigned_store(cases, args.seed, args.schedule_sha256, str(ledger))
-    server = serve(store, sequential_only=True, host=args.bind, port=args.port, base_path=args.base_path)
-    print(f"H4_SYNTHETIC_READY http://{args.bind}:{server.server_port}{args.base_path}/", flush=True)
+    server = serve(store, sequential_only=True, host=args.bind, port=args.port, base_path=args.base_path,
+                   enrollment=notice)
+    print(f"H4_{args.mode.upper()}_READY http://{args.bind}:{server.server_port}{args.base_path}/", flush=True)
     try:
         Event().wait()
     except KeyboardInterrupt:
