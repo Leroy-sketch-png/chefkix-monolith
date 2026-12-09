@@ -35,6 +35,9 @@ def standalone_page(store: FlowStore, participant: str) -> str:
     # Escaping '<' keeps imported source text inside the script data literal.
     data = json.dumps(session, ensure_ascii=True).replace("<", "\\u003c")
     page = browser_page().partition("<script>")[0].replace(
+        "<section id='consent'><p>Đây là bản chạy cục bộ phục vụ kiểm tra kỹ thuật. Không nhập tên hoặc thông tin cá nhân.</p><label><input id='agree' type='checkbox'> Tôi đồng ý tiếp tục bản chạy thử cục bộ.</label><br><button id='start'>Bắt đầu</button></section>",
+        "",
+    ).replace(
         "<title>", '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'"><title>',
         1,
     ).replace(

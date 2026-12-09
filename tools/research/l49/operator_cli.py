@@ -73,7 +73,7 @@ def main() -> None:
     except (OSError, KeyError, ValueError) as exc:
         parser.exit(2, f"H4 refused: {exc}\n")
     server = serve(store, sequential_only=True)
-    print(f"http://127.0.0.1:{server.server_port}/?p=P01", flush=True)
+    print(f"http://127.0.0.1:{server.server_port}/", flush=True)
     try:
         Event().wait()
     except KeyboardInterrupt:

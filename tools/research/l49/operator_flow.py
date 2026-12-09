@@ -37,7 +37,6 @@ class FlowStore:
         ).hexdigest()
         self.answers: dict[tuple[str, str], dict[str, Any]] = {}
         self.sessions: dict[str, str] = {}
-        self.session_count = 0
         self.max_sessions = 24
         self.persist_path = persist_path
         if persist_path and os.path.exists(persist_path):
@@ -46,6 +45,9 @@ class FlowStore:
                     item = json.loads(line)
                     if item.get("assignmentSha256") != self.assignment_sha256:
                         raise ValueError("ledger_assignment_mismatch")
+                    if item.get("kind") == "session":
+                        self.sessions[item["tokenHash"]] = item["participant"]
+                        continue
                     participant, case_id = item["participant"], item["caseId"]
                     self.case(participant, case_id, item["condition"])
                     key = (participant, case_id)
@@ -62,21 +64,28 @@ class FlowStore:
         return None
 
     def start_session(self, consent: bool) -> str:
-        if not consent:
+        if consent is not True:
             raise ValueError("consent_required")
-        if self.session_count >= self.max_sessions:
+        if len(self.sessions) >= self.max_sessions:
             raise ValueError("session_capacity_reached")
         token = secrets.token_urlsafe(24)
-        participant = "session-" + hashlib.sha256(token.encode()).hexdigest()[:24]
-        templates = [item for key, item in self.assignments.items() if key.startswith("template:")]
-        if templates:
-            self.assignments.update({f"{participant}:{item.case_id}": item for item in templates})
-        self.sessions[token] = participant
-        self.session_count += 1
+        token_hash = hashlib.sha256(token.encode()).hexdigest()
+        assigned = set(self.sessions.values())
+        participants = sorted({key.split(":", 1)[0] for key in self.assignments if ":" in key and not key.startswith("template:")})
+        participant = next((item for item in participants if item not in assigned), None)
+        if participant is None:
+            raise ValueError("no_frozen_participant_slot")
+        self.sessions[token_hash] = participant
+        if self.persist_path:
+            with open(self.persist_path, "a", encoding="utf-8") as stream:
+                stream.write(json.dumps({"kind": "session", "tokenHash": token_hash, "participant": participant, "assignmentSha256": self.assignment_sha256}) + "\n")
+                stream.flush(); os.fsync(stream.fileno())
+            try: os.chmod(self.persist_path, 0o600)
+            except OSError: pass
         return token
 
     def participant_for(self, token: str) -> str:
-        participant = self.sessions.get(token)
+        participant = self.sessions.get(hashlib.sha256(token.encode()).hexdigest())
         if participant is None:
             raise ValueError("invalid_session")
         return participant
@@ -141,12 +150,13 @@ def browser_page() -> str:
 <label>Bạn tự tin đến mức nào rằng thông tin hiển thị hỗ trợ câu trả lời bạn chọn?
 <input name='confidence' type='number' min='1' max='5'> (1: hoàn toàn không tự tin; 5: cực kỳ tự tin)</label><br>
 <button>Lưu và tiếp tục</button> <button id='stop' type='button'>Dừng</button></fieldset></form><p id='status' role='status'></p></main>
-<script>let token,current;
+<script>let token=sessionStorage.getItem('h4SessionToken'),current;
 let stopped=false;
 async function next(){let r=await fetch('/next/'+encodeURIComponent(token));let d=await r.json();if(stopped)return;current=d.caseId||null;document.querySelector('#case').textContent=d.caseId?[d.context,d.ingredient,d.compound,d.source,d.record??'Không hiển thị trong bản ghi này'].filter(Boolean).join(' · '):'Đã hết tình huống.';document.querySelector('#f').reset();document.querySelector('#f').hidden=!d.caseId}
-document.querySelector('#start').onclick=async()=>{if(!document.querySelector('#agree').checked)return;let r=await fetch('/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({consent:true})});let d=await r.json();if(!r.ok){document.querySelector('#case').textContent='Không thể bắt đầu.';return}token=d.sessionToken;document.querySelector('#consent').hidden=true;next()};
+document.querySelector('#start').onclick=async()=>{if(!document.querySelector('#agree').checked)return;let r=await fetch('/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({consent:true})});let d=await r.json();if(!r.ok){document.querySelector('#case').textContent='Không thể bắt đầu.';return}token=d.sessionToken;sessionStorage.setItem('h4SessionToken',token);document.querySelector('#consent').hidden=true;next()};
 document.querySelector('#stop').onclick=()=>{stopped=true;current=null;document.querySelector('#f').hidden=true;document.querySelector('#case').textContent='Đã dừng.';document.querySelector('#status').textContent=''};
-document.querySelector('#f').onsubmit=async e=>{e.preventDefault();if(stopped||!current)return;let d=Object.fromEntries(new FormData(e.target));d.answer=d.answer||null;for(const k of ['usefulness','confidence'])d[k]=d[k]?Number(d[k]):null;let r=await fetch('/answer/'+encodeURIComponent(token),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({caseId:current,...d})});if(stopped)return;document.querySelector('#status').textContent=r.ok?'Đã lưu.':'Chưa lưu được.';if(r.ok)await next()};</script></html>"""
+document.querySelector('#f').onsubmit=async e=>{e.preventDefault();if(stopped||!current)return;let d=Object.fromEntries(new FormData(e.target));d.answer=d.answer||null;for(const k of ['usefulness','confidence'])d[k]=d[k]?Number(d[k]):null;let r=await fetch('/answer/'+encodeURIComponent(token),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({caseId:current,...d})});if(stopped)return;document.querySelector('#status').textContent=r.ok?'Đã lưu.':'Chưa lưu được.';if(r.ok)await next()};
+if(token){document.querySelector('#consent').hidden=true;next()}</script></html>"""
 
 
 def make_handler(store: FlowStore, *, sequential_only: bool = False):

@@ -72,11 +72,11 @@ class OperatorFlowTest(unittest.TestCase):
         self.assertEqual(ctx.exception.code, 403)
 
     def test_consent_allocates_unpredictable_session_and_server_owns_case(self):
-        templates = {
-            "template:c01": AssignedCase("c01", "displayed", "Garlic", "L-Tyrosine", "FooDB", "PRESENT"),
-            "template:c02": AssignedCase("c02", "withheld", "Eggs", "Theobromine", "FooDB", "PRESENT"),
+        assignments = {
+            "P01:c01": AssignedCase("c01", "displayed", "Garlic", "L-Tyrosine", "FooDB", "PRESENT"),
+            "P01:c02": AssignedCase("c02", "withheld", "Eggs", "Theobromine", "FooDB", "PRESENT"),
         }
-        store = FlowStore(templates); server = serve(store, sequential_only=True)
+        store = FlowStore(assignments); server = serve(store, sequential_only=True)
         base = f"http://127.0.0.1:{server.server_port}"
         request = urllib.request.Request(base + "/start", data=json.dumps({"consent": False}).encode(), method="POST", headers={"Content-Type": "application/json"})
         with self.assertRaises(urllib.error.HTTPError) as ctx: urllib.request.urlopen(request)
