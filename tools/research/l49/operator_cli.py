@@ -25,6 +25,7 @@ def load_cases(path: Path, expected_sha256: str) -> list[AssignedCase]:
         AssignedCase(
             f"c{i:02d}", "", row["food_name"], row["compound_name"],
             "FooDB 1.0", "Bản ghi nguồn: có ghi nhận hợp chất đang xét.",
+            "Bạn đang xem thông tin về một nguyên liệu trong công thức.",
         )
         for i, row in enumerate(rows, 1)
     ]
