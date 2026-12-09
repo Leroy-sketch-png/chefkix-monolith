@@ -197,6 +197,14 @@ def make_handler(store: FlowStore, *, sequential_only: bool = False):
                              "record": item.record if item.condition == "displayed" else None})
 
         def do_POST(self) -> None:  # noqa: N802
+            if sequential_only:
+                origin = self.headers.get("Origin")
+                host = self.headers.get("Host", f"127.0.0.1:{self.server.server_port}")
+                scheme = self.headers.get("X-Forwarded-Proto", "http").split(",", 1)[0].strip()
+                expected = f"{scheme}://{host}"
+                local = f"http://127.0.0.1:{self.server.server_port}"
+                if self.headers.get_content_type() != "application/json" or origin not in (None, local, expected):
+                    self._json(403, {"error": "invalid_request_origin_or_type"}); return
             if self.path == "/start":
                 try:
                     size = int(self.headers.get("Content-Length", "0")); payload = json.loads(self.rfile.read(size) or b"{}")
@@ -204,12 +212,6 @@ def make_handler(store: FlowStore, *, sequential_only: bool = False):
                 except (ValueError, json.JSONDecodeError) as exc:
                     self._json(403, {"error": str(exc)}); return
                 self._json(200, {"sessionToken": token}); return
-            if sequential_only:
-                origin = self.headers.get("Origin")
-                if self.headers.get_content_type() != "application/json" or origin not in (
-                    None, f"http://127.0.0.1:{self.server.server_port}",
-                ):
-                    self._json(403, {"error": "invalid_request_origin_or_type"}); return
             parts = self.path.strip("/").split("/")
             if len(parts) == 2 and parts[0] == "answer":
                 try: participant = store.participant_for(parts[1]) if sequential_only else parts[1]

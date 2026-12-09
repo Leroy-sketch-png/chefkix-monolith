@@ -88,6 +88,19 @@ class OperatorFlowTest(unittest.TestCase):
         with self.assertRaises(urllib.error.HTTPError): urllib.request.urlopen(base + "/next/p1")
         server.shutdown(); server.server_close()
 
+    def test_forwarded_https_same_origin_is_allowed_foreign_origin_rejected(self):
+        store = FlowStore({"P01:c01": AssignedCase("c01", "displayed", "Garlic", "L-Tyrosine", "FooDB", "PRESENT")})
+        server = serve(store, sequential_only=True); base = f"http://127.0.0.1:{server.server_port}"
+        start = urllib.request.Request(base + "/start", data=b'{"consent":true}', method="POST", headers={"Content-Type":"application/json", "Origin":"https://study.example", "Host":"study.example", "X-Forwarded-Proto":"https"})
+        with urllib.request.urlopen(start) as response: token = json.load(response)["sessionToken"]
+        with urllib.request.urlopen(base + "/next/" + token) as response: self.assertEqual(json.load(response)["caseId"], "c01")
+        bad = urllib.request.Request(base + "/answer/" + token, data=b'{"caseId":"c01","answer":"1"}', method="POST", headers={"Content-Type":"application/json", "Origin":"https://evil.example", "Host":"study.example", "X-Forwarded-Proto":"https"})
+        with self.assertRaises(urllib.error.HTTPError) as ctx: urllib.request.urlopen(bad)
+        self.assertEqual(ctx.exception.code, 403)
+        good = urllib.request.Request(base + "/answer/" + token, data=b'{"caseId":"c01","answer":"1"}', method="POST", headers={"Content-Type":"application/json", "Origin":"https://study.example", "Host":"study.example", "X-Forwarded-Proto":"https"})
+        with urllib.request.urlopen(good) as response: self.assertEqual(response.status, 200)
+        server.shutdown(); server.server_close()
+
 
 if __name__ == "__main__":
     unittest.main()
