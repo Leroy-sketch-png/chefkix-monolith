@@ -101,6 +101,20 @@ class OperatorFlowTest(unittest.TestCase):
         with urllib.request.urlopen(good) as response: self.assertEqual(response.status, 200)
         server.shutdown(); server.server_close()
 
+    def test_base_path_serves_root_and_start_without_leaking_outside_prefix(self):
+        store = FlowStore({"P01:c01": AssignedCase("c01", "displayed", "Garlic", "L-Tyrosine", "FooDB", "PRESENT")})
+        server = serve(store, sequential_only=True, base_path="/h4")
+        base = f"http://127.0.0.1:{server.server_port}"
+        with urllib.request.urlopen(base + "/h4/") as response:
+            self.assertEqual(response.status, 200)
+        request = urllib.request.Request(base + "/h4/start", data=b'{"consent":true}', method="POST", headers={"Content-Type":"application/json", "Origin":base, "X-Forwarded-Proto":"http"})
+        with urllib.request.urlopen(request) as response:
+            self.assertIn("sessionToken", json.load(response))
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            urllib.request.urlopen(base + "/start")
+        self.assertEqual(ctx.exception.code, 404)
+        server.shutdown(); server.server_close()
+
 
 if __name__ == "__main__":
     unittest.main()

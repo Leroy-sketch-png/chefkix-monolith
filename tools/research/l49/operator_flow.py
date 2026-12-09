@@ -159,8 +159,18 @@ document.querySelector('#f').onsubmit=async e=>{e.preventDefault();if(stopped||!
 if(token){document.querySelector('#consent').hidden=true;next()}</script></html>"""
 
 
-def make_handler(store: FlowStore, *, sequential_only: bool = False):
+def make_handler(store: FlowStore, *, sequential_only: bool = False, base_path: str = ""):
+    base_path = "/" + base_path.strip("/") if base_path.strip("/") else ""
     class Handler(BaseHTTPRequestHandler):
+        def _request_path(self) -> str:
+            path = urlsplit(self.path).path
+            if base_path:
+                if path == base_path:
+                    return "/"
+                if not path.startswith(base_path + "/"):
+                    return "!outside-base"
+                path = path[len(base_path):]
+            return path or "/"
         def _json(self, status: int, body: dict[str, Any]) -> None:
             raw = json.dumps(body, separators=(",", ":")).encode()
             self.send_response(status)
@@ -174,8 +184,9 @@ def make_handler(store: FlowStore, *, sequential_only: bool = False):
             self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8"); self.send_header("Content-Length", str(len(body))); self.end_headers(); self.wfile.write(body)
 
         def do_GET(self) -> None:  # noqa: N802
-            parts = self.path.strip("/").split("/")
-            if urlsplit(self.path).path in ("", "/"):
+            request_path = self._request_path()
+            parts = request_path.strip("/").split("/")
+            if request_path in ("", "/"):
                 self._page(); return
             if len(parts) == 2 and parts[0] == "next":
                 try: participant = store.participant_for(parts[1]) if sequential_only else parts[1]
@@ -205,14 +216,15 @@ def make_handler(store: FlowStore, *, sequential_only: bool = False):
                 local = f"http://127.0.0.1:{self.server.server_port}"
                 if self.headers.get_content_type() != "application/json" or origin not in (None, local, expected):
                     self._json(403, {"error": "invalid_request_origin_or_type"}); return
-            if self.path == "/start":
+            request_path = self._request_path()
+            if request_path == "/start":
                 try:
                     size = int(self.headers.get("Content-Length", "0")); payload = json.loads(self.rfile.read(size) or b"{}")
                     token = store.start_session(bool(payload.get("consent")))
                 except (ValueError, json.JSONDecodeError) as exc:
                     self._json(403, {"error": str(exc)}); return
                 self._json(200, {"sessionToken": token}); return
-            parts = self.path.strip("/").split("/")
+            parts = request_path.strip("/").split("/")
             if len(parts) == 2 and parts[0] == "answer":
                 try: participant = store.participant_for(parts[1]) if sequential_only else parts[1]
                 except ValueError as exc: self._json(403, {"error": str(exc)}); return
@@ -241,7 +253,7 @@ def make_handler(store: FlowStore, *, sequential_only: bool = False):
     return Handler
 
 
-def serve(store: FlowStore, *, sequential_only: bool = False) -> HTTPServer:
-    server = HTTPServer(("127.0.0.1", 0), make_handler(store, sequential_only=sequential_only))
+def serve(store: FlowStore, *, sequential_only: bool = False, host: str = "127.0.0.1", port: int = 0, base_path: str = "") -> HTTPServer:
+    server = HTTPServer((host, port), make_handler(store, sequential_only=sequential_only, base_path=base_path))
     Thread(target=server.serve_forever, daemon=True).start()
     return server
