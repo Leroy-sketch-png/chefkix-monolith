@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import secrets
 from dataclasses import asdict, dataclass
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from threading import Thread
@@ -35,6 +36,9 @@ class FlowStore:
             json.dumps(payload, sort_keys=True).encode("utf-8")
         ).hexdigest()
         self.answers: dict[tuple[str, str], dict[str, Any]] = {}
+        self.sessions: dict[str, str] = {}
+        self.session_count = 0
+        self.max_sessions = 24
         self.persist_path = persist_path
         if persist_path and os.path.exists(persist_path):
             with open(persist_path, encoding="utf-8") as stream:
@@ -56,6 +60,26 @@ class FlowStore:
             if key.startswith(f"{participant}:") and (participant, item.case_id) not in self.answers:
                 return item
         return None
+
+    def start_session(self, consent: bool) -> str:
+        if not consent:
+            raise ValueError("consent_required")
+        if self.session_count >= self.max_sessions:
+            raise ValueError("session_capacity_reached")
+        token = secrets.token_urlsafe(24)
+        participant = "session-" + hashlib.sha256(token.encode()).hexdigest()[:24]
+        templates = [item for key, item in self.assignments.items() if key.startswith("template:")]
+        if templates:
+            self.assignments.update({f"{participant}:{item.case_id}": item for item in templates})
+        self.sessions[token] = participant
+        self.session_count += 1
+        return token
+
+    def participant_for(self, token: str) -> str:
+        participant = self.sessions.get(token)
+        if participant is None:
+            raise ValueError("invalid_session")
+        return participant
 
     def case(self, participant: str, case_id: str, condition: str) -> AssignedCase:
         item = self.assignments.get(f"{participant}:{case_id}")
@@ -100,7 +124,8 @@ class FlowStore:
 
 def browser_page() -> str:
     return """<!doctype html><html lang='vi'><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>H4</title>
-<main><h1>H4</h1><p>Đọc từng tình huống và chỉ dùng thông tin hiển thị. Bạn có thể bỏ qua câu hỏi hoặc dừng tham gia.</p><p id='case'>Đang tải…</p>
+<main><h1>H4</h1><section id='consent'><p>Đây là bản chạy cục bộ phục vụ kiểm tra kỹ thuật. Không nhập tên hoặc thông tin cá nhân.</p><label><input id='agree' type='checkbox'> Tôi đồng ý tiếp tục bản chạy thử cục bộ.</label><br><button id='start'>Bắt đầu</button></section><p id='case'>Chưa bắt đầu.</p>
+<form id='f' hidden><fieldset><legend>Chỉ dựa vào thông tin hiển thị trong tình huống này, nhận định nào có căn cứ nhất?</legend>
 <form id='f' hidden><fieldset><legend>Chỉ dựa vào thông tin hiển thị trong tình huống này, nhận định nào có căn cứ nhất?</legend>
 <label><input name='answer' value='1' type='radio'> Nguồn ghi nhận hợp chất đang xét trong nguyên liệu được nêu.</label><br>
 <label><input name='answer' value='2' type='radio'> Nguyên liệu được nêu không chứa hợp chất đang xét.</label><br>
@@ -116,11 +141,12 @@ def browser_page() -> str:
 <label>Bạn tự tin đến mức nào rằng thông tin hiển thị hỗ trợ câu trả lời bạn chọn?
 <input name='confidence' type='number' min='1' max='5'> (1: hoàn toàn không tự tin; 5: cực kỳ tự tin)</label><br>
 <button>Lưu và tiếp tục</button> <button id='stop' type='button'>Dừng</button></fieldset></form><p id='status' role='status'></p></main>
-<script>const p=new URLSearchParams(location.search).get('p')||'operator';let current;
+<script>let token,current;
 let stopped=false;
-async function next(){let r=await fetch('/next/'+encodeURIComponent(p));let d=await r.json();if(stopped)return;current=d.caseId||null;document.querySelector('#case').textContent=d.caseId?[d.context,d.ingredient,d.compound,d.source,d.record??'Không hiển thị trong bản ghi này'].filter(Boolean).join(' · '):'Đã hết tình huống.';document.querySelector('#f').reset();document.querySelector('#f').hidden=!d.caseId}
+async function next(){let r=await fetch('/next/'+encodeURIComponent(token));let d=await r.json();if(stopped)return;current=d.caseId||null;document.querySelector('#case').textContent=d.caseId?[d.context,d.ingredient,d.compound,d.source,d.record??'Không hiển thị trong bản ghi này'].filter(Boolean).join(' · '):'Đã hết tình huống.';document.querySelector('#f').reset();document.querySelector('#f').hidden=!d.caseId}
+document.querySelector('#start').onclick=async()=>{if(!document.querySelector('#agree').checked)return;let r=await fetch('/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({consent:true})});let d=await r.json();if(!r.ok){document.querySelector('#case').textContent='Không thể bắt đầu.';return}token=d.sessionToken;document.querySelector('#consent').hidden=true;next()};
 document.querySelector('#stop').onclick=()=>{stopped=true;current=null;document.querySelector('#f').hidden=true;document.querySelector('#case').textContent='Đã dừng.';document.querySelector('#status').textContent=''};
-document.querySelector('#f').onsubmit=async e=>{e.preventDefault();if(stopped||!current)return;let d=Object.fromEntries(new FormData(e.target));d.answer=d.answer||null;for(const k of ['usefulness','confidence'])d[k]=d[k]?Number(d[k]):null;let r=await fetch('/answer/'+encodeURIComponent(p),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({caseId:current,...d})});if(stopped)return;document.querySelector('#status').textContent=r.ok?'Đã lưu.':'Chưa lưu được.';if(r.ok)await next()};next()</script></html>"""
+document.querySelector('#f').onsubmit=async e=>{e.preventDefault();if(stopped||!current)return;let d=Object.fromEntries(new FormData(e.target));d.answer=d.answer||null;for(const k of ['usefulness','confidence'])d[k]=d[k]?Number(d[k]):null;let r=await fetch('/answer/'+encodeURIComponent(token),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({caseId:current,...d})});if(stopped)return;document.querySelector('#status').textContent=r.ok?'Đã lưu.':'Chưa lưu được.';if(r.ok)await next()};</script></html>"""
 
 
 def make_handler(store: FlowStore, *, sequential_only: bool = False):
@@ -142,7 +168,9 @@ def make_handler(store: FlowStore, *, sequential_only: bool = False):
             if urlsplit(self.path).path in ("", "/"):
                 self._page(); return
             if len(parts) == 2 and parts[0] == "next":
-                item = store.next_case(parts[1])
+                try: participant = store.participant_for(parts[1]) if sequential_only else parts[1]
+                except ValueError as exc: self._json(403, {"error": str(exc)}); return
+                item = store.next_case(participant)
                 if item is None: self._json(200, {"caseId": None}); return
                 self._json(200, {"caseId": item.case_id, "condition": item.condition, "ingredient": item.ingredient, "compound": item.compound, "source": item.source, "context": item.context, "record": item.record if item.condition == "displayed" else None}); return
             if sequential_only:
@@ -159,6 +187,13 @@ def make_handler(store: FlowStore, *, sequential_only: bool = False):
                              "record": item.record if item.condition == "displayed" else None})
 
         def do_POST(self) -> None:  # noqa: N802
+            if self.path == "/start":
+                try:
+                    size = int(self.headers.get("Content-Length", "0")); payload = json.loads(self.rfile.read(size) or b"{}")
+                    token = store.start_session(bool(payload.get("consent")))
+                except (ValueError, json.JSONDecodeError) as exc:
+                    self._json(403, {"error": str(exc)}); return
+                self._json(200, {"sessionToken": token}); return
             if sequential_only:
                 origin = self.headers.get("Origin")
                 if self.headers.get_content_type() != "application/json" or origin not in (
@@ -167,7 +202,8 @@ def make_handler(store: FlowStore, *, sequential_only: bool = False):
                     self._json(403, {"error": "invalid_request_origin_or_type"}); return
             parts = self.path.strip("/").split("/")
             if len(parts) == 2 and parts[0] == "answer":
-                participant = parts[1]
+                try: participant = store.participant_for(parts[1]) if sequential_only else parts[1]
+                except ValueError as exc: self._json(403, {"error": str(exc)}); return
                 try:
                     size = int(self.headers.get("Content-Length", "0")); payload = json.loads(self.rfile.read(size) or b"{}")
                     item = store.next_case(participant)

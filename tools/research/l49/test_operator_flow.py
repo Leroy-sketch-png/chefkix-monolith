@@ -71,6 +71,23 @@ class OperatorFlowTest(unittest.TestCase):
         with self.assertRaises(urllib.error.HTTPError) as ctx: urllib.request.urlopen(request)
         self.assertEqual(ctx.exception.code, 403)
 
+    def test_consent_allocates_unpredictable_session_and_server_owns_case(self):
+        templates = {
+            "template:c01": AssignedCase("c01", "displayed", "Garlic", "L-Tyrosine", "FooDB", "PRESENT"),
+            "template:c02": AssignedCase("c02", "withheld", "Eggs", "Theobromine", "FooDB", "PRESENT"),
+        }
+        store = FlowStore(templates); server = serve(store, sequential_only=True)
+        base = f"http://127.0.0.1:{server.server_port}"
+        request = urllib.request.Request(base + "/start", data=json.dumps({"consent": False}).encode(), method="POST", headers={"Content-Type": "application/json"})
+        with self.assertRaises(urllib.error.HTTPError) as ctx: urllib.request.urlopen(request)
+        self.assertEqual(ctx.exception.code, 403)
+        request = urllib.request.Request(base + "/start", data=json.dumps({"consent": True}).encode(), method="POST", headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(request) as response: token = json.load(response)["sessionToken"]
+        self.assertGreaterEqual(len(token), 24)
+        with urllib.request.urlopen(base + "/next/" + token) as response: self.assertEqual(json.load(response)["caseId"], "c01")
+        with self.assertRaises(urllib.error.HTTPError): urllib.request.urlopen(base + "/next/p1")
+        server.shutdown(); server.server_close()
+
 
 if __name__ == "__main__":
     unittest.main()
