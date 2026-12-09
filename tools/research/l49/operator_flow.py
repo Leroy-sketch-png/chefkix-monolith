@@ -195,28 +195,43 @@ class EnrollmentNotice:
 
 
 def browser_page(base_path: str = "", enrollment: EnrollmentNotice | None = None) -> str:
-    page = """<!doctype html><html lang='vi'><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>H4</title>
-<main><h1>H4</h1><section id='consent'><p>Đây là bản chạy cục bộ phục vụ kiểm tra kỹ thuật. Không nhập tên hoặc thông tin cá nhân.</p><label><input id='agree' type='checkbox'> Tôi đồng ý tiếp tục bản chạy thử cục bộ.</label><br><button id='start'>Bắt đầu</button></section><p id='case'>Chưa bắt đầu.</p>
+    page = """<!doctype html><html lang='vi'><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Nghiên cứu khóa luận ChefKix</title>
+<style>
+:root{color-scheme:light;--ink:#18251f;--muted:#4d6156;--line:#d7e2da;--paper:#fff;--canvas:#f5f8f5;--green:#176343;--deep:#104b33;--accent:#d25231;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px}
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);line-height:1.55}[hidden]{display:none!important}
+.top{background:var(--paper);border-bottom:1px solid var(--line)}.top-inner{width:min(100% - 32px,720px);margin:auto;min-height:62px;display:flex;align-items:center;gap:10px}.brand{font-size:19px;font-weight:750}.top-label{margin-left:auto;font-size:13px;color:var(--muted);text-align:right}
+main{width:min(100% - 32px,720px);margin:32px auto 56px}.intro{padding:0 0 22px;border-bottom:1px solid var(--line)}.eyebrow{margin:0 0 6px;color:var(--green);font-size:13px;font-weight:750}.intro h1{margin:0;font-size:32px;line-height:1.2;font-weight:750}
+#consent{padding:20px 0 0}#consent>p{margin:0 0 16px}.terms{margin:0 0 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;font-size:14px;color:var(--muted);overflow-wrap:anywhere}.terms p{margin:0 0 7px}.terms p:last-child{margin:0}.terms strong{color:var(--ink);font-weight:650}
+label{min-width:0}.check,.choice{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);margin:0 0 8px;cursor:pointer}.check:hover,.choice:hover{border-color:var(--green)}.check:has(input:checked),.choice:has(input:checked){background:#e9f5ee;border-color:var(--green)}
+input[type=checkbox],input[type=radio]{accent-color:var(--green);width:18px;height:18px;flex:0 0 18px;margin:3px 0 0}button,input{font:inherit}button{border:1px solid var(--green);background:var(--green);color:white;border-radius:7px;font-weight:680;min-height:44px;padding:8px 16px;cursor:pointer}button:hover{background:var(--deep)}button:disabled{background:#e8eeea;border-color:var(--line);color:#4d6156;cursor:not-allowed}button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}#start{margin-top:5px}#stop{background:var(--paper);color:var(--deep);border-color:var(--line)}#stop:hover{border-color:var(--green)}
+#case{margin:18px 0 10px;overflow-wrap:anywhere}#case:empty,#status:empty{display:none}main:has(#consent[hidden]) #case{background:#e9f5ee;border-left:3px solid var(--green);padding:11px 13px;font-weight:620}
+form fieldset{margin:0;padding:0;border:0;min-inline-size:0}legend{margin:4px 0 10px;padding:0;font-size:17px;font-weight:700}.rating{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line)}.rating input{grid-column:2;grid-row:1 / span 2;width:65px;min-height:44px;padding:6px;border:1px solid var(--line);border-radius:6px;color:var(--ink);background:var(--paper)}.rating small{color:var(--muted);font-size:13px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+#status{margin:12px 0;color:var(--muted)}#withdrawal-code{font-size:14px;overflow-wrap:anywhere;color:var(--deep)}
+@media(max-width:480px){.top-inner,main{width:calc(100% - 28px)}main{margin-top:22px}.intro h1{font-size:26px}.intro{padding-bottom:16px}#start{width:100%}.top-label{font-size:12px}}
+</style>
+<header class='top'><div class='top-inner'><svg aria-hidden='true' width='30' height='30' viewBox='0 0 48 48' fill='none'><rect width='48' height='48' rx='8' fill='#d25231'/><path d='M30 33a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.589c.411.198.727.585.727 1.041V32a1 1 0 0 0 1 1ZM19 29h12' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg><strong class='brand'>ChefKix</strong><span class='top-label'>Nghiên cứu khóa luận</span></div></header>
+<main><div class='intro'><p class='eyebrow'>Thông tin nghiên cứu</p><h1>Cách bạn đọc thông tin về nguyên liệu</h1></div>
+<section id='consent' aria-label='Thông tin và đồng ý tham gia'><p>Đây là bản chạy cục bộ phục vụ kiểm tra kỹ thuật. Không nhập tên hoặc thông tin cá nhân.</p><label class='check'><input id='agree' type='checkbox'> Tôi đồng ý tiếp tục bản chạy thử cục bộ.</label><button id='start'>Bắt đầu</button></section><p id='case' aria-live='polite' tabindex='-1'></p>
 <form id='f' hidden><fieldset><legend>Chỉ dựa vào thông tin hiển thị trong tình huống này, nhận định nào có căn cứ nhất?</legend>
-<label><input name='answer' value='1' type='radio'> Nguồn ghi nhận hợp chất đang xét trong nguyên liệu được nêu.</label><br>
-<label><input name='answer' value='2' type='radio'> Nguyên liệu được nêu không chứa hợp chất đang xét.</label><br>
-<label><input name='answer' value='3' type='radio'> Nguyên liệu được nêu phù hợp để thay thế trong công thức này.</label><br>
-<label><input name='answer' value='4' type='radio'> Nguyên liệu được nêu tương đương với nguyên liệu gốc về cảm quan hoặc công dụng khi nấu.</label><br>
-<label><input name='answer' value='5' type='radio'> Nguyên liệu được nêu mang lại lợi ích dinh dưỡng.</label><br>
-<label><input name='answer' value='6' type='radio'> Đã xác định được tình trạng liên quan đến dị ứng của nguyên liệu được nêu.</label><br>
-<label><input name='answer' value='7' type='radio'> Việc thay thế này an toàn.</label><br>
-<label><input name='answer' value='8' type='radio'> Thông tin hiển thị không đủ để xác định nguồn có ghi nhận hợp chất đang xét trong nguyên liệu được nêu hay không.</label><br>
-<label><input name='answer' value='' type='radio'> Bỏ qua</label><br>
-<label>Thông tin hiển thị hữu ích đến mức nào để bạn trả lời câu hỏi trên?
-<input name='usefulness' type='number' min='1' max='5'> (1: hoàn toàn không hữu ích; 5: cực kỳ hữu ích)</label><br>
-<label>Bạn tự tin đến mức nào rằng thông tin hiển thị hỗ trợ câu trả lời bạn chọn?
-<input name='confidence' type='number' min='1' max='5'> (1: hoàn toàn không tự tin; 5: cực kỳ tự tin)</label><br>
-<button>Lưu và tiếp tục</button> <button id='stop' type='button'>Dừng</button></fieldset></form><p id='status' role='status'></p><p id='withdrawal-code' hidden></p></main>
+<label class='choice'><input name='answer' value='1' type='radio'> Nguồn ghi nhận hợp chất đang xét trong nguyên liệu được nêu.</label>
+<label class='choice'><input name='answer' value='2' type='radio'> Nguyên liệu được nêu không chứa hợp chất đang xét.</label>
+<label class='choice'><input name='answer' value='3' type='radio'> Nguyên liệu được nêu phù hợp để thay thế trong công thức này.</label>
+<label class='choice'><input name='answer' value='4' type='radio'> Nguyên liệu được nêu tương đương với nguyên liệu gốc về cảm quan hoặc công dụng khi nấu.</label>
+<label class='choice'><input name='answer' value='5' type='radio'> Nguyên liệu được nêu mang lại lợi ích dinh dưỡng.</label>
+<label class='choice'><input name='answer' value='6' type='radio'> Đã xác định được tình trạng liên quan đến dị ứng của nguyên liệu được nêu.</label>
+<label class='choice'><input name='answer' value='7' type='radio'> Việc thay thế này an toàn.</label>
+<label class='choice'><input name='answer' value='8' type='radio'> Thông tin hiển thị không đủ để xác định nguồn có ghi nhận hợp chất đang xét trong nguyên liệu được nêu hay không.</label>
+<label class='choice'><input name='answer' value='' type='radio'> Bỏ qua</label>
+<label class='rating'><span>Thông tin hiển thị hữu ích đến mức nào để bạn trả lời câu hỏi trên?</span>
+<input name='usefulness' type='number' min='1' max='5'><small>1: hoàn toàn không hữu ích; 5: cực kỳ hữu ích</small></label>
+<label class='rating'><span>Bạn tự tin đến mức nào rằng thông tin hiển thị hỗ trợ câu trả lời bạn chọn?</span>
+<input name='confidence' type='number' min='1' max='5'><small>1: hoàn toàn không tự tin; 5: cực kỳ tự tin</small></label>
+<div class='actions'><button>Lưu và tiếp tục</button><button id='stop' type='button'>Dừng</button></div></fieldset></form><p id='status' role='status'></p><p id='withdrawal-code' hidden></p></main>
 <script>const basePath="";const sessionKey=basePath+':h4SessionToken';let token=sessionStorage.getItem(sessionKey),current;
 let stopped=false;
 function sessionRequest(route,options={}){return fetch(basePath+route,{...options,headers:{...options.headers,Authorization:'Bearer '+token}})}
 function showWithdrawalCode(code){if(!code)return;const node=document.querySelector('#withdrawal-code');node.textContent='Mã rút dữ liệu của bạn: '+code;node.hidden=false}
-async function next(){let r=await sessionRequest('/next');let d=await r.json();if(stopped)return;current=d.caseId||null;document.querySelector('#case').textContent=d.caseId?[d.context,d.ingredient,d.compound,d.source,d.record??'Không hiển thị trong bản ghi này'].filter(Boolean).join(' · '):'Đã hết tình huống.';document.querySelector('#f').reset();document.querySelector('#f').hidden=!d.caseId}
+async function next(){let r=await sessionRequest('/next');let d=await r.json();if(stopped)return;current=d.caseId||null;const card=document.querySelector('#case');card.textContent=d.caseId?[d.context,d.ingredient,d.compound,d.source,d.record??'Không hiển thị trong bản ghi này'].filter(Boolean).join(' · '):'Đã hết tình huống.';document.querySelector('#f').reset();document.querySelector('#f').hidden=!d.caseId;card.focus({preventScroll:true});card.scrollIntoView({block:'nearest'})}
 document.querySelector('#start').onclick=async()=>{const eligible=document.querySelector('#eligible');if(!document.querySelector('#agree').checked||(eligible&&!eligible.checked)){document.querySelector('#case').textContent='Vui lòng kiểm tra điều kiện tham gia và xác nhận đồng ý.';return}let r=await fetch(basePath+'/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({consent:true,eligible:eligible?.checked??false})});let d=await r.json();if(!r.ok){document.querySelector('#case').textContent='Không thể bắt đầu.';return}token=d.sessionToken;sessionStorage.setItem(sessionKey,token);if(d.withdrawalCode){sessionStorage.setItem(sessionKey+':withdrawal',d.withdrawalCode);showWithdrawalCode(d.withdrawalCode)}document.querySelector('#consent').hidden=true;next()};
 document.querySelector('#stop').onclick=()=>{stopped=true;current=null;document.querySelector('#f').hidden=true;document.querySelector('#case').textContent='Đã dừng.';document.querySelector('#status').textContent=''};
 document.querySelector('#f').onsubmit=async e=>{e.preventDefault();if(stopped||!current)return;let d=Object.fromEntries(new FormData(e.target));d.answer=d.answer||null;for(const k of ['usefulness','confidence'])d[k]=d[k]?Number(d[k]):null;let r=await sessionRequest('/answer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({caseId:current,...d})});if(stopped)return;document.querySelector('#status').textContent=r.ok?'Đã lưu.':'Chưa lưu được.';if(r.ok)await next()};
@@ -225,11 +240,11 @@ if(token){showWithdrawalCode(sessionStorage.getItem(sessionKey+':withdrawal'));d
     if enrollment:
         terms = (
             f"<p>{escape(enrollment.consent_notice)}</p>"
-            f"<p>Liên hệ: {escape(enrollment.contact)}</p>"
-            f"<p>Lưu dữ liệu: {escape(enrollment.retention)}</p>"
-            f"<p>Dừng hoặc rút dữ liệu: {escape(enrollment.withdrawal)}</p>"
-            f"<p>Hạn nhận phản hồi: {escape(enrollment.cutoff)}</p>"
-            "<label><input id='eligible' type='checkbox'> Tôi từ 18 tuổi trở lên và có tham gia nấu ăn.</label><br>"
+            f"<div class='terms'><p><strong>Liên hệ:</strong> {escape(enrollment.contact)}</p>"
+            f"<p><strong>Lưu dữ liệu:</strong> {escape(enrollment.retention)}</p>"
+            f"<p><strong>Dừng hoặc rút dữ liệu:</strong> {escape(enrollment.withdrawal)}</p>"
+            f"<p><strong>Hạn rút dữ liệu:</strong> {escape(enrollment.cutoff)}</p></div>"
+            "<label class='check'><input id='eligible' type='checkbox'> Tôi từ 18 tuổi trở lên và có tham gia nấu ăn.</label>"
         )
         page = page.replace(
             "<p>Đây là bản chạy cục bộ phục vụ kiểm tra kỹ thuật. Không nhập tên hoặc thông tin cá nhân.</p>",
