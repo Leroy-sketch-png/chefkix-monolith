@@ -10,6 +10,7 @@ from threading import Event
 
 from .operator_flow import AssignedCase, serve
 from .operator_scoring import assigned_store, score_saved
+from .operator_standalone import import_return, standalone_page
 
 
 def load_cases(path: Path, expected_sha256: str) -> list[AssignedCase]:
@@ -33,15 +34,28 @@ def load_cases(path: Path, expected_sha256: str) -> list[AssignedCase]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("serve", "score"))
+    parser.add_argument("action", choices=("serve", "score", "issue", "import"))
     parser.add_argument("--inventory", type=Path, required=True)
     parser.add_argument("--inventory-sha256", required=True)
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--schedule-sha256", required=True)
-    parser.add_argument("--ledger", type=Path, required=True)
+    parser.add_argument("--ledger", type=Path)
+    parser.add_argument("--participant")
+    parser.add_argument("--out", type=Path)
+    parser.add_argument("--return-file", type=Path)
     args = parser.parse_args()
     try:
         cases = load_cases(args.inventory, args.inventory_sha256)
+        if args.action == "issue":
+            if not args.participant or not args.out or not args.out.parent.is_dir():
+                raise ValueError("issue_requires_participant_and_output_in_existing_private_directory")
+            store = assigned_store(cases, args.seed, args.schedule_sha256)
+            page = standalone_page(store, args.participant)
+            with args.out.open("x", encoding="utf-8") as stream:
+                stream.write(page)
+            return
+        if not args.ledger:
+            raise ValueError("ledger_path_required")
         if args.ledger.resolve() == args.inventory.resolve():
             raise ValueError("ledger_must_not_overwrite_the_inventory")
         if args.action == "score":
@@ -51,6 +65,11 @@ def main() -> None:
         if not args.ledger.parent.is_dir():
             raise ValueError("ledger_requires_an_existing_private_directory")
         store = assigned_store(cases, args.seed, args.schedule_sha256, str(args.ledger))
+        if args.action == "import":
+            if not args.return_file or args.return_file.resolve() == args.ledger.resolve():
+                raise ValueError("separate_return_file_required")
+            print(json.dumps({"imported": import_return(store, args.return_file, args.ledger)}))
+            return
     except (OSError, KeyError, ValueError) as exc:
         parser.exit(2, f"H4 refused: {exc}\n")
     server = serve(store, sequential_only=True)

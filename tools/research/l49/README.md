@@ -43,3 +43,13 @@ python -m tools.research.l49.operator_cli serve --inventory <file> --inventory-s
 
 Stop with Ctrl+C. Use the same arguments with `score` in place of `serve` to reload the ledger and print aggregate scoring output. Do not run this against a real participant until the exact stimuli, translations, consent and data-handling workflow are cleared. Use a separate disposable ledger for scripted checks; never merge it into study data.
 
+## Standalone session
+
+Use the same inventory and schedule flags with these actions instead of `serve`:
+
+- `issue --participant P01 --out <private-directory>/P01.html`: create one file for the assigned code. It contains that code's twelve cases, with withheld records omitted from the file itself. Open in a browser. No connection or login is needed.
+- `import --return-file <private-directory>/H4-P01-answers.json --ledger <private-directory>/responses.jsonl`: import the downloaded response file. Import only with the operator server stopped, and run one import at a time. Assignments and order are checked before replacing the ledger. Duplicate returns are rejected.
+- `score --ledger <private-directory>/responses.jsonl`: score the imported responses with the same schedule.
+
+Answers stay in the open page until downloaded at completion or after Stop. Closing or reloading before download loses those answers. The download contains coded responses, not the case content. The file validates assignment and answer format; it does not prove who operated the browser or prevent editing by the recipient. Distribute only the assigned file after display and return channels are cleared. Never post the issued files or response ledger publicly.
+
