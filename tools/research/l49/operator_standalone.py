@@ -6,7 +6,7 @@ import os
 import tempfile
 from pathlib import Path
 
-from .operator_flow import FlowStore, browser_page
+from .operator_flow import CASE_CARD_SCRIPT, FlowStore, browser_page
 
 SCHEMA = "chefkix-h4-offline-v1"
 
@@ -43,7 +43,7 @@ def standalone_page(store: FlowStore, participant: str) -> str:
     ).replace(
         "</main>", '<button id="download" type="button" hidden>Tải tệp câu trả lời</button></main>', 1
     )
-    return page + "<script>const session=" + data + ";" + r"""
+    return page + "<script>const session=" + data + ";" + CASE_CARD_SCRIPT + r"""
 const answers=[];
 const form=document.querySelector('#f'), card=document.querySelector('#case');
 const download=document.querySelector('#download'), status=document.querySelector('#status');
@@ -58,7 +58,7 @@ function render(){
     if(answers.length)status.textContent='Tải tệp câu trả lời và gửi lại theo hướng dẫn đã nhận.';
     return;
   }
-  card.textContent=[item.context,item.ingredient,item.compound,item.source,item.record??'Không hiển thị trong bản ghi này'].filter(Boolean).join(' · ');
+  drawCase(card,item);
   status.textContent=`${answers.length+1}/${session.cases.length}`;
 }
 form.onsubmit=event=>{

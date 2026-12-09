@@ -15,6 +15,14 @@ from .operator_scoring import assigned_store, score_saved
 from .operator_standalone import import_return, standalone_page
 
 
+VI_FOOD_LABELS = {
+    8: "Tỏi", 633: "Trứng", 643: "Mật ong", 667: "Bơ",
+    54: "Chanh vàng", 714: "Sữa bơ (buttermilk)", 53: "Chanh xanh",
+    825: "Bột (flour)", 941: "Dầu ô liu", 969: "Sữa hạnh nhân",
+    970: "Nước cốt dừa", 973: "Dầu dừa",
+}
+
+
 def load_cases(path: Path, expected_sha256: str) -> list[AssignedCase]:
     raw = path.read_bytes()
     if hashlib.sha256(raw).hexdigest() != expected_sha256:
@@ -26,9 +34,8 @@ def load_cases(path: Path, expected_sha256: str) -> list[AssignedCase]:
         raise ValueError("non_exportable_record")
     return [
         AssignedCase(
-            f"c{i:02d}", "", row["food_name"], row["compound_name"],
-            "FooDB 1.0", "Bản ghi nguồn: có ghi nhận hợp chất đang xét.",
-            "Bạn đang xem thông tin về một nguyên liệu trong công thức.",
+            f"c{i:02d}", "", VI_FOOD_LABELS.get(int(row["food_id"]), row["food_name"]),
+            row["compound_name"], "FooDB 1.0", "FooDB ghi nhận chất này trong nguyên liệu trên.",
         )
         for i, row in enumerate(rows, 1)
     ]

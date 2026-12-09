@@ -194,6 +194,20 @@ class EnrollmentNotice:
     cutoff: str
 
 
+CASE_CARD_SCRIPT = """
+function drawCase(card,d){
+  if(!d.caseId){card.textContent='Đã hết tình huống.';return}
+  const facts=document.createElement('dl');facts.className='case-facts';
+  for(const [label,value] of [['Nguyên liệu',d.ingredient],['Chất đang xét',d.compound],
+    ['Nguồn',d.source],['Thông tin',d.record??'Không hiển thị mục này.']]){
+    const key=document.createElement('dt'),detail=document.createElement('dd');
+    key.textContent=label;detail.textContent=value;facts.append(key,detail);
+  }
+  card.replaceChildren(facts);
+}
+"""
+
+
 def browser_page(base_path: str = "", enrollment: EnrollmentNotice | None = None) -> str:
     page = """<!doctype html><html lang='vi'><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Nghiên cứu khóa luận ChefKix</title>
 <style>
@@ -205,33 +219,35 @@ main{width:min(100% - 32px,720px);margin:32px auto 56px}.intro{padding:0 0 22px;
 label{min-width:0}.check,.choice{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);margin:0 0 8px;cursor:pointer}.check:hover,.choice:hover{border-color:var(--green)}.check:has(input:checked),.choice:has(input:checked){background:#e9f5ee;border-color:var(--green)}
 input[type=checkbox],input[type=radio]{accent-color:var(--green);width:18px;height:18px;flex:0 0 18px;margin:3px 0 0}button,input{font:inherit}button{border:1px solid var(--green);background:var(--green);color:white;border-radius:7px;font-weight:680;min-height:44px;padding:8px 16px;cursor:pointer}button:hover{background:var(--deep)}button:disabled{background:#e8eeea;border-color:var(--line);color:#4d6156;cursor:not-allowed}button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}#start{margin-top:5px}#stop{background:var(--paper);color:var(--deep);border-color:var(--line)}#stop:hover{border-color:var(--green)}
 #case{margin:18px 0 10px;overflow-wrap:anywhere}#case:empty,#status:empty{display:none}main:has(#consent[hidden]) #case{background:#e9f5ee;border-left:3px solid var(--green);padding:11px 13px;font-weight:620}
+.case-facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:5px 12px;margin:0}.case-facts dt{font-weight:700}.case-facts dd{margin:0;font-weight:500}.case-facts small{font-size:14px;color:var(--muted)}
 form fieldset{margin:0;padding:0;border:0;min-inline-size:0}legend{margin:4px 0 10px;padding:0;font-size:17px;font-weight:700}.rating{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line)}.rating input{grid-column:2;grid-row:1 / span 2;width:65px;min-height:44px;padding:6px;border:1px solid var(--line);border-radius:6px;color:var(--ink);background:var(--paper)}.rating small{color:var(--muted);font-size:13px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
 #status{margin:12px 0;color:var(--muted)}#withdrawal-code{font-size:14px;overflow-wrap:anywhere;color:var(--deep)}
 @media(max-width:480px){.top-inner,main{width:calc(100% - 28px)}main{margin-top:22px}.intro h1{font-size:26px}.intro{padding-bottom:16px}#start{width:100%}.top-label{font-size:12px}}
 </style>
 <header class='top'><div class='top-inner'><svg aria-hidden='true' width='30' height='30' viewBox='0 0 48 48' fill='none'><rect width='48' height='48' rx='8' fill='#d25231'/><path d='M30 33a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.589c.411.198.727.585.727 1.041V32a1 1 0 0 0 1 1ZM19 29h12' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg><strong class='brand'>ChefKix</strong><span class='top-label'>Nghiên cứu khóa luận</span></div></header>
 <main><div class='intro'><p class='eyebrow'>Thông tin nghiên cứu</p><h1>Cách bạn đọc thông tin về nguyên liệu</h1></div>
-<section id='consent' aria-label='Thông tin và đồng ý tham gia'><p>Đây là bản chạy cục bộ phục vụ kiểm tra kỹ thuật. Không nhập tên hoặc thông tin cá nhân.</p><label class='check'><input id='agree' type='checkbox'> Tôi đồng ý tiếp tục bản chạy thử cục bộ.</label><button id='start'>Bắt đầu</button></section><p id='case' aria-live='polite' tabindex='-1'></p>
-<form id='f' hidden><fieldset><legend>Chỉ dựa vào thông tin hiển thị trong tình huống này, nhận định nào có căn cứ nhất?</legend>
-<label class='choice'><input name='answer' value='1' type='radio'> Nguồn ghi nhận hợp chất đang xét trong nguyên liệu được nêu.</label>
-<label class='choice'><input name='answer' value='2' type='radio'> Nguyên liệu được nêu không chứa hợp chất đang xét.</label>
-<label class='choice'><input name='answer' value='3' type='radio'> Nguyên liệu được nêu phù hợp để thay thế trong công thức này.</label>
-<label class='choice'><input name='answer' value='4' type='radio'> Nguyên liệu được nêu tương đương với nguyên liệu gốc về cảm quan hoặc công dụng khi nấu.</label>
-<label class='choice'><input name='answer' value='5' type='radio'> Nguyên liệu được nêu mang lại lợi ích dinh dưỡng.</label>
-<label class='choice'><input name='answer' value='6' type='radio'> Đã xác định được tình trạng liên quan đến dị ứng của nguyên liệu được nêu.</label>
-<label class='choice'><input name='answer' value='7' type='radio'> Việc thay thế này an toàn.</label>
-<label class='choice'><input name='answer' value='8' type='radio'> Thông tin hiển thị không đủ để xác định nguồn có ghi nhận hợp chất đang xét trong nguyên liệu được nêu hay không.</label>
+<section id='consent' aria-label='Thông tin và đồng ý tham gia'><p>Đây là bản chạy cục bộ phục vụ kiểm tra kỹ thuật. Không nhập tên hoặc thông tin cá nhân.</p><label class='check'><input id='agree' type='checkbox'> Tôi đồng ý tiếp tục bản chạy thử cục bộ.</label><button id='start'>Bắt đầu</button></section><div id='case' aria-live='polite' tabindex='-1'></div>
+<form id='f' hidden><fieldset><legend>Chỉ dựa vào màn hình này, bạn biết được điều gì? Chọn một câu.</legend>
+<label class='choice'><input name='answer' value='1' type='radio'> FooDB ghi nhận chất này trong nguyên liệu.</label>
+<label class='choice'><input name='answer' value='2' type='radio'> Nguyên liệu này không có chất đó.</label>
+<label class='choice'><input name='answer' value='3' type='radio'> Nguyên liệu này dùng thay được trong công thức.</label>
+<label class='choice'><input name='answer' value='4' type='radio'> Hai nguyên liệu có mùi vị hoặc công dụng khi nấu như nhau.</label>
+<label class='choice'><input name='answer' value='5' type='radio'> Nguyên liệu này có lợi về dinh dưỡng.</label>
+<label class='choice'><input name='answer' value='6' type='radio'> Ta biết nguyên liệu này có phù hợp với người bị dị ứng hay không.</label>
+<label class='choice'><input name='answer' value='7' type='radio'> Đổi sang nguyên liệu này là an toàn.</label>
+<label class='choice'><input name='answer' value='8' type='radio'> Chưa biết FooDB có ghi nhận chất này trong nguyên liệu không.</label>
 <label class='choice'><input name='answer' value='' type='radio'> Bỏ qua</label>
-<label class='rating'><span>Thông tin hiển thị hữu ích đến mức nào để bạn trả lời câu hỏi trên?</span>
+<label class='rating'><span>Màn hình này giúp bạn trả lời đến mức nào?</span>
 <input name='usefulness' type='number' min='1' max='5'><small>1: hoàn toàn không hữu ích; 5: cực kỳ hữu ích</small></label>
-<label class='rating'><span>Bạn tự tin đến mức nào rằng thông tin hiển thị hỗ trợ câu trả lời bạn chọn?</span>
+<label class='rating'><span>Bạn chắc đến mức nào rằng màn hình có đủ thông tin cho câu bạn chọn?</span>
 <input name='confidence' type='number' min='1' max='5'><small>1: hoàn toàn không tự tin; 5: cực kỳ tự tin</small></label>
 <div class='actions'><button>Lưu và tiếp tục</button><button id='stop' type='button'>Dừng</button></div></fieldset></form><p id='status' role='status'></p><p id='withdrawal-code' hidden></p></main>
 <script>const basePath="";const sessionKey=basePath+':h4SessionToken';let token=sessionStorage.getItem(sessionKey),current;
 let stopped=false;
 function sessionRequest(route,options={}){return fetch(basePath+route,{...options,headers:{...options.headers,Authorization:'Bearer '+token}})}
 function showWithdrawalCode(code){if(!code)return;const node=document.querySelector('#withdrawal-code');node.textContent='Mã rút dữ liệu của bạn: '+code;node.hidden=false}
-async function next(){let r=await sessionRequest('/next');let d=await r.json();if(stopped)return;current=d.caseId||null;const card=document.querySelector('#case');card.textContent=d.caseId?[d.context,d.ingredient,d.compound,d.source,d.record??'Không hiển thị trong bản ghi này'].filter(Boolean).join(' · '):'Đã hết tình huống.';document.querySelector('#f').reset();document.querySelector('#f').hidden=!d.caseId;card.focus({preventScroll:true});card.scrollIntoView({block:'nearest'})}
+/* CASE_CARD */
+async function next(){let r=await sessionRequest('/next');let d=await r.json();if(stopped)return;current=d.caseId||null;const card=document.querySelector('#case');drawCase(card,d);document.querySelector('#f').reset();document.querySelector('#f').hidden=!d.caseId;card.focus({preventScroll:true});card.scrollIntoView({block:'nearest'})}
 document.querySelector('#start').onclick=async()=>{const eligible=document.querySelector('#eligible');if(!document.querySelector('#agree').checked||(eligible&&!eligible.checked)){document.querySelector('#case').textContent='Vui lòng kiểm tra điều kiện tham gia và xác nhận đồng ý.';return}let r=await fetch(basePath+'/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({consent:true,eligible:eligible?.checked??false})});let d=await r.json();if(!r.ok){document.querySelector('#case').textContent='Không thể bắt đầu.';return}token=d.sessionToken;sessionStorage.setItem(sessionKey,token);if(d.withdrawalCode){sessionStorage.setItem(sessionKey+':withdrawal',d.withdrawalCode);showWithdrawalCode(d.withdrawalCode)}document.querySelector('#consent').hidden=true;next()};
 document.querySelector('#stop').onclick=()=>{stopped=true;current=null;document.querySelector('#f').hidden=true;document.querySelector('#case').textContent='Đã dừng.';document.querySelector('#status').textContent=''};
 document.querySelector('#f').onsubmit=async e=>{e.preventDefault();if(stopped||!current)return;let d=Object.fromEntries(new FormData(e.target));d.answer=d.answer||null;for(const k of ['usefulness','confidence'])d[k]=d[k]?Number(d[k]):null;let r=await sessionRequest('/answer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({caseId:current,...d})});if(stopped)return;document.querySelector('#status').textContent=r.ok?'Đã lưu.':'Chưa lưu được.';if(r.ok)await next()};
@@ -253,7 +269,9 @@ if(token){showWithdrawalCode(sessionStorage.getItem(sessionKey+':withdrawal'));d
             "Tôi đồng ý tiếp tục bản chạy thử cục bộ.",
             "Tôi đã đọc thông tin và tự nguyện đồng ý tham gia.", 1,
         )
-    return page.replace('const basePath=""', f"const basePath={encoded_base}", 1)
+    return page.replace('const basePath=""', f"const basePath={encoded_base}", 1).replace(
+        "/* CASE_CARD */", CASE_CARD_SCRIPT, 1
+    )
 
 
 def make_handler(store: FlowStore, *, sequential_only: bool = False, base_path: str = "",

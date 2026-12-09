@@ -11,7 +11,7 @@ class OperatorFlowTest(unittest.TestCase):
     def test_page_accepts_participant_query_and_renders_all_eight_options(self):
         with urllib.request.urlopen(self.base + "/?p=p1") as response:
             page = response.read().decode("utf-8")
-        self.assertIn("Chỉ dựa vào thông tin hiển thị", page)
+        self.assertIn("Chỉ dựa vào màn hình này, bạn biết được điều gì?", page)
         for option in range(1, 9):
             self.assertIn(f"name='answer' value='{option}'", page)
         self.assertIn("document.querySelector('#f').reset()", page)
