@@ -23,6 +23,9 @@ class StandaloneTest(unittest.TestCase):
         self.assertIn("RECORD-00\\u003c/script>", page)
         self.assertNotIn("RECORD-01", page)
         self.assertNotIn("fetch(", page)
+        self.assertIn("Bối cảnh công thức", page)
+        self.assertIn("Bạn sẽ xem lần lượt các tình huống ngắn.", page)
+        self.assertIn("comment:fields.get('comment')||null", page)
 
     def test_partial_return_and_atomic_refusal(self):
         with tempfile.TemporaryDirectory() as d:
@@ -30,7 +33,8 @@ class StandaloneTest(unittest.TestCase):
             reply = Path(d) / "return.json"
             packet = {"schema": SCHEMA, "participant": "P01",
                       "assignmentSha256": self.store.assignment_sha256,
-                      "answers": [{"caseId": "c0", "answer": None, "usefulness": 4, "confidence": None}]}
+                      "answers": [{"caseId": "c0", "answer": None, "usefulness": 4,
+                                   "confidence": None, "comment": ""}]}
             reply.write_text(json.dumps(packet))
             self.assertEqual(import_return(self.store, reply, ledger), 1)
             saved = ledger.read_bytes()

@@ -11,14 +11,31 @@ class OperatorFlowTest(unittest.TestCase):
     def test_page_accepts_participant_query_and_renders_all_eight_options(self):
         with urllib.request.urlopen(self.base + "/?p=p1") as response:
             page = response.read().decode("utf-8")
-        self.assertIn("Chỉ dựa vào màn hình này, bạn biết được điều gì?", page)
+        self.assertIn(
+            "Chỉ dựa vào thông tin được hiển thị trong tình huống này, phát biểu nào được hỗ trợ tốt nhất?",
+            page,
+        )
         for option in range(1, 9):
             self.assertIn(f"name='answer' value='{option}'", page)
         self.assertIn("document.querySelector('#f').reset()", page)
+        self.assertIn("['Bối cảnh công thức',d.context]", page)
+        self.assertIn("Không hiển thị trong bản ghi này.", page)
+        self.assertIn("name='comment'", page)
+        self.assertIn("1: không hữu ích chút nào", page)
+        self.assertIn("5: cực kỳ tự tin", page)
+
+    def test_primary_question_and_opening_copy_match_the_frozen_instrument(self):
+        with urllib.request.urlopen(self.base + "/") as response:
+            page = response.read().decode("utf-8")
+        self.assertIn("Bạn sẽ xem lần lượt các tình huống ngắn.", page)
+        self.assertIn("Chỉ dùng thông tin trong tình huống đó để trả lời.", page)
+        self.assertIn("Bản ghi nguồn ghi nhận hợp chất được ánh xạ trong nguyên liệu đã nêu.", page)
+        self.assertIn("Thông tin được hiển thị chưa đủ để biết bản ghi nguồn có ghi nhận hợp chất được ánh xạ trong nguyên liệu đã nêu hay không.", page)
+        self.assertIn("Có điều gì về thông tin hoặc cách diễn đạt chưa rõ", page)
 
     def setUp(self):
         self.store = FlowStore({
-            "p1:c01": AssignedCase("c01", "displayed", "Garlic", "L-Tyrosine", "FooDB record", "PRESENT"),
+            "p1:c01": AssignedCase("c01", "displayed", "Garlic", "L-Tyrosine", "FooDB record", "PRESENT", "In a soup."),
             "p1:c02": AssignedCase("c02", "withheld", "Eggs", "Theobromine", "FooDB record", "PRESENT"),
         })
         self.server = serve(self.store)
@@ -40,10 +57,18 @@ class OperatorFlowTest(unittest.TestCase):
     def test_only_assigned_record_is_rendered_and_both_arms_work(self):
         _, shown = self.get("/case/p1/assigned/c01/displayed")
         self.assertEqual(shown["record"], "PRESENT")
+        self.assertEqual(shown["context"], "In a soup.")
         _, hidden = self.get("/case/p1/assigned/c02/withheld")
         self.assertIsNone(hidden["record"])
-        self.assertEqual(self.post("/case/p1/answer/c01/displayed", {"answer": "1", "usefulness": 4})[0], 200)
+        self.assertEqual(self.post("/case/p1/answer/c01/displayed", {
+            "answer": "1", "usefulness": 4, "comment": "The source was clear."
+        })[0], 200)
+        self.assertEqual(self.store.answers[("p1", "c01")]["comment"], "The source was clear.")
         self.assertEqual(self.post("/case/p1/answer/c02/withheld", {"answer": "8", "confidence": 5})[0], 200)
+
+    def test_next_case_includes_the_frozen_context(self):
+        _, payload = self.get("/next/p1")
+        self.assertEqual(payload["context"], "In a soup.")
 
     def test_wrong_condition_duplicate_and_unknown_case_refuse(self):
         for path in ("/case/p1/assigned/c01/withheld", "/case/p1/assigned/c99/displayed"):
@@ -69,6 +94,17 @@ class OperatorFlowTest(unittest.TestCase):
     def test_server_rejects_out_of_range_rating(self):
         request = urllib.request.Request(self.base + "/answer/p1", data=json.dumps({"caseId": "c01", "answer": "1", "usefulness": 6}).encode(), method="POST", headers={"Content-Type": "application/json"})
         with self.assertRaises(urllib.error.HTTPError) as ctx: urllib.request.urlopen(request)
+        self.assertEqual(ctx.exception.code, 403)
+
+    def test_server_rejects_overlong_optional_comment(self):
+        request = urllib.request.Request(
+            self.base + "/answer/p1",
+            data=json.dumps({"caseId": "c01", "answer": "1", "comment": "x" * 2001}).encode(),
+            method="POST",
+            headers={"Content-Type": "application/json"},
+        )
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            urllib.request.urlopen(request)
         self.assertEqual(ctx.exception.code, 403)
 
     def test_consent_allocates_unpredictable_session_and_server_owns_case(self):
@@ -124,11 +160,35 @@ class OperatorFlowTest(unittest.TestCase):
             store.submit(participant, "c01", "displayed", {"answer": "1"})
             self.assertEqual(store.withdraw(code), participant)
             self.assertIsNone(store.next_case(participant))
+            with self.assertRaisesRegex(ValueError, "sequence_mismatch"):
+                store.submit(participant, "c01", "displayed", {"answer": "2"})
             with open(path, encoding="utf-8") as ledger:
                 self.assertTrue(all("response" not in json.loads(line) for line in ledger))
             reloaded = FlowStore(store.assignments, path)
             self.assertIn(participant, reloaded.withdrawn)
             self.assertEqual(reloaded.answers, {})
+
+    def test_ledger_replay_rejects_answer_after_withdrawal(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = f"{folder}/answers.jsonl"
+            assignments = {
+                "P01:c01": AssignedCase("c01", "displayed", "Garlic", "L-Tyrosine", "FooDB", "PRESENT")
+            }
+            store = FlowStore(assignments, path)
+            _, code = store.start_session_with_withdrawal(True)
+            participant = next(iter(store.sessions.values()))
+            store.withdraw(code)
+            with open(path, "a", encoding="utf-8") as ledger:
+                ledger.write(json.dumps({
+                    "participant": participant,
+                    "caseId": "c01",
+                    "condition": "displayed",
+                    "assignmentSha256": store.assignment_sha256,
+                    "response": {"answer": "1"},
+                }) + "\n")
+
+            with self.assertRaisesRegex(ValueError, "sequence_mismatch"):
+                FlowStore(assignments, path)
 
 
 if __name__ == "__main__":

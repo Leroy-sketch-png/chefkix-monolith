@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .operator_flow import CASE_CARD_SCRIPT, FlowStore, browser_page
 
-SCHEMA = "chefkix-h4-offline-v1"
+SCHEMA = "chefkix-h4-offline-v2"
 
 
 def participant_cases(store: FlowStore, participant: str):
@@ -47,6 +47,7 @@ def standalone_page(store: FlowStore, participant: str) -> str:
 const answers=[];
 const form=document.querySelector('#f'), card=document.querySelector('#case');
 const download=document.querySelector('#download'), status=document.querySelector('#status');
+document.querySelector('#opening-instructions').hidden=false;
 let stopped=false;
 function render(){
   const item=session.cases[answers.length];
@@ -67,7 +68,7 @@ form.onsubmit=event=>{
   if(stopped||!item)return;
   const fields=new FormData(form);
   const rating=key=>fields.get(key)?Number(fields.get(key)):null;
-  answers.push({caseId:item.caseId,answer:fields.get('answer')||null,usefulness:rating('usefulness'),confidence:rating('confidence')});
+  answers.push({caseId:item.caseId,answer:fields.get('answer')||null,usefulness:rating('usefulness'),confidence:rating('confidence'),comment:fields.get('comment')||null});
   render();
 };
 document.querySelector('#stop').onclick=()=>{stopped=true;render();};
@@ -83,8 +84,8 @@ render();
 
 def import_return(store: FlowStore, returned: Path, ledger: Path) -> int:
     with returned.open("rb") as stream:
-        raw = stream.read(8193)
-    if len(raw) > 8192:
+        raw = stream.read(65537)
+    if len(raw) > 65536:
         raise ValueError("return_too_large")
     packet = json.loads(raw)
     if not isinstance(packet, dict) or set(packet) != {"schema", "participant", "assignmentSha256", "answers"}:
@@ -100,7 +101,7 @@ def import_return(store: FlowStore, returned: Path, ledger: Path) -> int:
         raise ValueError("invalid_return_length")
     rows = []
     for item, answer in zip(cases, answers):
-        if (not isinstance(answer, dict) or set(answer) != {"caseId", "answer", "usefulness", "confidence"}
+        if (not isinstance(answer, dict) or set(answer) != {"caseId", "answer", "usefulness", "confidence", "comment"}
                 or answer["caseId"] != item.case_id):
             raise ValueError("return_sequence_mismatch")
         response = store.validate_response(answer)

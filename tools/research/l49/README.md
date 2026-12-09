@@ -36,23 +36,35 @@ python -m unittest discover -s tools/research/l49 -p "test_*.py" -v
 
 ## Local operator
 
-From the monolith root, run the following with the reviewed local inventory, its exact SHA-256, the frozen schedule seed and SHA-256, and an existing private response directory. Keep the inventory and ledger outside Git. A successful run prints a localhost browser URL for the first coded participant; the `p` query selects the operator-assigned code.
+The 2026-12-09 [source availability audit](../../../evidence/lead-h4-source-case-candidate-audit-20261209.md) found 690 structurally eligible Food identities. This establishes candidate availability only—not the twelve reviewed H4 cases, source-use clearance, study approval, or participant readiness. Reproduce the aggregate count from the monolith root with:
 
 ```text
-python -m tools.research.l49.operator_cli serve --inventory <file> --inventory-sha256 <sha256> --seed <seed> --schedule-sha256 <sha256> --ledger <private-directory>/responses.jsonl
+python -m tools.research.l49.audit_case_candidate_availability --archive evidence/member-foodb-source-20261114/foodb_2020_04_07_json.zip --profile evidence/member-foodb-source-20261114/foodb_compounds.json --provenance ../chefkix-ai-service/models/foodb_compounds.provenance.json
 ```
+
+From the monolith root, run the following with the reviewed H4 source-case inventory, its exact SHA-256, the original FooDB archive, the frozen schedule seed and SHA-256, and an existing private response directory. Keep the inventory and ledger outside Git. A successful run prints a localhost browser URL for the first coded participant; the `p` query selects the operator-assigned code.
+
+```text
+python -m tools.research.l49.operator_cli serve --inventory <file> --inventory-sha256 <sha256> --source-archive <foodb_2020_04_07_json.zip> --profile <foodb_compounds.json> --profile-provenance <foodb_compounds.provenance.json> --seed <seed> --schedule-sha256 <sha256> --ledger <private-directory>/responses.jsonl
+```
+
+The versioned inventory must bind 12 distinct food profiles to the pinned 971-profile artifact, exact FooDB food/compound identities, and exported `Content` records; it includes the exact record value/citation, reviewed participant labels, and the frozen neutral context. The loader rechecks the source archive, all three raw JSON member hashes, the profile and provenance-sidecar hashes, profile membership, and each record's ID/link/export fields. Each case must carry a cleared review status, reviewer, timestamp, and private review reference; these are recorded attestations, not automatic proof of rights or ethics approval. The profile remains presence-only: the form shows only the exact source record fields/citation and makes no substitution, suitability, nutrition, allergen, or safety inference. Do not use the derived `graph_product_v4` output as a participant artifact: its manifest restricts that output to private local use with no publicity or redistribution. Use only a newly reviewed inventory derived from the original FooDB source under its CC BY-NC 4.0 terms with attribution.
 
 Stop with Ctrl+C. Use the same arguments with `score` in place of `serve` to reload the ledger and print aggregate scoring output. Do not run this against a real participant until the exact stimuli, translations, consent and data-handling workflow are cleared. Use a separate disposable ledger for scripted checks; never merge it into study data.
 
+`h4_service` also requires `--source-archive`, `--profile`, and `--profile-provenance`. For an internal preview, run it with the same inventory hashes plus `--state-dir <private-directory> --mode preview`; it binds to loopback only:
+
+```text
+python -m tools.research.l49.h4_service --inventory <file> --inventory-sha256 <sha256> --source-archive <foodb_2020_04_07_json.zip> --profile <foodb_compounds.json> --profile-provenance <foodb_compounds.provenance.json> --seed <seed> --schedule-sha256 <sha256> --state-dir <private-directory> --mode preview
+```
+
+`--mode enrollment` remains disabled unless `H4_ENABLE_ENROLLMENT=true` and a complete, hash-matched enrollment config is supplied; this switch is not institutional approval.
+
 ## Standalone session
 
-Use the same inventory and schedule flags with these actions instead of `serve`:
+Offline participant issuance is intentionally disabled: the static file does not implement the approved consent and withdrawal workflow. The standalone renderer/importer remains for automated contract tests only; `operator_cli issue` refuses rather than allowing an offline page to bypass enrollment gates. Do not distribute standalone pages or import their responses as H4 participant data.
 
-- `issue --participant P01 --out <private-directory>/P01.html`: create one file for the assigned code. It contains that code's twelve cases, with withheld records omitted from the file itself. Open in a browser. No connection or login is needed.
-- `import --return-file <private-directory>/H4-P01-answers.json --ledger <private-directory>/responses.jsonl`: import the downloaded response file. Import only with the operator server stopped, and run one import at a time. Assignments and order are checked before replacing the ledger. Duplicate returns are rejected.
-- `score --ledger <private-directory>/responses.jsonl`: score the imported responses with the same schedule.
+Only the guarded, loopback `h4_service` enrollment path supports the implemented consent, eligibility, and withdrawal-code flow. Public hosting, approved data storage, institutional/source-use clearance, and the final frozen case manifest remain separate gates.
 
-Answers stay in the open page until downloaded at completion or after Stop. Closing or reloading before download loses those answers. The download contains coded responses, not the case content. The file validates assignment and answer format; it does not prove who operated the browser or prevent editing by the recipient. Distribute only the assigned file after display and return channels are cleared. Never post the issued files or response ledger publicly.
-
-For a hosted participant withdrawal, pause the enrollment service before editing its ledger. Run `withdraw --ledger <study-ledger> --enrollment-config <private-config>` with the same pinned inventory and schedule flags. The command prompts privately for the withdrawal code and checks the configured deadline. It removes that slot's saved answers from the ledger, leaves the assigned slot missing, and does not allocate that slot again. Restart from the same ledger; do not restore old copies that contain the withdrawn responses.
+For a hosted participant withdrawal, pause the enrollment service before editing its ledger. Run `withdraw --ledger <study-ledger> --enrollment-config <private-config>` with the same pinned inventory, source archive, and schedule flags. The command prompts privately for the withdrawal code and checks the configured deadline. It removes that slot's saved answers from the ledger, leaves the assigned slot missing, and does not allocate that slot again. Restart from the same ledger; do not restore old copies that contain the withdrawn responses.
 

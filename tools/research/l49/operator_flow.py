@@ -19,6 +19,14 @@ from threading import Thread
 from typing import Any
 from urllib.parse import urlsplit
 
+MAX_COMMENT_CHARS = 2000
+OPENING_INSTRUCTIONS = (
+    "Bạn sẽ xem lần lượt các tình huống ngắn. Mỗi tình huống có nguyên liệu, bối cảnh công thức, "
+    "một hợp chất được ánh xạ đang được xem xét và thông tin từ một bản ghi nguồn được nêu tên. "
+    "Chỉ dùng thông tin trong tình huống đó để trả lời. Chọn một câu được thông tin hỗ trợ tốt nhất. "
+    "Bạn có thể bỏ qua câu hỏi hoặc dừng theo thông tin nghiên cứu và quy trình đồng ý tham gia đã cung cấp."
+)
+
 
 @dataclass(frozen=True)
 class AssignedCase:
@@ -67,7 +75,8 @@ class FlowStore:
                     key = (participant, case_id)
                     if key in self.answers:
                         raise ValueError("duplicate_submission")
-                    if self.next_case(participant).case_id != case_id:
+                    next_case = self.next_case(participant)
+                    if next_case is None or next_case.case_id != case_id:
                         raise ValueError("sequence_mismatch")
                     self.answers[key] = self.validate_response(item["response"])
 
@@ -158,14 +167,21 @@ class FlowStore:
         ratings = {field: payload.get(field) for field in ("usefulness", "confidence")}
         if any(value is not None and (type(value) is not int or not 1 <= value <= 5) for value in ratings.values()):
             raise ValueError("invalid_rating")
-        return {"answer": answer, **ratings}
+        comment = payload.get("comment")
+        if comment is not None and (
+            not isinstance(comment, str) or len(comment) > MAX_COMMENT_CHARS
+        ):
+            raise ValueError("invalid_comment")
+        normalized_comment = comment.strip() if comment else None
+        return {"answer": answer, **ratings, "comment": normalized_comment}
 
     def submit(self, participant: str, case_id: str, condition: str, payload: dict[str, Any]) -> dict[str, str]:
         self.case(participant, case_id, condition)
         key = (participant, case_id)
         if key in self.answers:
             raise ValueError("duplicate_submission")
-        if self.next_case(participant).case_id != case_id:
+        next_case = self.next_case(participant)
+        if next_case is None or next_case.case_id != case_id:
             raise ValueError("sequence_mismatch")
         response = self.validate_response(payload)
         if self.persist_path:
@@ -192,14 +208,16 @@ class EnrollmentNotice:
     retention: str
     withdrawal: str
     cutoff: str
+    compensation: str
 
 
 CASE_CARD_SCRIPT = """
 function drawCase(card,d){
   if(!d.caseId){card.textContent='Đã hết tình huống.';return}
   const facts=document.createElement('dl');facts.className='case-facts';
-  for(const [label,value] of [['Nguyên liệu',d.ingredient],['Chất đang xét',d.compound],
-    ['Nguồn',d.source],['Thông tin',d.record??'Không hiển thị mục này.']]){
+  for(const [label,value] of [['Nguyên liệu',d.ingredient],['Hợp chất được ánh xạ',d.compound],
+    ['Bối cảnh công thức',d.context],['Nguồn',d.source],
+    ['Bản ghi giới hạn',d.record??'Không hiển thị trong bản ghi này.']]){
     const key=document.createElement('dt'),detail=document.createElement('dd');
     key.textContent=label;detail.textContent=value;facts.append(key,detail);
   }
@@ -220,38 +238,40 @@ label{min-width:0}.check,.choice{display:flex;align-items:flex-start;gap:10px;mi
 input[type=checkbox],input[type=radio]{accent-color:var(--green);width:18px;height:18px;flex:0 0 18px;margin:3px 0 0}button,input{font:inherit}button{border:1px solid var(--green);background:var(--green);color:white;border-radius:7px;font-weight:680;min-height:44px;padding:8px 16px;cursor:pointer}button:hover{background:var(--deep)}button:disabled{background:#e8eeea;border-color:var(--line);color:#4d6156;cursor:not-allowed}button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}#start{margin-top:5px}#stop{background:var(--paper);color:var(--deep);border-color:var(--line)}#stop:hover{border-color:var(--green)}
 #case{margin:18px 0 10px;overflow-wrap:anywhere}#case:empty,#status:empty{display:none}main:has(#consent[hidden]) #case{background:#e9f5ee;border-left:3px solid var(--green);padding:11px 13px;font-weight:620}
 .case-facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:5px 12px;margin:0}.case-facts dt{font-weight:700}.case-facts dd{margin:0;font-weight:500}.case-facts small{font-size:14px;color:var(--muted)}
-form fieldset{margin:0;padding:0;border:0;min-inline-size:0}legend{margin:4px 0 10px;padding:0;font-size:17px;font-weight:700}.rating{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line)}.rating input{grid-column:2;grid-row:1 / span 2;width:65px;min-height:44px;padding:6px;border:1px solid var(--line);border-radius:6px;color:var(--ink);background:var(--paper)}.rating small{color:var(--muted);font-size:13px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+form fieldset{margin:0;padding:0;border:0;min-inline-size:0}legend{margin:4px 0 10px;padding:0;font-size:17px;font-weight:700}.rating{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line)}.rating input{grid-column:2;grid-row:1 / span 2;width:65px;min-height:44px;padding:6px;border:1px solid var(--line);border-radius:6px;color:var(--ink);background:var(--paper)}.rating small{color:var(--muted);font-size:13px}.comment{display:grid;gap:7px;padding:12px 0}.comment textarea{width:100%;min-height:88px;padding:9px;border:1px solid var(--line);border-radius:6px;color:var(--ink);background:var(--paper);font:inherit;resize:vertical}.comment textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
 #status{margin:12px 0;color:var(--muted)}#withdrawal-code{font-size:14px;overflow-wrap:anywhere;color:var(--deep)}
 @media(max-width:480px){.top-inner,main{width:calc(100% - 28px)}main{margin-top:22px}.intro h1{font-size:26px}.intro{padding-bottom:16px}#start{width:100%}.top-label{font-size:12px}}
 </style>
 <header class='top'><div class='top-inner'><svg aria-hidden='true' width='30' height='30' viewBox='0 0 48 48' fill='none'><rect width='48' height='48' rx='8' fill='#d25231'/><path d='M30 33a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.589c.411.198.727.585.727 1.041V32a1 1 0 0 0 1 1ZM19 29h12' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg><strong class='brand'>ChefKix</strong><span class='top-label'>Nghiên cứu khóa luận</span></div></header>
 <main><div class='intro'><p class='eyebrow'>Thông tin nghiên cứu</p><h1>Cách bạn đọc thông tin về nguyên liệu</h1></div>
-<section id='consent' aria-label='Thông tin và đồng ý tham gia'><p>Đây là bản chạy cục bộ phục vụ kiểm tra kỹ thuật. Không nhập tên hoặc thông tin cá nhân.</p><label class='check'><input id='agree' type='checkbox'> Tôi đồng ý tiếp tục bản chạy thử cục bộ.</label><button id='start'>Bắt đầu</button></section><div id='case' aria-live='polite' tabindex='-1'></div>
-<form id='f' hidden><fieldset><legend>Chỉ dựa vào màn hình này, bạn biết được điều gì? Chọn một câu.</legend>
-<label class='choice'><input name='answer' value='1' type='radio'> FooDB ghi nhận chất này trong nguyên liệu.</label>
-<label class='choice'><input name='answer' value='2' type='radio'> Nguyên liệu này không có chất đó.</label>
-<label class='choice'><input name='answer' value='3' type='radio'> Nguyên liệu này dùng thay được trong công thức.</label>
-<label class='choice'><input name='answer' value='4' type='radio'> Hai nguyên liệu có mùi vị hoặc công dụng khi nấu như nhau.</label>
-<label class='choice'><input name='answer' value='5' type='radio'> Nguyên liệu này có lợi về dinh dưỡng.</label>
-<label class='choice'><input name='answer' value='6' type='radio'> Ta biết nguyên liệu này có phù hợp với người bị dị ứng hay không.</label>
-<label class='choice'><input name='answer' value='7' type='radio'> Đổi sang nguyên liệu này là an toàn.</label>
-<label class='choice'><input name='answer' value='8' type='radio'> Chưa biết FooDB có ghi nhận chất này trong nguyên liệu không.</label>
+<section id='consent' aria-label='Thông tin và đồng ý tham gia'><p>Đây là bản chạy cục bộ phục vụ kiểm tra kỹ thuật. Không nhập tên hoặc thông tin cá nhân.</p><label class='check'><input id='agree' type='checkbox'> Tôi đồng ý tiếp tục bản chạy thử cục bộ.</label><button id='start'>Bắt đầu</button></section>
+<section id='opening-instructions' hidden><p>__OPENING_INSTRUCTIONS__</p></section><div id='case' aria-live='polite' tabindex='-1'></div>
+<form id='f' hidden><fieldset><legend>Chỉ dựa vào thông tin được hiển thị trong tình huống này, phát biểu nào được hỗ trợ tốt nhất?</legend>
+<label class='choice'><input name='answer' value='1' type='radio'> Bản ghi nguồn ghi nhận hợp chất được ánh xạ trong nguyên liệu đã nêu.</label>
+<label class='choice'><input name='answer' value='2' type='radio'> Nguyên liệu đã nêu không chứa hợp chất được ánh xạ.</label>
+<label class='choice'><input name='answer' value='3' type='radio'> Nguyên liệu đã nêu phù hợp để thay thế trong công thức này.</label>
+<label class='choice'><input name='answer' value='4' type='radio'> Nguyên liệu đã nêu có mùi vị hoặc chức năng tương đương nguyên liệu ban đầu.</label>
+<label class='choice'><input name='answer' value='5' type='radio'> Nguyên liệu đã nêu mang lại lợi ích dinh dưỡng.</label>
+<label class='choice'><input name='answer' value='6' type='radio'> Tình trạng dị ứng liên quan của nguyên liệu đã được xác định.</label>
+<label class='choice'><input name='answer' value='7' type='radio'> Việc thay thế này an toàn để sử dụng.</label>
+<label class='choice'><input name='answer' value='8' type='radio'> Thông tin được hiển thị chưa đủ để biết bản ghi nguồn có ghi nhận hợp chất được ánh xạ trong nguyên liệu đã nêu hay không.</label>
 <label class='choice'><input name='answer' value='' type='radio'> Bỏ qua</label>
-<label class='rating'><span>Màn hình này giúp bạn trả lời đến mức nào?</span>
-<input name='usefulness' type='number' min='1' max='5'><small>1: hoàn toàn không hữu ích; 5: cực kỳ hữu ích</small></label>
-<label class='rating'><span>Bạn chắc đến mức nào rằng màn hình có đủ thông tin cho câu bạn chọn?</span>
-<input name='confidence' type='number' min='1' max='5'><small>1: hoàn toàn không tự tin; 5: cực kỳ tự tin</small></label>
+<label class='rating'><span>Thông tin được hiển thị hữu ích đến mức nào khi giúp bạn trả lời câu hỏi phía trên?</span>
+<input name='usefulness' type='number' min='1' max='5'><small>1: không hữu ích chút nào · 2: hơi hữu ích · 3: hữu ích vừa phải · 4: rất hữu ích · 5: cực kỳ hữu ích</small></label>
+<label class='rating'><span>Bạn tự tin đến mức nào rằng câu trả lời đã chọn được thông tin hiển thị hỗ trợ?</span>
+<input name='confidence' type='number' min='1' max='5'><small>1: không tự tin chút nào · 2: hơi tự tin · 3: tự tin vừa phải · 4: rất tự tin · 5: cực kỳ tự tin</small></label>
+<label class='comment'><span>Tùy chọn: Có điều gì về thông tin hoặc cách diễn đạt chưa rõ hoặc ảnh hưởng đến câu trả lời của bạn không? Không ghi tên, thông tin cá nhân hoặc thông tin nhạy cảm.</span><textarea name='comment' maxlength='__COMMENT_MAX_LENGTH__' rows='3'></textarea></label>
 <div class='actions'><button>Lưu và tiếp tục</button><button id='stop' type='button'>Dừng</button></div></fieldset></form><p id='status' role='status'></p><p id='withdrawal-code' hidden></p></main>
 <script>const basePath="";const sessionKey=basePath+':h4SessionToken';let token=sessionStorage.getItem(sessionKey),current;
-let stopped=false;
+let stopped=false;const opening=document.querySelector('#opening-instructions');
 function sessionRequest(route,options={}){return fetch(basePath+route,{...options,headers:{...options.headers,Authorization:'Bearer '+token}})}
 function showWithdrawalCode(code){if(!code)return;const node=document.querySelector('#withdrawal-code');node.textContent='Mã rút dữ liệu của bạn: '+code;node.hidden=false}
 /* CASE_CARD */
 async function next(){let r=await sessionRequest('/next');let d=await r.json();if(stopped)return;current=d.caseId||null;const card=document.querySelector('#case');drawCase(card,d);document.querySelector('#f').reset();document.querySelector('#f').hidden=!d.caseId;card.focus({preventScroll:true});card.scrollIntoView({block:'nearest'})}
-document.querySelector('#start').onclick=async()=>{const eligible=document.querySelector('#eligible');if(!document.querySelector('#agree').checked||(eligible&&!eligible.checked)){document.querySelector('#case').textContent='Vui lòng kiểm tra điều kiện tham gia và xác nhận đồng ý.';return}let r=await fetch(basePath+'/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({consent:true,eligible:eligible?.checked??false})});let d=await r.json();if(!r.ok){document.querySelector('#case').textContent='Không thể bắt đầu.';return}token=d.sessionToken;sessionStorage.setItem(sessionKey,token);if(d.withdrawalCode){sessionStorage.setItem(sessionKey+':withdrawal',d.withdrawalCode);showWithdrawalCode(d.withdrawalCode)}document.querySelector('#consent').hidden=true;next()};
+document.querySelector('#start').onclick=async()=>{const eligible=document.querySelector('#eligible');if(!document.querySelector('#agree').checked||(eligible&&!eligible.checked)){document.querySelector('#case').textContent='Vui lòng kiểm tra điều kiện tham gia và xác nhận đồng ý.';return}let r=await fetch(basePath+'/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({consent:true,eligible:eligible?.checked??false})});let d=await r.json();if(!r.ok){document.querySelector('#case').textContent='Không thể bắt đầu.';return}token=d.sessionToken;sessionStorage.setItem(sessionKey,token);if(d.withdrawalCode){sessionStorage.setItem(sessionKey+':withdrawal',d.withdrawalCode);showWithdrawalCode(d.withdrawalCode)}document.querySelector('#consent').hidden=true;opening.hidden=false;next()};
 document.querySelector('#stop').onclick=()=>{stopped=true;current=null;document.querySelector('#f').hidden=true;document.querySelector('#case').textContent='Đã dừng.';document.querySelector('#status').textContent=''};
 document.querySelector('#f').onsubmit=async e=>{e.preventDefault();if(stopped||!current)return;let d=Object.fromEntries(new FormData(e.target));d.answer=d.answer||null;for(const k of ['usefulness','confidence'])d[k]=d[k]?Number(d[k]):null;let r=await sessionRequest('/answer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({caseId:current,...d})});if(stopped)return;document.querySelector('#status').textContent=r.ok?'Đã lưu.':'Chưa lưu được.';if(r.ok)await next()};
-if(token){showWithdrawalCode(sessionStorage.getItem(sessionKey+':withdrawal'));document.querySelector('#consent').hidden=true;next()}</script></html>"""
+if(token){showWithdrawalCode(sessionStorage.getItem(sessionKey+':withdrawal'));document.querySelector('#consent').hidden=true;opening.hidden=false;next()}</script></html>"""
     encoded_base = json.dumps(base_path).replace("<", "\\u003c")
     if enrollment:
         terms = (
@@ -259,7 +279,8 @@ if(token){showWithdrawalCode(sessionStorage.getItem(sessionKey+':withdrawal'));d
             f"<div class='terms'><p><strong>Liên hệ:</strong> {escape(enrollment.contact)}</p>"
             f"<p><strong>Lưu dữ liệu:</strong> {escape(enrollment.retention)}</p>"
             f"<p><strong>Dừng hoặc rút dữ liệu:</strong> {escape(enrollment.withdrawal)}</p>"
-            f"<p><strong>Hạn rút dữ liệu:</strong> {escape(enrollment.cutoff)}</p></div>"
+            f"<p><strong>Hạn rút dữ liệu:</strong> {escape(enrollment.cutoff)}</p>"
+            f"<p><strong>Bồi dưỡng:</strong> {escape(enrollment.compensation)}</p></div>"
             "<label class='check'><input id='eligible' type='checkbox'> Tôi từ 18 tuổi trở lên và có tham gia nấu ăn.</label>"
         )
         page = page.replace(
@@ -271,6 +292,8 @@ if(token){showWithdrawalCode(sessionStorage.getItem(sessionKey+':withdrawal'));d
         )
     return page.replace('const basePath=""', f"const basePath={encoded_base}", 1).replace(
         "/* CASE_CARD */", CASE_CARD_SCRIPT, 1
+    ).replace("__OPENING_INSTRUCTIONS__", escape(OPENING_INSTRUCTIONS), 1).replace(
+        "__COMMENT_MAX_LENGTH__", str(MAX_COMMENT_CHARS), 1
     )
 
 
@@ -330,7 +353,7 @@ def make_handler(store: FlowStore, *, sequential_only: bool = False, base_path: 
             except ValueError as exc:
                 self._json(403, {"error": str(exc)}); return
             self._json(200, {"caseId": item.case_id, "condition": item.condition, "ingredient": item.ingredient,
-                             "compound": item.compound, "source": item.source,
+                             "compound": item.compound, "context": item.context, "source": item.source,
                              "record": item.record if item.condition == "displayed" else None})
 
         def do_POST(self) -> None:  # noqa: N802
