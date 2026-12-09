@@ -32,7 +32,11 @@ class FoodbProductGraphControllerTest {
                 .andExpect(jsonPath("$.data.originalIngredient").value("butter"))
                 .andExpect(jsonPath("$.data.candidates[0].candidateIngredient").value("coconut oil"))
                 .andExpect(jsonPath("$.data.candidates[0].productGraphIdentity.status").value("resolved"))
+                .andExpect(jsonPath("$.data.candidates[0].productGraphIdentity.originalChefKixIdentityId")
+                        .value("CKI-0008"))
                 .andExpect(jsonPath("$.data.candidates[0].productGraphIdentity.originalFoodId").value("667"))
+                .andExpect(jsonPath("$.data.candidates[0].productGraphIdentity.candidateChefKixIdentityId")
+                        .value("CKI-0020"))
                 .andExpect(jsonPath("$.data.candidates[0].productGraphIdentity.candidateFoodId").value("973"))
                 .andExpect(jsonPath("$.data.candidates[0].productGraphIdentity.candidateFoodPublicId")
                         .value("FOOD00941"))
@@ -40,10 +44,32 @@ class FoodbProductGraphControllerTest {
                         .value(FoodbIngredientIdentityCatalog.FOOD_JSON_SHA256))
                 .andExpect(jsonPath("$.data.candidates[1].candidateIngredient").value("ghee"))
                 .andExpect(jsonPath("$.data.candidates[1].productGraphIdentity.status").value("unresolved"))
+                .andExpect(jsonPath("$.data.candidates[1].productGraphIdentity.candidateChefKixIdentityId")
+                        .value("CKI-0033"))
                 .andExpect(jsonPath("$.data.candidates[1].productGraphIdentity.candidateFoodId").value(nullValue()));
 
         PreAuthorize authorization = FoodbProductGraphController.class.getAnnotation(PreAuthorize.class);
         org.junit.jupiter.api.Assertions.assertEquals("isAuthenticated()", authorization.value());
+    }
+
+    @Test
+    void preservesChefKixIdentityWhenThereIsNoExactFoodbMapping() throws Exception {
+        var service = mock(FoodbProductGraphService.class);
+        var mvc = MockMvcBuilders.standaloneSetup(new FoodbProductGraphController(service)).build();
+
+        mvc.perform(post("/knowledge/product/pair-identities")
+                        .contentType(APPLICATION_JSON)
+                        .content("""
+                                {"originalIngredient":"milk","candidateIngredients":["almond milk"]}
+                                """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.candidates[0].productGraphIdentity.status").value("unresolved"))
+                .andExpect(jsonPath("$.data.candidates[0].productGraphIdentity.originalChefKixIdentityId")
+                        .value("CKI-0043"))
+                .andExpect(jsonPath("$.data.candidates[0].productGraphIdentity.originalFoodId").value(nullValue()))
+                .andExpect(jsonPath("$.data.candidates[0].productGraphIdentity.candidateChefKixIdentityId")
+                        .value("CKI-0003"))
+                .andExpect(jsonPath("$.data.candidates[0].productGraphIdentity.candidateFoodId").value("969"));
     }
 
     @Test

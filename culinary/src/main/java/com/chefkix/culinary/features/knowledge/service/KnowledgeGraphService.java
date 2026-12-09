@@ -112,21 +112,10 @@ public class KnowledgeGraphService {
                     .filter(edge -> edge.getAlternative() != null && !edge.getAlternative().isBlank())
                     .map(edge -> {
                         IngredientResolution target = resolveIdentityExact(edge.getAlternative());
-                // Product-graph identities are stricter than KG name/alias resolution.
-                // A KG alias can help find a substitution edge, but it must not turn a
-                // different food form (for example "lemon juice") into the FooDB ID for
-                // its related canonical node ("lemon").
-                var sourceFood = FoodbIngredientIdentityCatalog.resolve(sourceText).orElse(null);
-                        // An edge's target can be an exact FoodDB ingredient even when the
-                        // current KG has no separate node for it. Keep KG-node resolution and
-                        // source identity resolution independent: the former controls graph
-                        // status, while the latter is a strict canonical-name crosswalk only.
-                        var candidateFood = FoodbIngredientIdentityCatalog
-                                .resolve(edge.getAlternative()).orElse(null);
                         return new PhotoSubstitutionResponse.Candidate(
                                 edge.getAlternative(), edge.getContext(), edge.getRatio(),
                                 target.ingredient() != null,
-                                foodPairIdentity(sourceFood, candidateFood));
+                                FoodbIngredientIdentityCatalog.resolvePair(sourceText, edge.getAlternative()));
                     })
                     .toList();
             return photoSubstitutionResult("recommendations", dishName,
@@ -156,20 +145,6 @@ public class KnowledgeGraphService {
                 allergens, List.of(), withheldCount, blockedCount);
     }
 
-    private static PhotoSubstitutionResponse.ProductGraphPairIdentity foodPairIdentity(
-            FoodbIngredientIdentityCatalog.Identity source,
-            FoodbIngredientIdentityCatalog.Identity candidate) {
-        return new PhotoSubstitutionResponse.ProductGraphPairIdentity(
-                source != null && candidate != null ? "resolved" : "unresolved",
-                source == null ? null : source.foodId(),
-                source == null ? null : source.officialName(),
-                source == null ? null : source.publicId(),
-                candidate == null ? null : candidate.foodId(),
-                candidate == null ? null : candidate.officialName(),
-                candidate == null ? null : candidate.publicId(),
-                FoodbIngredientIdentityCatalog.RELEASE,
-                FoodbIngredientIdentityCatalog.FOOD_JSON_SHA256);
-    }
 
     private PhotoSubstitutionResponse photoSubstitutionResult(
             String status,

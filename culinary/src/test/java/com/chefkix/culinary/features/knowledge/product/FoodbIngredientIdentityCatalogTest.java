@@ -11,6 +11,7 @@ class FoodbIngredientIdentityCatalogTest {
     void resolvesOnlyExplicitCanonicalNamesToTheNumericFoodIdAndSourceRecord() {
         var butter = FoodbIngredientIdentityCatalog.resolve(" Butter ").orElseThrow();
 
+        assertThat(butter.chefkixIdentityId()).isEqualTo("CKI-0008");
         assertThat(butter.foodId()).isEqualTo("667");
         assertThat(butter.officialName()).isEqualTo("Butter");
         assertThat(butter.publicId()).isEqualTo("FOOD00648");

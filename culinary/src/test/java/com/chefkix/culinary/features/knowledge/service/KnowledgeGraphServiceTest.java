@@ -50,9 +50,11 @@ class KnowledgeGraphServiceTest {
         assertThat(result.candidates()).singleElement().satisfies(candidate -> {
             assertThat(candidate.targetResolved()).isTrue();
             assertThat(candidate.productGraphIdentity().status()).isEqualTo("resolved");
+            assertThat(candidate.productGraphIdentity().originalChefKixIdentityId()).isEqualTo("CKI-0008");
             assertThat(candidate.productGraphIdentity().originalFoodId()).isEqualTo("667");
             assertThat(candidate.productGraphIdentity().originalFoodName()).isEqualTo("Butter");
             assertThat(candidate.productGraphIdentity().originalFoodPublicId()).isEqualTo("FOOD00648");
+            assertThat(candidate.productGraphIdentity().candidateChefKixIdentityId()).isEqualTo("CKI-0020");
             assertThat(candidate.productGraphIdentity().candidateFoodId()).isEqualTo("973");
             assertThat(candidate.productGraphIdentity().candidateFoodName()).isEqualTo("Coconut oil");
             assertThat(candidate.productGraphIdentity().candidateFoodPublicId()).isEqualTo("FOOD00941");
@@ -75,7 +77,9 @@ class KnowledgeGraphServiceTest {
         assertThat(result.candidates()).singleElement().satisfies(candidate -> {
             assertThat(candidate.targetResolved()).isFalse();
             assertThat(candidate.productGraphIdentity().status()).isEqualTo("resolved");
+            assertThat(candidate.productGraphIdentity().originalChefKixIdentityId()).isEqualTo("CKI-0008");
             assertThat(candidate.productGraphIdentity().originalFoodId()).isEqualTo("667");
+            assertThat(candidate.productGraphIdentity().candidateChefKixIdentityId()).isEqualTo("CKI-0020");
             assertThat(candidate.productGraphIdentity().candidateFoodId()).isEqualTo("973");
             assertThat(candidate.productGraphIdentity().candidateFoodName()).isEqualTo("Coconut oil");
             assertThat(candidate.productGraphIdentity().candidateFoodPublicId()).isEqualTo("FOOD00941");
@@ -102,6 +106,8 @@ class KnowledgeGraphServiceTest {
             assertThat(candidate.alternative()).isEqualTo("white vinegar");
             assertThat(candidate.targetResolved()).isFalse();
             assertThat(candidate.productGraphIdentity().status()).isEqualTo("unresolved");
+            assertThat(candidate.productGraphIdentity().originalChefKixIdentityId()).isNull();
+            assertThat(candidate.productGraphIdentity().candidateChefKixIdentityId()).isEqualTo("CKI-0077");
             assertThat(candidate.productGraphIdentity().originalFoodId()).isNull();
             assertThat(candidate.productGraphIdentity().originalFoodName()).isNull();
             assertThat(candidate.productGraphIdentity().candidateFoodId()).isNull();

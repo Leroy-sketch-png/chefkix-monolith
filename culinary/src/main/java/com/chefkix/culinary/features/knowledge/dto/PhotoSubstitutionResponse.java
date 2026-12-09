@@ -19,9 +19,11 @@ public record PhotoSubstitutionResponse(
     /** Exact crosswalk result. Partial IDs remain visible when only one endpoint is mapped. */
     public record ProductGraphPairIdentity(
             String status,
+            String originalChefKixIdentityId,
             String originalFoodId,
             String originalFoodName,
             String originalFoodPublicId,
+            String candidateChefKixIdentityId,
             String candidateFoodId,
             String candidateFoodName,
             String candidateFoodPublicId,
