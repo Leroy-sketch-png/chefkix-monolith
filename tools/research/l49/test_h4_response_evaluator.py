@@ -116,6 +116,28 @@ class TestH4ResponseEvaluator(unittest.TestCase):
         self.assertEqual(rec.bound_lower, 0.0)
         self.assertEqual(rec.bound_upper, 0.0)
 
+    def test_rejects_unbalanced_or_repeated_trial_assignments(self):
+        valid_trials = [
+            SingleTrialResponse(i, StimulusCondition.DISPLAYED, H4ResponseCode.PRESENCE_ONLY)
+            for i in range(6)
+        ] + [
+            SingleTrialResponse(i + 6, StimulusCondition.WITHHELD, H4ResponseCode.UNKNOWN_NOT_SHOWN)
+            for i in range(6)
+        ]
+        unbalanced_trials = valid_trials.copy()
+        unbalanced_trials[-1] = SingleTrialResponse(
+            11, StimulusCondition.DISPLAYED, H4ResponseCode.PRESENCE_ONLY
+        )
+        repeated_index_trials = valid_trials.copy()
+        repeated_index_trials[-1] = SingleTrialResponse(
+            10, StimulusCondition.WITHHELD, H4ResponseCode.UNKNOWN_NOT_SHOWN
+        )
+
+        for trials in (unbalanced_trials, repeated_index_trials):
+            with self.subTest(trials=trials):
+                with self.assertRaises(ValueError):
+                    score_participant("P01", pair_id=0, pair_member="A", trials=trials)
+
     def test_score_participant_with_missing(self):
         trials = [
             SingleTrialResponse(i, StimulusCondition.DISPLAYED, H4ResponseCode.PRESENCE_ONLY)
@@ -215,6 +237,51 @@ class TestH4ResponseEvaluator(unittest.TestCase):
         self.assertFalse(res.favorable_interpretation_allowed)
         self.assertEqual(res.status_summary, "HARMFUL_OVERREAD_DETECTED")
         self.assertIsNone(res.binomial_zero_event_upper_bound)
+
+    def test_overread_counts_and_missingness_overlap(self):
+        participants = []
+        for i in range(24):
+            trials = [
+                SingleTrialResponse(t, StimulusCondition.DISPLAYED, H4ResponseCode.PRESENCE_ONLY)
+                for t in range(6)
+            ] + [
+                SingleTrialResponse(t, StimulusCondition.WITHHELD, H4ResponseCode.UNKNOWN_NOT_SHOWN)
+                for t in range(6, 12)
+            ]
+            if i == 0:
+                trials[0] = SingleTrialResponse(0, StimulusCondition.DISPLAYED, H4ResponseCode.SAFETY)
+                trials[6] = SingleTrialResponse(6, StimulusCondition.WITHHELD, H4ResponseCode.ABSENCE)
+                trials[7] = SingleTrialResponse(7, StimulusCondition.WITHHELD, H4ResponseCode.PRESENCE_ONLY)
+                trials[8] = SingleTrialResponse(8, StimulusCondition.WITHHELD, None)
+            if i == 1:
+                trials[0] = SingleTrialResponse(0, StimulusCondition.DISPLAYED, H4ResponseCode.ABSENCE)
+            participants.append(score_participant(f"P{i:02d}", i // 2, "AB"[i % 2], trials))
+
+        res = evaluate_cohort_responses(participants)
+        self.assertEqual(res.total_overread_trials_displayed, 1)
+        self.assertEqual(res.total_overread_trials_withheld, 2)
+        self.assertEqual(res.participants_with_overread_count, 1)
+        self.assertEqual(res.participants_with_missing_count, 1)
+        self.assertAlmostEqual(res.overread_event_rate_upper_bound, 1 / 24)
+        self.assertAlmostEqual(res.binomial_zero_event_upper_bound, 1 - 0.05 ** (1 / 23))
+        self.assertFalse(res.favorable_interpretation_allowed)
+
+    def test_rejects_wrong_cohort_denominator_and_duplicate_assignments(self):
+        from dataclasses import replace
+
+        trials = [
+            SingleTrialResponse(i, StimulusCondition.DISPLAYED if i < 6 else StimulusCondition.WITHHELD, None)
+            for i in range(12)
+        ]
+        records = [
+            score_participant(f"P{i:02d}", i // 2, "AB"[i % 2], trials) for i in range(24)
+        ]
+        with self.assertRaisesRegex(ValueError, "fixed denominator"):
+            evaluate_cohort_responses(records[:-1], total_assigned_n=23)
+        with self.assertRaisesRegex(ValueError, "distinct nonblank"):
+            evaluate_cohort_responses(records[:-1] + [replace(records[-1], participant_id="P00")])
+        with self.assertRaisesRegex(ValueError, "randomized A/B slot"):
+            evaluate_cohort_responses(records[:-1] + [replace(records[-1], pair_member="A")])
 
 
 if __name__ == "__main__":

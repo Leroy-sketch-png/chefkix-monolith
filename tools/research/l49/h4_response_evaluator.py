@@ -67,13 +67,18 @@ class ParticipantScoredRecord:
     withheld_correct: int
     withheld_missing: int
     is_complete: bool
-    observed_harmful_flag: bool
+    displayed_overread_count: int
+    withheld_overread_count: int
     observed_contradiction_flag: bool
     displayed_accuracy: float | None
     withheld_accuracy: float | None
     paired_difference: float | None  # displayed_acc - withheld_acc
     bound_lower: float  # L_p
     bound_upper: float  # U_p
+
+    @property
+    def observed_harmful_flag(self) -> bool:
+        return bool(self.displayed_overread_count or self.withheld_overread_count)
 
 
 @dataclasses.dataclass(frozen=True)
@@ -91,7 +96,7 @@ class H4EvaluationResult:
     participants_with_overread_count: int
     participants_with_missing_count: int
     overread_event_rate_lower_bound: float  # O / 24
-    overread_event_rate_upper_bound: float  # (O + M) / 24
+    overread_event_rate_upper_bound: float  # participants with an event or missing responses / 24
     binomial_zero_event_upper_bound: float | None  # If O == 0 among completes
     favorable_interpretation_allowed: bool
     status_summary: str
@@ -142,26 +147,47 @@ def score_participant(
             f"Expected {TOTAL_ITEMS_PER_PARTICIPANT} trials, got {len(trials)} for {participant_id}"
         )
 
+    expected_trial_indices = set(range(TOTAL_ITEMS_PER_PARTICIPANT))
+    if {trial.trial_index for trial in trials} != expected_trial_indices:
+        raise ValueError(
+            f"Expected unique trial indices 0..{TOTAL_ITEMS_PER_PARTICIPANT - 1} "
+            f"for {participant_id}"
+        )
+
+    displayed_count = sum(
+        trial.condition == StimulusCondition.DISPLAYED for trial in trials
+    )
+    withheld_count = sum(
+        trial.condition == StimulusCondition.WITHHELD for trial in trials
+    )
+    if displayed_count != ITEMS_PER_CONDITION or withheld_count != ITEMS_PER_CONDITION:
+        raise ValueError(
+            f"Expected {ITEMS_PER_CONDITION} DISPLAYED and {ITEMS_PER_CONDITION} "
+            f"WITHHELD trials for {participant_id}, got {displayed_count} and "
+            f"{withheld_count}"
+        )
+
     disp_correct = 0
     disp_missing = 0
     with_correct = 0
     with_missing = 0
-    harmful_observed = False
+    disp_overread = 0
+    with_overread = 0
     contradiction_observed = False
 
     for t in trials:
         score, harmful, contra = score_single_trial(t.condition, t.response_code)
-        if harmful:
-            harmful_observed = True
         if contra:
             contradiction_observed = True
 
         if t.condition == StimulusCondition.DISPLAYED:
+            disp_overread += int(harmful)
             if score is None:
                 disp_missing += 1
             else:
                 disp_correct += score
         else:
+            with_overread += int(harmful)
             if score is None:
                 with_missing += 1
             else:
@@ -195,7 +221,8 @@ def score_participant(
         withheld_correct=with_correct,
         withheld_missing=with_missing,
         is_complete=is_complete,
-        observed_harmful_flag=harmful_observed,
+        displayed_overread_count=disp_overread,
+        withheld_overread_count=with_overread,
         observed_contradiction_flag=contradiction_observed,
         displayed_accuracy=disp_acc,
         withheld_accuracy=with_acc,
@@ -223,10 +250,18 @@ def evaluate_cohort_responses(
     total_assigned_n: int = TOTAL_RANDOMIZED_N,
 ) -> H4EvaluationResult:
     """Evaluate complete cohort under L49 specification."""
+    if total_assigned_n != TOTAL_RANDOMIZED_N:
+        raise ValueError(f"H4 requires the fixed denominator of {TOTAL_RANDOMIZED_N}")
     if len(participants) != total_assigned_n:
         raise ValueError(
             f"Expected {total_assigned_n} randomized participant records, got {len(participants)}"
         )
+    participant_ids = {p.participant_id for p in participants}
+    if len(participant_ids) != total_assigned_n or any(not pid.strip() for pid in participant_ids):
+        raise ValueError("H4 requires distinct nonblank participant IDs")
+    expected_slots = {(i, member) for i in range(TOTAL_RANDOMIZED_N // 2) for member in ("A", "B")}
+    if {(p.pair_id, p.pair_member) for p in participants} != expected_slots:
+        raise ValueError("H4 requires exactly one record per randomized A/B slot")
 
     complete_records = [p for p in participants if p.is_complete]
     n_complete = len(complete_records)
@@ -255,10 +290,12 @@ def evaluate_cohort_responses(
     missing_participants = sum(1 for p in participants if not p.is_complete)
 
     event_rate_lower = overread_participants / total_assigned_n
-    event_rate_upper = min(1.0, (overread_participants + missing_participants) / total_assigned_n)
+    event_rate_upper = sum(
+        1 for p in participants if p.observed_harmful_flag or not p.is_complete
+    ) / total_assigned_n
 
     # Binomial upper bound on zero events among completes
-    if overread_participants == 0 and n_complete > 0:
+    if n_complete > 0 and not any(p.observed_harmful_flag for p in complete_records):
         binom_upper = 1.0 - math.pow(0.05, 1.0 / n_complete)
     else:
         binom_upper = None
@@ -281,8 +318,8 @@ def evaluate_cohort_responses(
         paired_t_ci_upper=ci_upper,
         full_cohort_bound_lower=full_bound_lower,
         full_cohort_bound_upper=full_bound_upper,
-        total_overread_trials_displayed=0,
-        total_overread_trials_withheld=0,
+        total_overread_trials_displayed=sum(p.displayed_overread_count for p in participants),
+        total_overread_trials_withheld=sum(p.withheld_overread_count for p in participants),
         participants_with_overread_count=overread_participants,
         participants_with_missing_count=missing_participants,
         overread_event_rate_lower_bound=event_rate_lower,

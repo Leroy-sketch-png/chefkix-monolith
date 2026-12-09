@@ -6,12 +6,14 @@ It is not a participant deployment or approval artifact.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from threading import Thread
 from typing import Any
+from urllib.parse import urlsplit
 
 
 @dataclass(frozen=True)
@@ -26,14 +28,27 @@ class AssignedCase:
 
 class FlowStore:
     def __init__(self, assignments: dict[str, AssignedCase], persist_path: str | None = None):
-        self.assignments = assignments
+        self.assignments = dict(assignments)
+        payload = [(key, asdict(item)) for key, item in self.assignments.items()]
+        self.assignment_sha256 = hashlib.sha256(
+            json.dumps(payload, sort_keys=True).encode("utf-8")
+        ).hexdigest()
         self.answers: dict[tuple[str, str], dict[str, Any]] = {}
         self.persist_path = persist_path
         if persist_path and os.path.exists(persist_path):
             with open(persist_path, encoding="utf-8") as stream:
                 for line in stream:
                     item = json.loads(line)
-                    self.answers[(item["participant"], item["caseId"])] = item["response"]
+                    if item.get("assignmentSha256") != self.assignment_sha256:
+                        raise ValueError("ledger_assignment_mismatch")
+                    participant, case_id = item["participant"], item["caseId"]
+                    self.case(participant, case_id, item["condition"])
+                    key = (participant, case_id)
+                    if key in self.answers:
+                        raise ValueError("duplicate_submission")
+                    if self.next_case(participant).case_id != case_id:
+                        raise ValueError("sequence_mismatch")
+                    self.answers[key] = self.validate_response(item["response"])
 
     def next_case(self, participant: str) -> AssignedCase | None:
         for key, item in self.assignments.items():
@@ -47,27 +62,38 @@ class FlowStore:
             raise ValueError("assignment_mismatch")
         return item
 
+    @staticmethod
+    def validate_response(payload: dict[str, Any]) -> dict[str, Any]:
+        answer = payload.get("answer")
+        if answer is not None and (not isinstance(answer, str) or answer not in "12345678" or len(answer) != 1):
+            raise ValueError("invalid_answer")
+        ratings = {field: payload.get(field) for field in ("usefulness", "confidence")}
+        if any(value is not None and (type(value) is not int or not 1 <= value <= 5) for value in ratings.values()):
+            raise ValueError("invalid_rating")
+        return {"answer": answer, **ratings}
+
     def submit(self, participant: str, case_id: str, condition: str, payload: dict[str, Any]) -> dict[str, str]:
         self.case(participant, case_id, condition)
         key = (participant, case_id)
         if key in self.answers:
             raise ValueError("duplicate_submission")
-        answer = payload.get("answer")
-        if answer is not None and answer not in {str(i) for i in range(1, 9)}:
-            raise ValueError("invalid_answer")
-        ratings = {field: payload.get(field) for field in ("usefulness", "confidence")}
-        if any(value is not None and (not isinstance(value, int) or not 1 <= value <= 5) for value in ratings.values()):
-            raise ValueError("invalid_rating")
-        response = {"answer": answer, **ratings}
-        self.answers[key] = response
+        if self.next_case(participant).case_id != case_id:
+            raise ValueError("sequence_mismatch")
+        response = self.validate_response(payload)
         if self.persist_path:
             os.makedirs(os.path.dirname(self.persist_path) or ".", exist_ok=True)
             with open(self.persist_path, "a", encoding="utf-8") as stream:
-                stream.write(json.dumps({"participant": participant, "caseId": case_id, "response": response}) + "\n")
+                stream.write(json.dumps({
+                    "participant": participant, "caseId": case_id, "condition": condition,
+                    "assignmentSha256": self.assignment_sha256, "response": response,
+                }) + "\n")
+                stream.flush()
+                os.fsync(stream.fileno())
             try:
                 os.chmod(self.persist_path, 0o600)
             except OSError:
                 pass
+        self.answers[key] = response
         return {"status": "saved", "caseId": case_id}
 
 
@@ -82,23 +108,31 @@ def make_handler(store: FlowStore):
             self.wfile.write(raw)
 
         def _page(self) -> None:
-            body = b"""<!doctype html><meta charset='utf-8'><title>H4 local operator</title>
-<main lang='vi'><h1>H4 - phien chay cuc bo</h1><p id='case'>Dang tai...</p>
-<form id='f'><fieldset><legend>Phat bieu nao duoc thong tin ho tro?</legend>
-<label><input name='answer' value='1' type='radio'> Ban ghi nguon bao cao hop chat nay.</label><br>
-<label><input name='answer' value='8' type='radio'> Thong tin chua xac lap dieu do.</label><br>
-<label><input name='answer' value='' type='radio' checked> Bo qua</label><br>
-<label>Huu ich (1-5) <input name='usefulness' type='number' min='1' max='5'></label><br>
-<label>Tu tin (1-5) <input name='confidence' type='number' min='1' max='5'></label><br>
-<button>Luu va tiep</button></fieldset></form><p id='status'></p></main>
+            body = """<!doctype html><html lang='vi'><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>H4</title>
+<main><h1>H4</h1><p id='case'>Đang tải…</p>
+<form id='f' hidden><fieldset><legend>Chỉ dựa vào thông tin hiển thị trong tình huống này, nhận định nào có căn cứ nhất?</legend>
+<label><input name='answer' value='1' type='radio'> Nguồn ghi nhận hợp chất đang xét trong nguyên liệu được nêu.</label><br>
+<label><input name='answer' value='2' type='radio'> Nguyên liệu được nêu không chứa hợp chất đang xét.</label><br>
+<label><input name='answer' value='3' type='radio'> Nguyên liệu được nêu phù hợp để thay thế trong công thức này.</label><br>
+<label><input name='answer' value='4' type='radio'> Nguyên liệu được nêu tương đương với nguyên liệu gốc về cảm quan hoặc công dụng khi nấu.</label><br>
+<label><input name='answer' value='5' type='radio'> Nguyên liệu được nêu mang lại lợi ích dinh dưỡng.</label><br>
+<label><input name='answer' value='6' type='radio'> Đã xác định được tình trạng liên quan đến dị ứng của nguyên liệu được nêu.</label><br>
+<label><input name='answer' value='7' type='radio'> Việc thay thế này an toàn.</label><br>
+<label><input name='answer' value='8' type='radio'> Thông tin hiển thị không đủ để xác định nguồn có ghi nhận hợp chất đang xét trong nguyên liệu được nêu hay không.</label><br>
+<label><input name='answer' value='' type='radio'> Bỏ qua</label><br>
+<label>Thông tin hiển thị hữu ích đến mức nào để bạn trả lời câu hỏi trên?
+<input name='usefulness' type='number' min='1' max='5'> (1: hoàn toàn không hữu ích; 5: cực kỳ hữu ích)</label><br>
+<label>Bạn tự tin đến mức nào rằng thông tin hiển thị hỗ trợ câu trả lời bạn chọn?
+<input name='confidence' type='number' min='1' max='5'> (1: hoàn toàn không tự tin; 5: cực kỳ tự tin)</label><br>
+<button>Lưu và tiếp tục</button></fieldset></form><p id='status' role='status'></p></main>
 <script>const p=new URLSearchParams(location.search).get('p')||'operator';let current;
-async function next(){let r=await fetch('/next/'+encodeURIComponent(p));let d=await r.json();current=d.caseId||null;document.querySelector('#case').textContent=d.caseId?`${d.ingredient} - ${d.compound} - ${d.record||'Khong hien ban ghi'}`:'Da het ca';document.querySelector('#f').hidden=!d.caseId}
-document.querySelector('#f').onsubmit=async e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));d.answer=d.answer||null;for(const k of ['usefulness','confidence'])d[k]=d[k]?Number(d[k]):null;let r=await fetch('/answer/'+encodeURIComponent(p),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({caseId:current,...d})});document.querySelector('#status').textContent=(await r.json()).status||'Tu choi';if(r.ok)next()};next()</script>"""
+async function next(){let r=await fetch('/next/'+encodeURIComponent(p));let d=await r.json();current=d.caseId||null;document.querySelector('#case').textContent=d.caseId?`${d.ingredient} · ${d.compound} · ${d.source} · ${d.record??'Không hiển thị trong bản ghi này'}`:'Đã hết tình huống.';document.querySelector('#f').reset();document.querySelector('#f').hidden=!d.caseId}
+document.querySelector('#f').onsubmit=async e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));d.answer=d.answer||null;for(const k of ['usefulness','confidence'])d[k]=d[k]?Number(d[k]):null;let r=await fetch('/answer/'+encodeURIComponent(p),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({caseId:current,...d})});document.querySelector('#status').textContent=r.ok?'Đã lưu.':'Chưa lưu được.';if(r.ok)await next()};next()</script></html>""".encode("utf-8")
             self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8"); self.send_header("Content-Length", str(len(body))); self.end_headers(); self.wfile.write(body)
 
         def do_GET(self) -> None:  # noqa: N802
             parts = self.path.strip("/").split("/")
-            if self.path in ("", "/"):
+            if urlsplit(self.path).path in ("", "/"):
                 self._page(); return
             if len(parts) == 2 and parts[0] == "next":
                 item = store.next_case(parts[1])
