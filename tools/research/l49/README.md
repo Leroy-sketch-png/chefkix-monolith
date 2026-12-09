@@ -53,3 +53,5 @@ Use the same inventory and schedule flags with these actions instead of `serve`:
 
 Answers stay in the open page until downloaded at completion or after Stop. Closing or reloading before download loses those answers. The download contains coded responses, not the case content. The file validates assignment and answer format; it does not prove who operated the browser or prevent editing by the recipient. Distribute only the assigned file after display and return channels are cleared. Never post the issued files or response ledger publicly.
 
+For a hosted participant withdrawal, pause the enrollment service before editing its ledger. Run `withdraw --ledger <study-ledger> --enrollment-config <private-config>` with the same pinned inventory and schedule flags. The command prompts privately for the withdrawal code and checks the configured deadline. It removes that slot's saved answers from the ledger, leaves the assigned slot missing, and does not allocate that slot again. Restart from the same ledger; do not restore old copies that contain the withdrawn responses.
+

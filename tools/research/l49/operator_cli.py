@@ -5,6 +5,8 @@ import argparse
 import hashlib
 import json
 from dataclasses import asdict
+from datetime import datetime, timezone
+from getpass import getpass
 from pathlib import Path
 from threading import Event
 
@@ -43,7 +45,7 @@ def main() -> None:
     parser.add_argument("--participant")
     parser.add_argument("--out", type=Path)
     parser.add_argument("--return-file", type=Path)
-    parser.add_argument("--withdrawal-code")
+    parser.add_argument("--enrollment-config", type=Path)
     args = parser.parse_args()
     try:
         cases = load_cases(args.inventory, args.inventory_sha256)
@@ -67,9 +69,16 @@ def main() -> None:
             print(json.dumps(asdict(result), sort_keys=True))
             return
         if args.action == "withdraw":
-            if not args.withdrawal_code:
-                raise ValueError("withdraw_requires_withdrawal_code")
-            participant = store.withdraw(args.withdrawal_code)
+            if not args.enrollment_config:
+                raise ValueError("withdraw_requires_enrollment_config")
+            config = json.loads(args.enrollment_config.read_text(encoding="utf-8"))
+            if (config["inventory_sha256"] != args.inventory_sha256
+                    or config["schedule_sha256"] != args.schedule_sha256):
+                raise ValueError("enrollment_pin_mismatch")
+            deadline = datetime.fromisoformat(config["withdrawal_deadline"])
+            if deadline.tzinfo is None or datetime.now(timezone.utc) > deadline:
+                raise ValueError("withdrawal_deadline_passed_or_invalid")
+            participant = store.withdraw(getpass("Withdrawal code: ").strip())
             print(json.dumps({"withdrawn": True, "participant_slot": participant}))
             return
         if args.action == "import":

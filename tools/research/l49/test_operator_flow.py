@@ -124,6 +124,8 @@ class OperatorFlowTest(unittest.TestCase):
             store.submit(participant, "c01", "displayed", {"answer": "1"})
             self.assertEqual(store.withdraw(code), participant)
             self.assertIsNone(store.next_case(participant))
+            with open(path, encoding="utf-8") as ledger:
+                self.assertTrue(all("response" not in json.loads(line) for line in ledger))
             reloaded = FlowStore(store.assignments, path)
             self.assertIn(participant, reloaded.withdrawn)
             self.assertEqual(reloaded.answers, {})

@@ -10,8 +10,10 @@ import hashlib
 import json
 import os
 import secrets
+import tempfile
 from dataclasses import asdict, dataclass
 from html import escape
+from pathlib import Path
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from threading import Thread
 from typing import Any
@@ -111,16 +113,29 @@ class FlowStore:
             raise ValueError("invalid_withdrawal_code")
         if participant in self.withdrawn:
             return participant
+        if self.persist_path:
+            ledger = Path(self.persist_path)
+            rows = [json.loads(line) for line in ledger.read_text(encoding="utf-8").splitlines()]
+            rows = [row for row in rows if row.get("participant") != participant or "response" not in row]
+            rows.append({"kind": "withdrawal", "participant": participant,
+                         "assignmentSha256": self.assignment_sha256})
+            tmp = None
+            try:
+                with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=ledger.parent,
+                                                 delete=False) as stream:
+                    tmp = Path(stream.name)
+                    for row in rows:
+                        stream.write(json.dumps(row) + "\n")
+                    stream.flush()
+                    os.fsync(stream.fileno())
+                tmp.replace(ledger)
+            finally:
+                if tmp:
+                    tmp.unlink(missing_ok=True)
         self.withdrawn.add(participant)
         for key in list(self.answers):
             if key[0] == participant:
                 del self.answers[key]
-        if self.persist_path:
-            with open(self.persist_path, "a", encoding="utf-8") as stream:
-                stream.write(json.dumps({"kind": "withdrawal", "participant": participant, "assignmentSha256": self.assignment_sha256}) + "\n")
-                stream.flush(); os.fsync(stream.fileno())
-            try: os.chmod(self.persist_path, 0o600)
-            except OSError: pass
         return participant
 
     def participant_for(self, token: str) -> str:
@@ -196,14 +211,16 @@ def browser_page(base_path: str = "", enrollment: EnrollmentNotice | None = None
 <input name='usefulness' type='number' min='1' max='5'> (1: hoàn toàn không hữu ích; 5: cực kỳ hữu ích)</label><br>
 <label>Bạn tự tin đến mức nào rằng thông tin hiển thị hỗ trợ câu trả lời bạn chọn?
 <input name='confidence' type='number' min='1' max='5'> (1: hoàn toàn không tự tin; 5: cực kỳ tự tin)</label><br>
-<button>Lưu và tiếp tục</button> <button id='stop' type='button'>Dừng</button></fieldset></form><p id='status' role='status'></p></main>
+<button>Lưu và tiếp tục</button> <button id='stop' type='button'>Dừng</button></fieldset></form><p id='status' role='status'></p><p id='withdrawal-code' hidden></p></main>
 <script>const basePath="";const sessionKey=basePath+':h4SessionToken';let token=sessionStorage.getItem(sessionKey),current;
 let stopped=false;
-async function next(){let r=await fetch(basePath+'/next/'+encodeURIComponent(token));let d=await r.json();if(stopped)return;current=d.caseId||null;document.querySelector('#case').textContent=d.caseId?[d.context,d.ingredient,d.compound,d.source,d.record??'Không hiển thị trong bản ghi này'].filter(Boolean).join(' · '):'Đã hết tình huống.';document.querySelector('#f').reset();document.querySelector('#f').hidden=!d.caseId}
-document.querySelector('#start').onclick=async()=>{const eligible=document.querySelector('#eligible');if(!document.querySelector('#agree').checked||(eligible&&!eligible.checked)){document.querySelector('#case').textContent='Vui lòng kiểm tra điều kiện tham gia và xác nhận đồng ý.';return}let r=await fetch(basePath+'/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({consent:true,eligible:eligible?.checked??false})});let d=await r.json();if(!r.ok){document.querySelector('#case').textContent='Không thể bắt đầu.';return}token=d.sessionToken;sessionStorage.setItem(sessionKey,token);document.querySelector('#consent').hidden=true;next()};
+function sessionRequest(route,options={}){return fetch(basePath+route,{...options,headers:{...options.headers,Authorization:'Bearer '+token}})}
+function showWithdrawalCode(code){if(!code)return;const node=document.querySelector('#withdrawal-code');node.textContent='Mã rút dữ liệu của bạn: '+code;node.hidden=false}
+async function next(){let r=await sessionRequest('/next');let d=await r.json();if(stopped)return;current=d.caseId||null;document.querySelector('#case').textContent=d.caseId?[d.context,d.ingredient,d.compound,d.source,d.record??'Không hiển thị trong bản ghi này'].filter(Boolean).join(' · '):'Đã hết tình huống.';document.querySelector('#f').reset();document.querySelector('#f').hidden=!d.caseId}
+document.querySelector('#start').onclick=async()=>{const eligible=document.querySelector('#eligible');if(!document.querySelector('#agree').checked||(eligible&&!eligible.checked)){document.querySelector('#case').textContent='Vui lòng kiểm tra điều kiện tham gia và xác nhận đồng ý.';return}let r=await fetch(basePath+'/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({consent:true,eligible:eligible?.checked??false})});let d=await r.json();if(!r.ok){document.querySelector('#case').textContent='Không thể bắt đầu.';return}token=d.sessionToken;sessionStorage.setItem(sessionKey,token);if(d.withdrawalCode){sessionStorage.setItem(sessionKey+':withdrawal',d.withdrawalCode);showWithdrawalCode(d.withdrawalCode)}document.querySelector('#consent').hidden=true;next()};
 document.querySelector('#stop').onclick=()=>{stopped=true;current=null;document.querySelector('#f').hidden=true;document.querySelector('#case').textContent='Đã dừng.';document.querySelector('#status').textContent=''};
-document.querySelector('#f').onsubmit=async e=>{e.preventDefault();if(stopped||!current)return;let d=Object.fromEntries(new FormData(e.target));d.answer=d.answer||null;for(const k of ['usefulness','confidence'])d[k]=d[k]?Number(d[k]):null;let r=await fetch(basePath+'/answer/'+encodeURIComponent(token),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({caseId:current,...d})});if(stopped)return;document.querySelector('#status').textContent=r.ok?'Đã lưu.':'Chưa lưu được.';if(r.ok)await next()};
-if(token){document.querySelector('#consent').hidden=true;next()}</script></html>"""
+document.querySelector('#f').onsubmit=async e=>{e.preventDefault();if(stopped||!current)return;let d=Object.fromEntries(new FormData(e.target));d.answer=d.answer||null;for(const k of ['usefulness','confidence'])d[k]=d[k]?Number(d[k]):null;let r=await sessionRequest('/answer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({caseId:current,...d})});if(stopped)return;document.querySelector('#status').textContent=r.ok?'Đã lưu.':'Chưa lưu được.';if(r.ok)await next()};
+if(token){showWithdrawalCode(sessionStorage.getItem(sessionKey+':withdrawal'));document.querySelector('#consent').hidden=true;next()}</script></html>"""
     encoded_base = json.dumps(base_path).replace("<", "\\u003c")
     if enrollment:
         terms = (
@@ -228,6 +245,16 @@ def make_handler(store: FlowStore, *, sequential_only: bool = False, base_path: 
                  enrollment: EnrollmentNotice | None = None):
     base_path = "/" + base_path.strip("/") if base_path.strip("/") else ""
     class Handler(BaseHTTPRequestHandler):
+        def _participant(self, parts: list[str]) -> str:
+            if len(parts) == 1:
+                auth = self.headers.get("Authorization", "")
+                if not auth.startswith("Bearer "):
+                    raise ValueError("invalid_session")
+                return store.participant_for(auth[7:])
+            if enrollment:
+                raise ValueError("session_token_must_not_be_in_url")
+            return store.participant_for(parts[1]) if sequential_only else parts[1]
+
         def _request_path(self) -> str:
             path = urlsplit(self.path).path
             if base_path:
@@ -254,8 +281,8 @@ def make_handler(store: FlowStore, *, sequential_only: bool = False, base_path: 
             parts = request_path.strip("/").split("/")
             if request_path in ("", "/"):
                 self._page(); return
-            if len(parts) == 2 and parts[0] == "next":
-                try: participant = store.participant_for(parts[1]) if sequential_only else parts[1]
+            if len(parts) in (1, 2) and parts[0] == "next":
+                try: participant = self._participant(parts)
                 except ValueError as exc: self._json(403, {"error": str(exc)}); return
                 item = store.next_case(participant)
                 if item is None: self._json(200, {"caseId": None}); return
@@ -295,8 +322,8 @@ def make_handler(store: FlowStore, *, sequential_only: bool = False, base_path: 
                     self._json(403, {"error": str(exc)}); return
                 self._json(200, {"sessionToken": token, "withdrawalCode": withdrawal_code}); return
             parts = request_path.strip("/").split("/")
-            if len(parts) == 2 and parts[0] == "answer":
-                try: participant = store.participant_for(parts[1]) if sequential_only else parts[1]
+            if len(parts) in (1, 2) and parts[0] == "answer":
+                try: participant = self._participant(parts)
                 except ValueError as exc: self._json(403, {"error": str(exc)}); return
                 try:
                     size = int(self.headers.get("Content-Length", "0")); payload = json.loads(self.rfile.read(size) or b"{}")

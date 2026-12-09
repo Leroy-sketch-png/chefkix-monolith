@@ -9,7 +9,7 @@ from tools.research.l49.operator_flow import AssignedCase, EnrollmentNotice, Flo
 class EnrollmentNoticeTest(unittest.TestCase):
     def test_notice_and_literal_consent_precede_slot(self):
         store = FlowStore({"P01:c01": AssignedCase("c01", "displayed", "food", "compound", "source", "PRESENT")})
-        notice = EnrollmentNotice("Fixture study notice", "team <example>", "Fixture retention", "Fixture withdrawal")
+        notice = EnrollmentNotice("Fixture study notice", "team <example>", "Fixture retention", "Fixture withdrawal", "Fixture cutoff")
         server = serve(store, sequential_only=True, base_path="/h4", enrollment=notice)
         url = f"http://127.0.0.1:{server.server_port}/h4/"
         try:
@@ -28,7 +28,14 @@ class EnrollmentNoticeTest(unittest.TestCase):
             payload = {"consent": True, "eligible": True}
             with urlopen(Request(url + "start", data=json.dumps(payload).encode(),
                                  headers={"Content-Type": "application/json"}), timeout=3) as response:
-                self.assertTrue(json.load(response)["sessionToken"])
+                result = json.load(response)
+                self.assertNotEqual(result["sessionToken"], result["withdrawalCode"])
+            with self.assertRaises(HTTPError) as error:
+                urlopen(url + "next/" + result["sessionToken"], timeout=3)
+            self.assertEqual(error.exception.code, 403)
+            auth = {"Authorization": "Bearer " + result["sessionToken"]}
+            with urlopen(Request(url + "next", headers=auth), timeout=3) as response:
+                self.assertEqual(json.load(response)["caseId"], "c01")
             self.assertEqual(len(store.sessions), 1)
         finally:
             server.shutdown()

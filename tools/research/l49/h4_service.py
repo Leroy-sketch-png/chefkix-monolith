@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+from datetime import datetime
 from pathlib import Path
 from threading import Event
 
@@ -39,13 +40,20 @@ def main() -> None:
             config = json.loads(args.enrollment_config.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             parser.error("enrollment_config_invalid")
-        required = ("consent_notice", "contact", "retention", "withdrawal", "cutoff", "study_pin", "inventory_sha256", "schedule_sha256")
+        required = ("consent_notice", "contact", "retention", "withdrawal", "cutoff", "study_pin",
+                    "inventory_sha256", "schedule_sha256", "withdrawal_deadline")
         if not isinstance(config, dict) or any(
             not isinstance(config.get(key), str) or not config[key].strip() for key in required
         ):
             parser.error("enrollment_config_incomplete")
         if config["inventory_sha256"].lower() != args.inventory_sha256.lower() or config["schedule_sha256"].lower() != args.schedule_sha256.lower():
             parser.error("enrollment_pin_mismatch")
+        try:
+            cutoff = datetime.fromisoformat(config["withdrawal_deadline"])
+        except ValueError:
+            parser.error("withdrawal_deadline_requires_iso_datetime")
+        if cutoff.tzinfo is None or datetime.now(cutoff.tzinfo) > cutoff:
+            parser.error("withdrawal_deadline_passed_or_invalid")
         notice = EnrollmentNotice(*(config[key] for key in required[:5]))
     cases = load_cases(args.inventory, args.inventory_sha256)
     ledger = args.state_dir / ("responses.jsonl" if args.mode == "enrollment" else "preview-responses.jsonl")
