@@ -115,6 +115,19 @@ class OperatorFlowTest(unittest.TestCase):
         self.assertEqual(ctx.exception.code, 404)
         server.shutdown(); server.server_close()
 
+    def test_withdrawal_code_removes_answers_but_preserves_slot(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = f"{folder}/answers.jsonl"
+            store = FlowStore({"P01:c01": AssignedCase("c01", "displayed", "Garlic", "L-Tyrosine", "FooDB", "PRESENT")}, path)
+            token, code = store.start_session_with_withdrawal(True)
+            participant = store.participant_for(token)
+            store.submit(participant, "c01", "displayed", {"answer": "1"})
+            self.assertEqual(store.withdraw(code), participant)
+            self.assertIsNone(store.next_case(participant))
+            reloaded = FlowStore(store.assignments, path)
+            self.assertIn(participant, reloaded.withdrawn)
+            self.assertEqual(reloaded.answers, {})
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -34,7 +34,7 @@ def load_cases(path: Path, expected_sha256: str) -> list[AssignedCase]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("serve", "score", "issue", "import"))
+    parser.add_argument("action", choices=("serve", "score", "issue", "import", "withdraw"))
     parser.add_argument("--inventory", type=Path, required=True)
     parser.add_argument("--inventory-sha256", required=True)
     parser.add_argument("--seed", type=int, required=True)
@@ -43,6 +43,7 @@ def main() -> None:
     parser.add_argument("--participant")
     parser.add_argument("--out", type=Path)
     parser.add_argument("--return-file", type=Path)
+    parser.add_argument("--withdrawal-code")
     args = parser.parse_args()
     try:
         cases = load_cases(args.inventory, args.inventory_sha256)
@@ -58,13 +59,19 @@ def main() -> None:
             raise ValueError("ledger_path_required")
         if args.ledger.resolve() == args.inventory.resolve():
             raise ValueError("ledger_must_not_overwrite_the_inventory")
+        if not args.ledger.parent.is_dir():
+            raise ValueError("ledger_requires_an_existing_private_directory")
+        store = assigned_store(cases, args.seed, args.schedule_sha256, str(args.ledger))
         if args.action == "score":
             result = score_saved(cases, args.seed, args.schedule_sha256, str(args.ledger))
             print(json.dumps(asdict(result), sort_keys=True))
             return
-        if not args.ledger.parent.is_dir():
-            raise ValueError("ledger_requires_an_existing_private_directory")
-        store = assigned_store(cases, args.seed, args.schedule_sha256, str(args.ledger))
+        if args.action == "withdraw":
+            if not args.withdrawal_code:
+                raise ValueError("withdraw_requires_withdrawal_code")
+            participant = store.withdraw(args.withdrawal_code)
+            print(json.dumps({"withdrawn": True, "participant_slot": participant}))
+            return
         if args.action == "import":
             if not args.return_file or args.return_file.resolve() == args.ledger.resolve():
                 raise ValueError("separate_return_file_required")

@@ -38,6 +38,8 @@ class FlowStore:
         ).hexdigest()
         self.answers: dict[tuple[str, str], dict[str, Any]] = {}
         self.sessions: dict[str, str] = {}
+        self.withdrawals: dict[str, str] = {}
+        self.withdrawn: set[str] = set()
         self.max_sessions = 24
         self.persist_path = persist_path
         if persist_path and os.path.exists(persist_path):
@@ -48,6 +50,15 @@ class FlowStore:
                         raise ValueError("ledger_assignment_mismatch")
                     if item.get("kind") == "session":
                         self.sessions[item["tokenHash"]] = item["participant"]
+                        if item.get("withdrawalHash"):
+                            self.withdrawals[item["withdrawalHash"]] = item["participant"]
+                        continue
+                    if item.get("kind") == "withdrawal":
+                        participant = item["participant"]
+                        self.withdrawn.add(participant)
+                        for key in list(self.answers):
+                            if key[0] == participant:
+                                del self.answers[key]
                         continue
                     participant, case_id = item["participant"], item["caseId"]
                     self.case(participant, case_id, item["condition"])
@@ -59,31 +70,58 @@ class FlowStore:
                     self.answers[key] = self.validate_response(item["response"])
 
     def next_case(self, participant: str) -> AssignedCase | None:
+        if participant in self.withdrawn:
+            return None
         for key, item in self.assignments.items():
             if key.startswith(f"{participant}:") and (participant, item.case_id) not in self.answers:
                 return item
         return None
 
     def start_session(self, consent: bool) -> str:
+        token, _ = self.start_session_with_withdrawal(consent)
+        return token
+
+    def start_session_with_withdrawal(self, consent: bool) -> tuple[str, str]:
         if consent is not True:
             raise ValueError("consent_required")
         if len(self.sessions) >= self.max_sessions:
             raise ValueError("session_capacity_reached")
         token = secrets.token_urlsafe(24)
+        withdrawal_code = secrets.token_urlsafe(10)
         token_hash = hashlib.sha256(token.encode()).hexdigest()
+        withdrawal_hash = hashlib.sha256(withdrawal_code.encode()).hexdigest()
         assigned = set(self.sessions.values())
         participants = sorted({key.split(":", 1)[0] for key in self.assignments if ":" in key and not key.startswith("template:")})
         participant = next((item for item in participants if item not in assigned), None)
         if participant is None:
             raise ValueError("no_frozen_participant_slot")
         self.sessions[token_hash] = participant
+        self.withdrawals[withdrawal_hash] = participant
         if self.persist_path:
             with open(self.persist_path, "a", encoding="utf-8") as stream:
-                stream.write(json.dumps({"kind": "session", "tokenHash": token_hash, "participant": participant, "assignmentSha256": self.assignment_sha256}) + "\n")
+                stream.write(json.dumps({"kind": "session", "tokenHash": token_hash, "withdrawalHash": withdrawal_hash, "participant": participant, "assignmentSha256": self.assignment_sha256}) + "\n")
                 stream.flush(); os.fsync(stream.fileno())
             try: os.chmod(self.persist_path, 0o600)
             except OSError: pass
-        return token
+        return token, withdrawal_code
+
+    def withdraw(self, withdrawal_code: str) -> str:
+        participant = self.withdrawals.get(hashlib.sha256(withdrawal_code.encode()).hexdigest())
+        if participant is None:
+            raise ValueError("invalid_withdrawal_code")
+        if participant in self.withdrawn:
+            return participant
+        self.withdrawn.add(participant)
+        for key in list(self.answers):
+            if key[0] == participant:
+                del self.answers[key]
+        if self.persist_path:
+            with open(self.persist_path, "a", encoding="utf-8") as stream:
+                stream.write(json.dumps({"kind": "withdrawal", "participant": participant, "assignmentSha256": self.assignment_sha256}) + "\n")
+                stream.flush(); os.fsync(stream.fileno())
+            try: os.chmod(self.persist_path, 0o600)
+            except OSError: pass
+        return participant
 
     def participant_for(self, token: str) -> str:
         participant = self.sessions.get(hashlib.sha256(token.encode()).hexdigest())
@@ -138,6 +176,7 @@ class EnrollmentNotice:
     contact: str
     retention: str
     withdrawal: str
+    cutoff: str
 
 
 def browser_page(base_path: str = "", enrollment: EnrollmentNotice | None = None) -> str:
@@ -172,6 +211,7 @@ if(token){document.querySelector('#consent').hidden=true;next()}</script></html>
             f"<p>Liên hệ: {escape(enrollment.contact)}</p>"
             f"<p>Lưu dữ liệu: {escape(enrollment.retention)}</p>"
             f"<p>Dừng hoặc rút dữ liệu: {escape(enrollment.withdrawal)}</p>"
+            f"<p>Hạn nhận phản hồi: {escape(enrollment.cutoff)}</p>"
             "<label><input id='eligible' type='checkbox'> Tôi từ 18 tuổi trở lên và có tham gia nấu ăn.</label><br>"
         )
         page = page.replace(
@@ -250,10 +290,10 @@ def make_handler(store: FlowStore, *, sequential_only: bool = False, base_path: 
                         raise ValueError("invalid_consent")
                     if enrollment and payload.get("eligible") is not True:
                         raise ValueError("eligibility_required")
-                    token = store.start_session(payload.get("consent") is True)
+                    token, withdrawal_code = store.start_session_with_withdrawal(payload.get("consent") is True)
                 except (ValueError, json.JSONDecodeError) as exc:
                     self._json(403, {"error": str(exc)}); return
-                self._json(200, {"sessionToken": token}); return
+                self._json(200, {"sessionToken": token, "withdrawalCode": withdrawal_code}); return
             parts = request_path.strip("/").split("/")
             if len(parts) == 2 and parts[0] == "answer":
                 try: participant = store.participant_for(parts[1]) if sequential_only else parts[1]
