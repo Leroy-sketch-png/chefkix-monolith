@@ -2,6 +2,7 @@ import json
 import urllib.error
 import urllib.request
 import unittest
+import tempfile
 
 from operator_flow import AssignedCase, FlowStore, serve
 
@@ -43,6 +44,23 @@ class OperatorFlowTest(unittest.TestCase):
         self.post("/case/p1/answer/c01/displayed", {"answer": None})
         with self.assertRaises(urllib.error.HTTPError) as ctx:
             self.post("/case/p1/answer/c01/displayed", {"answer": "1"})
+        self.assertEqual(ctx.exception.code, 403)
+
+    def test_server_owns_sequence_and_persists_coded_response(self):
+        with tempfile.TemporaryDirectory() as folder:
+            store = FlowStore(self.store.assignments, f"{folder}/answers.jsonl")
+            server = serve(store); base = f"http://127.0.0.1:{server.server_port}"
+            with urllib.request.urlopen(base + "/next/p1") as response: self.assertEqual(json.load(response)["caseId"], "c01")
+            request = urllib.request.Request(base + "/answer/p1", data=json.dumps({"caseId": "c01", "answer": "1", "usefulness": 5, "confidence": 4}).encode(), method="POST", headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(request) as response: self.assertEqual(response.status, 200)
+            with urllib.request.urlopen(base + "/next/p1") as response: self.assertEqual(json.load(response)["caseId"], "c02")
+            server.shutdown(); server.server_close()
+            reloaded = FlowStore(self.store.assignments, f"{folder}/answers.jsonl")
+            self.assertIn(("p1", "c01"), reloaded.answers)
+
+    def test_server_rejects_out_of_range_rating(self):
+        request = urllib.request.Request(self.base + "/answer/p1", data=json.dumps({"caseId": "c01", "answer": "1", "usefulness": 6}).encode(), method="POST", headers={"Content-Type": "application/json"})
+        with self.assertRaises(urllib.error.HTTPError) as ctx: urllib.request.urlopen(request)
         self.assertEqual(ctx.exception.code, 403)
 
 

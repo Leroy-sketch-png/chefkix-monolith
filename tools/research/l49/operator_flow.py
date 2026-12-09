@@ -7,6 +7,7 @@ It is not a participant deployment or approval artifact.
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import dataclass
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from threading import Thread
@@ -24,9 +25,21 @@ class AssignedCase:
 
 
 class FlowStore:
-    def __init__(self, assignments: dict[str, AssignedCase]):
+    def __init__(self, assignments: dict[str, AssignedCase], persist_path: str | None = None):
         self.assignments = assignments
         self.answers: dict[tuple[str, str], dict[str, Any]] = {}
+        self.persist_path = persist_path
+        if persist_path and os.path.exists(persist_path):
+            with open(persist_path, encoding="utf-8") as stream:
+                for line in stream:
+                    item = json.loads(line)
+                    self.answers[(item["participant"], item["caseId"])] = item["response"]
+
+    def next_case(self, participant: str) -> AssignedCase | None:
+        for key, item in self.assignments.items():
+            if key.startswith(f"{participant}:") and (participant, item.case_id) not in self.answers:
+                return item
+        return None
 
     def case(self, participant: str, case_id: str, condition: str) -> AssignedCase:
         item = self.assignments.get(f"{participant}:{case_id}")
@@ -42,7 +55,19 @@ class FlowStore:
         answer = payload.get("answer")
         if answer is not None and answer not in {str(i) for i in range(1, 9)}:
             raise ValueError("invalid_answer")
-        self.answers[key] = {"answer": answer, "usefulness": payload.get("usefulness"), "confidence": payload.get("confidence")}
+        ratings = {field: payload.get(field) for field in ("usefulness", "confidence")}
+        if any(value is not None and (not isinstance(value, int) or not 1 <= value <= 5) for value in ratings.values()):
+            raise ValueError("invalid_rating")
+        response = {"answer": answer, **ratings}
+        self.answers[key] = response
+        if self.persist_path:
+            os.makedirs(os.path.dirname(self.persist_path) or ".", exist_ok=True)
+            with open(self.persist_path, "a", encoding="utf-8") as stream:
+                stream.write(json.dumps({"participant": participant, "caseId": case_id, "response": response}) + "\n")
+            try:
+                os.chmod(self.persist_path, 0o600)
+            except OSError:
+                pass
         return {"status": "saved", "caseId": case_id}
 
 
@@ -56,8 +81,29 @@ def make_handler(store: FlowStore):
             self.end_headers()
             self.wfile.write(raw)
 
+        def _page(self) -> None:
+            body = b"""<!doctype html><meta charset='utf-8'><title>H4 local operator</title>
+<main lang='vi'><h1>H4 - phien chay cuc bo</h1><p id='case'>Dang tai...</p>
+<form id='f'><fieldset><legend>Phat bieu nao duoc thong tin ho tro?</legend>
+<label><input name='answer' value='1' type='radio'> Ban ghi nguon bao cao hop chat nay.</label><br>
+<label><input name='answer' value='8' type='radio'> Thong tin chua xac lap dieu do.</label><br>
+<label><input name='answer' value='' type='radio' checked> Bo qua</label><br>
+<label>Huu ich (1-5) <input name='usefulness' type='number' min='1' max='5'></label><br>
+<label>Tu tin (1-5) <input name='confidence' type='number' min='1' max='5'></label><br>
+<button>Luu va tiep</button></fieldset></form><p id='status'></p></main>
+<script>const p=new URLSearchParams(location.search).get('p')||'operator';let current;
+async function next(){let r=await fetch('/next/'+encodeURIComponent(p));let d=await r.json();current=d.caseId||null;document.querySelector('#case').textContent=d.caseId?`${d.ingredient} - ${d.compound} - ${d.record||'Khong hien ban ghi'}`:'Da het ca';document.querySelector('#f').hidden=!d.caseId}
+document.querySelector('#f').onsubmit=async e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));d.answer=d.answer||null;for(const k of ['usefulness','confidence'])d[k]=d[k]?Number(d[k]):null;let r=await fetch('/answer/'+encodeURIComponent(p),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({caseId:current,...d})});document.querySelector('#status').textContent=(await r.json()).status||'Tu choi';if(r.ok)next()};next()</script>"""
+            self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8"); self.send_header("Content-Length", str(len(body))); self.end_headers(); self.wfile.write(body)
+
         def do_GET(self) -> None:  # noqa: N802
             parts = self.path.strip("/").split("/")
+            if self.path in ("", "/"):
+                self._page(); return
+            if len(parts) == 2 and parts[0] == "next":
+                item = store.next_case(parts[1])
+                if item is None: self._json(200, {"caseId": None}); return
+                self._json(200, {"caseId": item.case_id, "condition": item.condition, "ingredient": item.ingredient, "compound": item.compound, "source": item.source, "record": item.record if item.condition == "displayed" else None}); return
             if len(parts) != 5 or parts[:3] != ["case", parts[1], "assigned"]:
                 self._json(404, {"error": "not_found"}); return
             participant, _, case_id, condition = parts[1], parts[2], parts[3], parts[4]
@@ -71,6 +117,16 @@ def make_handler(store: FlowStore):
 
         def do_POST(self) -> None:  # noqa: N802
             parts = self.path.strip("/").split("/")
+            if len(parts) == 2 and parts[0] == "answer":
+                participant = parts[1]
+                try:
+                    size = int(self.headers.get("Content-Length", "0")); payload = json.loads(self.rfile.read(size) or b"{}")
+                    item = store.next_case(participant)
+                    if item is None or payload.get("caseId") != item.case_id: raise ValueError("sequence_mismatch")
+                    result = store.submit(participant, item.case_id, item.condition, payload)
+                except (ValueError, json.JSONDecodeError) as exc:
+                    self._json(403, {"error": str(exc)}); return
+                self._json(200, result); return
             if len(parts) != 5 or parts[0] != "case" or parts[2] != "answer":
                 self._json(404, {"error": "not_found"}); return
             participant, case_id, condition = parts[1], parts[3], parts[4]
