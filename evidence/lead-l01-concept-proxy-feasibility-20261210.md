@@ -1,0 +1,15 @@
+# L-01 raw-profile proxy: exploratory feasibility only
+
+The prior [form-specific audit](lead-l01-three-source-feasibility-20261210.md) selected five mechanical candidates out of 96 leads with no induced edges. The new rule asks a different question: can an explicit official raw-food profile provide a reproducible nutrition proxy for an underspecified, unprocessed ingredient concept? It does not infer that a cook's ingredient is raw or substitute the proxy for an exact form mapping.
+
+## Source check, frozen before recount
+
+This pass used the byte-pinned 96-row source audit (`8ff5f3cd0649392d10a5f9c59faf741487c60bcb51ef18c2b2782c2cf7c7b991`), which had already checked the underlying Epicure-Cooc, USDA FDC and FooDB source bytes. It kept the five exact-form mechanical candidates. The rule adds an explicitly flagged proxy only for an otherwise unqualified concept whose exact base description is used in an official `concept, raw` or `raw concept` record with all five validated per-100-g amounts. Foundation takes priority over SR Legacy by design; multiple IDs at the same priority are refused. No generic-to-processed, fuzzy, absent-value or topology-dependent fill. This is a new exploratory representation, not a fix to the historical D2 definition.
+
+Of the 91 prior rejects, **21** had usable exact-base raw profiles under this rule; **52** generic concepts had only other or multiply qualified forms with the same base; **15** targets were already qualified or processed; **2** lacked a resolved full-description/lexical identity; **1** had ambiguous raw records at equal priority. No names, IDs, or values from the private row audit are published. Cohort SHA-256 `62286a241f2663f91656de17d912e07834a6c5ef4fe664d630d68e92073d3f96`; local rule/replay SHA-256 `438a16f22275400a83bed03f8c67f37ae1ad0f60e672a88b6369dd03be4e9813`.
+
+## Result and decision
+
+After freezing the cohort, a single read-only pass on the same graph (`5ac1deed3ac1ae1241fbd832d4c7558ab8ccc097145d8127873c8563da9709e9`) found **26 nodes, 16 directed pairs, 11 unordered pairs**, versus **5 nodes, 0 / 0** previously. Five deterministic unordered-pair folds preserve reciprocal grouping. Their train/validation/test pair counts are `6/2/3`, then `7/2/2` in each remaining fold. Only **5 of 16** held-out directions have both endpoints represented in their training fold; two folds have none. No pairs were used to choose foods, and no outcomes were scored.
+
+**Do not train or claim generalization from this cohort.** At most 11 distinct pair groups are available before accounting for shared ingredients, and each fold has only 2–3 test groups. Even the pooled one-pair step is 9.1 percentage points. This does not support a precise paired improvement comparison. A future eligible evidence base would need permission and independent form/identity justification, plus prospectively adequate reciprocal-pair-disjoint coverage. Both arms would use the identical proxy rules and indicators, candidate universe, split, feature preprocessing and evaluator; no exact-form, clinical, or performance result follows here.
