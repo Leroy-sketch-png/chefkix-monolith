@@ -44,4 +44,6 @@ Do not requeue the already observed standalone Explorer interactions as new work
 
 **L-01 T395-native extension (10/12):** The [vocabulary-first source audit](evidence/lead-l01-t395-native-feasibility-20261210.md) starts from all 6,633 T395 ingredients and native FooDB compound IDs. The frozen seven exact-form nodes have one unordered pair; including 22 raw proxies yields seven unordered pairs. Do not train: this is source-coverage-limited, not a historical 206-column requirement.
 
+**L-01 missing-source fusion (10/12):** The [frozen mask replay](evidence/lead-l01-t395-missing-source-feasibility-20261210.md) yields 825 held-out unordered pairs over five folds, but just 34 have exact-form nutrition at either endpoint. No-go for the nutrition-inclusive contrast on this frame; nutrition-only source coverage outside the inherited audit remains unmeasured. No training or scores.
+
 **Checkpoints:** 13/12 review the existing L-01 result and pin disposition of the missing full-input arm; 24/12 proposal integration and H4 admitted-case/source-rights review; 03/01 H4 disposition if fewer than 12 cases qualify and internal evidence checkpoint; 08/01 proposal assessment/report phase end; 17/01 proposal project phase end. No relaxation of the signed image-to-result threshold or substitution of stage timings.
