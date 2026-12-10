@@ -40,4 +40,6 @@ Do not requeue the already observed standalone Explorer interactions as new work
 
 **L-01 separate raw-profile proxy check (10/12):** The [source-frozen concept proxy](evidence/lead-l01-concept-proxy-feasibility-20261210.md) yielded 26 exploratory nodes, 16 directed / 11 unordered pairs, and only 2–3 held-out pairs per fold. Do not train or claim generalization; the 21 proxies are not exact form identities.
 
+**L-01 observed train-pair route (10/12):** The [train-only audit](evidence/lead-l01-observed-pair-feasibility-20261210.md) found zero exact-form edges and 35 proxy observations over 9 directed / 6 unordered pairs. T395 reproduces those exact counts from the same train source. This does not support training or independent evaluation.
+
 **Checkpoints:** 13/12 review the existing L-01 result and pin disposition of the missing full-input arm; 24/12 proposal integration and H4 admitted-case/source-rights review; 03/01 H4 disposition if fewer than 12 cases qualify and internal evidence checkpoint; 08/01 proposal assessment/report phase end; 17/01 proposal project phase end. No relaxation of the signed image-to-result threshold or substitution of stage timings.
