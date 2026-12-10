@@ -21,6 +21,8 @@ PASS · 1 suite · 2 tests
 
 Those tests confirm the card rejects a mismatched source ingredient and does not create an unsafe source link. This was a focused component contract check, not a signed-in Cook Now/browser walkthrough; no provider call or state-changing request was made.
 
+**Bounded counts:** the saved response contains 2 alternatives; 0/2 carries source-backed evidence applicable to this ChefKix Mushroom Risotto step. Ghee's one source example is for a different Butter Chicken pair/job; Coconut oil has no technique evidence. The independent recipe supplies one early sauté method fact and one distinct finishing-fat fact, but 0 is a validated butter-replacement action for the ChefKix formula. No provider output was generated or compared, so the number of wrong provider actions actually prevented is **not measured**. The focused UI test observed one mismatched-pair refusal and no unsafe link.
+
 ## Finding
 
 No material product defect was demonstrated in this bounded case, so no UI or data change is justified. **Utility versus the plain candidate-list baseline: no improvement demonstrated for this recipe.** The public source usefully distinguishes its own early sauté from its own finish, but it does not establish an actionable substitution in the ChefKix version. The existing exact-pair evidence boundary prevents that unrelated source example from being promoted into a recommendation. A future positive substitution claim would require an approved, source-bound record for the same ingredient pair and cooking job (or a recipe-authored variation), not a borrowed amount or analogy.
