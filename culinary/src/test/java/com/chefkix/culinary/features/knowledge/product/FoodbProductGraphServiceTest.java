@@ -1,7 +1,9 @@
 package com.chefkix.culinary.features.knowledge.product;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 import org.junit.jupiter.api.Test;
@@ -14,16 +16,22 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.security.MessageDigest;
+import java.util.HashSet;
 import java.util.HexFormat;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.springframework.http.MediaType.APPLICATION_JSON;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 class FoodbProductGraphServiceTest {
     private static final ObjectMapper JSON = new ObjectMapper();
@@ -171,6 +179,75 @@ class FoodbProductGraphServiceTest {
         assertTrue(!response.compounds().isEmpty());
         assertTrue(response.provenance().manifestSha256()
                 .equals(FoodbProductGraphService.EXPECTED_MANIFEST_SHA256));
+    }
+
+    @Test
+    void realPinnedArtifactResolvesButterCoconutPairAndServesBothCompositionsWithUnresolvedControl()
+            throws Exception {
+        Assumptions.assumeTrue(Boolean.getBoolean("chefkix.productGraph.realArtifactTest"));
+        Path workspace = findWorkspaceRoot();
+        var properties = new FoodbProductGraphProperties();
+        properties.setEnabled(true);
+        properties.setBundlePath(workspace.resolve("evidence/member-foodb-native-output-20261111"));
+        properties.setSourceArchivePath(workspace.resolve(
+                "evidence/member-foodb-source-20261114/foodb_2020_04_07_json.zip"));
+        properties.setExpectedManifestSha256(FoodbProductGraphService.EXPECTED_MANIFEST_SHA256);
+        var realReader = new FoodbProductGraphService(properties);
+        var http = MockMvcBuilders.standaloneSetup(new FoodbProductGraphController(realReader)).build();
+
+        var identityResponse = http.perform(post("/knowledge/product/pair-identities")
+                        .contentType(APPLICATION_JSON)
+                        .content("""
+                                {"originalIngredient":"butter","candidateIngredients":["coconut oil","vegetable oil"]}
+                                """))
+                .andExpect(status().isOk())
+                .andReturn();
+        JsonNode candidates = JSON.readTree(identityResponse.getResponse().getContentAsString())
+                .path("data").path("candidates");
+        JsonNode resolved = candidates.get(0).path("productGraphIdentity");
+        assertEquals("resolved", resolved.path("status").asText());
+        assertEquals("667", resolved.path("originalFoodId").asText());
+        assertEquals("973", resolved.path("candidateFoodId").asText());
+        assertEquals(FoodbIngredientIdentityCatalog.FOOD_JSON_SHA256,
+                resolved.path("sourceFoodJsonSha256").asText());
+
+        JsonNode unresolved = candidates.get(1).path("productGraphIdentity");
+        assertEquals("unresolved", unresolved.path("status").asText());
+        assertEquals("CKI-0075", unresolved.path("candidateChefKixIdentityId").asText());
+        assertTrue(unresolved.path("candidateFoodId").isNull());
+
+        JsonNode butter = composition(http, JSON, resolved.path("originalFoodId").asText());
+        JsonNode coconutOil = composition(http, JSON, resolved.path("candidateFoodId").asText());
+        assertEquals("foodb:1.0:food-id:667", butter.path("food").path("id").asText());
+        assertEquals("foodb:1.0:food-id:973", coconutOil.path("food").path("id").asText());
+        assertEquals(FoodbProductGraphService.EXPECTED_MANIFEST_SHA256,
+                butter.path("provenance").path("manifestSha256").asText());
+        assertEquals(FoodbProductGraphService.EXPECTED_MANIFEST_SHA256,
+                coconutOil.path("provenance").path("manifestSha256").asText());
+
+        Set<String> butterCompoundIds = ids(butter.path("compounds"));
+        Set<String> coconutCompoundIds = ids(coconutOil.path("compounds"));
+        Set<String> shared = new HashSet<>(butterCompoundIds);
+        shared.retainAll(coconutCompoundIds);
+        assertEquals(17, shared.size());
+        assertEquals(69, butterCompoundIds.size() - shared.size());
+        assertEquals(0, coconutCompoundIds.size() - shared.size());
+    }
+
+    private JsonNode composition(org.springframework.test.web.servlet.MockMvc http,
+                                 ObjectMapper mapper, String foodId) throws Exception {
+        String body = http.perform(get("/knowledge/product/foods/{foodId}/compounds", foodId))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        JsonNode data = mapper.readTree(body).path("data");
+        assertEquals("AVAILABLE", data.path("status").asText());
+        return data;
+    }
+
+    private Set<String> ids(JsonNode compounds) {
+        Set<String> result = new HashSet<>();
+        compounds.forEach(compound -> result.add(compound.path("id").asText()));
+        return result;
     }
 
     private FoodbProductGraphService service(Fixture fixture) {

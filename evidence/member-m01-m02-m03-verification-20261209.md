@@ -24,6 +24,20 @@ If identity lookup fails, the UI now marks identity unavailable and withholds pa
 
 **M-01 result:** the remaining same-proposal Cook Now UI gate is now demonstrated locally. Exact identity and listed composition are not evidence of fit, taste, nutrition, allergen status, or safety.
 
+### M-01 backend exact-pair/composition integration recheck — 2026-12-11
+
+The prior controller identity test mocked the graph service, while the opt-in real-artifact test selected an arbitrary food. A focused integration regression now connects the exact pair-identity controller response to both real composition endpoint calls using the checked-in byte-pinned FooDB bundle; no database, Docker service, model, or graph-reader stub is involved. The positive pair resolves Butter `667` → Coconut oil `973`. The actual unresolved M-01 candidate Vegetable oil retains its ChefKix identity but remains `unresolved` with a null FooDB ID; the test does not submit a composition lookup for that unresolved identity.
+
+The production graph reader verifies the manifest, node and edge output hashes plus the source archive hash before serving the two compositions. The test confirms the exact shared `has_compound` IDs: **17 shared, 69 Butter-only, 0 Coconut-oil-only**. It asserts the product graph manifest `a187fe108dc2e716169344f3cb120c881a8e481b923351acfd49881cf5a6a01f`; package pins are nodes `ca26f6001a50c0ebe668019541fe392e6aee87cecd78c89b2429c3090ddbac94`, edges `d611e9effb7a0b2b7fd2d5bd9e09d78bb8822681d2955bb1f024cec39a8f403f`, and FooDB archive `3a37305b2a46d7fbd41969bdc5c3f9233bd837cde7c6f46e34316d08879a999c`; the exact identity source Food.json pin is `c8a0bcd193ea37b11f7a2e5ade6306fe27309a4bda2e390924548483ec7c881e`.
+
+Reproduce from a clean checkout with the approved local research package present:
+
+```powershell
+.\mvnw.cmd -pl culinary '-Dchefkix.productGraph.realArtifactTest=true' '-Dtest=FoodbProductGraphServiceTest#realPinnedArtifactResolvesButterCoconutPairAndServesBothCompositionsWithUnresolvedControl' test
+```
+
+Observed: **1 test passed; 0 failures/errors/skips**. This is a standalone MockMvc/controller plus real service-layer artifact test; it does not exercise Spring method-security enforcement, reverse proxy/authentication, or the signed-in FE. It verifies exact pair binding and source composition only—not substitution suitability, culinary benefit, or safety. The test uses no shared state and emits no compound rows.
+
 ## M-02 — real photo through the graph result
 
 ### Frozen image-class baseline
