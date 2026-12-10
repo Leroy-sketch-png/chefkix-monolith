@@ -1,0 +1,14 @@
+# L-01 · Fresh held-out HGAT feasibility (2026-12-10)
+
+**Do not launch the actual HGAT comparison on this catalog.** The [completed exploratory run](lead-l01-sr-exploratory-benchmark-20261210.md) scored all 280 sensitivity pairs out of fold, including the entire 206-pair strict subset. The original expert catalog has 1,575 unordered pairs: 280 previously scored and 1,295 not scored. All 1,575 were previously seen in aggregate feasibility work; “fresh” here means not scored, not an untouched external benchmark. Neither frozen prior feature definition has any fresh eligible groups. A different seed, direction or fold would not make them fresh.
+
+Tested one additional source: direct analytical SR Legacy carotenoids on the exact existing FDC row (no join by name). Restricted to IDs 1107, 1108, 1118, 1120, 1121, 1122, 2032 with declared micrograms per 100 g, finite positive values and positive data-point counts, and native derivation `A` (Analytical; no regression, imputation, recipes or label estimates). Excluded sum/overlapping isomer fields and conflicts. No [prior compound block](lead-l01-usda-chemistry-expansion-20261210.md) used these analytes. Verified pinned FDC inputs and the derivation table SHA-256 `f2b18b55d77bd7e7421de59d8a519c0edfb70fea6e064231983fd991e318a99d`. Froze source-only masks and values before loading pair membership at SHA-256 `a2c9e6fb6cd62f977c7c210bd29a714de0422ab0082fd622dc09845764d02ea9`. Verified the completed prior output against its exact fold manifest, and excluded its entire unordered scored set from fresh eligibility.
+
+| Expanded scope | Eligible nodes | All eligible unordered pairs | Fresh unordered / directed | Fresh nodes | Optimistic detectable gain, pp at 10% / 30% / 50% discordance |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Strict form | 247 | 271 | 37 / 42 | 57 | 14.6 / 25.2 / 32.6 |
+| Prior same-ID sensitivity plus exact carotenoids | 282 | 323 | 43 / 48 | 64 | 13.5 / 23.4 / 30.2 |
+
+This gives every fresh group to the test set as an optimistic upper bound. A real protocol would reserve undirected test groups from supervision, validation and message passing; not even the upper bound approaches the +5 pp screen. Under independent-pair, two-sided 5% alpha and 80% power assumptions, the earlier 10% and 30% discordance scenarios require at least **314 and 942** groups—**277 or 905 additional strict fresh groups**, respectively, before accounting for shared endpoints or reserving any fresh validation data. No HGAT/concat/semantic scores or training were run.
+
+Reopen only with a materially larger unscored source-backed pool and a genuinely separate observed-swap label source if the claim concerns cooks rather than expert-defined nutritional similarity. If it clears the gate, freeze heterogeneous relations/attention, train-only message graph, test groups, candidate policy, and matched model budgets before any run. No BB-01 change.
