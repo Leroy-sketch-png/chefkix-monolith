@@ -1,0 +1,31 @@
+{
+  "schema": "chefkix.lead.cooknow.paired-result.v1",
+  "classification": "fixed-payload route conformance; no model or culinary-validity claim",
+  "ai_head": "662036e3e900a9155b542d0137b25aae0dbfcb54",
+  "manifest_sha256": "7E1C7A57B3D0BF5E0642D011A487B158F7D0611456A02444FF2B7E706F284059",
+  "paired_case_rows": 9,
+  "request_denominator": 18,
+  "mock_http_requests": 18,
+  "candidate_returns": {"plain": 7, "cook_now": 4},
+  "cook_now_mechanical_withheld_candidates": 3,
+  "abstentions": 2,
+  "failures": 2,
+  "unattempted": 0,
+  "source_backed_ai_positive_count": 0,
+  "rows": [
+    {"case_id":"C01-authored-option-preserved","payload_sha256":"4469ba990e095951329e2a8277b0f0e920b236f2cb1bfa05ee824c6726a755fb","plain":{"status":200,"returned":1,"withheld":0,"state":"returned"},"cook_now":{"status":200,"returned":1,"withheld":0,"state":"returned"},"source_scope":"synthetic FE fixture; excluded from product-positive count"},
+    {"case_id":"C02-banana-bread-butter-step","payload_sha256":"df8b137c468c85f756d00a1c14c56ba0bb11361ab9b95318ef08c9c21430b71a","plain":{"status":200,"returned":1,"withheld":0,"state":"returned"},"cook_now":{"status":200,"returned":1,"withheld":0,"state":"returned"},"source_scope":"candidate suitability unknown"},
+    {"case_id":"C03-banana-bread-wrong-step-span","payload_sha256":"df8b137c468c85f756d00a1c14c56ba0bb11361ab9b95318ef08c9c21430b71a","plain":{"status":200,"returned":1,"withheld":0,"state":"returned"},"cook_now":{"status":200,"returned":0,"withheld":1,"state":"withheld; active-step span mismatch"},"source_scope":"candidate suitability unknown"},
+    {"case_id":"C04-risotto-toast-step","payload_sha256":"4d1779b3c04ff8c080113e47da30f801f74d2720fa992dea66aa5b0f01305842","plain":{"status":200,"returned":1,"withheld":0,"state":"returned"},"cook_now":{"status":200,"returned":1,"withheld":0,"state":"returned"},"source_scope":"candidate suitability unknown"},
+    {"case_id":"C05-risotto-finish-step","payload_sha256":"f6316fa38d33fa40b09d3ed61b0e3f2b5f76f1213b8839d724871f7b8b4d21b7","plain":{"status":200,"returned":1,"withheld":0,"state":"returned"},"cook_now":{"status":200,"returned":1,"withheld":0,"state":"returned"},"source_scope":"candidate suitability unknown"},
+    {"case_id":"C06-no-pantry-match","payload_sha256":"df8b137c468c85f756d00a1c14c56ba0bb11361ab9b95318ef08c9c21430b71a","plain":{"status":200,"returned":1,"withheld":0,"state":"returned"},"cook_now":{"status":200,"returned":0,"withheld":1,"state":"withheld; candidate absent from confirmed pantry"},"source_scope":"candidate suitability unknown"},
+    {"case_id":"C07-potential-overwithhold-no-span","payload_sha256":"591cb50d124d79b060bcb144a91ae286ce2d101034ee64a097ae69ce039b9c15","plain":{"status":200,"returned":1,"withheld":0,"state":"returned"},"cook_now":{"status":200,"returned":0,"withheld":1,"state":"withheld; missing span; suitability unknown"},"source_scope":"potential over-withhold only; not a known-valid loss"},
+    {"case_id":"C08-fixed-abstention","payload_sha256":"9c245318a14963547a821f3c67d38037dba9f83a155cdf0f0f8a932587f127c6","plain":{"status":200,"returned":0,"withheld":0,"state":"abstain"},"cook_now":{"status":200,"returned":0,"withheld":0,"state":"abstain"},"source_scope":"fixed empty payload"},
+    {"case_id":"C09-invalid-fixed-response","payload_sha256":"f6904d5f0950018bb246c9005814f0f021e9f8f9c69f3f9daf57c09f203c8e56","plain":{"status":502,"returned":0,"withheld":0,"state":"failed"},"cook_now":{"status":502,"returned":0,"withheld":0,"state":"failed"},"source_scope":"fixed malformed payload; not an abstention"}
+  ],
+  "interpretation": {
+    "wrong_actions_prevented": "not_estimable",
+    "useful_guidance_kept_lost_added": "not_estimable",
+    "reason": "No independent recipe-specific suitability labels were available; exact span and pantry checks are not culinary adjudication."
+  }
+}
