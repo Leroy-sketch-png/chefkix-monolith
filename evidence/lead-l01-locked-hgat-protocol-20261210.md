@@ -1,0 +1,14 @@
+# L-01 · Locked fresh-pair HGAT protocol (2026-12-10, before training)
+
+**Descriptive, underpowered one-shot test.** Frozen executable-and-input manifest SHA-256 `feee01158589e7c275e5e2f34f4f26ec1b1f8c4b7ad08cb4dbad7c1ce420647a`; no model scores at protocol publication. Pins include the original expert table, SR and expanded chemistry frames, verified analytical-carotenoid expansion, and earlier scored-pair manifest. The [fresh feasibility receipt](lead-l01-fresh-hgat-feasibility-20261210.md) defines scopes and the +5 pp power limit.
+
+| Scope | Train unordered / directed | Dev unordered / directed | Locked test unordered / directed | Non-self candidates | Test ordered direction list SHA-256 |
+| --- | --- | --- | --- | ---: | --- |
+| Strict | 185 / 245 | 49 / 65 | 37 / 42 | 246 | `5899f8304d4a1b407e341c2a6536ca90b0d33e38c256b4aaaf69868699c7a009` |
+| Same-ID sensitivity | 223 / 289 | 57 / 74 | 43 / 48 | 281 | `227942e29ab14392408875e9904652dcd880db5c12076aab5d82cd3e9fa0084c` |
+
+All 280 earlier scored groups are excluded from test in both scopes, reciprocal directions grouped. Only earlier pairs are train/dev; prior fold 0 is dev and unused for selection, others train. Uses typed heterogeneous graph attention, not the earlier mean encoder: food F, compound C, nutrient N; relation-specific Q/K/V and per-edge scalar times log1p amount in the attention logit, scaled dot-product then neighbor softmax within each relation. F→C and F→N updates are from training-pair endpoints only; C→F and N→F use tagged measured/summary properties; F↔F swap messages use train edges only. Observed relations are explicitly masked; no imputed chemistry. Per-node masked softmax over self and three incoming relation channels provides the learned fusion gate before a common projection and directional readout.
+
+Concat shares the type-specific attention, typed edges, projection and directional readout but concatenates relation vectors without a learned gate. Semantic-only masks out chemical/nutrient features and relation edges with the same encoder/readout allocation. The gated arm necessarily adds learned mixture parameters; no capacity or hyperparameter search. Fixed width 24, seeds 31/67/101, 30 AdamW epochs, learning rate .003 and weight decay .001, training-endpoint negatives only. Evaluation ranks all eligible non-self nodes within scope, stable native-ID tie break and no held-out label filtering.
+
+Primary Hit@10, secondary Hit@1/5 and MRR; per-pair macro then per-seed average, gating deltas against both arms. Paired percentile bootstrap (5,000 draws, seed 4009) resamples unordered groups, not directions; intervals not robust to shared endpoints. Report +5 pp for context only, not a hypothesis test. Expert labels were nutrition-informed, not observed cook swaps. No tuning from dev/test outcomes, no retries to improve a result, no BB-01 changes.
