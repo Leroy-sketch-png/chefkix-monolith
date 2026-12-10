@@ -28,3 +28,30 @@ Those tests confirm the card rejects a mismatched source ingredient and does not
 No material product defect was demonstrated in this bounded case, so no UI or data change is justified. **Utility versus the plain candidate-list baseline: no improvement demonstrated for this recipe.** The public source usefully distinguishes its own early sauté from its own finish, but it does not establish an actionable substitution in the ChefKix version. The existing exact-pair evidence boundary prevents that unrelated source example from being promoted into a recommendation. A future positive substitution claim would require an approved, source-bound record for the same ingredient pair and cooking job (or a recipe-authored variation), not a borrowed amount or analogy.
 
 Scope limits: one public catalog record, one independent published recipe, and the current saved substitution response; not a catalog-wide audit, a model-output evaluation, culinary validation, or safety evidence. No recipe was saved or altered; no participant study or BB-01 data was accessed.
+
+## Separate source-supported positive/control — Cacio e Pepe
+
+This is a separate, one-case author-supported UI diagnostic, not an expansion or rerun of the nine-case fixed-payload benchmark above. Before comparing paths, the useful-action criterion was fixed as: preserve the recipe author's exact pasta choice and whole-recipe quantity, make clear that quantity is not the amount remaining, and do not invent a conversion or imply that a substitution was made.
+
+Anonymous staging recipe-detail GET for Cacio e Pepe (`6afd5f083c6d3b37d144bb78`) returned `Tonnarelli or spaghetti`, `200 g`; step 2 says to use less water for starchier pasta water and cook to one minute under al dente. SHA-256 of the exact response bytes: `786890BC5AD9F0ED30C3D6E27B6021B59F9AE56EEF552183405EFE5FF08B37E2`. No account, write, save, or provider call was made.
+
+Compared user-facing paths in the existing FE test surface:
+
+- **Author-supported path:** the existing 390px mobile Playwright test opens the recipe's step 2 and ingredient card in both EN and VI. It shows `200 g Tonnarelli or spaghetti` with the whole-recipe/not-remaining disclosure before any suggestion request. The recipe payload is mocked in the browser test, but its relevant fields match the separately fetched staging response above. Result: 1/1 source-backed action-and-amount shown; 0 suggestion requests. Screenshot files are `cacio-e-pepe-authored-option-en-390px.png` and `cacio-e-pepe-authored-option-vi-390px.png` under the test's `test-results/e2e/authored-recipe-option-mob-a6328-tion-before-AI-in-EN-and-VI-mobile-iphone/` output directory.
+- **Plain fixed-suggestion comparator:** a temporary focused test in the existing Jest component suite rendered the same Cacio e Pepe props with a fixed `spaghetti` response. In the actual `CookingSubstitutionButton`, the candidate and authored card both remained visible. The candidate contributes the action name (1/1) but does not supply the recipe's 200 g whole-recipe amount (0/1); the authored card continues to carry that information. This is a deterministic component-level fixed payload, not a fresh model response or a signed-in staging interaction. The temporary test was removed after execution; no test harness or product source was added.
+- **Close control:** the same component test marks the ingredient fully added. The informational full-recipe option remains visible, but no suggestion request is made (1/1 no duplicate active suggestion). This is an ingredient-action-state control, not a claim about the user reaching a later cooking step.
+
+Executed checks from the FE checkout at `c54cac545651265067941b7ff95424e84dcd13dd` (the relevant component and E2E sources match FE `origin/main`):
+
+```text
+npm test -- --runInBand src/components/cooking/__tests__/cooking-substitution-feedback.test.tsx
+PASS · 1 suite · 34 tests
+npm test -- --runInBand src/components/cooking/__tests__/cooking-substitution-feedback.test.tsx -t "contrasts the authored Cacio"
+PASS · 1 temporary paired component test · removed after execution
+npm run test:e2e -- tests/e2e/authored-recipe-option.spec.ts --project=mobile-iphone
+PASS · 1 mobile browser test · EN and VI rendered at 390px
+```
+
+**Narrow paired count:** source-supported useful action-and-amount preserved: **1/1** in the authored path; **0/1** complete action-and-amount in the plain fixed-suggestion candidate alone (the action name itself is retained, while the amount/detail is absent). The full-recipe amount is not a suggested remaining dose. This demonstrates a bounded information-preservation benefit, not better recipe outcome, preference, model quality, or suitability of other alternatives. Browser proof uses the real FE renderer and a matched catalog fixture, not a signed-in live session.
+
+No product fix was indicated: the existing authored-evidence path already preserves this source value without calling AI, and the fully-added control does not request a duplicate suggestion. No new harness, provider call, recipe mutation, study access, or BB-01 access was used.
