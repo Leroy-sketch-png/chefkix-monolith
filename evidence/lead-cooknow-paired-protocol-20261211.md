@@ -18,11 +18,13 @@ This is a purposive, fixed-payload engineering conformance comparison—not a sa
 
 The nine-row slate deliberately includes exact and mismatched step spans, an out-of-pantry candidate, a fixed abstention, a candidate with no grounding span (possible over-withhold, but not counted as a known useful loss), a malformed fixed response, and an existing FE fixture preserved only as a synthetic boundary control. The source-alignment Risotto contexts are reused from the Dec 10 receipt for a new paired endpoint boundary check; that earlier observation is not re-counted as a fresh result. The FE fixture is not asserted to be a verified production catalog record.
 
+**Correction recorded after the run:** an earlier draft called C01 a “source-authored alternative.” That was imprecise; C01 is an existing synthetic FE test fixture, not a verified production catalog record. The frozen case row already marks it synthetic. It contributes no source-backed positive, and the frozen manifest/results are unchanged.
+
 ## Frozen sources
 
-- Staging `GET /api/v1/recipes/6afd5f083c6d3b37d144bc71` (Mushroom Risotto), read 2026-12-11; step 2 exact description: “In same pan with butter and shallots, toast rice until edges turn translucent.” Step 4: “Off heat: fold in butter, parmesan. The risotto should flow like lava when you tap the bowl.”
-- Staging `GET /api/v1/recipes/6afd5f083c6d3b37d144bd18` (Banana Bread), read 2026-12-11; exact steps and ingredients are reproduced in the case JSON. This recipe's butter line and folding step do not themselves establish an alternative.
-- Cacio e Pepe catalog fixture and option: existing FE `tests/e2e/authored-recipe-option.spec.ts` at prior reviewed FE source; its 200 g “Tonnarelli or spaghetti” ingredient is an authored recipe option. It is included only as a source-preservation sentinel; this is not an AI-generated substitution.
+- Staging `GET /api/v1/recipes/6afd5f083c6d3b37d144bc71` (Mushroom Risotto), read 2026-12-11; raw response SHA-256 `280CE73EE737346A96A3A6E08FEB1E899956817E3EE55C8FFEAB1CEB968EF7CA`; step 2 exact description: “In same pan with butter and shallots, toast rice until edges turn translucent.” Step 4: “Off heat: fold in butter, parmesan. The risotto should flow like lava when you tap the bowl.”
+- Staging `GET /api/v1/recipes/6afd5f083c6d3b37d144bd18` (Banana Bread), read 2026-12-11; raw response SHA-256 `EC70037AB99A5894228B74EE04BD03637E5461D8B8C935AED486AEBF49BCAB00`; the selected step strings and ingredient context are copied into the case JSON. This recipe's butter line and folding step do not themselves establish an alternative.
+- Cacio e Pepe in existing FE `tests/e2e/authored-recipe-option.spec.ts` is an authored **test fixture**, not a verified production catalog record; its 200 g “Tonnarelli or spaghetti” line is included only as a synthetic source-preservation sentinel, not an AI-generated substitution.
 - `evidence/lead-cooknow-source-alignment-20261210.md`: prior assessment of the exact Risotto source boundary and saved list. No new suitability claim is derived from it.
 
 ## Denominators and interpretation
@@ -31,6 +33,6 @@ The denominator is the nine frozen case rows, each with one paired request per a
 
 ## Reproduction
 
-Run the checked-in paired runner from the monolith root, pointing `--ai-root` to a clean checkout at the exact AI SHA above. It invokes the real FastAPI route with the provider HTTP boundary mocked. It must refuse a different AI HEAD or changed case-manifest hash. The output is an aggregate and six sanitized case dispositions; no candidate/provider text beyond the already public fixed test payload is emitted.
+Run `python tools/research/run_cooknow_paired_fixed_payload.py --ai-root <clean-AI-checkout>` from the monolith root, pointing `--ai-root` to a clean checkout at the exact AI SHA above. It invokes the real FastAPI route with the provider HTTP boundary mocked. It must refuse a different AI HEAD or changed case-manifest hash. It emits aggregate counts and the frozen case dispositions; no candidate/provider text beyond the public controlled test payload is emitted.
 
 No FE/browser comparison is claimed by this artifact. Existing replay/browser evidence remains separately labeled in its own receipt and is not used as this benchmark's outcome.
