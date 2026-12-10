@@ -8,6 +8,14 @@ The signed original *De-cuong-chi-tiet-KLTN-v4.docx* is unchanged. The [SSoT str
 
 Do not requeue the already observed standalone Explorer interactions as new work. Those observations do not close full C5, and the [test-exposure receipt](evidence/member-mb-mf-test-partition-exposure-20261026.md) supersedes historical unexposed-test wording.
 
+## Win criteria for current LEAD evaluations
+
+- Before starting a comparison, name the signed graduation requirement or concrete cook need it addresses, the baseline, the decision the comparison will inform, and what observation would change that decision. Reuse existing evidence; stop unrelated polish and do not repeat a closed comparison.
+- Before scoring, freeze the cases, sources, denominators and success rule. Include a source-supported positive, a negative and an unknown. Against the same baseline, count useful actions kept, lost and added; wrong actions prevented and introduced; and failures, abstentions and unresolved judgments separately. Unknown is not a negative, and withholding alone is not a win.
+- Report **accepted win** only for the criterion and scope actually measured; **blocked** names the missing input or evidence; **running** names the active comparison without claiming its result. These criteria guide this LEAD backlog, not all project work. BB-01 remains on hold.
+
+**Current bounded win:** In the [Cacio e Pepe positive/control at `2fd299d`](https://github.com/Leroy-sketch-png/chefkix-monolith/blob/2fd299d24979e4888c1016f55fb90fb4b3ae6498/evidence/lead-cooknow-source-alignment-20261210.md#separate-source-supported-positivecontrol--cacio-e-pepe), the authored card showed the complete pasta choice and 200 g whole-recipe amount (not a remaining dose): **1/1**. The fixed suggestion candidate alone named spaghetti but omitted the amount: **0/1** complete. This is one matched UI diagnostic, separate from the nine fixed-payload guardrail cases. Neither establishes a general useful-loss rate or a better cooking outcome.
+
 ## Do next
 
 | Order / owner | Start from → do | Close when |
