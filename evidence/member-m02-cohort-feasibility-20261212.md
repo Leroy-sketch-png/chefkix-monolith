@@ -46,3 +46,7 @@ Per-class admitted counts and shortfalls are in [the feasibility ledger](member-
 ## Execution note
 
 No fresh-cohort inference or timing was run for this receipt. In this session the Docker engine pipe also returned permission denied, so there is no new container runtime result to report. Existing historical smoke, 12-photo baseline, and Lemon timings remain unchanged.
+
+## Runtime follow-up (2026-12-12)
+
+Docker access was subsequently available for read-only local verification. The existing `chefkix-ai-m02` container was healthy, and its `/app/models/yolov8_food_ingredients.pt` file was read and hashed at 155,624,177 bytes with SHA-256 `06e0965c4ab1530a3e2e82914c204556f4e3f9ad653775874e1e46344272311f`, matching the byte-verified checkpoint above. No inference was run: the fresh-photo admission and blind-label freeze conditions remain unmet. The fuller local runtime record is in the [M-01/M-02 runtime refresh receipt](member-m01-m02-runtime-refresh-20261212.md).
