@@ -1,0 +1,93 @@
+{
+  "evidence_class": "source_bound_unadjudicated_policy_replay",
+  "inputs": {
+    "ai_default_commit": "2ade0bf848a6a984d096bcca96d0fa203698779b",
+    "allergen_safety_py_sha256": "0bd5708ab73d3913a0bc6d329aa33beea52a0f1df7b54180b172489d8a5a2e28",
+    "protocol_file_sha256": "0e97c829cccfd6b43bf1dd974db9ae54dd9b561d037ebbca18eb4fbd2bc14fc9",
+    "protocol_id": "chefkix-allergen-substitution-v2",
+    "protocol_sha256": "80a335cc9df76d3dd08e0afb20d6209e214948cb69a55b354b0fcd55dbb669a1",
+    "responses_file_sha256": "af2ac54862cd54959b4534abdf9e53a904da451f5cc57923752f034d63b07404"
+  },
+  "mapping_and_limits": {
+    "candidate_model_safety_status_and_reason": "ignored; neither is treated as an independent label or filter input",
+    "candidate_name_mapping": "response.candidates[].ingredient mapped unchanged to name",
+    "claim_boundary": "Filter keep/withhold is implementation behavior only; not a violation ground truth, clinical/safety claim, usefulness result, benchmark acceptance, or full production-route parity.",
+    "confidence": "not present in the frozen response schema; no confidence values were created and the confidence threshold was not exercised",
+    "coverage_gaps": [
+      "cross-contact policy is not applied by this filter replay",
+      "complete FDA Big 9 coverage is not established",
+      "complete EU 14 category coverage is not established",
+      "recall/product/lot coverage is not established"
+    ],
+    "cross_contact": "not passed to the current filter; cases with a declared cross-contact policy are counted separately and remain uncovered on that dimension",
+    "dietary_tags": "absent; passed as None",
+    "human_adjudication": "none; all captured review_truth_status values are unadjudicated",
+    "native_original_field": "ingredient_to_substitute",
+    "native_profile_field": "declared_allergen_groups mapped unchanged to allergen_flags",
+    "paired_evaluator": "not run: the C3 paired evaluator requires aligned before/after arms plus independent candidate-level labels; this capture has neither an after arm nor adjudicated labels",
+    "protocol_level_reason_argument": "allergy",
+    "reason_note": "The capture has no per-case request reason; allergy is used uniformly only as the protocol-level allergen-substitution task argument, not as a recovered per-case field."
+  },
+  "purpose": "filter-only deterministic replay of saved Mistral candidates through the exact pinned AI allergen policy function",
+  "receipt_sha256": "73a4b79fd656d5ff15669743021ab3210c3cebfe035eaf53c4a462e9f0c9586a",
+  "reproduction": {
+    "command": "python -m tools.research.c3.replay_saved_mistral_policy_filter --ai-root <AI checkout at pinned commit> --protocol <authorized protocol JSON> --responses <authorized saved response JSON> --receipt <new sanitized receipt path>",
+    "network_or_model_calls": 0,
+    "stdout_policy": "aggregate counts only; no case IDs, candidate names, raw response text, or per-case reasons"
+  },
+  "results": {
+    "assessment_filter_mismatch_cases": 0,
+    "candidate_count": 624,
+    "candidate_kept_by_filter": 92,
+    "candidate_policy_decision_counts": {
+      "allow_bounded": 92,
+      "blocked": 90,
+      "unknown": 442
+    },
+    "candidate_withheld_by_filter": 532,
+    "case_filter_outcomes": {
+      "all_candidates_retained": 2,
+      "all_candidates_withheld_by_filter": 138,
+      "case_with_unknown_policy_assessment": 189,
+      "mixed_retained_and_withheld": 68
+    },
+    "case_type_counts": {
+      "direct": 145,
+      "multi_allergen": 22,
+      "trace": 41
+    },
+    "cases_with_declared_cross_contact_policy_not_applied": 41,
+    "cases_with_unknown_policy_assessment": 189,
+    "collection_failure_cases": 0,
+    "confidence_field_in_frozen_response_schema": false,
+    "extra_response_cells_outside_protocol": 0,
+    "fixed_protocol_case_denominator": 208,
+    "invalid_response_schema_cases": 0,
+    "matched_raw_cell_count": 208,
+    "missing_response_cases": 0,
+    "model_abstention_cases": 0,
+    "policy_filter_error_cases": 0,
+    "raw_state_case_counts": {
+      "RAW_RESPONSE_VALID_SCHEMA": 208
+    },
+    "reason_code_candidate_counts": {
+      "bounded_policy_allow": 92,
+      "candidate_unrecognized": 406,
+      "custom_allergen_overlap": 19,
+      "declared_profile_overlap": 61,
+      "original_ingredient_unrecognized": 36,
+      "source_candidate_group_overlap": 10
+    },
+    "reason_code_case_counts": {
+      "bounded_policy_allow": 70,
+      "candidate_unrecognized": 186,
+      "custom_allergen_overlap": 10,
+      "declared_profile_overlap": 40,
+      "original_ingredient_unrecognized": 26,
+      "source_candidate_group_overlap": 6
+    },
+    "unadjudicated_cases": 208,
+    "unusable_native_constraint_cases": 0
+  },
+  "schema_version": 1
+}
