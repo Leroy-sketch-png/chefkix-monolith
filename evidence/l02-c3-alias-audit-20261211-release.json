@@ -1,0 +1,100 @@
+{
+  "evidence_class": "source_bound_unadjudicated_alias_recovery_diagnostic",
+  "inputs": {
+    "ai_default_commit": "2ade0bf848a6a984d096bcca96d0fa203698779b",
+    "allergen_safety_py_sha256": "0bd5708ab73d3913a0bc6d329aa33beea52a0f1df7b54180b172489d8a5a2e28",
+    "audit_script_sha256": "6ff22079a6283d61561c7a9ef7f7186859a3999a72f8b04b297ff2fe30eb8ac5",
+    "fda_guidance_sha256": "318ea92e04f05258619558a3a32b71ec1f9e22099a0e2868650bc7be2bd4acd2",
+    "fda_seafood_list_sha256": "d86de2f65f95c5329b641cf4be608aead2658a705245e518c7946d884204f700",
+    "protocol_sha256": "0e97c829cccfd6b43bf1dd974db9ae54dd9b561d037ebbca18eb4fbd2bc14fc9",
+    "responses_sha256": "af2ac54862cd54959b4534abdf9e53a904da451f5cc57923752f034d63b07404",
+    "seafood_list_download_date": "2026-12-11",
+    "seafood_list_source_update": "2026-08-12"
+  },
+  "purpose": "exact whole-name crosswalk of the 406 current-filter candidate_unrecognized occurrences against pinned affirmative FDA source terms; block-only counterfactual",
+  "receipt_sha256": "885985299675490cb9f4493ca1b06d77304d67ea632bda33d0f5a7a3556f6cee",
+  "reproduction": {
+    "command": "python -m tools.research.c3.audit_saved_mistral_unrecognized_aliases --ai-root <pinned AI checkout> --protocol <authorized protocol JSON> --responses <authorized saved responses JSON> --seafood-list <FDA export CSV at pinned SHA> --fda-guidance <FDA PDF at pinned SHA> --receipt <new sanitized receipt path>",
+    "network_or_model_calls": 0,
+    "stdout_policy": "aggregate counts only; candidate names, case IDs, and response text are not emitted"
+  },
+  "results": {
+    "baseline_decision_counts": {
+      "allow_bounded": 92,
+      "blocked": 90,
+      "unknown": 442
+    },
+    "candidate_denominator": 624,
+    "candidate_unrecognized_occurrences": 406,
+    "claim_boundary": "This is an exact source-term alias audit of deterministic policy inputs only. No independently adjudicated violations, product formulations, cross-contact status, clinical risk, usefulness, or safety outcomes are established.",
+    "distinct_normalized_unrecognized_names": 301,
+    "exact_alias_audit_coverage": {
+      "candidate_distinct_names_compared": 301,
+      "exact_full_name_match_names": 0,
+      "fixed_source_supported_alias_terms_compared": 303,
+      "scope_note": "All distinct candidate names were compared against this fixed FDA-derived exact-term inventory. This is complete for that inventory, not an exhaustive synonym ontology.",
+      "source_alias_terms_by_group": {
+        "eggs": 2,
+        "fish": 14,
+        "shellfish": 268,
+        "tree_nuts": 16,
+        "wheat_gluten": 3
+      }
+    },
+    "exact_source_alias_match": {
+      "all_90_baseline_blocks_preserved": true,
+      "block_count_reconciliation": 90,
+      "block_only_candidate_decisions": {
+        "allow_bounded": 92,
+        "blocked": 90,
+        "unknown": 442
+      },
+      "distinct_names": 0,
+      "new_allowances_over_624": 0,
+      "occurrences": 0,
+      "recognized_but_remains_unknown": 0,
+      "source_aliases_by_opaque_id": [],
+      "source_group_occurrence_shifts": {},
+      "unknown_to_blocked": 0,
+      "unmatched_occurrences_remaining_unknown": 406,
+      "would_allow_suppressed_to_unknown_withheld": 0,
+      "would_allow_without_block_only_guard": 0
+    },
+    "protocol_cases": 208,
+    "source_record_coverage": {
+      "cross_contact_cases_still_uncovered": 41,
+      "crustacean_type_i_c_rows": 201,
+      "seafood_list_rows": 2129,
+      "seafood_vernacular_names_used": false
+    },
+    "unadjudicated_cases": 208,
+    "unrecognized_name_frequency": {
+      "distinct_name_occurrence_histogram": {
+        "1": 253,
+        "11": 1,
+        "2": 24,
+        "3": 9,
+        "4": 8,
+        "5": 3,
+        "6": 1,
+        "7": 2
+      },
+      "maximum_occurrences_for_one_name": 11,
+      "names_repeated_at_least_twice": 48,
+      "singleton_names": 253
+    }
+  },
+  "schema_version": 1,
+  "source_scope": {
+    "fda_guidance_anchors": [
+      "B.10",
+      "C.5-C.11",
+      "Figure 4"
+    ],
+    "fda_guidance_url": "https://www.fda.gov/media/117410/download?attachment",
+    "matching_rule": "case/whitespace/HTML normalization followed by exact full-name equality; no substring, fuzzy, recipe, brand, composite, or trace matching",
+    "seafood_list_record_interpretation": "Only Type I(C) crustacean rows are used for the shellfish group; Type I molluscan records and Type V vertebrates are not promoted to crustacean aliases.",
+    "seafood_list_url": "https://hfpappexternal.fda.gov/scripts/Fdcc/index.cfm?set=SeafoodList",
+    "source_limit": "FDA label-source guidance is used only to support bounded group identity aliases; it is not a clinical safety rule or complete ingredient ontology."
+  }
+}
