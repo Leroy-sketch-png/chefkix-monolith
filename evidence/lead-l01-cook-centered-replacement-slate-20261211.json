@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "status": "frozen before any replacement-slate ranks",
+  "purpose": "Source-conformance diagnostic for exact-form feature-covered cases; purposive, not a sampled benchmark or observed-cook outcome.",
+  "locked_inputs": {
+    "runner_sha256": "9a23118d261aa37846391e256f3f5f2e96601603590489d3b6dfbeb7c4a2eff2",
+    "locked_manifest_sha256": "feee01158589e7c275e5e2f34f4f26ec1b1f8c4b7ad08cb4dbad7c1ce420647a",
+    "feature_frame_sha256": "82f2a97f1b4b230a26a5d0ed1c7222ca2a1e64b7e309ae09e67ea140bc539da0",
+    "prior_pair_manifest_sha256": "2fe603f043f5e3dc5fc98bb67cdceede7d9ec24e3e1bbe6e222bf5557546c363",
+    "original_five_case_commit": "2c4e76d0439d39047c6bc1a8dc5f8660620732f2",
+    "original_five_case_sha256": "7ca8f431b1b32157afb2cefeece53b2989cde237bf20a9f33a22f6f614cae141"
+  },
+  "fit_policy": {
+    "source": "strict.parts.train from the pinned locked manifest only",
+    "prior_exposure": "These original train labels were used only as training in the pinned locked run but their unordered identities also occur in the earlier five-fold scored manifest. Reuse is disclosed and is not independent/fresh training.",
+    "excluded": [
+      "all original locked dev and test labels",
+      "all prior score artifacts and prior ranks",
+      "all pairs in the unchanged original five-case slate",
+      "all replacement-slate query-to-candidate pairs, in both directions, as positive labels and full-softmax negative candidates"
+    ],
+    "claim_limit": "New train-only refit on previously exposed training labels; replacement cases are pair-unseen against the pinned prior pair manifest and locked partitions. Not an independent training/evaluation cohort."
+  },
+  "cases": [
+    {
+      "case_id": "P-LETTUCE-01",
+      "recipe": "Mandarin Orange Salad",
+      "source": "https://www.keanmiller.com/docs/2008_kean_miller_cookbook.pdf#page=32",
+      "source_locator": "PDF page 32, ingredient line and final toss instruction",
+      "source_fact": "The recipe names romaine, iceberg, or green leaf lettuce as alternatives for the same 1/2-head ingredient; it separately lists celery as another ingredient.",
+      "recipe_scene": "Assemble the salad and toss with its dressing immediately before serving.",
+      "query_id": "11251",
+      "query_form": "romaine lettuce, raw",
+      "candidate_ids": ["11252", "11253", "11143"],
+      "candidate_labels": {
+        "11252": "source_supported",
+        "11253": "source_supported",
+        "11143": "unknown_distinct_recipe_role"
+      },
+      "feature_identity": {
+        "11251": {"fdc_id": "169247", "description": "Lettuce, cos or romaine, raw"},
+        "11252": {"fdc_id": "169248", "description": "Lettuce, iceberg (includes crisphead types), raw"},
+        "11253": {"fdc_id": "169249", "description": "Lettuce, green leaf, raw"},
+        "11143": {"fdc_id": "169988", "description": "Celery, raw"}
+      },
+      "pair_keys": ["11143/11251", "11251/11252", "11251/11253"]
+    },
+    {
+      "case_id": "P-MELON-01",
+      "recipe": "Melon Cooler",
+      "source": "https://www.dartmouth.edu/dcccc/docs/healthy_snack_ideas.pdf#page=1",
+      "source_locator": "PDF page 1, Melon Cooler ingredient and blender instructions",
+      "source_fact": "The recipe names watermelon, honeydew, or cantaloupe for the same cubed melon amount, then blends until smooth and serves immediately.",
+      "recipe_scene": "The cooler is being blended; choose a different fresh/raw cubed melon for the same listed role.",
+      "query_id": "09181",
+      "query_form": "cantaloupe, raw",
+      "candidate_ids": ["09184", "09326", "09266"],
+      "candidate_labels": {
+        "09184": "source_supported",
+        "09326": "source_supported",
+        "09266": "unknown_not_listed"
+      },
+      "feature_identity": {
+        "09181": {"fdc_id": "169092", "description": "Melons, cantaloupe, raw"},
+        "09184": {"fdc_id": "169911", "description": "Melons, honeydew, raw"},
+        "09326": {"fdc_id": "167765", "description": "Watermelon, raw"},
+        "09266": {"fdc_id": "169124", "description": "Pineapple, raw, all varieties"}
+      },
+      "pair_keys": ["09181/09184", "09181/09266", "09181/09326"]
+    },
+    {
+      "case_id": "N-WHITES-CONTROL-01",
+      "reuses_original_case_id": "N-WHITES-03",
+      "source": "https://www.kingarthurbaking.com/blog/2018/05/17/meringue-rules",
+      "source_locator": "Frozen original case N-WHITES-03; raw whites are being whipped to stiff peaks, and the cited technique source says fat interferes with foaming.",
+      "query_id": "01124",
+      "query_form": "raw fresh egg white",
+      "candidate_ids": ["01001", "04053"],
+      "candidate_labels": {
+        "01001": "explicitly_contraindicated_for_this_step",
+        "04053": "explicitly_contraindicated_for_this_step"
+      },
+      "feature_identity": {
+        "01124": {"fdc_id": "172183", "description": "Egg, white, raw, fresh"},
+        "01001": {"fdc_id": "173410", "description": "Butter, salted"},
+        "04053": {"fdc_id": "171413", "description": "Oil, olive, salad or cooking"}
+      },
+      "pair_keys": ["01001/01124", "01124/04053"]
+    }
+  ],
+  "all_new_case_pair_keys": [
+    "01001/01124",
+    "01124/04053",
+    "11143/11251",
+    "11251/11252",
+    "11251/11253",
+    "09181/09184",
+    "09181/09266",
+    "09181/09326"
+  ],
+  "interpretation": "The two positive cases each have two recipe-listed choices and one unknown/out-of-role candidate; unknown is not scored as wrong. The reused negative control is an explicit step-specific contraindication. The original five-case freeze remains unchanged and separately reported at 1/5 exact-form eligible."
+}
