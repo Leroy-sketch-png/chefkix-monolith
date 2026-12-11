@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "frozen_manifest_path": "evidence/lead-l01-cook-centered-freeze-20261211.md",
+  "frozen_manifest_commit": "2c4e76d0439d39047c6bc1a8dc5f8660620732f2",
+  "frozen_manifest_sha256": "7ca8f431b1b32157afb2cefeece53b2989cde237bf20a9f33a22f6f614cae141",
+  "cases": [
+    {
+      "case_id": "P-MILK-01",
+      "query_ids": ["01077"],
+      "query_mapping_status": "proxy_only",
+      "candidate_ids": ["01077", "01096"],
+      "exact_form_eligible": false
+    },
+    {
+      "case_id": "P-FLOUR-02",
+      "query_ids": ["20080"],
+      "query_mapping_status": "proxy_only",
+      "candidate_ids": ["20080", "20081"],
+      "exact_form_eligible": false
+    },
+    {
+      "case_id": "N-WHITES-03",
+      "query_ids": ["01124"],
+      "query_mapping_status": "exact",
+      "candidate_ids": ["01001", "04053"],
+      "exact_form_eligible": true
+    },
+    {
+      "case_id": "U-BREAD-04",
+      "query_ids": ["01001"],
+      "query_mapping_status": "proxy_only",
+      "candidate_ids": ["01001", "04053"],
+      "exact_form_eligible": false
+    },
+    {
+      "case_id": "X-MILK-05",
+      "query_ids": ["01077"],
+      "query_mapping_status": "unresolved",
+      "candidate_ids": ["01001"],
+      "exact_form_eligible": false
+    }
+  ],
+  "holdout_pair_keys": [
+    "01001/01077",
+    "01001/01124",
+    "01001/04053",
+    "01077/01096",
+    "01124/04053",
+    "20080/20081"
+  ],
+  "interpretation": "Conservative denylist of every model-visible query/candidate pair derivable from the frozen cases' explicit IDs and documented proxies. Proxy/unresolved rows are not scoreable; the exporter must refuse until every active case is exact-form eligible and fully covered."
+}
