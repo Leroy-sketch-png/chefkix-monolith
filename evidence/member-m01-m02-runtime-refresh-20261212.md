@@ -19,3 +19,10 @@ This receipt records local source/runtime checks after the earlier M-01 source a
 - Read the checkpoint inside that container without running inference: `/app/models/yolov8_food_ingredients.pt`, **155,624,177 bytes**, SHA-256 `06e0965c4ab1530a3e2e82914c204556f4e3f9ad653775874e1e46344272311f`. This matches the byte-verified checkpoint and LEAD/model-card pin in the cohort receipt.
 - No new image was submitted to the detector and no UI latency was measured in this follow-up. The prospective intake remains empty: 0/50 positive and 0/50 verified-negative observations per class, 0/60 OOS-only images. Admission and blind-label freeze checks therefore still prohibit the prospective inference lane.
 - The December 8 frozen-12 baseline, the existing Lemon timing, and prior scan receipts remain diagnostic only. M-02 is open until the admitted fresh cohort is frozen, evaluated at the unchanged 0.20 threshold, and the required detector/UI and end-to-end latency evidence is recorded.
+
+## Focused scan-to-graph UI regression refresh
+
+- On FE `main@65451f856b017b8769b9f395b0053af05e9b9cc5`, ran `node_modules\\.bin\\jest.cmd --runInBand src/components/scan/__tests__/PhotoIngredientGraphSubstitution.test.tsx src/components/scan/__tests__/PhotoGraphPairEvidence.test.tsx src/components/scan/__tests__/PhotoIntelligencePanel.test.tsx`: **3 suites passed, 34 tests passed** (10.634 seconds).
+- Coverage includes confirmed-ingredient-only graph requests, exact FooDB IDs and pair evidence, allergy constraints, fail-closed graph outcomes, and abort/clear behavior when ingredients, source selection, or allergies change. This confirms those FE regressions only; it is not a live provider proposal, detector cohort evaluation, or UI latency measurement.
+- Jest emitted a non-failing haste module naming collision warning between the FE root `package.json` and `.next/standalone/package.json`.
+- A targeted Java graph-evidence Maven test run was attempted but **not run**: this Windows environment has no valid `JAVA_HOME`/Java executable. No Java result is claimed by this refresh.
