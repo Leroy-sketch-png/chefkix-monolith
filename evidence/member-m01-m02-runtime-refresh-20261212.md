@@ -1,6 +1,6 @@
 # M-01/M-02 local runtime refresh — 2026-12-12
 
-This receipt records local source/runtime checks after the earlier M-01 source audit. It contains no secret values and does not represent a real provider proposal or a new detector evaluation.
+This receipt records local source/runtime checks after the earlier M-01 source audit plus the diagnostic UI smoke below. It contains no secret values and does not represent a real M-01 provider proposal or an admitted M-02 cohort evaluation.
 
 ## M-01 AI service
 
@@ -17,8 +17,8 @@ This receipt records local source/runtime checks after the earlier M-01 source a
 
 - Existing local container `chefkix-ai-m02` was running and Docker reported it healthy; its tag remains `chefkix-ai-service:afaa902-warmup-test`.
 - Read the checkpoint inside that container without running inference: `/app/models/yolov8_food_ingredients.pt`, **155,624,177 bytes**, SHA-256 `06e0965c4ab1530a3e2e82914c204556f4e3f9ad653775874e1e46344272311f`. This matches the byte-verified checkpoint and LEAD/model-card pin in the cohort receipt.
-- No new image was submitted to the detector and no UI latency was measured in this follow-up. The prospective intake remains empty: 0/50 positive and 0/50 verified-negative observations per class, 0/60 OOS-only images. Admission and blind-label freeze checks therefore still prohibit the prospective inference lane.
-- The December 8 frozen-12 baseline, the existing Lemon timing, and prior scan receipts remain diagnostic only. M-02 is open until the admitted fresh cohort is frozen, evaluated at the unchanged 0.20 threshold, and the required detector/UI and end-to-end latency evidence is recorded.
+- At the time of this runtime-pin check, no image had yet been submitted and no UI latency had been measured. The prospective intake remains empty: 0/50 positive and 0/50 verified-negative observations per class, 0/60 OOS-only images. Admission and blind-label freeze checks therefore still prohibit the prospective inference lane.
+- The December 8 frozen-12 baseline, historical Lemon timing, and all single-photo smoke runs remain diagnostic only. M-02 is open until the admitted fresh cohort is frozen, evaluated at the unchanged 0.20 threshold, and the required detector/UI and end-to-end latency evidence is recorded.
 
 ## Focused scan-to-graph UI regression refresh
 
@@ -26,3 +26,13 @@ This receipt records local source/runtime checks after the earlier M-01 source a
 - Coverage includes confirmed-ingredient-only graph requests, exact FooDB IDs and pair evidence, allergy constraints, fail-closed graph outcomes, and abort/clear behavior when ingredients, source selection, or allergies change. This confirms those FE regressions only; it is not a live provider proposal, detector cohort evaluation, or UI latency measurement.
 - Jest emitted a non-failing haste module naming collision warning between the FE root `package.json` and `.next/standalone/package.json`.
 - A targeted Java graph-evidence Maven test run was attempted but **not run**: this Windows environment has no valid `JAVA_HOME`/Java executable. No Java result is claimed by this refresh.
+
+## Authenticated local photo-to-graph diagnostic smoke (2026-12-12)
+
+- Signed into the local FE at `http://localhost:3000/scan` with the seeded test account and uploaded the user-supplied Getty lemon photo `Health-GettyImages-1826614930-72c08b81b4474af9a9f86438e5f78485.jpg` (118,567 bytes; SHA-256 `CB50505D3E63380A67C0F01AB3A88BC64543F920ABAB19350D536C44D32827B7`). This downloaded image is diagnostic only and is not eligible for the fresh-capture cohort.
+- The UI showed the unchanged score threshold **0.20** and detector output `PyTorch UNKNOWN`, total **927.37 ms** (inference 728.49 ms, preprocessing 52.24 ms, postprocessing 29.25 ms). It returned three lemon boxes with scores **0.93, 0.90, and 0.85**. These are three boxes from one photo, not three independent correct images; no calibrated accuracy claim follows.
+- Confirmed the three lemon boxes in the scan UI. The confirmed ingredient list remained one unique item (`lemon`; 1 of 30), so repeated boxes did not create duplicate ingredient entries. The confirmed item then produced two graph options; the separate recipe area showed its labeled exact-name catalog fallback and was not treated as a substitution result.
+- The graph card displayed `Lemon · foodb:1.0:food-id:54 → Lime · foodb:1.0:food-id:53`, graph ratio 1, with exact FooDB mapping. Expanding same-pair evidence showed **192 shared compound relations** in the pinned export; the source records list 193 and 194 eligible relations. The UI explicitly cautions that overlap does not establish quantity, cooking suitability, or allergen safety.
+- A second graph option, Rice vinegar, had no exact mapped FooDB record; the UI stated exact IDs were not resolved for both foods and no compound comparison was made. This is the expected fail-closed behavior for that unresolved endpoint.
+- This was a real local scan-to-graph diagnostic path, but its image-submit-to-visible-suggestion elapsed time was **not instrumented**. The 927.37 ms detector display is not the end-to-end timing measure. No allergy profile was set or verified during this run, so allergen disposition remains unverified. The UI’s general allergy-data caveat is not an allergen clearance.
+- No proposal-generation endpoint was called for M-01. M-01 remains open pending the unforced current-default Cook Now proposal proof. M-02 remains open pending the fresh, label-frozen cohort and validated under-3-second image-submit-to-visible-suggestion measurements with failures/abstentions/timeouts retained.
