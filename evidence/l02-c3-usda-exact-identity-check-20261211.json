@@ -1,0 +1,42 @@
+{
+  "evidence_class": "source_identity_lookup_no_policy_change",
+  "inputs": {
+    "ai_default_commit": "2ade0bf848a6a984d096bcca96d0fa203698779b",
+    "foundation_foods_release": "2026-10-29 Foundation Foods JSON",
+    "foundation_foods_sha256": "990e7731dcec30cecbbb212896a0fe4333f38c65ce7f525e2b679f0dc27658a1",
+    "protocol_sha256": "0e97c829cccfd6b43bf1dd974db9ae54dd9b561d037ebbca18eb4fbd2bc14fc9",
+    "responses_sha256": "af2ac54862cd54959b4534abdf9e53a904da451f5cc57923752f034d63b07404"
+  },
+  "purpose": "bounded exact-description lookup of recurrent saved C3 candidate_unknowns against one distinct USDA Foundation Foods release",
+  "receipt_sha256": "f3c59c7cdb22e7ef942e6fdf8c2ac5b06ff79da202dbcdd4840a20fbbc36a802",
+  "reproduction": {
+    "command": "python -m tools.research.c3.audit_recurrent_unknowns_against_fdc --ai-root <pinned AI checkout> --protocol <authorized protocol JSON> --responses <saved response JSON> --foundation-foods <USDA October 2026 Foundation Foods JSON at pinned SHA> --receipt <new sanitized receipt path>",
+    "network_or_model_calls": 0,
+    "stdout_policy": "aggregate counts only; names, case IDs, FDC row content, and private source paths are not emitted"
+  },
+  "results": {
+    "all_48_recurrent_names_remain_unresolved_by_this_source": true,
+    "block_only_counterfactual_impact": 0,
+    "candidate_unrecognized_occurrences": 406,
+    "claim_boundary": "No names were emitted. This is a null-yield exact lookup against one pinned USDA release, not proof that the names lack an authoritative identity elsewhere and not a safety, clinical, or efficacy result.",
+    "exact_foundation_description_matches": 0,
+    "matched_records_with_allergen_field": 0,
+    "matched_source_records": 0,
+    "policy_or_allow_changes": 0,
+    "recurrent_unknown_distinct_names_searched": 48,
+    "recurrent_unknown_occurrences_searched": 153,
+    "saved_candidate_denominator": 624,
+    "source_records_with_allergen_field": 0,
+    "supported_group_aliases": 0,
+    "unknown_to_blocked_changes": 0
+  },
+  "run_date": "2026-12-11",
+  "schema_version": 1,
+  "source_scope": {
+    "match_rule": "exact equality after the pinned production ingredient-name canonicalizer, against USDA Foundation Foods description only",
+    "record_count": 424,
+    "source_limit": "Foundation Foods is nutrient/food-description data, not an allergen ontology; an exact food identity alone would not establish product formulation, declared allergen status, or cross-contact.",
+    "source_native_id": "No exact description matches, therefore no USDA record IDs were applicable.",
+    "source_url": "https://fdc.nal.usda.gov/download-datasets/"
+  }
+}
