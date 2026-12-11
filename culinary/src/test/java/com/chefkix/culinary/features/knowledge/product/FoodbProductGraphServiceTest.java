@@ -198,12 +198,17 @@ class FoodbProductGraphServiceTest {
         var identityResponse = http.perform(post("/knowledge/product/pair-identities")
                         .contentType(APPLICATION_JSON)
                         .content("""
-                                {"originalIngredient":"butter","candidateIngredients":["coconut oil","vegetable oil"]}
+                                {"originalIngredient":"Butter","candidateIngredients":["Coconut Oil","Vegetable Oil"]}
                                 """))
                 .andExpect(status().isOk())
                 .andReturn();
         JsonNode candidates = JSON.readTree(identityResponse.getResponse().getContentAsString())
                 .path("data").path("candidates");
+        Path replayOutput = replayEnvelopeOutput();
+        if (replayOutput != null) {
+            Files.writeString(replayOutput.resolve("pair-identities.json"),
+                    identityResponse.getResponse().getContentAsString(), StandardCharsets.UTF_8);
+        }
         JsonNode resolved = candidates.get(0).path("productGraphIdentity");
         assertEquals("resolved", resolved.path("status").asText());
         assertEquals("667", resolved.path("originalFoodId").asText());
@@ -216,8 +221,16 @@ class FoodbProductGraphServiceTest {
         assertEquals("CKI-0075", unresolved.path("candidateChefKixIdentityId").asText());
         assertTrue(unresolved.path("candidateFoodId").isNull());
 
-        JsonNode butter = composition(http, JSON, resolved.path("originalFoodId").asText());
-        JsonNode coconutOil = composition(http, JSON, resolved.path("candidateFoodId").asText());
+        String butterEnvelope = compositionEnvelope(http, "667");
+        String coconutEnvelope = compositionEnvelope(http, "973");
+        if (replayOutput != null) {
+            Files.writeString(replayOutput.resolve("composition-667.json"), butterEnvelope,
+                    StandardCharsets.UTF_8);
+            Files.writeString(replayOutput.resolve("composition-973.json"), coconutEnvelope,
+                    StandardCharsets.UTF_8);
+        }
+        JsonNode butter = JSON.readTree(butterEnvelope).path("data");
+        JsonNode coconutOil = JSON.readTree(coconutEnvelope).path("data");
         assertEquals("foodb:1.0:food-id:667", butter.path("food").path("id").asText());
         assertEquals("foodb:1.0:food-id:973", coconutOil.path("food").path("id").asText());
         assertEquals(FoodbProductGraphService.EXPECTED_MANIFEST_SHA256,
@@ -236,12 +249,33 @@ class FoodbProductGraphServiceTest {
 
     private JsonNode composition(org.springframework.test.web.servlet.MockMvc http,
                                  ObjectMapper mapper, String foodId) throws Exception {
+        JsonNode data = mapper.readTree(compositionEnvelope(http, foodId)).path("data");
+        assertEquals("AVAILABLE", data.path("status").asText());
+        return data;
+    }
+
+    private String compositionEnvelope(org.springframework.test.web.servlet.MockMvc http,
+                                       String foodId) throws Exception {
         String body = http.perform(get("/knowledge/product/foods/{foodId}/compounds", foodId))
                 .andExpect(status().isOk())
                 .andReturn().getResponse().getContentAsString();
-        JsonNode data = mapper.readTree(body).path("data");
-        assertEquals("AVAILABLE", data.path("status").asText());
-        return data;
+        return body;
+    }
+
+    private Path replayEnvelopeOutput() throws Exception {
+        String configured = System.getProperty("chefkix.productGraph.replayEnvelopeDir");
+        if (configured == null || configured.isBlank()) return null;
+        Path tempRoot = Path.of(System.getProperty("java.io.tmpdir")).toRealPath();
+        Path output = Path.of(configured).toAbsolutePath().normalize();
+        if (!output.startsWith(tempRoot)) {
+            throw new IllegalArgumentException("replay envelopes must remain under the OS temp directory");
+        }
+        Files.createDirectories(output);
+        Path realOutput = output.toRealPath();
+        if (!realOutput.startsWith(tempRoot)) {
+            throw new IllegalArgumentException("replay envelope path escaped the OS temp directory");
+        }
+        return realOutput;
     }
 
     private Set<String> ids(JsonNode compounds) {
