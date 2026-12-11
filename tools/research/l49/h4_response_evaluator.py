@@ -141,12 +141,22 @@ def score_participant(
     trials: Sequence[SingleTrialResponse],
 ) -> ParticipantScoredRecord:
     """Score all 12 trials for a participant."""
+    if not isinstance(participant_id, str) or not participant_id.strip():
+        raise ValueError("H4 requires a nonblank participant ID")
+    if (
+        type(pair_id) is not int
+        or pair_id not in range(TOTAL_RANDOMIZED_N // 2)
+        or pair_member not in ("A", "B")
+    ):
+        raise ValueError("Invalid frozen schedule pair or role")
     if len(trials) != TOTAL_ITEMS_PER_PARTICIPANT:
         raise ValueError(
             f"Expected {TOTAL_ITEMS_PER_PARTICIPANT} trials, got {len(trials)} for {participant_id}"
         )
 
     expected_trial_indices = set(range(TOTAL_ITEMS_PER_PARTICIPANT))
+    if any(type(trial.trial_index) is not int for trial in trials):
+        raise ValueError("Trial indexes must be integers")
     if {trial.trial_index for trial in trials} != expected_trial_indices:
         raise ValueError(
             f"Expected unique trial indices 0..{TOTAL_ITEMS_PER_PARTICIPANT - 1} "
@@ -165,6 +175,20 @@ def score_participant(
             f"WITHHELD trials for {participant_id}, got {displayed_count} and "
             f"{withheld_count}"
         )
+    for trial in trials:
+        displayed_for_a = (
+            (trial.trial_index + 2 * pair_id) % TOTAL_ITEMS_PER_PARTICIPANT
+        ) < ITEMS_PER_CONDITION
+        expected_displayed = (
+            displayed_for_a if pair_member == "A" else not displayed_for_a
+        )
+        expected_condition = (
+            StimulusCondition.DISPLAYED if expected_displayed else StimulusCondition.WITHHELD
+        )
+        if trial.condition != expected_condition:
+            raise ValueError(
+                f"Trial does not match the frozen condition assignment for {participant_id}"
+            )
 
     disp_correct = 0
     disp_missing = 0
@@ -255,10 +279,21 @@ def evaluate_cohort_responses(
         raise ValueError(
             f"Expected {total_assigned_n} randomized participant records, got {len(participants)}"
         )
-    participant_ids = {p.participant_id for p in participants}
-    if len(participant_ids) != total_assigned_n or any(not pid.strip() for pid in participant_ids):
+    participant_ids = [p.participant_id for p in participants]
+    if any(
+        not isinstance(participant_id, str) or not participant_id.strip()
+        for participant_id in participant_ids
+    ):
         raise ValueError("H4 requires distinct nonblank participant IDs")
-    expected_slots = {(i, member) for i in range(TOTAL_RANDOMIZED_N // 2) for member in ("A", "B")}
+    if len(set(participant_ids)) != total_assigned_n:
+        raise ValueError("H4 requires distinct nonblank participant IDs")
+    if any(type(participant.pair_id) is not int for participant in participants):
+        raise ValueError("H4 pair IDs must be integers")
+    expected_slots = {
+        (i, member)
+        for i in range(TOTAL_RANDOMIZED_N // 2)
+        for member in ("A", "B")
+    }
     if {(p.pair_id, p.pair_member) for p in participants} != expected_slots:
         raise ValueError("H4 requires exactly one record per randomized A/B slot")
 

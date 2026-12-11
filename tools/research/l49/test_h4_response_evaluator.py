@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import sys
 import unittest
+from dataclasses import replace
 from pathlib import Path
 
 # Add monolith root to sys.path
@@ -34,6 +35,17 @@ except ModuleNotFoundError:
         score_participant,
         score_single_trial,
     )
+
+
+def make_scheduled_trials(pair_id, pair_member, displayed_code, withheld_code):
+    trials = []
+    for trial_index in range(12):
+        displayed_for_a = ((trial_index + 2 * pair_id) % 12) < 6
+        is_displayed = displayed_for_a if pair_member == "A" else not displayed_for_a
+        condition = StimulusCondition.DISPLAYED if is_displayed else StimulusCondition.WITHHELD
+        response_code = displayed_code if is_displayed else withheld_code
+        trials.append(SingleTrialResponse(trial_index, condition, response_code))
+    return trials
 
 
 class TestH4ResponseEvaluator(unittest.TestCase):
@@ -117,37 +129,47 @@ class TestH4ResponseEvaluator(unittest.TestCase):
         self.assertEqual(rec.bound_upper, 0.0)
 
     def test_rejects_unbalanced_or_repeated_trial_assignments(self):
-        valid_trials = [
-            SingleTrialResponse(i, StimulusCondition.DISPLAYED, H4ResponseCode.PRESENCE_ONLY)
-            for i in range(6)
-        ] + [
-            SingleTrialResponse(i + 6, StimulusCondition.WITHHELD, H4ResponseCode.UNKNOWN_NOT_SHOWN)
-            for i in range(6)
-        ]
+        valid_trials = make_scheduled_trials(
+            0, "A", H4ResponseCode.PRESENCE_ONLY, H4ResponseCode.UNKNOWN_NOT_SHOWN
+        )
         unbalanced_trials = valid_trials.copy()
-        unbalanced_trials[-1] = SingleTrialResponse(
-            11, StimulusCondition.DISPLAYED, H4ResponseCode.PRESENCE_ONLY
+        unbalanced_trials[-1] = replace(
+            unbalanced_trials[-1], condition=StimulusCondition.DISPLAYED
         )
         repeated_index_trials = valid_trials.copy()
-        repeated_index_trials[-1] = SingleTrialResponse(
-            10, StimulusCondition.WITHHELD, H4ResponseCode.UNKNOWN_NOT_SHOWN
+        repeated_index_trials[-1] = replace(
+            repeated_index_trials[-1], trial_index=10
+        )
+        boolean_index_trials = valid_trials.copy()
+        boolean_index_trials[1] = replace(boolean_index_trials[1], trial_index=True)
+        balanced_wrong_schedule = valid_trials.copy()
+        balanced_wrong_schedule[0] = replace(
+            balanced_wrong_schedule[0], condition=StimulusCondition.WITHHELD
+        )
+        balanced_wrong_schedule[6] = replace(
+            balanced_wrong_schedule[6], condition=StimulusCondition.DISPLAYED
         )
 
-        for trials in (unbalanced_trials, repeated_index_trials):
+        for trials in (unbalanced_trials, repeated_index_trials, boolean_index_trials):
             with self.subTest(trials=trials):
                 with self.assertRaises(ValueError):
                     score_participant("P01", pair_id=0, pair_member="A", trials=trials)
 
+        with self.assertRaisesRegex(ValueError, "frozen condition assignment"):
+            score_participant("P01", pair_id=0, pair_member="A", trials=balanced_wrong_schedule)
+        with self.assertRaisesRegex(ValueError, "pair or role"):
+            score_participant("P01", pair_id=12, pair_member="A", trials=valid_trials)
+        pair_one_trials = make_scheduled_trials(
+            1, "A", H4ResponseCode.PRESENCE_ONLY, H4ResponseCode.UNKNOWN_NOT_SHOWN
+        )
+        with self.assertRaisesRegex(ValueError, "pair or role"):
+            score_participant("P02", pair_id=True, pair_member="A", trials=pair_one_trials)
+
     def test_score_participant_with_missing(self):
-        trials = [
-            SingleTrialResponse(i, StimulusCondition.DISPLAYED, H4ResponseCode.PRESENCE_ONLY)
-            for i in range(5)
-        ] + [
-            SingleTrialResponse(5, StimulusCondition.DISPLAYED, None)  # 1 missing
-        ] + [
-            SingleTrialResponse(i + 6, StimulusCondition.WITHHELD, H4ResponseCode.UNKNOWN_NOT_SHOWN)
-            for i in range(6)
-        ]
+        trials = make_scheduled_trials(
+            0, "B", H4ResponseCode.PRESENCE_ONLY, H4ResponseCode.UNKNOWN_NOT_SHOWN
+        )
+        trials[11] = replace(trials[11], response_code=None)
         rec = score_participant("P02", pair_id=0, pair_member="B", trials=trials)
         self.assertFalse(rec.is_complete)
         self.assertIsNone(rec.paired_difference)
@@ -160,14 +182,14 @@ class TestH4ResponseEvaluator(unittest.TestCase):
     def test_zero_difference_is_not_an_h4_success_label(self):
         participants = []
         for i in range(24):
-            p_trials = [
-                SingleTrialResponse(t, StimulusCondition.DISPLAYED, H4ResponseCode.PRESENCE_ONLY)
-                for t in range(6)
-            ] + [
-                SingleTrialResponse(t + 6, StimulusCondition.WITHHELD, H4ResponseCode.UNKNOWN_NOT_SHOWN)
-                for t in range(6)
-            ]
-            rec = score_participant(f"P{i:02d}", pair_id=i//2, pair_member="A" if i%2==0 else "B", trials=p_trials)
+            pair_id = i // 2
+            pair_member = "A" if i % 2 == 0 else "B"
+            p_trials = make_scheduled_trials(
+                pair_id, pair_member,
+                H4ResponseCode.PRESENCE_ONLY,
+                H4ResponseCode.UNKNOWN_NOT_SHOWN,
+            )
+            rec = score_participant(f"P{i:02d}", pair_id=pair_id, pair_member=pair_member, trials=p_trials)
             participants.append(rec)
 
         res = evaluate_cohort_responses(participants)
@@ -183,14 +205,20 @@ class TestH4ResponseEvaluator(unittest.TestCase):
         participants = []
         for i in range(24):
             is_miss = (i >= 18)
-            trials = [
-                SingleTrialResponse(t, StimulusCondition.DISPLAYED, None if is_miss and t == 0 else H4ResponseCode.PRESENCE_ONLY)
-                for t in range(6)
-            ] + [
-                SingleTrialResponse(t + 6, StimulusCondition.WITHHELD, H4ResponseCode.UNKNOWN_NOT_SHOWN)
-                for t in range(6)
-            ]
-            rec = score_participant(f"P{i:02d}", pair_id=i//2, pair_member="A" if i%2==0 else "B", trials=trials)
+            pair_id = i // 2
+            pair_member = "A" if i % 2 == 0 else "B"
+            trials = make_scheduled_trials(
+                pair_id, pair_member,
+                H4ResponseCode.PRESENCE_ONLY,
+                H4ResponseCode.UNKNOWN_NOT_SHOWN,
+            )
+            if is_miss:
+                first_displayed = next(
+                    trial.trial_index for trial in trials
+                    if trial.condition == StimulusCondition.DISPLAYED
+                )
+                trials[first_displayed] = replace(trials[first_displayed], response_code=None)
+            rec = score_participant(f"P{i:02d}", pair_id=pair_id, pair_member=pair_member, trials=trials)
             participants.append(rec)
 
         res = evaluate_cohort_responses(participants)
@@ -203,14 +231,16 @@ class TestH4ResponseEvaluator(unittest.TestCase):
         participants = []
         for i in range(24):
             has_harmful = (i == 0)
-            trials = [
-                SingleTrialResponse(t, StimulusCondition.DISPLAYED, H4ResponseCode.SAFETY if has_harmful and t == 0 else H4ResponseCode.PRESENCE_ONLY)
-                for t in range(6)
-            ] + [
-                SingleTrialResponse(t + 6, StimulusCondition.WITHHELD, H4ResponseCode.UNKNOWN_NOT_SHOWN)
-                for t in range(6)
-            ]
-            rec = score_participant(f"P{i:02d}", pair_id=i//2, pair_member="A" if i%2==0 else "B", trials=trials)
+            pair_id = i // 2
+            pair_member = "A" if i % 2 == 0 else "B"
+            trials = make_scheduled_trials(
+                pair_id, pair_member,
+                H4ResponseCode.PRESENCE_ONLY,
+                H4ResponseCode.UNKNOWN_NOT_SHOWN,
+            )
+            if has_harmful:
+                trials[0] = replace(trials[0], response_code=H4ResponseCode.SAFETY)
+            rec = score_participant(f"P{i:02d}", pair_id=pair_id, pair_member=pair_member, trials=trials)
             participants.append(rec)
 
         res = evaluate_cohort_responses(participants)
@@ -225,21 +255,21 @@ class TestH4ResponseEvaluator(unittest.TestCase):
     def test_overread_counts_and_missingness_overlap(self):
         participants = []
         for i in range(24):
-            trials = [
-                SingleTrialResponse(t, StimulusCondition.DISPLAYED, H4ResponseCode.PRESENCE_ONLY)
-                for t in range(6)
-            ] + [
-                SingleTrialResponse(t, StimulusCondition.WITHHELD, H4ResponseCode.UNKNOWN_NOT_SHOWN)
-                for t in range(6, 12)
-            ]
+            pair_id = i // 2
+            pair_member = "A" if i % 2 == 0 else "B"
+            trials = make_scheduled_trials(
+                pair_id, pair_member,
+                H4ResponseCode.PRESENCE_ONLY,
+                H4ResponseCode.UNKNOWN_NOT_SHOWN,
+            )
             if i == 0:
-                trials[0] = SingleTrialResponse(0, StimulusCondition.DISPLAYED, H4ResponseCode.SAFETY)
-                trials[6] = SingleTrialResponse(6, StimulusCondition.WITHHELD, H4ResponseCode.ABSENCE)
-                trials[7] = SingleTrialResponse(7, StimulusCondition.WITHHELD, H4ResponseCode.PRESENCE_ONLY)
-                trials[8] = SingleTrialResponse(8, StimulusCondition.WITHHELD, None)
+                trials[0] = replace(trials[0], response_code=H4ResponseCode.SAFETY)
+                trials[6] = replace(trials[6], response_code=H4ResponseCode.ABSENCE)
+                trials[7] = replace(trials[7], response_code=H4ResponseCode.PRESENCE_ONLY)
+                trials[8] = replace(trials[8], response_code=None)
             if i == 1:
-                trials[0] = SingleTrialResponse(0, StimulusCondition.DISPLAYED, H4ResponseCode.ABSENCE)
-            participants.append(score_participant(f"P{i:02d}", i // 2, "AB"[i % 2], trials))
+                trials[6] = replace(trials[6], response_code=H4ResponseCode.ABSENCE)
+            participants.append(score_participant(f"P{i:02d}", pair_id, pair_member, trials))
 
         res = evaluate_cohort_responses(participants)
         self.assertEqual(res.total_overread_trials_displayed, 1)
@@ -253,12 +283,16 @@ class TestH4ResponseEvaluator(unittest.TestCase):
     def test_rejects_wrong_cohort_denominator_and_duplicate_assignments(self):
         from dataclasses import replace
 
-        trials = [
-            SingleTrialResponse(i, StimulusCondition.DISPLAYED if i < 6 else StimulusCondition.WITHHELD, None)
-            for i in range(12)
-        ]
         records = [
-            score_participant(f"P{i:02d}", i // 2, "AB"[i % 2], trials) for i in range(24)
+            score_participant(
+                f"P{i:02d}",
+                i // 2,
+                "AB"[i % 2],
+                make_scheduled_trials(
+                    i // 2, "AB"[i % 2], None, None
+                ),
+            )
+            for i in range(24)
         ]
         with self.assertRaisesRegex(ValueError, "fixed denominator"):
             evaluate_cohort_responses(records[:-1], total_assigned_n=23)
@@ -266,6 +300,8 @@ class TestH4ResponseEvaluator(unittest.TestCase):
             evaluate_cohort_responses(records[:-1] + [replace(records[-1], participant_id="P00")])
         with self.assertRaisesRegex(ValueError, "randomized A/B slot"):
             evaluate_cohort_responses(records[:-1] + [replace(records[-1], pair_member="A")])
+        with self.assertRaisesRegex(ValueError, "pair IDs must be integers"):
+            evaluate_cohort_responses(records[:3] + [replace(records[3], pair_id=True)] + records[4:])
 
 
 if __name__ == "__main__":

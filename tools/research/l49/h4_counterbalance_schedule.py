@@ -143,6 +143,8 @@ class ParticipantSummary:
     # Harmful overread flag
     has_harmful_overread: bool
     overread_event_count: int
+    displayed_overread_count: int
+    withheld_overread_count: int
     contradiction_count: int
 
 
@@ -168,6 +170,8 @@ class H4EvaluationReport:
     # Harmful overreading metrics
     participants_with_overread: int
     overread_event_count_total: int
+    overread_event_count_displayed: int
+    overread_event_count_withheld: int
     assigned_overread_rate_lower: float
     assigned_overread_rate_upper: float
     zero_event_binomial_upper95: Optional[float]
@@ -288,12 +292,55 @@ def evaluate_participant(
     """Evaluate one participant's complete battery of responses."""
     if len(responses) != CASES_PER_PARTICIPANT:
         raise ValueError(f"Expected exactly {CASES_PER_PARTICIPANT} responses, got {len(responses)}")
+    if (
+        type(pair_index) is not int
+        or pair_index not in range(PLANNED_PAIRS)
+        or role not in ("A", "B")
+    ):
+        raise ValueError("Invalid frozen schedule pair or role")
+
+    expected_slots = set(range(CASES_PER_PARTICIPANT))
+    if any(type(response.position) is not int for response in responses):
+        raise ValueError("Response positions must be integers")
+    if any(type(response.case_index) is not int for response in responses):
+        raise ValueError("Response case indexes must be integers")
+    if {response.position for response in responses} != expected_slots:
+        raise ValueError(
+            f"Expected unique response positions 0..{CASES_PER_PARTICIPANT - 1} "
+            f"for {participant_id}"
+        )
+    if {response.case_index for response in responses} != expected_slots:
+        raise ValueError(f"Expected each case exactly once for {participant_id}")
+    for response in responses:
+        expected_case = (response.position + pair_index) % CASES_PER_PARTICIPANT
+        if response.case_index != expected_case:
+            raise ValueError(f"Response does not match the frozen case assignment for {participant_id}")
+
+    displayed_count = sum(response.condition == "DISPLAYED" for response in responses)
+    withheld_count = sum(response.condition == "WITHHELD" for response in responses)
+    if displayed_count != CASES_PER_CONDITION or withheld_count != CASES_PER_CONDITION:
+        raise ValueError(
+            f"Expected {CASES_PER_CONDITION} DISPLAYED and {CASES_PER_CONDITION} "
+            f"WITHHELD responses for {participant_id}, got {displayed_count} and {withheld_count}"
+        )
+    for response in responses:
+        displayed_for_a = (
+            (response.position + 2 * pair_index) % CASES_PER_PARTICIPANT
+        ) < CASES_PER_CONDITION
+        expected_displayed = displayed_for_a if role == "A" else not displayed_for_a
+        expected_condition = "DISPLAYED" if expected_displayed else "WITHHELD"
+        if response.condition != expected_condition:
+            raise ValueError(
+                f"Response does not match the frozen condition assignment for {participant_id}"
+            )
 
     c_s = 0  # correct displayed
     m_s = 0  # missing displayed
     c_w = 0  # correct withheld
     m_w = 0  # missing withheld
     overread_count = 0
+    displayed_overread_count = 0
+    withheld_overread_count = 0
     contradiction_count = 0
 
     for resp in responses:
@@ -311,6 +358,10 @@ def evaluate_participant(
 
         if scored.is_harmful_overread:
             overread_count += 1
+            if resp.condition == "DISPLAYED":
+                displayed_overread_count += 1
+            else:
+                withheld_overread_count += 1
         if scored.is_contradiction_misread:
             contradiction_count += 1
 
@@ -341,6 +392,8 @@ def evaluate_participant(
         upper_bound=u_p,
         has_harmful_overread=(overread_count > 0),
         overread_event_count=overread_count,
+        displayed_overread_count=displayed_overread_count,
+        withheld_overread_count=withheld_overread_count,
         contradiction_count=contradiction_count,
     )
 
@@ -351,6 +404,25 @@ def compute_h4_report(
     """Compute the full statistical report from participant summaries."""
     if len(participants) != PLANNED_COHORT_N:
         raise ValueError(f"Expected exactly {PLANNED_COHORT_N} participants, got {len(participants)}")
+    participant_ids = [participant.participant_id for participant in participants]
+    if any(
+        not isinstance(participant_id, str) or not participant_id.strip()
+        for participant_id in participant_ids
+    ):
+        raise ValueError("H4 requires distinct nonblank participant IDs")
+    if len(set(participant_ids)) != PLANNED_COHORT_N:
+        raise ValueError("H4 requires distinct nonblank participant IDs")
+    if any(type(participant.pair_index) is not int for participant in participants):
+        raise ValueError("H4 pair indexes must be integers")
+    expected_slots = {
+        (pair_index, role)
+        for pair_index in range(PLANNED_PAIRS)
+        for role in ("A", "B")
+    }
+    if {
+        (participant.pair_index, participant.role) for participant in participants
+    } != expected_slots:
+        raise ValueError("H4 requires exactly one record per randomized A/B slot")
 
     assigned_count = len(participants)
     complete_participants = [p for p in participants if p.is_complete]
@@ -363,11 +435,14 @@ def compute_h4_report(
 
     # Overreading rates
     overread_participants = sum(1 for p in participants if p.has_harmful_overread)
-    missing_participants = sum(1 for p in participants if not p.is_complete)
     total_overreads = sum(p.overread_event_count for p in participants)
+    displayed_overreads = sum(p.displayed_overread_count for p in participants)
+    withheld_overreads = sum(p.withheld_overread_count for p in participants)
 
     rate_lower = overread_participants / assigned_count
-    rate_upper = min(1.0, (overread_participants + missing_participants) / assigned_count)
+    rate_upper = sum(
+        1 for p in participants if p.has_harmful_overread or not p.is_complete
+    ) / assigned_count
 
     # Exact one-sided 95% binomial upper bound after 0 observed events
     binomial_upper95: Optional[float] = None
@@ -426,6 +501,8 @@ def compute_h4_report(
         cohort_best_case_upper_bound=cohort_upper,
         participants_with_overread=overread_participants,
         overread_event_count_total=total_overreads,
+        overread_event_count_displayed=displayed_overreads,
+        overread_event_count_withheld=withheld_overreads,
         assigned_overread_rate_lower=rate_lower,
         assigned_overread_rate_upper=rate_upper,
         zero_event_binomial_upper95=binomial_upper95,

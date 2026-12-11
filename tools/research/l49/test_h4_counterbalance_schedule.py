@@ -185,7 +185,7 @@ class ParticipantEvaluationAndBoundsTests(unittest.TestCase):
             ParticipantTrialResponse(position=10, case_index=10, condition="WITHHELD", selected_option=4), # overread
             ParticipantTrialResponse(position=11, case_index=11, condition="WITHHELD", selected_option=5), # overread
         ]
-        summary = evaluate_participant("P02", pair_index=0, role="B", responses=responses)
+        summary = evaluate_participant("P02", pair_index=0, role="A", responses=responses)
         self.assertTrue(summary.is_complete)
         self.assertEqual(summary.displayed_correct, 6)
         self.assertEqual(summary.withheld_correct, 3)
@@ -195,6 +195,8 @@ class ParticipantEvaluationAndBoundsTests(unittest.TestCase):
         self.assertAlmostEqual(summary.upper_bound, 0.5)
         self.assertTrue(summary.has_harmful_overread)
         self.assertEqual(summary.overread_event_count, 3)
+        self.assertEqual(summary.displayed_overread_count, 0)
+        self.assertEqual(summary.withheld_overread_count, 3)
 
     def test_missing_responses_bound_calculation(self):
         """Participant with 2 missing displayed and 1 missing withheld."""
@@ -212,7 +214,7 @@ class ParticipantEvaluationAndBoundsTests(unittest.TestCase):
             ParticipantTrialResponse(position=10, case_index=10, condition="WITHHELD", selected_option=2),   # wrong
             ParticipantTrialResponse(position=11, case_index=11, condition="WITHHELD", selected_option=None),# missing
         ]
-        summary = evaluate_participant("P03", pair_index=1, role="A", responses=responses)
+        summary = evaluate_participant("P03", pair_index=0, role="A", responses=responses)
         self.assertFalse(summary.is_complete)
         self.assertIsNone(summary.accuracy_difference)
         # c_s = 4, m_s = 2; c_w = 3, m_w = 1
@@ -221,8 +223,120 @@ class ParticipantEvaluationAndBoundsTests(unittest.TestCase):
         self.assertAlmostEqual(summary.lower_bound, 0.0)
         self.assertAlmostEqual(summary.upper_bound, 0.5)
 
+    def test_rejects_duplicate_trial_positions_and_case_assignments(self):
+        from dataclasses import replace
+
+        responses = [
+            ParticipantTrialResponse(i, i, "DISPLAYED", 1) for i in range(6)
+        ] + [
+            ParticipantTrialResponse(i, i, "WITHHELD", 8) for i in range(6, 12)
+        ]
+        duplicate_position = list(responses)
+        duplicate_position[1] = replace(duplicate_position[1], position=0)
+        with self.assertRaisesRegex(ValueError, "unique response positions"):
+            evaluate_participant("P04", pair_index=0, role="A", responses=duplicate_position)
+
+        duplicate_case = list(responses)
+        duplicate_case[1] = replace(duplicate_case[1], case_index=0)
+        with self.assertRaisesRegex(ValueError, "each case exactly once"):
+            evaluate_participant("P04", pair_index=0, role="A", responses=duplicate_case)
+
+        boolean_case = list(responses)
+        boolean_case[1] = replace(boolean_case[1], case_index=True)
+        with self.assertRaisesRegex(ValueError, "case indexes must be integers"):
+            evaluate_participant("P04", pair_index=0, role="A", responses=boolean_case)
+
+    def test_rejects_unbalanced_condition_assignments(self):
+        from dataclasses import replace
+
+        responses = [
+            ParticipantTrialResponse(i, i, "DISPLAYED", 1) for i in range(6)
+        ] + [
+            ParticipantTrialResponse(i, i, "WITHHELD", 8) for i in range(6, 12)
+        ]
+        responses[0] = replace(responses[0], condition="WITHHELD")
+        with self.assertRaisesRegex(ValueError, "6 DISPLAYED and 6 WITHHELD"):
+            evaluate_participant("P04", pair_index=0, role="A", responses=responses)
+
+    def test_rejects_case_and_condition_assignments_that_disagree_with_schedule(self):
+        from dataclasses import replace
+
+        responses = [
+            ParticipantTrialResponse(i, i, "DISPLAYED", 1) for i in range(6)
+        ] + [
+            ParticipantTrialResponse(i, i, "WITHHELD", 8) for i in range(6, 12)
+        ]
+        swapped_cases = list(responses)
+        swapped_cases[0] = replace(swapped_cases[0], case_index=1)
+        swapped_cases[1] = replace(swapped_cases[1], case_index=0)
+        with self.assertRaisesRegex(ValueError, "frozen case assignment"):
+            evaluate_participant("P04", pair_index=0, role="A", responses=swapped_cases)
+
+        swapped_conditions = list(responses)
+        swapped_conditions[0] = replace(swapped_conditions[0], condition="WITHHELD")
+        swapped_conditions[6] = replace(swapped_conditions[6], condition="DISPLAYED")
+        with self.assertRaisesRegex(ValueError, "frozen condition assignment"):
+            evaluate_participant("P04", pair_index=0, role="A", responses=swapped_conditions)
+
 
 class ReportAggregationTests(unittest.TestCase):
+    def _complete_cohort(self):
+        return [
+            ParticipantSummary(
+                participant_id=f"P{i + 1:02d}",
+                pair_index=i // 2,
+                role="A" if i % 2 == 0 else "B",
+                is_complete=True,
+                displayed_correct=6,
+                displayed_missing=0,
+                withheld_correct=6,
+                withheld_missing=0,
+                accuracy_difference=0.0,
+                lower_bound=0.0,
+                upper_bound=0.0,
+                has_harmful_overread=False,
+                overread_event_count=0,
+                displayed_overread_count=0,
+                withheld_overread_count=0,
+                contradiction_count=0,
+            )
+            for i in range(PLANNED_COHORT_N)
+        ]
+
+    def test_missingness_bound_counts_overread_overlap_once(self):
+        from dataclasses import replace
+
+        participants = self._complete_cohort()
+        participants[0] = replace(
+            participants[0],
+            is_complete=False,
+            withheld_missing=1,
+            has_harmful_overread=True,
+            overread_event_count=1,
+            displayed_overread_count=1,
+        )
+
+        report = compute_h4_report(participants)
+
+        self.assertEqual(report.participants_with_overread, 1)
+        self.assertEqual(report.overread_event_count_displayed, 1)
+        self.assertEqual(report.overread_event_count_withheld, 0)
+        self.assertAlmostEqual(report.assigned_overread_rate_lower, 1 / 24)
+        self.assertAlmostEqual(report.assigned_overread_rate_upper, 1 / 24)
+
+    def test_rejects_duplicate_randomized_pair_role_slot(self):
+        from dataclasses import replace
+
+        participants = self._complete_cohort()
+        participants[1] = replace(participants[1], role="A")
+        with self.assertRaisesRegex(ValueError, "randomized A/B slot"):
+            compute_h4_report(participants)
+
+        participants = self._complete_cohort()
+        participants[1] = replace(participants[1], pair_index=True)
+        with self.assertRaisesRegex(ValueError, "pair indexes must be integers"):
+            compute_h4_report(participants)
+
     def test_full_cohort_floor_pass(self):
         """24 complete participants -> floor met, 95% CI computed."""
         summaries = []
@@ -245,6 +359,8 @@ class ReportAggregationTests(unittest.TestCase):
                 upper_bound=acc_diff,
                 has_harmful_overread=False,
                 overread_event_count=0,
+                displayed_overread_count=0,
+                withheld_overread_count=0,
                 contradiction_count=0,
             ))
         report = compute_h4_report(summaries)
@@ -280,6 +396,8 @@ class ReportAggregationTests(unittest.TestCase):
                 upper_bound=0.5,
                 has_harmful_overread=False,
                 overread_event_count=0,
+                displayed_overread_count=0,
+                withheld_overread_count=0,
                 contradiction_count=0,
             ))
         report = compute_h4_report(summaries)
