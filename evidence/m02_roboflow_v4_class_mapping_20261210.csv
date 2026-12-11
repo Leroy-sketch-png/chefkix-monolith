@@ -1,0 +1,31 @@
+﻿checkpoint_class,roboflow_source_classes,mapping_status,rationale,train_annotations,train_images,valid_annotations,valid_images,test_annotations,test_images
+apple,Apple,candidate_exact,Same named class.,0,0,1,1,0,0
+banana,Banana,candidate_exact,Same named class.,183,114,12,9,6,3
+beef,Beef,candidate_exact,Same named class; review food form.,18,18,0,0,1,1
+bell pepper,Capsicum,candidate_synonym,Capsicum is the source label; confirm target scope.,429,279,19,13,6,5
+cabbage,Cabbage,candidate_exact,Same named class.,297,177,37,20,11,8
+carrot,Carrot,candidate_exact,Same named class.,159,105,19,4,29,9
+chicken,Chicken,candidate_exact,Same named class; inspect raw/cooked form.,15,9,6,4,5,5
+chili,Chili Pepper -Khursani-,candidate_synonym_review,Generic chili pepper candidate; Akabare Khursani is a subtype and chili powder is a different form.,1059,294,113,30,96,21
+crab,Crab Meat,scope_review,"Source labels crab meat, not necessarily whole crab; do not merge without scope review.",9,9,1,1,0,0
+egg,Egg,candidate_exact,Same named class.,759,288,54,9,18,6
+eggplant,Brinjal; Green Brinjal,candidate_synonym,Brinjal is eggplant; retain both source labels for review.,414,168,16,7,18,7
+garlic,Garlic,candidate_exact,Same named class.,240,75,20,5,17,3
+ginger,Ginger,candidate_exact,Same named class.,9,9,0,0,0,0
+jalapeno,,missing_source_class,No jalapeno class in this export; do not relabel generic chili as jalapeno.,0,0,0,0,0,0
+kiwi,,missing_source_class,No kiwi class in this export.,0,0,0,0,0,0
+lemon,Lemon -Nimbu-,candidate_synonym,Nimbu/lemon source label; keep lime separate.,138,51,4,3,6,2
+lettuce,,missing_source_class,No lettuce class in this export.,0,0,0,0,0,0
+mango,,missing_source_class,No mango class in this export.,0,0,0,0,0,0
+mushroom,Mushroom,candidate_exact,Same named class.,942,477,42,25,19,16
+onion,Onion,candidate_exact,Same named class.,153,150,4,4,4,4
+oyster,,missing_source_class,No oyster class in this export.,0,0,0,0,0,0
+pea,Garden Peas; Green Peas; Pea,candidate_synonym_review,Several pea labels; review taxonomy and annotation consistency before pooling.,216,84,38,15,24,9
+pork,Pork,candidate_exact,Same named class.,135,102,11,8,5,4
+potato,Potato,candidate_exact,Same named class.,438,120,94,20,54,13
+rice,Rice -Chamal-,candidate_synonym_review,Rice-Chamal candidate; beaten rice/chiura is a different preparation form and excluded from this mapping.,156,120,22,13,19,11
+salmon,,missing_source_class,No salmon class in this export.,0,0,0,0,0,0
+shrimp,,missing_source_class,No shrimp class in this export.,0,0,0,0,0,0
+spinach,Palak -Indian Spinach-; Palungo -Nepali Spinach-,candidate_synonym_review,Two local spinach labels; review whether both belong to the checkpoint scope.,342,252,31,20,24,17
+tofu,Tofu,candidate_exact,Same named class.,18,18,0,0,0,0
+tomato,Tomato,candidate_exact,Same named class.,309,138,10,6,16,8

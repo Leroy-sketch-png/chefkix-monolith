@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-11",
+  "scope": "metadata_and_candidate_supply_audit_only",
+  "detector_inference_performed": false,
+  "training_performed": false,
+  "latency_measured": false,
+  "threshold_tuning_performed": false,
+  "fresh_m02_cohort_eligible": false,
+  "sources": {
+    "open_images_v7": {
+      "chefkix_classes": 30,
+      "classes_with_at_least_50_human_verified_positive_ids": 19,
+      "classes_with_at_least_50_human_verified_negative_ids": 11,
+      "selected_class_image_rows": 1976,
+      "selected_distinct_image_ids": 1840,
+      "oos_candidate_photos": 60,
+      "oos_only_verified": false,
+      "prior_visual_pilot_images": 66,
+      "prior_visual_pilot_manual_screen_rows": 83,
+      "prior_visual_pilot_present_provisional_rows": 50,
+      "prior_visual_pilot_not_present_provisional_rows": 8,
+      "prior_visual_pilot_uncertain_rows": 8,
+      "prior_visual_pilot_not_reviewed_rows": 17,
+      "separate_food_form_triage_images": 104,
+      "separate_food_form_triage_is_ground_truth": false,
+      "source_page_rights_review_complete": false,
+      "fresh_capture_rule_satisfied": false
+    },
+    "roboflow_food_ingredients_v4": {
+      "readme_claimed_image_label_pairs": 9780,
+      "archive_image_label_pairs": 9734,
+      "box_annotation_rows": 21922,
+      "segmentation_polygon_rows": 921,
+      "empty_label_files": 24,
+      "cross_split_exact_test_copies_found": 36,
+      "cross_split_exact_duplicate_groups": 66,
+      "duplicate_groups_with_different_class_id_sets": 8,
+      "malformed_rows_or_invalid_class_ids_or_coordinates": 0,
+      "chefkix_classes_with_candidate_rows": 18,
+      "maximum_candidate_scenes_in_largest_class_after_known_duplicate_collapse": 15,
+      "checkpoint_training_overlap_known": false,
+      "fresh_capture_rule_satisfied": false
+    }
+  },
+  "disposition": "Keep as non-evaluative candidate-source audits; do not count toward fresh M-02 cohort, detector accuracy, or latency acceptance."
+}

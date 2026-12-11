@@ -1,0 +1,31 @@
+﻿chefkix_class,openimages_exact_class,openimages_label_mid,source_split,human_verified_positive_ids,human_verified_negative_ids,positive_cc_by_2_metadata,negative_cc_by_2_metadata,positive_with_author_and_landing,negative_with_author_and_landing,box_annotation_class_available,inventory_status
+apple,Apple,/m/014j1m,test,206,185,206,185,206,185,true,Metadata candidates only; image form and item rights need review
+banana,Banana,/m/09qck,test,97,94,97,94,97,94,true,Metadata candidates only; image form and item rights need review
+beef,Beef,/m/0971v,test,54,22,54,22,54,22,false,Metadata candidates only; image form and item rights need review
+bell pepper,Bell pepper,/m/0jg57,test,125,70,125,70,125,70,true,Metadata candidates only; image form and item rights need review
+cabbage,Cabbage,/m/0fbw6,test,123,54,123,54,123,54,true,Metadata candidates only; image form and item rights need review
+carrot,Carrot,/m/0fj52s,test,116,60,116,60,116,60,true,Metadata candidates only; image form and item rights need review
+chicken,Chicken,/m/09b5t,test,220,39,220,39,220,39,true,Metadata candidates only; image form and item rights need review
+chili,Chili pepper,/m/0jtt9,test,171,28,171,28,171,28,false,Metadata candidates only; image form and item rights need review
+crab,Crab,/m/0n28_,test,174,78,174,78,174,78,true,Metadata candidates only; image form and item rights need review
+egg,Egg,/m/033cnk,test,280,110,280,110,280,110,true,Metadata candidates only; image form and item rights need review
+eggplant,Eggplant,/m/0cdk2,test,28,11,28,11,28,11,false,Metadata candidates only; image form and item rights need review
+garlic,Garlic,/m/0dbrl,test,50,5,50,5,50,5,false,Metadata candidates only; image form and item rights need review
+ginger,Ginger,/m/0f9n3,test,6,0,6,0,6,0,false,Metadata candidates only; image form and item rights need review
+jalapeno,,,test,0,0,0,0,0,0,false,No exact Open Images class label
+kiwi,Kiwifruit,/m/04f8p,test,35,11,35,11,35,11,false,Metadata candidates only; image form and item rights need review
+lemon,,,test,0,0,0,0,0,0,false,No exact Open Images lemon-fruit class; Lemon (plant) is not an exact ingredient match
+lettuce,Lettuce,/m/0fqlj,test,42,9,42,9,42,9,false,Metadata candidates only; image form and item rights need review
+mango,Mango,/m/0fldg,test,20,18,20,18,20,18,true,Metadata candidates only; image form and item rights need review
+mushroom,Mushroom,/m/052sf,test,262,72,262,72,262,72,true,Metadata candidates only; image form and item rights need review
+onion,Onion,/m/0dj75,test,128,12,128,12,128,12,false,Metadata candidates only; image form and item rights need review
+oyster,Oyster,/m/0_cp5,test,92,24,92,24,92,24,true,Metadata candidates only; image form and item rights need review
+pea,Pea,/m/0g5s7,test,43,31,43,31,43,31,false,Metadata candidates only; image form and item rights need review
+pork,Pork,/m/0frq6,test,101,33,101,33,101,33,false,Metadata candidates only; image form and item rights need review
+potato,Potato,/m/05vtc,test,136,65,136,65,136,65,true,Metadata candidates only; image form and item rights need review
+rice,Rice,/m/09759,test,284,49,284,49,284,49,false,Metadata candidates only; image form and item rights need review
+salmon,Salmon,/m/09777,test,1,0,1,0,1,0,false,Metadata candidates only; image form and item rights need review
+shrimp,Shrimp,/m/0ll1f78,test,207,98,207,98,207,98,true,Metadata candidates only; image form and item rights need review
+spinach,Spinach,/m/016rh7,test,6,0,6,0,6,0,false,Metadata candidates only; image form and item rights need review
+tofu,Tofu,/m/07s28,test,3,0,3,0,3,0,false,Metadata candidates only; image form and item rights need review
+tomato,Tomato,/m/07j87,test,380,226,380,226,380,226,true,Metadata candidates only; image form and item rights need review
