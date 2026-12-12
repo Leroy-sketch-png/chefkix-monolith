@@ -174,6 +174,21 @@ public class ProfileProviderImpl implements ProfileProvider {
     }
 
     @Override
+    public java.util.Optional<PantryRestrictions> findPantryRestrictions(String userId) {
+        return userProfileRepository.findByUserId(userId).flatMap(profile -> {
+            var settings = userSettingsRepository.findByUserId(userId);
+            if (settings.isPresent() && settings.get().getCooking() == null) {
+                return java.util.Optional.empty();
+            }
+            // Settings are lazily created; no document means no saved cooking restrictions.
+            var cooking = settings.map(UserSettings::getCooking).orElseGet(UserSettings.CookingPreferences::new);
+            return java.util.Optional.of(new PantryRestrictions(
+                    safeList(cooking.getDietaryRestrictions()), safeList(cooking.getAllergies()),
+                    safeList(profile.getAllergenFlags())));
+        });
+    }
+
+    @Override
     public PlanningPreferences getPlanningPreferences(String userId) {
         UserSettings.CookingPreferences preferences = userSettingsRepository.findByUserId(userId)
                 .map(UserSettings::getCooking)

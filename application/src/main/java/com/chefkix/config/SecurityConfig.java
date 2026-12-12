@@ -137,6 +137,7 @@ public class SecurityConfig {
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/knowledge/product/**").authenticated()
+                        .requestMatchers("/knowledge/substitutions/pantry").authenticated()
                         .requestMatchers(getPublicEndpoints()).permitAll()
                         .requestMatchers(HttpMethod.GET, GUEST_GET_ENDPOINTS).permitAll()
                         .anyRequest().authenticated())
