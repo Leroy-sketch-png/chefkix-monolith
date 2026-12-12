@@ -3,12 +3,18 @@ package com.chefkix.config;
 import com.chefkix.culinary.features.knowledge.evidence.GraphEvidenceConfiguration;
 import com.chefkix.culinary.features.knowledge.evidence.GraphEvidenceController;
 import com.chefkix.culinary.features.knowledge.evidence.FooDbGraphEvidenceJoinController;
+import com.chefkix.culinary.features.knowledge.pantry.PantrySubstitutionController;
+import com.chefkix.culinary.features.knowledge.pantry.PantrySubstitutionService;
+import com.chefkix.culinary.features.recipe.repository.RecipeRepository;
+import com.chefkix.identity.api.ProfileProvider;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.ResponseEntity;
 import org.springframework.mock.web.MockServletContext;
+import org.springframework.http.MediaType;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.security.web.FilterChainProxy;
@@ -24,6 +30,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.mockito.Mockito.mock;
 
 /**
  * Executable filter-chain regression for the additive graph-evidence route.
@@ -64,6 +71,17 @@ class GraphEvidenceEndpointAuthenticationTest {
             mvc.perform(get("/api/v1/knowledge/product/probe").contextPath("/api/v1")
                             .header("Authorization", "Bearer synthetic-token"))
                     .andExpect(status().isNoContent());
+            var pantryRequest = """
+                    {"recipeId":"fixture","stepNumber":1,"ingredient":"Oil","available":["Lard"],
+                    "diet":"pork_allowed","actionState":"unfinished"}
+                    """;
+            mvc.perform(post("/api/v1/knowledge/substitutions/pantry").contextPath("/api/v1")
+                            .contentType(MediaType.APPLICATION_JSON).content(pantryRequest))
+                    .andExpect(status().isUnauthorized()).andExpect(jsonPath("$.data").doesNotExist());
+            mvc.perform(post("/api/v1/knowledge/substitutions/pantry").contextPath("/api/v1")
+                            .header("Authorization", "Bearer synthetic-token")
+                            .contentType(MediaType.APPLICATION_JSON).content(pantryRequest))
+                    .andExpect(status().isOk()).andExpect(jsonPath("$.data.status").value("no_match"));
             mvc.perform(get("/api/v1/knowledge-graph/probe").contextPath("/api/v1"))
                     .andExpect(status().isNoContent());
             mvc.perform(post("/api/v1/knowledge-graph/probe").contextPath("/api/v1"))
@@ -77,9 +95,16 @@ class GraphEvidenceEndpointAuthenticationTest {
         SecurityConfig.class,
         GraphEvidenceConfiguration.class,
         GraphEvidenceController.class,
-        FooDbGraphEvidenceJoinController.class
+        FooDbGraphEvidenceJoinController.class,
+        PantrySubstitutionController.class
     })
     static class SecurityTestApplication {
+        @Bean
+        PantrySubstitutionService pantrySubstitutionService() throws java.io.IOException {
+            return new PantrySubstitutionService(mock(RecipeRepository.class), mock(ProfileProvider.class),
+                    new ObjectMapper());
+        }
+
         @Bean
         JwtDecoder jwtDecoder() {
             return token -> Jwt.withTokenValue(token)

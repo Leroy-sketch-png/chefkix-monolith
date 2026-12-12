@@ -14,6 +14,12 @@ import java.util.Map;
  */
 public interface ProfileProvider {
 
+    record PantryRestrictions(List<String> diets, List<String> allergies, List<String> allergenFlags) {}
+
+    default java.util.Optional<PantryRestrictions> findPantryRestrictions(String userId) {
+        return java.util.Optional.empty();
+    }
+
     /**
      *
      */

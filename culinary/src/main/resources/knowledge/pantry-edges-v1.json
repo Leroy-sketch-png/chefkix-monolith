@@ -1,0 +1,12 @@
+[
+  {
+    "ingredient": "Oil",
+    "candidate": "Lard",
+    "titleScope": "(?:fry|toast) (?:the )?garlic",
+    "instructionScope": "(?:(?:fry|toast) )?(?:(?:thinly )?sliced |minced )?garlic in oil (?:on|over) medium heat until golden(?: and crispy)?\\.?(?: remove half for topping\\.?)?",
+    "context": "The cited sinangag recipe uses oil or rendered lard for toasting garlic over medium heat. Rendered lard is unsuitable for vegetarians. The source does not establish a quantity conversion for this recipe.",
+    "sourceUrl": "https://findmerecipe.com/recipe/sinangag/",
+    "makesNonVegetarian": true,
+    "supportedDiets": ["pork_allowed"]
+  }
+]
