@@ -1,11 +1,14 @@
 package com.chefkix.identity.service;
 
 import com.chefkix.identity.entity.UserSettings;
+import com.chefkix.identity.entity.UserProfile;
 import com.chefkix.identity.repository.UserSettingsRepository;
 import com.chefkix.identity.util.AllergenFlagNormalizer;
 import com.chefkix.shared.exception.AppException;
 import com.chefkix.shared.exception.ErrorCode;
 import java.util.Collection;
+import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
@@ -94,7 +97,20 @@ public class SettingsService {
   }
 
   public UserSettings.CookingPreferences getCookingPreferences() {
-    return getSettings().getCooking();
+    String userId = getCurrentUserId();
+    var cooking = getOrCreateSettings(userId).getCooking();
+    var profile = mongoTemplate.findOne(Query.query(Criteria.where("userId").is(userId)), UserProfile.class);
+    var allergies = cooking.getAllergies();
+    List<String> effectiveAllergies = null;
+    if (allergies != null && profile != null && profile.getAllergenFlags() != null) {
+      var union = new LinkedHashSet<>(allergies);
+      union.addAll(profile.getAllergenFlags());
+      effectiveAllergies = new java.util.ArrayList<>(union);
+    }
+    // Do not mutate either stored document when composing a conservative cooking view.
+    return new UserSettings.CookingPreferences(cooking.getSkillLevel(), cooking.getDietaryRestrictions(),
+        effectiveAllergies, cooking.getDislikedIngredients(), cooking.getPreferredCuisines(),
+        cooking.getMaxCookingTimeMinutes(), cooking.getDefaultServings(), cooking.getMeasurementUnits());
   }
 
   public UserSettings.AppPreferences getAppPreferences() {
