@@ -15,6 +15,7 @@ import org.mapstruct.*;
 public interface RecipeMapper {
 
     Recipe toRecipe(RecipeRequest request);
+    @Mapping(target = "recipeStatus", source = "status")
     RecipeDetailResponse toRecipeDetailResponse(Recipe recipe);
     RecipeSummaryResponse toRecipeSummaryResponse(Recipe recipe);
 

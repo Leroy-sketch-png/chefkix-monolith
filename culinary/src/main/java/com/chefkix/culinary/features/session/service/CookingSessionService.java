@@ -13,6 +13,7 @@ import com.chefkix.culinary.features.session.entity.CookingSession;
 import com.chefkix.culinary.features.session.model.ActiveCookingPresence;
 import com.chefkix.culinary.features.recipe.entity.Recipe;
 import com.chefkix.culinary.common.enums.RecipeStatus;
+import com.chefkix.culinary.common.enums.RecipeVisibility;
 import com.chefkix.culinary.common.enums.SessionStatus;
 import com.chefkix.culinary.common.enums.TimerEventType;
 import com.chefkix.shared.exception.AppException;
@@ -72,8 +73,9 @@ public class CookingSessionService {
 
         Recipe recipe = recipeRepository.findById(request.getRecipeId())
                 .orElseThrow(() -> new AppException(ErrorCode.RECIPE_NOT_FOUND));
-
-        if (recipe.getStatus() != RecipeStatus.PUBLISHED && !userId.equals(recipe.getUserId())) {
+        if (!userId.equals(recipe.getUserId())
+                && (recipe.getStatus() != RecipeStatus.PUBLISHED
+                    || recipe.getRecipeVisibility() == RecipeVisibility.PRIVATE)) {
             throw new AppException(ErrorCode.RECIPE_NOT_FOUND);
         }
 
