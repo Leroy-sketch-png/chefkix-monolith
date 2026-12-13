@@ -13,7 +13,14 @@
     "cuda_available": false,
     "reported_cpu_count": 16,
     "checkpoint_path": "/app/models/yolov8_food_ingredients.pt",
-    "checkpoint_sha256": "06e0965c4ab1530a3e2e82914c204556f4f3e9ad653775874e1e46344272311f",
+    "checkpoint_sha256": "06e0965c4ab1530a3e2e82914c204556f4e3f9ad653775874e1e46344272311f",
+    "checkpoint_pin_correction": {
+      "originally_recorded_sha256": "06e0965c4ab1530a3e2e82914c204556f4f3e9ad653775874e1e46344272311f",
+      "verified_sha256": "06e0965c4ab1530a3e2e82914c204556f4e3f9ad653775874e1e46344272311f",
+      "verified_after_run_utc": "2026-12-13T21:52:55Z",
+      "image_id": "sha256:3a42f5dd74ea45155ed64d268e7b90a0927d1f03f78c7e2a7d12149e474ebfba",
+      "method": "Read-only sha256sum inside the recorded Docker image; no inference or model loading."
+    },
     "api_meta_device": null
   },
   "monolith": {

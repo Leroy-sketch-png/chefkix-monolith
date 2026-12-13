@@ -100,7 +100,7 @@ def main():
         'run_started_at_utc': run['run_started_at_utc'],
         'run_finished_at_utc': run['run_finished_at_utc'],
         'manifest_sha256': run['manifest_sha256'],
-        'checkpoint_sha256': '06e0965c4ab1530a3e2e82914c204556f4f3e9ad653775874e1e46344272311f',
+        'checkpoint_sha256': '06e0965c4ab1530a3e2e82914c204556f4e3f9ad653775874e1e46344272311f',
         'confidence_threshold': run['threshold'],
         'attempts': len(run['records']),
         'http_status_counts': dict(sorted(Counter(str(r['status']) for r in run['records']).items())),

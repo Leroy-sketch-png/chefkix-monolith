@@ -12,12 +12,26 @@
   "run_finished_at_utc": "2026-12-14T00:53:36.563954+07:00",
   "manifest_sha256": "03e03577b32d6006f69bc7ae3e9f78020ba1df2052f37b5c88572eb0451d9e6a",
   "source_attribution_sha256": "aa44eed26f7913ce1ab3e729aa26c62b176c4d69237c8755ecfb4e4c2b6b360e",
+  "source_attribution_file": "source-attribution-frozen.csv",
   "runner_sha256": "cef90711580979e1f29d85ab5ec87d4d280d009bb524576195f0f76c9c361d97",
   "raw_output_sha256": "9385ed6690d63b3bf54873a62edeae1f8ae7ac5b1d96d4970cb78a7a468b5e89",
-  "scorer_sha256": "dab4109c657c64c06503e9821e23071d770c0b6a256683f8c7d726127cbbd07e",
-  "scored_summary_sha256": "3adc971b6a685bc58dcf0c2563f78932aee9b3628493dd85467993d5a0196b52",
+  "scorer_sha256": "143d9f4f3abe71dca986b1d7c97361a7816c65abfb0cd8bb18f1ee0937859366",
+  "scored_summary_sha256": "536c8b6e712b8a43a02366f68bf1799444ad28cc41bcff770faafeeb28c891ce",
   "frozen_input_count": 14,
   "all_input_hashes_match": true,
   "credential_logged": false,
-  "note": "Recorded hashes identify the committed manifest, provenance, runner, raw output, scorer, and scored summary. Per-image SHA-256 values are in frozen-manifest.csv; all 14 were rechecked against the image files before this receipt was written."
+  "note": "Recorded hashes identify the committed manifest, provenance, runner, raw output, scorer, and scored summary. Per-image SHA-256 values are in frozen-manifest.csv; all 14 were rechecked against the image files before this receipt was written.",
+  "checkpoint_sha256": "06e0965c4ab1530a3e2e82914c204556f4e3f9ad653775874e1e46344272311f",
+  "checkpoint_image_id": "sha256:3a42f5dd74ea45155ed64d268e7b90a0927d1f03f78c7e2a7d12149e474ebfba",
+  "checkpoint_hash_verified_after_run": true,
+  "freeze_receipt_sha256": "ce978677f60443cfa197047b622446dfda69e7ff67e90273e07e86ef9261cd7e",
+  "post_run_pin_reconciliation": {
+    "verified_at_utc": "2026-12-13T21:52:55Z",
+    "originally_recorded_sha256": "06e0965c4ab1530a3e2e82914c204556f4f3e9ad653775874e1e46344272311f",
+    "corrected_sha256": "06e0965c4ab1530a3e2e82914c204556f4e3f9ad653775874e1e46344272311f",
+    "method": "Read-only checksum of /app/models/yolov8_food_ingredients.pt inside the recorded Docker image; no model loading or inference.",
+    "class_map_audit_sha256": "086cf9921ced3f4e9b4ba1b2a7e57f34455a5b82e3fb9437b5e19260ca4e4ec8",
+    "raw_inference_output_unchanged": true,
+    "frozen_image_hashes_rechecked": 14
+  }
 }

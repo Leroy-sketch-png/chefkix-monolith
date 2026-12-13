@@ -63,7 +63,7 @@ The requests were unauthenticated, supplied an empty allergen constraint set, an
 ## Runtime and implementation identity
 
 - **AI service:** `chefkix-ai-service:m02-local-02fad9f`, image ID `sha256:3a42f5dd74ea45155ed64d268e7b90a0927d1f03f78c7e2a7d12149e474ebfba`. Container source tag corresponds to AI commit `02fad9ffac0f6cc2319e9d824a22af5fa886e1ee`; the host repository was at `d8209ed04e019bb690d02f1e0e0de0950bfd8996`. Detector route, loader, and config files were unchanged between the tag and host HEAD.
-- **Model:** `/app/models/yolov8_food_ingredients.pt`, SHA-256 `06e0965c4ab1530a3e2e82914c204556f4f3e9ad653775874e1e46344272311f`.
+- **Model:** `/app/models/yolov8_food_ingredients.pt`, SHA-256 `06e0965c4ab1530a3e2e82914c204556f4e3f9ad653775874e1e46344272311f`.
 - **Libraries/hardware:** Ultralytics 8.3.40; Torch 2.4.1+cpu; CUDA unavailable; 16 reported CPUs.
 - **Monolith:** host HEAD `6c70ea745e45c938698e3f9f3a1b8174709eb790`; the running local container image has no source revision bound to it. The host worktree contained unrelated/in-progress changes, and only this evidence folder is included in the baseline commit.
 - **Frontend:** host HEAD `7be09343d62d5dbc344aeca0922769a04d126be9`; its in-progress UI changes were not measured.
@@ -71,6 +71,12 @@ The requests were unauthenticated, supplied an empty allergen constraint set, an
 - **Visible UI:** no fresh UI timing was collected because local browser access was denied by the browser security gate. No alternate browser surface was used.
 
 See `runtime-inventory.json` for the captured runtime record and `graph-runtime-checks.json` for exact route scope and caveats.
+
+## Checkpoint pin correction and class-map audit
+
+A post-run audit found that the original freeze/scoring metadata copied a transposed SHA-256 from the earlier M-02 proposal. The corrected pin is `06e0965c4ab1530a3e2e82914c204556f4e3f9ad653775874e1e46344272311f`. The recorded AI image ID (`sha256:3a42f5dd74ea45155ed64d268e7b90a0927d1f03f78c7e2a7d12149e474ebfba`) was re-inspected, and a read-only checksum inside that exact image matched the corrected pin. Therefore, the detector run used the byte-pinned checkpoint; the error was in the recorded hash string. No inference was rerun and no raw image or detector output changed. The corrected metadata and scorer now carry the verified hash; the original value and correction evidence are preserved in [`pin-erratum.md`](pin-erratum.md).
+
+The checkpoint's embedded `names` map was parsed from its ZIP `data.pkl` opcode stream using `pickletools`, without pickle deserialization, `torch.load`, model execution, or inference. It contains all 30 contract classes in the expected order, with Rice at index 24. This rules out an observed class-index ordering mismatch in the checkpoint; it does not explain the Rice misses or establish model accuracy. See [`checkpoint-class-map-audit.json`](checkpoint-class-map-audit.json) and [`tools/m02_inspect_yolo_checkpoint_names.py`](../../tools/m02_inspect_yolo_checkpoint_names.py).
 
 ## Data and measurement limits
 

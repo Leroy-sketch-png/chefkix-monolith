@@ -3,7 +3,7 @@
   "run_started_at_utc": "2026-12-13T17:52:57.278037+00:00",
   "run_finished_at_utc": "2026-12-13T17:53:36.563954+00:00",
   "manifest_sha256": "03e03577b32d6006f69bc7ae3e9f78020ba1df2052f37b5c88572eb0451d9e6a",
-  "checkpoint_sha256": "06e0965c4ab1530a3e2e82914c204556f4f3e9ad653775874e1e46344272311f",
+  "checkpoint_sha256": "06e0965c4ab1530a3e2e82914c204556f4e3f9ad653775874e1e46344272311f",
   "confidence_threshold": 0.2,
   "attempts": 14,
   "http_status_counts": {
