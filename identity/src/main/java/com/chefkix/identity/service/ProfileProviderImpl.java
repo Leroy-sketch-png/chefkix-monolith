@@ -1,5 +1,7 @@
 package com.chefkix.identity.service;
 
+import com.chefkix.identity.util.AllergenFlagNormalizer;
+
 import com.chefkix.identity.api.ProfileProvider;
 import com.chefkix.identity.api.dto.AchievementStatsSnapshot;
 import com.chefkix.identity.api.dto.BasicProfileInfo;
@@ -31,6 +33,7 @@ import java.time.ZoneOffset;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 /**
  */
@@ -196,6 +199,12 @@ public class ProfileProviderImpl implements ProfileProvider {
 
     private static boolean knownRestrictionList(List<String> values) {
         return values != null && values.stream().noneMatch(value -> value == null || value.isBlank());
+    }
+
+    @Override
+    public Optional<List<String>> findAllergenFlags(String userId) {
+        return userProfileRepository.findByUserId(userId)
+                .map(profile -> AllergenFlagNormalizer.normalize(profile.getAllergenFlags()));
     }
 
     @Override

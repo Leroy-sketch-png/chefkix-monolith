@@ -70,10 +70,22 @@ public class KnowledgeGraphService {
     }
 
     public PhotoSubstitutionResponse resolvePhotoSubstitutions(PhotoSubstitutionRequest request) {
+        return resolvePhotoSubstitutions(request, List.of());
+    }
+
+    public PhotoSubstitutionResponse photoSubstitutionsWithoutProfile(PhotoSubstitutionRequest request) {
+        return photoSubstitutionResult("allergen_profile_unavailable",
+                request.dishName() == null ? "" : request.dishName().trim(),
+                request.ingredientToReplace().trim(), List.of(), List.of(), 0, 0);
+    }
+
+    public PhotoSubstitutionResponse resolvePhotoSubstitutions(
+            PhotoSubstitutionRequest request, List<String> savedAllergens) {
         String sourceText = request.ingredientToReplace().trim();
         String dishName = request.dishName() == null ? "" : request.dishName().trim();
-        List<String> allergens = request.allergenConstraints() == null
-                ? List.of() : request.allergenConstraints();
+        Set<String> combinedAllergens = new LinkedHashSet<>(savedAllergens);
+        if (request.allergenConstraints() != null) combinedAllergens.addAll(request.allergenConstraints());
+        List<String> allergens = List.copyOf(combinedAllergens);
         List<String> dietaryConstraints = request.dietaryConstraints() == null
                 ? List.of() : request.dietaryConstraints();
 
@@ -189,12 +201,12 @@ public class KnowledgeGraphService {
                     "hazelnut", "macadamia", "pine nut" -> "tree_nuts";
             case "dairy", "milk", "lactose" -> "dairy";
             case "egg", "eggs" -> "eggs";
-            case "gluten", "wheat" -> "wheat_gluten";
-            case "soy", "soya" -> "soy";
+            case "gluten", "wheat", "cereals gluten", "cereals containing gluten" -> "wheat_gluten";
+            case "soy", "soya", "soybeans" -> "soy";
             case "fish" -> "fish";
             case "shellfish", "crustacean", "crustaceans", "mollusc", "molluscs" -> "shellfish";
             case "sesame" -> "sesame";
-            default -> "";
+            default -> value;
         };
     }
 

@@ -9,6 +9,7 @@ import com.chefkix.identity.api.dto.PlanningPreferences;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 /**
  */
@@ -82,6 +83,9 @@ public interface ProfileProvider {
     /**
      */
     PlanningPreferences getPlanningPreferences(String userId);
+
+    /** Empty optional means the authenticated user's profile could not be found. */
+    Optional<List<String>> findAllergenFlags(String userId);
 
     /**
      *

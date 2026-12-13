@@ -7,6 +7,7 @@ import com.chefkix.culinary.features.knowledge.dto.KnowledgeGraphResponse;
 import com.chefkix.culinary.features.knowledge.dto.PhotoSubstitutionRequest;
 import com.chefkix.culinary.features.knowledge.dto.PhotoSubstitutionResponse;
 import com.chefkix.shared.dto.ApiResponse;
+import com.chefkix.identity.api.ProfileProvider;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -15,6 +16,9 @@ import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.Size;
 import jakarta.validation.Valid;
 import org.springframework.validation.annotation.Validated;
+import org.springframework.dao.DataAccessException;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -29,6 +33,7 @@ import java.util.List;
 public class KnowledgeGraphController {
 
     KnowledgeGraphService knowledgeGraphService;
+    ProfileProvider profileProvider;
     @GetMapping("/graph")
     public ApiResponse<KnowledgeGraphResponse> getGraph(
             @RequestParam(required = false) @Size(max = 120) String root,
@@ -73,10 +78,24 @@ public class KnowledgeGraphController {
 
     @PostMapping("/substitutions/from-photo")
     public ApiResponse<PhotoSubstitutionResponse> resolvePhotoSubstitutions(
-            @Valid @RequestBody PhotoSubstitutionRequest request) {
+            @Valid @RequestBody PhotoSubstitutionRequest request,
+            @AuthenticationPrincipal Jwt principal) {
+        // A missing authentication principal means there is no saved profile to
+        // evaluate. Keep this distinct from an authenticated profile that exists
+        // and explicitly has no allergen flags; the former must fail closed.
+        List<String> savedAllergens = null;
+        if (principal != null) {
+            try {
+                savedAllergens = profileProvider.findAllergenFlags(principal.getSubject()).orElse(null);
+            } catch (DataAccessException unavailable) {
+                savedAllergens = null;
+            }
+        }
         return ApiResponse.<PhotoSubstitutionResponse>builder()
                 .success(true).statusCode(200)
-                .data(knowledgeGraphService.resolvePhotoSubstitutions(request)).build();
+                .data(savedAllergens == null
+                        ? knowledgeGraphService.photoSubstitutionsWithoutProfile(request)
+                        : knowledgeGraphService.resolvePhotoSubstitutions(request, savedAllergens)).build();
     }
 
 
