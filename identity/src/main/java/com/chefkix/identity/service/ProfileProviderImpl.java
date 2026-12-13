@@ -182,10 +182,20 @@ public class ProfileProviderImpl implements ProfileProvider {
             }
             // Settings are lazily created; no document means no saved cooking restrictions.
             var cooking = settings.map(UserSettings::getCooking).orElseGet(UserSettings.CookingPreferences::new);
+            // A present record with invalid restriction data is not an empty profile.
+            if (!knownRestrictionList(cooking.getDietaryRestrictions())
+                    || !knownRestrictionList(cooking.getAllergies())
+                    || !knownRestrictionList(profile.getAllergenFlags())) {
+                return java.util.Optional.empty();
+            }
             return java.util.Optional.of(new PantryRestrictions(
-                    safeList(cooking.getDietaryRestrictions()), safeList(cooking.getAllergies()),
-                    safeList(profile.getAllergenFlags())));
+                    List.copyOf(cooking.getDietaryRestrictions()), List.copyOf(cooking.getAllergies()),
+                    List.copyOf(profile.getAllergenFlags())));
         });
+    }
+
+    private static boolean knownRestrictionList(List<String> values) {
+        return values != null && values.stream().noneMatch(value -> value == null || value.isBlank());
     }
 
     @Override
