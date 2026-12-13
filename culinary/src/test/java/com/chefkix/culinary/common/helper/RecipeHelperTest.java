@@ -149,6 +149,7 @@ class RecipeHelperTest {
     assertThat(event.getAmount()).isEqualTo(70.0);
     assertThat(event.getSource()).isEqualTo("LINKING_POST");
     assertThat(event.getSessionId()).isEqualTo("session-1");
+    assertThat(event.getEventId()).isEqualTo("xp:LINKING_POST:user-1:session-1");
     assertThat(event.getRecipeId()).isEqualTo("recipe-1");
     assertThat(event.getBadges()).containsExactly("broth-master");
   }

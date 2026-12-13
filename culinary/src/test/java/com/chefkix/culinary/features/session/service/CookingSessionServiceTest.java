@@ -38,6 +38,9 @@ import com.chefkix.culinary.features.session.mapper.CookingSessionMapper;
 import com.chefkix.culinary.features.session.repository.ActiveCookingRedisRepository;
 import com.chefkix.culinary.features.session.repository.CookingSessionRepository;
 import com.chefkix.shared.exception.AppException;
+import com.chefkix.shared.dto.ApiResponse;
+import com.chefkix.shared.exception.GlobalExceptionHandler;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.chefkix.culinary.common.enums.RecipeStatus;
 import com.chefkix.culinary.common.enums.TimerEventType;
 import com.chefkix.culinary.common.enums.Difficulty;
@@ -58,7 +61,9 @@ import com.chefkix.identity.api.ProfileProvider;
 import com.chefkix.social.api.PostProvider;
 import com.chefkix.social.api.dto.PostLinkInfo;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.nio.file.Path;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -228,7 +233,7 @@ class CookingSessionServiceTest {
     }
 
     @Test
-    void linkSessionPublishesLinkPostXpWithRecipeContext() {
+    void linkSessionPublishesLinkPostXpWithRecipeContext() throws Exception {
         String userId = "user-1";
         String sessionId = "session-1";
         String postId = "post-1";
@@ -261,7 +266,11 @@ class CookingSessionServiceTest {
         when(helper.calculateFinalXpForLinking(session, postLinkInfo)).thenReturn(70);
         when(helper.processCreatorBonus(recipe, userId, sessionId)).thenReturn(false);
 
-        cookingSessionService.linkSession(userId, sessionId, request);
+        CurrentSessionResponse completed = CurrentSessionResponse.builder()
+            .sessionId(sessionId).recipeId(recipe.getId()).status(session.getStatus()).pendingXp(70)
+            .recipe(CurrentSessionResponse.SessionRecipeInfo.builder().title(recipe.getTitle()).build())
+            .build();
+        SessionLinkingResponse linking = cookingSessionService.linkSession(userId, sessionId, request);
 
         verify(postProvider).updatePostXp(postId, 70.0);
         verify(helper).sendXpEventWithBadges(
@@ -272,6 +281,25 @@ class CookingSessionServiceTest {
             "Linking Post ID: " + postId,
             List.of("🔥"),
             "recipe-1");
+        assertThat(linking.getXpAwarded()).isEqualTo(70);
+        assertThat(session.getStatus()).isEqualTo(SessionStatus.POSTED);
+        String receiptPath = System.getProperty("cookShareReceiptPath");
+        if (receiptPath != null) {
+            CurrentSessionResponse posted = CurrentSessionResponse.builder()
+                .sessionId(session.getId()).recipeId(session.getRecipeId()).status(session.getStatus())
+                .postId(session.getPostId()).pendingXp(session.getPendingXp().intValue())
+                .remainingXpAwarded(session.getRemainingXpAwarded().intValue()).build();
+            GlobalExceptionHandler errors = new GlobalExceptionHandler();
+            var conflict = errors.handleAppException(new AppException(ErrorCode.SESSION_ALREADY_LINKED));
+            var failure = errors.handleAppException(new AppException(ErrorCode.POST_SERVICE_ERROR));
+            new ObjectMapper().writeValue(Path.of(receiptPath).toFile(), Map.of(
+                "completed", ApiResponse.success(completed),
+                "linked", ApiResponse.success(linking),
+                "posted", ApiResponse.success(posted),
+                "alreadyLinked", conflict.getBody(),
+                "linkFailed", failure.getBody()
+            ));
+        }
     }
 
     @Test
