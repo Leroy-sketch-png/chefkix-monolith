@@ -1,0 +1,99 @@
+{
+  "protocol": "M-02 bounded integrated-pipeline diagnostic; descriptive, not a full 30-class evaluation",
+  "run_started_at_utc": "2026-12-13T17:52:57.278037+00:00",
+  "run_finished_at_utc": "2026-12-13T17:53:36.563954+00:00",
+  "manifest_sha256": "03e03577b32d6006f69bc7ae3e9f78020ba1df2052f37b5c88572eb0451d9e6a",
+  "checkpoint_sha256": "06e0965c4ab1530a3e2e82914c204556f4f3e9ad653775874e1e46344272311f",
+  "confidence_threshold": 0.2,
+  "attempts": 14,
+  "http_status_counts": {
+    "200": 14
+  },
+  "outcome_counts": {
+    "detections_returned": 10,
+    "empty_success": 4
+  },
+  "request_elapsed": {
+    "n": 14,
+    "min_ms": 293.3,
+    "median_ms": 395.563,
+    "p95_nearest_rank_ms": 1095.151,
+    "max_ms": 1095.151
+  },
+  "detector_internal_elapsed": {
+    "n": 14,
+    "min_ms": 275.71,
+    "median_ms": 377.435,
+    "p95_nearest_rank_ms": 932.44,
+    "max_ms": 932.44
+  },
+  "target_class_metrics": [
+    {
+      "class_name": "lemon",
+      "images": 14,
+      "positive_images": 3,
+      "negative_images": 11,
+      "TP": 3,
+      "FP": 1,
+      "FN": 0,
+      "TN": 10,
+      "precision": 0.75,
+      "recall": 1.0,
+      "status": "DESCRIPTIVE_ONLY"
+    },
+    {
+      "class_name": "chicken",
+      "images": 14,
+      "positive_images": 3,
+      "negative_images": 11,
+      "TP": 2,
+      "FP": 0,
+      "FN": 1,
+      "TN": 11,
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "status": "DESCRIPTIVE_ONLY"
+    },
+    {
+      "class_name": "rice",
+      "images": 14,
+      "positive_images": 3,
+      "negative_images": 11,
+      "TP": 0,
+      "FP": 0,
+      "FN": 3,
+      "TN": 11,
+      "precision": null,
+      "recall": 0.0,
+      "status": "DESCRIPTIVE_ONLY"
+    }
+  ],
+  "raw_box_count": 24,
+  "unique_image_class_predictions": 13,
+  "raw_box_counts_by_class": {
+    "beef": 1,
+    "chicken": 2,
+    "crab": 1,
+    "garlic": 8,
+    "kiwi": 1,
+    "lemon": 6,
+    "mango": 2,
+    "pea": 1,
+    "tofu": 2
+  },
+  "positive_cases_with_any_non_target_class_prediction": [
+    "RICE-01",
+    "CHICKEN-02",
+    "LEMON-03"
+  ],
+  "control_cases": 5,
+  "control_cases_with_any_prediction": 3,
+  "control_any_prediction_fraction": 0.6,
+  "limitations": [
+    "Only three positive images per scoped class; not a population accuracy estimate.",
+    "Images were selected from permissively licensed Wikimedia Commons pages; not original camera captures or the prospective 30-class cohort.",
+    "Labels were frozen by assistant visual review and source-page cross-check; no independent human adjudication.",
+    "Detector API timing excludes FE rendering, confirmation taps, graph call, allergen profile and user-visible waiting.",
+    "Non-target class predictions are scored as false for these single-target images; raw boxes are retained and duplicate boxes count once per image/class for the presence metrics."
+  ]
+}

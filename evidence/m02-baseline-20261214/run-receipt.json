@@ -1,0 +1,23 @@
+{
+  "created_at_utc": "2026-12-13T18:05:31Z",
+  "protocol": "M-02 bounded integrated-pipeline diagnostic; descriptive, not a full 30-class evaluation",
+  "endpoint": "http://127.0.0.1:8000/api/v1/ingredient-detection?confidence_threshold=0.20",
+  "threshold": 0.2,
+  "attempts": 14,
+  "retries": 0,
+  "http_status_counts": {
+    "200": 14
+  },
+  "run_started_at_utc": "2026-12-14T00:52:57.278037+07:00",
+  "run_finished_at_utc": "2026-12-14T00:53:36.563954+07:00",
+  "manifest_sha256": "03e03577b32d6006f69bc7ae3e9f78020ba1df2052f37b5c88572eb0451d9e6a",
+  "source_attribution_sha256": "aa44eed26f7913ce1ab3e729aa26c62b176c4d69237c8755ecfb4e4c2b6b360e",
+  "runner_sha256": "cef90711580979e1f29d85ab5ec87d4d280d009bb524576195f0f76c9c361d97",
+  "raw_output_sha256": "9385ed6690d63b3bf54873a62edeae1f8ae7ac5b1d96d4970cb78a7a468b5e89",
+  "scorer_sha256": "dab4109c657c64c06503e9821e23071d770c0b6a256683f8c7d726127cbbd07e",
+  "scored_summary_sha256": "3adc971b6a685bc58dcf0c2563f78932aee9b3628493dd85467993d5a0196b52",
+  "frozen_input_count": 14,
+  "all_input_hashes_match": true,
+  "credential_logged": false,
+  "note": "Recorded hashes identify the committed manifest, provenance, runner, raw output, scorer, and scored summary. Per-image SHA-256 values are in frozen-manifest.csv; all 14 were rechecked against the image files before this receipt was written."
+}

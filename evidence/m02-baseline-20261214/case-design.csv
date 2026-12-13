@@ -1,0 +1,15 @@
+run_order,case_id,file,case_role,target_class,target_truth,food_form,visual_context,label_basis
+1,LEMON-01,lemon_white_studio.jpg,positive,lemon,PRESENT,raw whole,whole fruit on clean studio background,visible lemon and Commons file description
+2,CHICKEN-01,chicken_raw_slices.jpg,positive,chicken,PRESENT,raw cut,raw breast slices on plate,visible raw chicken and Commons file description
+3,RICE-01,rice_bowl_raw.jpg,positive,rice,PRESENT,dry uncooked,raw grains in bowl,visible rice and Commons file description
+4,LEMON-02,lemon_cut_marble.jpg,positive,lemon,PRESENT,raw cut,whole and halved lemon on marble,visible lemon and Commons file description
+5,CHICKEN-02,chicken_butcher.jpg,positive,chicken,PRESENT,raw cuts,butcher display of chicken cuts,visible raw chicken and Commons file description
+6,RICE-02,rice_uncooked.jpg,positive,rice,PRESENT,dry uncooked,uncooked rice in kitchen bowl,visible rice and Commons file description
+7,LEMON-03,lemon_tree_winter.jpg,positive,lemon,PRESENT,raw whole,natural tree context with ripe yellow fruit,visible ripe lemons and Commons file description
+8,CHICKEN-03,chicken_raw_broiler.jpg,positive,chicken,PRESENT,raw mixed cuts,raw broiler chicken in metal bowl,visible raw chicken and Commons file description
+9,RICE-03,rice_closeup.jpg,positive,rice,PRESENT,dry uncooked,close view of dry grains,visible rice and Commons file description
+10,NEG-LEMON-01,lime_hard_negative.jpg,hard_negative,lemon,ABSENT,unsupported citrus,green limes in a white tub,Commons page identifies lime and visual review
+11,OOS-CHICKEN-01,oos_cooked_chicken.jpg,form_oos,chicken,ABSENT,cooked prepared,prepared cooked chicken pieces,visual review; raw-form target is absent
+12,OOS-BUTTER-01,oos_butter.jpg,oos_control,ALL_THREE,ABSENT,unsupported ingredient,butter block,Commons page identifies butter and visual review
+13,OOS-MILK-01,oos_milk.jpg,oos_control,ALL_THREE,ABSENT,unsupported ingredient,glass and pitcher of milk,Commons page identifies milk and visual review
+14,OOS-BREAD-01,oos_bread.jpg,oos_control,ALL_THREE,ABSENT,unsupported ingredient,bread loaves,Commons page identifies bread and visual review

@@ -1,0 +1,4 @@
+﻿class_name,images,positive_images,negative_images,TP,FP,FN,TN,precision,recall,status
+lemon,14,3,11,3,1,0,10,0.75,1.0,DESCRIPTIVE_ONLY
+chicken,14,3,11,2,0,1,11,1.0,0.6666666666666666,DESCRIPTIVE_ONLY
+rice,14,3,11,0,0,3,11,,0.0,DESCRIPTIVE_ONLY

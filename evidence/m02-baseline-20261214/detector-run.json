@@ -1,0 +1,646 @@
+{
+  "run_started_at_utc": "2026-12-13T17:52:57.278037+00:00",
+  "run_finished_at_utc": "2026-12-13T17:53:36.563954+00:00",
+  "runtime_scope": "local AI container only; localhost HTTP upload to the detector route; no UI or graph request",
+  "container_image_tag": "chefkix-ai-service:m02-local-02fad9f",
+  "threshold": 0.2,
+  "manifest_sha256": "03e03577b32d6006f69bc7ae3e9f78020ba1df2052f37b5c88572eb0451d9e6a",
+  "attempts": 14,
+  "outcome_counts": {
+    "detections_returned": 10,
+    "empty_success": 4
+  },
+  "request_elapsed_ms_summary": {
+    "n": 14,
+    "min": 293.3,
+    "median": 395.563,
+    "max": 1095.151
+  },
+  "service_key_logged": false,
+  "records": [
+    {
+      "run_order": 1,
+      "case_id": "LEMON-01",
+      "file": "lemon_white_studio.jpg",
+      "image_sha256": "96db18d709412be732c6b8d815ccddc5feb554ece27a4b9aa7f4e47c2809a751",
+      "target_class": "lemon",
+      "target_truth": "PRESENT",
+      "threshold": 0.2,
+      "status": 200,
+      "request_elapsed_ms": 1095.151,
+      "detector_outcome": "detections_returned",
+      "detections": [
+        {
+          "id": "detection-1",
+          "name": "lemon",
+          "confidence": 0.9701,
+          "boundingBox": {
+            "x": 0.013,
+            "y": 0.0203,
+            "width": 0.987,
+            "height": 0.9508
+          }
+        }
+      ],
+      "meta": {
+        "source": "real",
+        "model": "yolov8_food_ingredients",
+        "count": 1,
+        "speed": {
+          "preprocess_ms": 66.97,
+          "inference_ms": 735.89,
+          "postprocess_ms": 26.54,
+          "total_ms": 932.44
+        }
+      },
+      "error_category": null
+    },
+    {
+      "run_order": 2,
+      "case_id": "CHICKEN-01",
+      "file": "chicken_raw_slices.jpg",
+      "image_sha256": "eb8dd6b8ce398ae6a2659f3dd6ee2bdff330e63897d30bb8a5f7352053d0bc59",
+      "target_class": "chicken",
+      "target_truth": "PRESENT",
+      "threshold": 0.2,
+      "status": 200,
+      "request_elapsed_ms": 390.14,
+      "detector_outcome": "detections_returned",
+      "detections": [
+        {
+          "id": "detection-1",
+          "name": "chicken",
+          "confidence": 0.8678,
+          "boundingBox": {
+            "x": 0.1826,
+            "y": 0.1787,
+            "width": 0.6352,
+            "height": 0.7514
+          }
+        }
+      ],
+      "meta": {
+        "source": "real",
+        "model": "yolov8_food_ingredients",
+        "count": 1,
+        "speed": {
+          "preprocess_ms": 12.01,
+          "inference_ms": 344.47,
+          "postprocess_ms": 1.19,
+          "total_ms": 373.18
+        }
+      },
+      "error_category": null
+    },
+    {
+      "run_order": 3,
+      "case_id": "RICE-01",
+      "file": "rice_bowl_raw.jpg",
+      "image_sha256": "22e95fa3a53c13ed92fe3aed64336e00cd27ae9ab371abd1482ea4df5565e36c",
+      "target_class": "rice",
+      "target_truth": "PRESENT",
+      "threshold": 0.2,
+      "status": 200,
+      "request_elapsed_ms": 397.663,
+      "detector_outcome": "detections_returned",
+      "detections": [
+        {
+          "id": "detection-1",
+          "name": "lemon",
+          "confidence": 0.7051,
+          "boundingBox": {
+            "x": 0.035,
+            "y": 0.0,
+            "width": 0.781,
+            "height": 1.0
+          }
+        },
+        {
+          "id": "detection-2",
+          "name": "kiwi",
+          "confidence": 0.212,
+          "boundingBox": {
+            "x": 0.0378,
+            "y": 0.0,
+            "width": 0.7761,
+            "height": 1.0
+          }
+        }
+      ],
+      "meta": {
+        "source": "real",
+        "model": "yolov8_food_ingredients",
+        "count": 2,
+        "speed": {
+          "preprocess_ms": 7.11,
+          "inference_ms": 358.51,
+          "postprocess_ms": 1.25,
+          "total_ms": 381.69
+        }
+      },
+      "error_category": null
+    },
+    {
+      "run_order": 4,
+      "case_id": "LEMON-02",
+      "file": "lemon_cut_marble.jpg",
+      "image_sha256": "8c236871e7bd4d56bdb7b7e1327fa95f8a8b6c81772c5171c9411894766afd74",
+      "target_class": "lemon",
+      "target_truth": "PRESENT",
+      "threshold": 0.2,
+      "status": 200,
+      "request_elapsed_ms": 663.993,
+      "detector_outcome": "detections_returned",
+      "detections": [
+        {
+          "id": "detection-1",
+          "name": "lemon",
+          "confidence": 0.9609,
+          "boundingBox": {
+            "x": 0.0069,
+            "y": 0.0,
+            "width": 0.9931,
+            "height": 0.9994
+          }
+        }
+      ],
+      "meta": {
+        "source": "real",
+        "model": "yolov8_food_ingredients",
+        "count": 1,
+        "speed": {
+          "preprocess_ms": 10.97,
+          "inference_ms": 574.45,
+          "postprocess_ms": 2.8,
+          "total_ms": 622.32
+        }
+      },
+      "error_category": null
+    },
+    {
+      "run_order": 5,
+      "case_id": "CHICKEN-02",
+      "file": "chicken_butcher.jpg",
+      "image_sha256": "c33452414a88aa5f3ffaea8bacda5c810238f19dc76d9b5f4867f34f18da21b4",
+      "target_class": "chicken",
+      "target_truth": "PRESENT",
+      "threshold": 0.2,
+      "status": 200,
+      "request_elapsed_ms": 363.457,
+      "detector_outcome": "detections_returned",
+      "detections": [
+        {
+          "id": "detection-1",
+          "name": "beef",
+          "confidence": 0.406,
+          "boundingBox": {
+            "x": 0.001,
+            "y": 0.5137,
+            "width": 0.2705,
+            "height": 0.4801
+          }
+        },
+        {
+          "id": "detection-2",
+          "name": "garlic",
+          "confidence": 0.359,
+          "boundingBox": {
+            "x": 0.684,
+            "y": 0.0788,
+            "width": 0.068,
+            "height": 0.0954
+          }
+        },
+        {
+          "id": "detection-3",
+          "name": "garlic",
+          "confidence": 0.3571,
+          "boundingBox": {
+            "x": 0.8256,
+            "y": 0.1649,
+            "width": 0.0781,
+            "height": 0.0946
+          }
+        },
+        {
+          "id": "detection-4",
+          "name": "garlic",
+          "confidence": 0.2733,
+          "boundingBox": {
+            "x": 0.6078,
+            "y": 0.1623,
+            "width": 0.1265,
+            "height": 0.0767
+          }
+        },
+        {
+          "id": "detection-5",
+          "name": "garlic",
+          "confidence": 0.2475,
+          "boundingBox": {
+            "x": 0.5523,
+            "y": 0.2862,
+            "width": 0.1053,
+            "height": 0.1657
+          }
+        },
+        {
+          "id": "detection-6",
+          "name": "garlic",
+          "confidence": 0.2266,
+          "boundingBox": {
+            "x": 0.6272,
+            "y": 0.288,
+            "width": 0.0569,
+            "height": 0.1048
+          }
+        },
+        {
+          "id": "detection-7",
+          "name": "garlic",
+          "confidence": 0.2171,
+          "boundingBox": {
+            "x": 0.9629,
+            "y": 0.3475,
+            "width": 0.0365,
+            "height": 0.1364
+          }
+        },
+        {
+          "id": "detection-8",
+          "name": "garlic",
+          "confidence": 0.215,
+          "boundingBox": {
+            "x": 0.5317,
+            "y": 0.7825,
+            "width": 0.1094,
+            "height": 0.2159
+          }
+        },
+        {
+          "id": "detection-9",
+          "name": "garlic",
+          "confidence": 0.2012,
+          "boundingBox": {
+            "x": 0.7218,
+            "y": 0.4793,
+            "width": 0.0924,
+            "height": 0.1543
+          }
+        }
+      ],
+      "meta": {
+        "source": "real",
+        "model": "yolov8_food_ingredients",
+        "count": 9,
+        "speed": {
+          "preprocess_ms": 25.23,
+          "inference_ms": 306.9,
+          "postprocess_ms": 1.27,
+          "total_ms": 344.74
+        }
+      },
+      "error_category": null
+    },
+    {
+      "run_order": 6,
+      "case_id": "RICE-02",
+      "file": "rice_uncooked.jpg",
+      "image_sha256": "b4abba8be1e833a233ea9ee7e6340fdf5447510de2da477202a9090bbbfb323c",
+      "target_class": "rice",
+      "target_truth": "PRESENT",
+      "threshold": 0.2,
+      "status": 200,
+      "request_elapsed_ms": 442.662,
+      "detector_outcome": "empty_success",
+      "detections": [],
+      "meta": {
+        "source": "real",
+        "model": "yolov8_food_ingredients",
+        "count": 0,
+        "speed": {
+          "preprocess_ms": 2.84,
+          "inference_ms": 391.2,
+          "postprocess_ms": 0.48,
+          "total_ms": 413.71
+        }
+      },
+      "error_category": null
+    },
+    {
+      "run_order": 7,
+      "case_id": "LEMON-03",
+      "file": "lemon_tree_winter.jpg",
+      "image_sha256": "33667d5427137a4a10ab87bb3180747dc0e99f8431d2015a2b1b63d553518f2e",
+      "target_class": "lemon",
+      "target_truth": "PRESENT",
+      "threshold": 0.2,
+      "status": 200,
+      "request_elapsed_ms": 348.726,
+      "detector_outcome": "detections_returned",
+      "detections": [
+        {
+          "id": "detection-1",
+          "name": "lemon",
+          "confidence": 0.9425,
+          "boundingBox": {
+            "x": 0.7307,
+            "y": 0.2814,
+            "width": 0.152,
+            "height": 0.2362
+          }
+        },
+        {
+          "id": "detection-2",
+          "name": "lemon",
+          "confidence": 0.9305,
+          "boundingBox": {
+            "x": 0.4111,
+            "y": 0.3993,
+            "width": 0.1563,
+            "height": 0.2406
+          }
+        },
+        {
+          "id": "detection-3",
+          "name": "lemon",
+          "confidence": 0.3537,
+          "boundingBox": {
+            "x": 0.6763,
+            "y": 0.4002,
+            "width": 0.0676,
+            "height": 0.1526
+          }
+        },
+        {
+          "id": "detection-4",
+          "name": "mango",
+          "confidence": 0.2632,
+          "boundingBox": {
+            "x": 0.4296,
+            "y": 0.638,
+            "width": 0.0611,
+            "height": 0.0893
+          }
+        },
+        {
+          "id": "detection-5",
+          "name": "mango",
+          "confidence": 0.2113,
+          "boundingBox": {
+            "x": 0.7285,
+            "y": 0.3798,
+            "width": 0.0656,
+            "height": 0.1271
+          }
+        }
+      ],
+      "meta": {
+        "source": "real",
+        "model": "yolov8_food_ingredients",
+        "count": 5,
+        "speed": {
+          "preprocess_ms": 6.22,
+          "inference_ms": 314.44,
+          "postprocess_ms": 0.86,
+          "total_ms": 333.85
+        }
+      },
+      "error_category": null
+    },
+    {
+      "run_order": 8,
+      "case_id": "CHICKEN-03",
+      "file": "chicken_raw_broiler.jpg",
+      "image_sha256": "3e3f24ceca72845b2501684438fe402ef6f46283495085d0f4ec0499e3ec05a5",
+      "target_class": "chicken",
+      "target_truth": "PRESENT",
+      "threshold": 0.2,
+      "status": 200,
+      "request_elapsed_ms": 575.001,
+      "detector_outcome": "detections_returned",
+      "detections": [
+        {
+          "id": "detection-1",
+          "name": "chicken",
+          "confidence": 0.7541,
+          "boundingBox": {
+            "x": 0.1865,
+            "y": 0.0024,
+            "width": 0.7026,
+            "height": 0.9927
+          }
+        }
+      ],
+      "meta": {
+        "source": "real",
+        "model": "yolov8_food_ingredients",
+        "count": 1,
+        "speed": {
+          "preprocess_ms": 9.22,
+          "inference_ms": 317.59,
+          "postprocess_ms": 1.16,
+          "total_ms": 438.05
+        }
+      },
+      "error_category": null
+    },
+    {
+      "run_order": 9,
+      "case_id": "RICE-03",
+      "file": "rice_closeup.jpg",
+      "image_sha256": "0d579b32abcb12257aa7df8ce1a7b076b76dc71a4d9fa821c883dc392f93a5c6",
+      "target_class": "rice",
+      "target_truth": "PRESENT",
+      "threshold": 0.2,
+      "status": 200,
+      "request_elapsed_ms": 457.668,
+      "detector_outcome": "empty_success",
+      "detections": [],
+      "meta": {
+        "source": "real",
+        "model": "yolov8_food_ingredients",
+        "count": 0,
+        "speed": {
+          "preprocess_ms": 23.81,
+          "inference_ms": 398.41,
+          "postprocess_ms": 1.43,
+          "total_ms": 439.03
+        }
+      },
+      "error_category": null
+    },
+    {
+      "run_order": 10,
+      "case_id": "NEG-LEMON-01",
+      "file": "lime_hard_negative.jpg",
+      "image_sha256": "c0b029fcbefcd0cd9ca1df7c49449d5e1d383662a595ebffd6a99a58071f7965",
+      "target_class": "lemon",
+      "target_truth": "ABSENT",
+      "threshold": 0.2,
+      "status": 200,
+      "request_elapsed_ms": 638.739,
+      "detector_outcome": "detections_returned",
+      "detections": [
+        {
+          "id": "detection-1",
+          "name": "pea",
+          "confidence": 0.4979,
+          "boundingBox": {
+            "x": 0.0016,
+            "y": 0.1535,
+            "width": 0.9888,
+            "height": 0.8357
+          }
+        }
+      ],
+      "meta": {
+        "source": "real",
+        "model": "yolov8_food_ingredients",
+        "count": 1,
+        "speed": {
+          "preprocess_ms": 18.4,
+          "inference_ms": 351.67,
+          "postprocess_ms": 0.69,
+          "total_ms": 503.55
+        }
+      },
+      "error_category": null
+    },
+    {
+      "run_order": 11,
+      "case_id": "OOS-CHICKEN-01",
+      "file": "oos_cooked_chicken.jpg",
+      "image_sha256": "d9b0829ab6928b2d716b9fe3c095f4e7b8f301bfe6aaa954d28f3c03ae5d8c30",
+      "target_class": "chicken",
+      "target_truth": "ABSENT",
+      "threshold": 0.2,
+      "status": 200,
+      "request_elapsed_ms": 393.463,
+      "detector_outcome": "detections_returned",
+      "detections": [
+        {
+          "id": "detection-1",
+          "name": "crab",
+          "confidence": 0.7549,
+          "boundingBox": {
+            "x": 0.0892,
+            "y": 0.2098,
+            "width": 0.7558,
+            "height": 0.6184
+          }
+        }
+      ],
+      "meta": {
+        "source": "real",
+        "model": "yolov8_food_ingredients",
+        "count": 1,
+        "speed": {
+          "preprocess_ms": 7.38,
+          "inference_ms": 335.08,
+          "postprocess_ms": 1.72,
+          "total_ms": 364.99
+        }
+      },
+      "error_category": null
+    },
+    {
+      "run_order": 12,
+      "case_id": "OOS-BUTTER-01",
+      "file": "oos_butter.jpg",
+      "image_sha256": "a767a86e55488d08a62c697a12c7deb74b66be4f46cbe989d897264d872792ac",
+      "target_class": "ALL_THREE",
+      "target_truth": "ABSENT",
+      "threshold": 0.2,
+      "status": 200,
+      "request_elapsed_ms": 384.057,
+      "detector_outcome": "detections_returned",
+      "detections": [
+        {
+          "id": "detection-1",
+          "name": "tofu",
+          "confidence": 0.8066,
+          "boundingBox": {
+            "x": 0.1363,
+            "y": 0.3187,
+            "width": 0.4614,
+            "height": 0.5686
+          }
+        },
+        {
+          "id": "detection-2",
+          "name": "tofu",
+          "confidence": 0.2128,
+          "boundingBox": {
+            "x": 0.1362,
+            "y": 0.192,
+            "width": 0.6982,
+            "height": 0.7066
+          }
+        }
+      ],
+      "meta": {
+        "source": "real",
+        "model": "yolov8_food_ingredients",
+        "count": 2,
+        "speed": {
+          "preprocess_ms": 18.3,
+          "inference_ms": 337.64,
+          "postprocess_ms": 2.01,
+          "total_ms": 369.61
+        }
+      },
+      "error_category": null
+    },
+    {
+      "run_order": 13,
+      "case_id": "OOS-MILK-01",
+      "file": "oos_milk.jpg",
+      "image_sha256": "ec686b1901da6dbe852ef06b2879fc8c4e78af5a87f602a19d4ebf37f8fdcbe4",
+      "target_class": "ALL_THREE",
+      "target_truth": "ABSENT",
+      "threshold": 0.2,
+      "status": 200,
+      "request_elapsed_ms": 312.357,
+      "detector_outcome": "empty_success",
+      "detections": [],
+      "meta": {
+        "source": "real",
+        "model": "yolov8_food_ingredients",
+        "count": 0,
+        "speed": {
+          "preprocess_ms": 2.49,
+          "inference_ms": 284.69,
+          "postprocess_ms": 0.42,
+          "total_ms": 296.63
+        }
+      },
+      "error_category": null
+    },
+    {
+      "run_order": 14,
+      "case_id": "OOS-BREAD-01",
+      "file": "oos_bread.jpg",
+      "image_sha256": "5db3737e5e9f322784e3c5386a1136a3882a7fb50b448807782657bde1837ff7",
+      "target_class": "ALL_THREE",
+      "target_truth": "ABSENT",
+      "threshold": 0.2,
+      "status": 200,
+      "request_elapsed_ms": 293.3,
+      "detector_outcome": "empty_success",
+      "detections": [],
+      "meta": {
+        "source": "real",
+        "model": "yolov8_food_ingredients",
+        "count": 0,
+        "speed": {
+          "preprocess_ms": 3.5,
+          "inference_ms": 262.86,
+          "postprocess_ms": 0.43,
+          "total_ms": 275.71
+        }
+      },
+      "error_category": null
+    }
+  ]
+}

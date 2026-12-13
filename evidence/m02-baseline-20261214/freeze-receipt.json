@@ -1,0 +1,21 @@
+{
+  "protocol": "M-02 bounded integrated-pipeline diagnostic; not the full 30-class cohort",
+  "frozen_at_utc": "2026-12-13T17:52:29.8897353Z",
+  "frozen_before_inference": true,
+  "cases": 14,
+  "positives": 9,
+  "hard_negative_and_oos_controls": 5,
+  "supported_classes_in_scope": [
+    "lemon",
+    "chicken",
+    "rice"
+  ],
+  "all_30_classes_labeled_per_case": true,
+  "confidence_threshold": 0.2,
+  "checkpoint_sha256": "06e0965c4ab1530a3e2e82914c204556f4f3e9ad653775874e1e46344272311f",
+  "manifest_sha256": "03e03577b32d6006f69bc7ae3e9f78020ba1df2052f37b5c88572eb0451d9e6a",
+  "source_attribution_sha256": "aa44eed26f7913ce1ab3e729aa26c62b176c4d69237c8755ecfb4e4c2b6b360e",
+  "label_method": "Assistant pre-inference visual review with Commons page/description cross-check; not independent human adjudication.",
+  "exact_duplicate_hashes": 14,
+  "near_duplicate_review": "Human visual screening; no near-duplicate pair identified. No perceptual-hash audit claimed."
+}

@@ -1,0 +1,39 @@
+{
+  "recorded_at_utc": "2026-12-13 17:59:43 UTC",
+  "ai": {
+    "host_repo": "chefkix-ai-service",
+    "branch": "main",
+    "host_head": "d8209ed04e019bb690d02f1e0e0de0950bfd8996",
+    "detector_code_comparison": "src/routers/detection.py, src/ml_loader.py, and src/config.py are unchanged between container source tag 02fad9f and host HEAD d8209ed.",
+    "container_tag": "chefkix-ai-service:m02-local-02fad9f",
+    "container_image_id": "sha256:3a42f5dd74ea45155ed64d268e7b90a0927d1f03f78c7e2a7d12149e474ebfba",
+    "container_created_utc": "2026-12-13T09:35:48.5759598Z",
+    "runtime_ultralytics": "8.3.40",
+    "runtime_torch": "2.4.1+cpu",
+    "cuda_available": false,
+    "reported_cpu_count": 16,
+    "checkpoint_path": "/app/models/yolov8_food_ingredients.pt",
+    "checkpoint_sha256": "06e0965c4ab1530a3e2e82914c204556f4f3e9ad653775874e1e46344272311f",
+    "api_meta_device": null
+  },
+  "monolith": {
+    "host_repo": "chefkix-monolith",
+    "branch": "master",
+    "host_head": "6c70ea745e45c938698e3f9f3a1b8174709eb790",
+    "host_worktree_state": "dirty with unrelated/in-progress changes; baseline commit stages only this report folder",
+    "container_tag": "chefkix-infrastructure-chefkix",
+    "container_image_id": "sha256:b049fe6a505b7806f6da25d480105bdcbebc72f191b61b947eec362a92b2ba42",
+    "container_created_utc": "2026-12-13T10:10:19.7266396Z",
+    "source_revision_bound_to_image": false
+  },
+  "frontend": {
+    "host_repo": "chefkix-fe",
+    "branch": "main",
+    "head": "7be09343d62d5dbc344aeca0922769a04d126be9",
+    "worktree_state": "dirty with in-progress scan/UI changes",
+    "measured_in_this_run": false
+  },
+  "measured_route": "AI service POST /api/v1/ingredient-detection?confidence_threshold=0.20",
+  "clip_role": "CLIP appears in the separate cross-modal/dish-retrieval path; the scanner detection call and graph API calls in this baseline did not invoke CLIP.",
+  "ui_access": "Fresh UI timing was not collected because browser access was denied by the local browser security gate. No alternate browser surface was used."
+}

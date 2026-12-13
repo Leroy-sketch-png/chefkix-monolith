@@ -1,0 +1,56 @@
+{
+  "recorded_at_utc": "2026-12-13 17:59:43 UTC",
+  "scope": "Direct read-only API route checks only; no scan submission, user confirmation, FE proxy, JWT, or user profile.",
+  "endpoint": "http://localhost:8080/api/v1/knowledge/substitutions/from-photo",
+  "method": "POST",
+  "authorization_header_sent": false,
+  "allergen_constraints_sent": [],
+  "user_profile_evaluated": false,
+  "checks": [
+    {
+      "source_ingredient": "Lemon",
+      "http_status": 200,
+      "elapsed_ms": 477.624,
+      "response_status": "recommendations",
+      "candidates": [
+        {
+          "alternative": "Lime",
+          "target_resolved": true,
+          "product_graph_identity": "resolved",
+          "source_food_id": "54",
+          "candidate_food_id": "53",
+          "source_food_name": "Lemon",
+          "candidate_food_name": "Lime",
+          "compound_pair_evidence_returned_by_this_response": false
+        },
+        {
+          "alternative": "Rice vinegar",
+          "target_resolved": true,
+          "product_graph_identity": "unresolved",
+          "compound_pair_evidence_returned_by_this_response": false
+        }
+      ],
+      "withheld_count": 0,
+      "blocked_count": 0
+    },
+    {
+      "source_ingredient": "Chicken",
+      "http_status": 200,
+      "elapsed_ms": 45.485,
+      "response_status": "source_not_in_graph",
+      "candidates": [],
+      "withheld_count": 0,
+      "blocked_count": 0
+    },
+    {
+      "source_ingredient": "Rice",
+      "http_status": 200,
+      "elapsed_ms": 209.032,
+      "response_status": "source_not_in_graph",
+      "candidates": [],
+      "withheld_count": 0,
+      "blocked_count": 0
+    }
+  ],
+  "interpretation": "Lemon reaches a candidate response with Lime identity resolved; Chicken and Rice have no current product-graph source response. Empty constraints with no JWT do not establish safety or allergen disposition. The placeholder dishName and direct route calls are not end-to-end scan attempts."
+}
