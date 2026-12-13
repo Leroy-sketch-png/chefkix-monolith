@@ -4,6 +4,7 @@ import com.chefkix.shared.dto.ApiResponse;
 import com.chefkix.identity.entity.UserSettings;
 import com.chefkix.identity.service.SettingsService;
 import jakarta.validation.Valid;
+import java.util.List;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -61,11 +62,22 @@ public class SettingsController {
 
   @PutMapping("/cooking")
   public ResponseEntity<ApiResponse<UserSettings.CookingPreferences>> updateCookingPreferences(
-      @Valid @RequestBody UserSettings.CookingPreferences cooking) {
+      @Valid @RequestBody CookingPreferencesPatch cooking) {
     return ResponseEntity.ok(
-        ApiResponse.success(settingsService.updateCookingPreferences(cooking)));
+        ApiResponse.success(settingsService.updateCookingPreferences(cooking.asUpdate())));
   }
 
+  // Stored settings carry defaults. A partial write must not materialize them for absent JSON fields.
+  record CookingPreferencesPatch(
+      String skillLevel, List<String> dietaryRestrictions, List<String> allergies,
+      List<String> dislikedIngredients, List<String> preferredCuisines,
+      Integer maxCookingTimeMinutes, Integer defaultServings, String measurementUnits) {
+
+    UserSettings.CookingPreferences asUpdate() {
+      return new UserSettings.CookingPreferences(skillLevel, dietaryRestrictions, allergies,
+          dislikedIngredients, preferredCuisines, maxCookingTimeMinutes, defaultServings, measurementUnits);
+    }
+  }
 
   @GetMapping("/app")
   public ResponseEntity<ApiResponse<UserSettings.AppPreferences>> getAppPreferences() {

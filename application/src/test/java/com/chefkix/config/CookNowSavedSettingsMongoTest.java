@@ -92,6 +92,31 @@ class CookNowSavedSettingsMongoTest {
                             .containsExactlyElementsOf(allergies);
                     outputs.put(item, envelope);
                 }
+                mvc.perform(put(ROUTE).contextPath("/api/v1")
+                                .header("Authorization", "Bearer fixture-cook")
+                                .contentType(MediaType.APPLICATION_JSON).content("{\"defaultServings\":4}"))
+                        .andExpect(status().isOk());
+                mvc.perform(get(ROUTE).contextPath("/api/v1")
+                                .header("Authorization", "Bearer fixture-cook"))
+                        .andExpect(status().isOk())
+                        .andExpect(jsonPath("$.data.defaultServings").value(4))
+                        .andExpect(jsonPath("$.data.allergies[0]").value("custom:maple syrup"));
+                assertThat(profiles.findByUserId("fixture-cook").orElseThrow().getAllergenFlags())
+                        .containsExactly("custom:maple syrup");
+                mvc.perform(put(ROUTE).contextPath("/api/v1")
+                                .header("Authorization", "Bearer fixture-cook")
+                                .contentType(MediaType.APPLICATION_JSON).content("{\"allergies\":[]}"))
+                        .andExpect(status().isOk());
+                var removed = mvc.perform(get(ROUTE).contextPath("/api/v1")
+                                .header("Authorization", "Bearer fixture-cook"))
+                        .andExpect(status().isOk())
+                        .andExpect(jsonPath("$.data.allergies").isEmpty())
+                        .andExpect(jsonPath("$.data.defaultServings").value(4))
+                        .andReturn().getResponse().getContentAsByteArray();
+                assertThat(profiles.findByUserId("fixture-cook").orElseThrow().getAllergenFlags()).isEmpty();
+                outputs.put("removed", mapper.readTree(removed));
+                mvc.perform(get(ROUTE).contextPath("/api/v1").header("Authorization", "Bearer no-profile"))
+                        .andExpect(status().isOk()).andExpect(jsonPath("$.data.allergies").doesNotExist());
                 var output = Files.createTempFile("chefkix-cook-now-settings-", ".json");
                 mapper.writeValue(output.toFile(), outputs);
                 System.out.println("COOK_NOW_PERSISTED_PREFERENCES=" + output);
