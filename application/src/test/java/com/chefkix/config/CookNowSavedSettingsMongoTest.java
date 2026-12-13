@@ -2,6 +2,7 @@ package com.chefkix.config;
 
 import com.chefkix.identity.controller.SettingsController;
 import com.chefkix.identity.entity.UserProfile;
+import com.chefkix.identity.entity.UserSettings;
 import com.chefkix.identity.repository.UserProfileRepository;
 import com.chefkix.identity.repository.UserSettingsRepository;
 import com.chefkix.identity.service.SettingsService;
@@ -10,6 +11,7 @@ import com.mongodb.client.MongoClients;
 import java.nio.file.Files;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
@@ -115,8 +117,29 @@ class CookNowSavedSettingsMongoTest {
                         .andReturn().getResponse().getContentAsByteArray();
                 assertThat(profiles.findByUserId("fixture-cook").orElseThrow().getAllergenFlags()).isEmpty();
                 outputs.put("removed", mapper.readTree(removed));
-                mvc.perform(get(ROUTE).contextPath("/api/v1").header("Authorization", "Bearer no-profile"))
-                        .andExpect(status().isOk()).andExpect(jsonPath("$.data.allergies").doesNotExist());
+                var unknown = mvc.perform(get(ROUTE).contextPath("/api/v1").header("Authorization", "Bearer no-profile"))
+                        .andExpect(status().isOk()).andExpect(jsonPath("$.data.allergies").doesNotExist())
+                        .andReturn().getResponse().getContentAsByteArray();
+                // Create both divergence directions using only this disposable database.
+                for (var id : List.of("settings-only", "profile-only")) {
+                    String user = "proxy-" + id;
+                    var profileFlags = id.equals("profile-only") ? List.of("custom:maple syrup") : List.<String>of();
+                    var settingsFlags = id.equals("settings-only") ? List.of("custom:maple") : List.<String>of();
+                    profiles.save(UserProfile.builder().userId(user).allergenFlags(profileFlags).build());
+                    var savedSettings = UserSettings.builder().userId(user).build();
+                    savedSettings.getCooking().setAllergies(settingsFlags);
+                    settings.save(savedSettings);
+                    var envelope = mvc.perform(get(ROUTE).contextPath("/api/v1")
+                                    .header("Authorization", "Bearer " + user))
+                            .andExpect(status().isOk())
+                            .andExpect(jsonPath("$.data.allergies[0]").value(id.equals("settings-only") ? "custom:maple" : "custom:maple syrup"))
+                            .andReturn().getResponse().getContentAsByteArray();
+                    outputs.put("proxy-" + id, Map.of("settings", mapper.readTree(envelope),
+                            "profileFlags", profiles.findByUserId(user).orElseThrow().getAllergenFlags()));
+                }
+                outputs.put("proxy-removed", Map.of("settings", mapper.readTree(removed),
+                        "profileFlags", profiles.findByUserId("fixture-cook").orElseThrow().getAllergenFlags()));
+                outputs.put("proxy-unknown", Map.of("settings", mapper.readTree(unknown), "profileFlags", List.of()));
                 var output = Files.createTempFile("chefkix-cook-now-settings-", ".json");
                 mapper.writeValue(output.toFile(), outputs);
                 System.out.println("COOK_NOW_PERSISTED_PREFERENCES=" + output);
