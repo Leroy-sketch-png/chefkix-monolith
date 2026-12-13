@@ -9,6 +9,7 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.contains;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -42,6 +43,7 @@ import com.chefkix.shared.dto.ApiResponse;
 import com.chefkix.shared.exception.GlobalExceptionHandler;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.chefkix.culinary.common.enums.RecipeStatus;
+import com.chefkix.culinary.common.enums.RecipeVisibility;
 import com.chefkix.culinary.common.enums.TimerEventType;
 import com.chefkix.culinary.common.enums.Difficulty;
 import com.chefkix.culinary.features.session.dto.request.StartSessionRequest;
@@ -69,6 +71,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -472,6 +475,30 @@ class CookingSessionServiceTest {
     }
 
     @Test
+    void privateCompletionKeepsXpButDoesNotPublishRecentCook() {
+        String userId = "owner";
+        String sessionId = "private-cook";
+        Recipe recipe = buildRecipe("private-recipe", "Private fixture", 100);
+        recipe.setRecipeVisibility(RecipeVisibility.PRIVATE);
+        CookingSession session = buildActiveSession(userId, sessionId, recipe.getId());
+        when(sessionRepository.findById(sessionId)).thenReturn(Optional.of(session));
+        when(recipeRepository.findById(recipe.getId())).thenReturn(Optional.of(recipe));
+        when(helper.calculateMasteryMultiplier(userId, recipe.getId())).thenReturn(1.0);
+        lenient().when(profileProvider.isShowCookingActivity(userId)).thenReturn(true);
+        lenient().when(profileProvider.getBasicProfile(userId))
+            .thenReturn(BasicProfileInfo.builder().userId(userId).build());
+        when(profileProvider.updateAfterCompletion(any(CompletionRequest.class)))
+            .thenReturn(CompletionResult.builder().userId(userId).build());
+
+        SessionCompletionResponse response = cookingSessionService.completeSession(userId, sessionId, buildCompletionRequest());
+
+        assertThat(response.getXpDeliveryStatus()).isEqualTo("APPLIED");
+        assertThat(response.getBaseXpAwarded()).isPositive();
+        verify(profileProvider).updateAfterCompletion(any(CompletionRequest.class));
+        verify(postProvider, never()).createRecentCookPost(any());
+    }
+
+    @Test
     void completeSessionContinuesWhenRecentCookAutoDraftFailsAndSyncCarriesCookingContext() {
         String userId = "user-1";
         String sessionId = "session-1";
@@ -775,8 +802,9 @@ class CookingSessionServiceTest {
         verify(activeCookingRepository).removeActive(userId);
     }
 
-    @Test
-    void resumeSessionClearsPauseMetadataAndRestoresPresence() {
+    @ParameterizedTest
+    @ValueSource(booleans = {true, false})
+    void resumeSessionClearsPauseMetadataAndHonorsActivityPreference(boolean shareActivity) {
         String userId = "user-1";
         String sessionId = "session-1";
         String recipeId = "recipe-1";
@@ -798,12 +826,15 @@ class CookingSessionServiceTest {
             .build();
         Recipe recipe = Recipe.builder()
             .id(recipeId)
+            .status(RecipeStatus.PUBLISHED)
+            .recipeVisibility(RecipeVisibility.PUBLIC)
             .steps(List.of())
             .build();
 
         when(sessionRepository.findById(sessionId)).thenReturn(Optional.of(session));
         when(recipeRepository.findById(recipeId)).thenReturn(Optional.of(recipe));
-        when(profileProvider.getBasicProfile(userId)).thenReturn(BasicProfileInfo.builder()
+        when(profileProvider.isShowCookingActivity(userId)).thenReturn(shareActivity);
+        if (shareActivity) when(profileProvider.getBasicProfile(userId)).thenReturn(BasicProfileInfo.builder()
             .userId(userId)
             .username("chefkix")
             .displayName("Chef Kix")
@@ -816,7 +847,8 @@ class CookingSessionServiceTest {
         assertThat(session.getPausedAt()).isNull();
         assertThat(session.getResumeDeadline()).isNull();
         verify(sessionRepository).save(session);
-        verify(activeCookingRepository).setActive(any());
+        verify(activeCookingRepository, times(shareActivity ? 1 : 0)).setActive(any());
+        verify(activeCookingRepository, times(shareActivity ? 0 : 1)).removeActive(userId);
     }
 
     @Test
@@ -864,11 +896,14 @@ class CookingSessionServiceTest {
             .build();
         Recipe recipe = Recipe.builder()
             .id(recipeId)
+            .status(RecipeStatus.PUBLISHED)
+            .recipeVisibility(RecipeVisibility.PUBLIC)
             .steps(List.of())
             .build();
 
         when(sessionRepository.findById(sessionId)).thenReturn(Optional.of(session));
         when(recipeRepository.findById(recipeId)).thenReturn(Optional.of(recipe));
+        when(profileProvider.isShowCookingActivity(userId)).thenReturn(true);
         when(profileProvider.getBasicProfile(userId)).thenReturn(BasicProfileInfo.builder()
             .userId(userId)
             .username("chefkix")
@@ -931,6 +966,8 @@ class CookingSessionServiceTest {
             .id(recipeId)
             .title(title)
             .xpReward(xpReward)
+            .status(RecipeStatus.PUBLISHED)
+            .recipeVisibility(RecipeVisibility.PUBLIC)
             .coverImageUrl(List.of("/cover.jpg"))
             .rewardBadges(List.of())
             .steps(List.of())
@@ -1548,6 +1585,7 @@ class CookingSessionServiceTest {
             .id(recipeId)
             .userId("creator-1")
             .status(RecipeStatus.PUBLISHED)
+            .recipeVisibility(RecipeVisibility.PUBLIC)
             .title("Pho Bo")
             .coverImageUrl(List.of("https://example.com/pho.jpg"))
             .build();
@@ -1557,6 +1595,7 @@ class CookingSessionServiceTest {
             eq(List.of(SessionStatus.IN_PROGRESS, SessionStatus.PAUSED))))
             .thenReturn(Optional.empty());
         when(recipeRepository.findById(recipeId)).thenReturn(Optional.of(recipe));
+        when(profileProvider.isShowCookingActivity(userId)).thenReturn(true);
         when(profileProvider.getBasicProfile(userId)).thenReturn(
             BasicProfileInfo.builder()
                 .username("cook1")
@@ -1717,7 +1756,13 @@ class CookingSessionServiceTest {
             .startedAt(LocalDateTime.now(ZoneOffset.UTC).minusMinutes(10))
             .build();
 
-        when(activeCookingRepository.getActiveForUsers(following)).thenReturn(List.of(presence));
+        ActiveCookingPresence stalePrivate = ActiveCookingPresence.builder()
+            .userId("friend-b").recipeId("private-recipe").recipeTitle("Private fixture").build();
+        when(activeCookingRepository.getActiveForUsers(following)).thenReturn(List.of(presence, stalePrivate));
+        Recipe privateRecipe = buildRecipe("private-recipe", "Private fixture", 100);
+        privateRecipe.setRecipeVisibility(RecipeVisibility.PRIVATE);
+        when(recipeRepository.findAllById(any()))
+            .thenReturn(List.of(buildRecipe("recipe-a", "Ramen", 100), privateRecipe));
 
         FriendCookingActivityResponse response = cookingSessionService.getFriendsActiveCooking();
 

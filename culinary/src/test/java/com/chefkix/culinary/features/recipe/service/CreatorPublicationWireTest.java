@@ -142,6 +142,7 @@ class CreatorPublicationWireTest {
             assertThat(detail.getRecipeStatus()).isEqualTo(RecipeStatus.PUBLISHED);
             assertThat(detail.getSteps().getFirst().getDescription()).contains("Whisk");
             wire.put("detail", ApiResponse.success(detail));
+            when(profileProvider.isShowCookingActivity("viewer")).thenReturn(true);
             var session = cooking.startSession("viewer", StartSessionRequest.builder().recipeId("manual-1").build());
             assertThat(session.getSessionId()).isEqualTo("cook-manual-1");
             wire.put("started", ApiResponse.success(session));
@@ -160,6 +161,7 @@ class CreatorPublicationWireTest {
             assertThat(reader.getRecipeById("private-1").getId()).isEqualTo("private-1");
             assertThat(cooking.startSession("creator", StartSessionRequest.builder().recipeId("private-1").build())
                 .getSessionId()).isEqualTo("cook-private-1");
+            verify(activeCookingRepository, times(1)).setActive(any());
         }
         String output = System.getProperty("creatorPublicationReceiptPath");
         if (output != null) json.writeValue(Path.of(output).toFile(), wire);

@@ -40,7 +40,9 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 @Service
@@ -211,7 +213,7 @@ public class CookingSessionService {
         helper.updateRecipeStats(recipe.getId(), 1, 0);
 
         try {
-            if (profileProvider.isShowCookingActivity(userId)) {
+            if (isPublicCookingRecipe(recipe) && profileProvider.isShowCookingActivity(userId)) {
                 BasicProfileInfo profile = profileProvider.getBasicProfile(userId);
                 if (profile != null) {
                     int durationMinutes = (int) java.time.Duration.between(session.getStartedAt(), now).toMinutes();
@@ -668,8 +670,21 @@ public class CookingSessionService {
         }
 
         List<ActiveCookingPresence> activePresences = activeCookingRepository.getActiveForUsers(followingIds);
+        List<String> recipeIds = activePresences.stream()
+                .map(ActiveCookingPresence::getRecipeId)
+                .filter(Objects::nonNull)
+                .distinct()
+                .toList();
+        var publicRecipeIds = new HashSet<String>();
+        // Cached presence can outlive a visibility change or a previous release.
+        if (!recipeIds.isEmpty()) {
+            recipeRepository.findAllById(recipeIds).forEach(recipe -> {
+                if (isPublicCookingRecipe(recipe)) publicRecipeIds.add(recipe.getId());
+            });
+        }
 
         List<FriendCookingActivityResponse.ActiveFriend> friends = activePresences.stream()
+                .filter(p -> publicRecipeIds.contains(p.getRecipeId()))
                 .map(p -> FriendCookingActivityResponse.ActiveFriend.builder()
                         .userId(p.getUserId())
                         .username(p.getUsername())
@@ -694,8 +709,18 @@ public class CookingSessionService {
 
     /**
      */
+    private boolean isPublicCookingRecipe(Recipe recipe) {
+        return recipe != null
+                && recipe.getStatus() == RecipeStatus.PUBLISHED
+                && recipe.getRecipeVisibility() == RecipeVisibility.PUBLIC;
+    }
+
     private void setActiveCookingPresence(String userId, CookingSession session, Recipe recipe) {
         try {
+            if (!isPublicCookingRecipe(recipe) || !profileProvider.isShowCookingActivity(userId)) {
+                removeActiveCookingPresence(userId);
+                return;
+            }
             BasicProfileInfo profile = profileProvider.getBasicProfile(userId);
             ActiveCookingPresence presence = ActiveCookingPresence.builder()
                     .userId(userId)
