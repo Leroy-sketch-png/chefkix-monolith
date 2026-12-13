@@ -4,6 +4,14 @@
 
 **ID note:** Local M-01–M-03 labels are execution items; strategy §17's proposed M-A–M-I packages are separate and must not be conflated.
 
+## Scan to Cook Now handoff (2026-12-13)
+
+**MEMBER: continue M-02. No new endpoint, retraining or Cook Now edits requested.** Keep the existing scanner, confirmation UI, graph results and photo timing. In your next evidence update on remote default, link the FE revision and one existing example showing what reaches the confirmed list before/after confirmation and after removal. Include an unconfirmed detection that stays out. Use existing evidence or a fixed response, label its origin, and flag any missing control. No new model call or private photos needed for this handoff.
+
+- **Interface:** FE `src/store/scanIngredientDraftStore.ts`, `ownerId` + `confirmedScanIngredients: string[]`. Keep manual entries separate. Do not pass raw predictions, rejected items, or account data in the receipt. Notify LEAD before changing this contract.
+- **LEAD: Cook Now consumes, never reverses.** The cook chooses the missing recipe ingredient and unfinished step, then selects what is still available from their own confirmed list. Example: missing lime, confirmed lemon means look for a replacement for **lime**, not lemon. This illustrates direction, not a supported swap. LEAD owns selection, changed/cleared state, profile restrictions, filtering and display. A scan is not permission to apply a swap.
+- **Separate measurements:** the existing scan-target exploration (e.g. Lemon to Lime) remains valid for its own question. M-02 still times photo submission to first visible actual substitute (<3,000 ms), not detection or a recipe card. Separate confirmation time from processing and retain misses, withheld, errors and timeouts. Cook Now reuse is not a second M-02 gate. Prepared-dish timings stay separate.
+
 ## Do next
 
 | Order / owner | Start from → do | Close when |

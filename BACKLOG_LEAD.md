@@ -1,5 +1,7 @@
 # Iron Chef — LEAD backlog
 
+**2026-12-13:** [Scan to Cook Now handoff](BACKLOG_MEMBER.md#scan-to-cook-now-handoff-2026-12-13). LEAD owns reuse of the signed-in cook's confirmed list for a missing recipe ingredient. MEMBER owns scanner confirmation and M-02 timing. Verify direction, stale selections and restriction conflicts at the drawer before claiming integration.
+
 **Active: 2026-12-11.** LEAD owns the research and evaluation outcomes below. [MEMBER owns the graph and product outcomes](BACKLOG_MEMBER.md) and can start independently. The [previous boards at `e0be238`](https://github.com/Leroy-sketch-png/chefkix-monolith/tree/e0be2386d899f953ad8e2ad66802e3676209d00b) preserve the history.
 
 **ID note:** Local M-01–M-03 labels are execution items; strategy §17's proposed M-A–M-I packages are separate and must not be conflated.
