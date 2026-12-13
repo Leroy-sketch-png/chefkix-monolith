@@ -1,13 +1,15 @@
 package com.chefkix.social.post.dto.request;
 
 import com.chefkix.social.post.enums.PostType;
-import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.Size;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
+import java.util.Objects;
 
 @Data
 @NoArgsConstructor
@@ -17,8 +19,7 @@ import java.util.List;
 public class PostCreationRequest {
   @Size(max = 500) String avatarUrl;
 
-  @NotBlank(message = "Post content is required")
-  @Size(min = 1, max = 5000, message = "Content must be between 1 and 5000 characters")
+  @Size(max = 5000, message = "Content must be at most 5000 characters")
   String content;
 
   @Size(max = 10, message = "Maximum 10 photos allowed")
@@ -49,4 +50,11 @@ Integer reviewRating;
 
   @Size(max = 100) String battleRecipeIdA;
   @Size(max = 100) String battleRecipeIdB;
+
+  @AssertTrue(message = "Post requires text or a nonempty photo")
+  public boolean isContentOrPhotoPresent() {
+    return StringUtils.hasText(content) || (photoUrls != null && photoUrls.stream()
+        .filter(Objects::nonNull)
+        .anyMatch(photo -> !photo.isEmpty()));
+  }
 }

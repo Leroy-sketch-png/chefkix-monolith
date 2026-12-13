@@ -6,18 +6,25 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.chefkix.culinary.api.ContentModerationProvider;
 import com.chefkix.culinary.api.RecipeProvider;
 import com.chefkix.culinary.api.SessionProvider;
+import com.chefkix.culinary.api.dto.SessionInfo;
 import com.chefkix.identity.api.ProfileProvider;
 import com.chefkix.identity.api.dto.BasicProfileInfo;
 import com.chefkix.shared.event.PostDeletedEvent;
 import com.chefkix.shared.exception.AppException;
 import com.chefkix.shared.exception.ErrorCode;
+import com.chefkix.shared.exception.GlobalExceptionHandler;
+import com.chefkix.social.post.controller.PostController;
 import com.chefkix.social.group.entity.Group;
 import com.chefkix.social.group.enums.PrivacyType;
 import com.chefkix.social.group.repository.GroupMemberRepository;
@@ -71,6 +78,7 @@ import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
 @ExtendWith(MockitoExtension.class)
 class PostServiceTest {
@@ -295,6 +303,64 @@ class PostServiceTest {
     }
 
     @Test
+    void photoOnlyCookPostAcceptsMultipartAndKeepsSessionAndZeroXp() throws Exception {
+        var photo = new MockMultipartFile("photoUrls", "dish.png", "image/png",
+                java.util.Base64.getDecoder().decode(
+                        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMB/6VXqGQAAAAASUVORK5CYII="));
+        doAnswer(call -> {
+            call.<Runnable>getArgument(0).run();
+            return null;
+        }).when(taskExecutor).execute(any());
+        when(uploadImageFile.uploadImageFile(any())).thenReturn("https://example.test/dish.png");
+        when(profileProvider.getBasicProfile("user-1"))
+                .thenReturn(BasicProfileInfo.builder().userId("user-1").build());
+        when(sessionProvider.getSession("session-1"))
+                .thenReturn(SessionInfo.builder().id("session-1").userId("user-1").recipeId("recipe-1").build());
+        when(postMapper.toPost(any())).thenAnswer(call ->
+                Post.builder().content(call.<PostCreationRequest>getArgument(0).getContent()).build());
+        when(postRepository.save(any(Post.class))).thenAnswer(call -> {
+            Post post = call.getArgument(0);
+            post.setId("post-1");
+            return post;
+        });
+        when(postMapper.toPostResponse(any(Post.class))).thenAnswer(call -> {
+            Post post = call.getArgument(0);
+            return PostResponse.builder().id(post.getId()).sessionId(post.getSessionId())
+                    .photoUrls(post.getPhotoUrls()).xpEarned(post.getXpEarned()).build();
+        });
+
+        var mvc = MockMvcBuilders.standaloneSetup(new PostController(postService))
+                .setControllerAdvice(new GlobalExceptionHandler()).build();
+        mvc.perform(multipart("/posts").file(photo).param("content", "")
+                        .param("postType", "RECENT_COOK").param("sessionId", "session-1"))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.data.id").value("post-1"))
+                .andExpect(jsonPath("$.data.sessionId").value("session-1"))
+                .andExpect(jsonPath("$.data.photoUrls[0]").value("https://example.test/dish.png"))
+                .andExpect(jsonPath("$.data.xpEarned").value(0.0));
+
+        verify(contentModerationProvider, never()).moderate(any(), any());
+        verify(postRepository).save(any(Post.class));
+    }
+
+    @Test
+    void blankMultipartPostWithoutNonemptyPhotoIsRejectedBeforeIo() throws Exception {
+        var mvc = MockMvcBuilders.standaloneSetup(new PostController(postService))
+                .setControllerAdvice(new GlobalExceptionHandler()).build();
+        mvc.perform(multipart("/posts").param("content", "   ")).andExpect(status().isBadRequest());
+        mvc.perform(multipart("/posts")
+                        .file(new MockMultipartFile("photoUrls", "empty.png", "image/png", new byte[0]))
+                        .param("content", ""))
+                .andExpect(status().isBadRequest());
+        mvc.perform(multipart("/posts")
+                        .file(new MockMultipartFile("photoUrls", "dish.jpg", "image/jpeg", new byte[] {1}))
+                        .param("content", "x".repeat(5001)))
+                .andExpect(status().isBadRequest());
+        verify(uploadImageFile, never()).uploadImageFile(any());
+        verify(postRepository, never()).save(any(Post.class));
+    }
+
+    @Test
     void createPersonalPostRejectsFlaggedContentBeforeSaving() {
         String content = "ambiguous cooking caption";
         PostCreationRequest request = PostCreationRequest.builder()
@@ -313,22 +379,21 @@ class PostServiceTest {
     }
 
     @Test
-    void createGroupPostRejectsFlaggedContentBeforeUploadingOrPersisting() {
+    void createGroupPostRejectsFlaggedContentBeforeUploadingOrPersisting() throws Exception {
         String groupId = "group-1";
         String content = "ambiguous group caption";
         var photo = new MockMultipartFile("photoUrls", "dish.jpg", "image/jpeg", new byte[] {1, 2, 3});
-        PostCreationRequest request = PostCreationRequest.builder()
-                .content(content)
-                .photoUrls(List.of(photo))
-                .build();
-
         when(groupMemberRepository.existsByGroupIdAndUserId(groupId, "user-1")).thenReturn(true);
         when(contentModerationProvider.moderate(content, "post"))
                 .thenReturn(new ContentModerationProvider.ModerationResult(
                         "flag", "off_topic", "medium", 0.5, "Manual review required"));
 
-        assertThatThrownBy(() -> postService.createGroupPost(groupId, request, "user-1"))
-                .isInstanceOf(AppException.class);
+        var mvc = MockMvcBuilders.standaloneSetup(new PostController(postService))
+                .setControllerAdvice(new GlobalExceptionHandler()).build();
+        mvc.perform(multipart("/posts/groups/{groupId}/posts", groupId).file(photo).param("content", content))
+                .andExpect(result -> assertThat(result.getResolvedException())
+                        .isInstanceOfSatisfying(AppException.class,
+                                error -> assertThat(error.getErrorCode()).isEqualTo(ErrorCode.CONTENT_MODERATION_FAILED)));
 
         verify(uploadImageFile, never()).uploadImageFile(any());
         verify(profileProvider, never()).getBasicProfile(any());
