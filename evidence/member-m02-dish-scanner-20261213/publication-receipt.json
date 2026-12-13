@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-13",
+  "branch": "member/dish-scanner-review-20261213",
+  "code_commits": {
+    "chefkix-ai-service": {
+      "commit": "02fad9ffac0f6cc2319e9d824a22af5fa886e1ee",
+      "url": "https://github.com/Leroy-sketch-png/chefkix-ai-service/commit/02fad9ffac0f6cc2319e9d824a22af5fa886e1ee"
+    },
+    "chefkix-fe": {
+      "commit": "be41cca12aabbb5cfd2e31306ccff68c64feaebd",
+      "url": "https://github.com/Leroy-sketch-png/chefkix-fe/commit/be41cca12aabbb5cfd2e31306ccff68c64feaebd"
+    }
+  },
+  "validation_on_isolated_remote_heads": {
+    "backend_tests_passed": 15,
+    "frontend_tests_passed": 13,
+    "typecheck": "passed"
+  },
+  "images_included": false,
+  "unrelated_local_changes_included": false,
+  "artifacts": {
+    "chicken_stir_fry_retry_1.json": "71994aa7538642cf7dc8afe7bd3453e32cf0660265dd79744e1dd346a9bb4863",
+    "context-name-only-inputs.json": "d341d7c3dd04509f037f517a03cd163c0a227653cfd047004884fa4ca0d8ae8f",
+    "context-name-only-predictions.json": "945c632d16b3cb03bcc1a9ff37f9c6a2ab7858000a07588078160bf180ff4fdf",
+    "context-report.md": "1b92eaa4ede8529c5fb6047ee0a9ef2daa434af6bd92a5dec90b709e0eae848d",
+    "labels.json": "348698485207d298b83c737d92489a23e92942827aa6e011c3f8947a287fd0f1",
+    "predictions.json": "9ff3ee655defa8db91eda75fdaa8e3d765872a326d7ce9314f8ab7e3dce87928",
+    "README.md": "269ca4c3d9439b70cb8a78274b27a4428b9ea23e9388adde65cd8840a9e7e91c",
+    "report.md": "5dfc19532902b2409165c0d41d881ab75c2b3894aa0db56f5aebf3c91a4d5870",
+    "rerun-2-retries-predictions.json": "5ea6e43409b12a7979c5d2a9a79977ba97d11549ae6da853aa4121c6dd553a33",
+    "rerun-report.md": "61acb08854ca84ae326c807591c26842826cb0a73c01360d1578847b09ee2dbb",
+    "rerun-results.csv": "8f90aebafcd001d1cac7d86a15dd8e1d522fd8233c0bd78dd882cb4feaf57654",
+    "results.csv": "d8e4fb30578defbe8d8c74ddad33efa8e78fbabf0ef1a8902c8c94641dce60e3",
+    "retry-results.csv": "38c38da3673fb1f125e0c46b9f00d4831be7442024f39025628cf39ae605b69d",
+    "sources.json": "e0b1190b652543197294851823d5383928ae98fdbe775b50d8177d6b00079bef",
+    "evidence-v1/comparison.csv": "94e38560b8d9007c3dabf0050be3fe7d6a6f22bfc769005a7b60fa117cc54264",
+    "evidence-v1/final-policy-smoke.json": "676156258a611eed83772dcb33dd789f9cca5b74100201c63ca2d6aacd4a4fb5",
+    "evidence-v1/frozen-manifest.json": "89c00336963e7aa2352db4d2f1e87a3ef80e0b44a7433b09c89de5b47e76c2c8",
+    "evidence-v1/predictions.json": "da44b316a916f74c34eca7d22eebb738dfb08a5453d7e1fd09eb192d417520ff",
+    "evidence-v1/receipt.json": "6ddff58c879f61808bfe5d67962d92329e499e01323ea03ca027cd0bff438e8e",
+    "evidence-v1/report.md": "78c6ab2145e50ea906b7563ad424af1e80f8a1b1b817aea3b5df6046036cdb4c"
+  }
+}

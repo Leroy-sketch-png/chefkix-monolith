@@ -1,0 +1,202 @@
+[
+  {
+    "id": "mushroom_omelette",
+    "sha256": "7dfaf0ee4ed94b39dec103db7b76d0746fc9c4fc9c61d5f91e43ce9467a2daca",
+    "status_code": 200,
+    "elapsed_ms": 4978,
+    "response": {
+      "success": true,
+      "data": {
+        "status": "identified",
+        "dishName": "omelette with mushrooms",
+        "possibleDishes": [],
+        "ingredients": [
+          {
+            "name": "egg",
+            "basis": "visible",
+            "evidence": "Yellow folded omelette surface in the center of the pan",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              0.21,
+              0.18,
+              0.69,
+              0.52
+            ]
+          },
+          {
+            "name": "mushroom",
+            "basis": "visible",
+            "evidence": "Sliced brownish mushrooms visible underneath and around the omelette",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              0.24,
+              0.46,
+              0.63,
+              0.48
+            ]
+          }
+        ],
+        "uncertainIngredients": [
+          {
+            "name": "herb",
+            "basis": "visible",
+            "evidence": "Small green leaf pieces mixed with the mushrooms",
+            "evidence_source": "image",
+            "needs_review": true,
+            "region": [
+              0.65,
+              0.58,
+              0.17,
+              0.14
+            ]
+          }
+        ],
+        "source": "backend",
+        "model": "gemini-3.5-flash-lite",
+        "scanMetadata": {
+          "pipelineVersion": "dish-evidence-v1",
+          "reviewStatus": "completed",
+          "width": 440,
+          "height": 230,
+          "lowResolution": true,
+          "elapsedMs": 4893
+        }
+      }
+    }
+  },
+  {
+    "id": "potato_salad",
+    "sha256": "c3407778de7dbbbc4f0e987cf1c50a79f14d43aa177fde98ac88de205d6d1232",
+    "status_code": 200,
+    "elapsed_ms": 3110,
+    "response": {
+      "success": true,
+      "data": {
+        "status": "identified",
+        "dishName": "potato salad",
+        "possibleDishes": [],
+        "ingredients": [
+          {
+            "name": "potato",
+            "basis": "visible",
+            "evidence": "Yellow, chunked potato pieces throughout the bowl",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              0.18,
+              0.11,
+              0.8,
+              0.83
+            ]
+          },
+          {
+            "name": "parsley",
+            "basis": "visible",
+            "evidence": "Green chopped parsley leaves scattered on top of the salad",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              0.28,
+              0.03,
+              0.67,
+              0.82
+            ]
+          },
+          {
+            "name": "onion",
+            "basis": "visible",
+            "evidence": "Small white translucent diced pieces mixed into the dressing",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              0.47,
+              0.61,
+              0.24,
+              0.28
+            ]
+          },
+          {
+            "name": "capers",
+            "basis": "visible",
+            "evidence": "Small dark round caper buds scattered throughout the dressing",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              0.31,
+              0.71,
+              0.16,
+              0.25
+            ]
+          }
+        ],
+        "uncertainIngredients": [
+          {
+            "name": "mayonnaise",
+            "basis": "inferred",
+            "evidence": "White creamy dressing coating the potato chunks",
+            "evidence_source": "dish_prior",
+            "needs_review": false,
+            "region": [
+              0.21,
+              0.22,
+              0.68,
+              0.64
+            ]
+          }
+        ],
+        "source": "backend",
+        "model": "gemini-3.5-flash-lite",
+        "scanMetadata": {
+          "pipelineVersion": "dish-evidence-v1",
+          "reviewStatus": "not_needed",
+          "width": 440,
+          "height": 230,
+          "lowResolution": true,
+          "elapsedMs": 3090
+        }
+      }
+    }
+  },
+  {
+    "id": "tomato_soup",
+    "sha256": "642182aa3fbb6ff97b3ead0285f3930c1b240db9940ab590817e3d1188d2a320",
+    "status_code": 200,
+    "elapsed_ms": 2191,
+    "response": {
+      "success": true,
+      "data": {
+        "status": "identified",
+        "dishName": "Tomato soup",
+        "possibleDishes": [],
+        "ingredients": [],
+        "uncertainIngredients": [
+          {
+            "name": "tomato soup",
+            "basis": "inferred",
+            "evidence": "Orange-red smooth blended liquid filling the pot",
+            "evidence_source": "dish_prior",
+            "needs_review": false,
+            "region": [
+              0.09,
+              0.08,
+              0.88,
+              0.9
+            ]
+          }
+        ],
+        "source": "backend",
+        "model": "gemini-3.5-flash-lite",
+        "scanMetadata": {
+          "pipelineVersion": "dish-evidence-v1",
+          "reviewStatus": "not_needed",
+          "width": 440,
+          "height": 230,
+          "lowResolution": true,
+          "elapsedMs": 2179
+        }
+      }
+    }
+  }
+]

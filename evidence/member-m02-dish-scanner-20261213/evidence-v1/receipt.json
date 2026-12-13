@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-13",
+  "status": "local_candidate",
+  "backend_tests": 15,
+  "frontend_tests": 13,
+  "typecheck": "passed",
+  "live_full_cohort_requests": 10,
+  "final_code_targeted_requests": 3,
+  "precision_full_ingredients": null,
+  "independent_test_set": false,
+  "files": {
+    "src/routers/food_vision.py": "d5b24c74e979de42a2612a9cf5b8a0e8019f24639cd1606f3d291a41f07ba664",
+    "src/dish_scan.py": "3a99d11b58e229bc59d49a214146c884800df106175bf097ea1ab2d452b6cb06",
+    "requirements-runtime.txt": "5af910e543d08f6233842e9faf7ec6b3d04574ff7fbd89b57066d022892e757b",
+    "requirements-runtime.lock": "f99070c91d9ab975d27fc80acea8a5098672b415aa83df3ac96f47274e0bfc75",
+    "tests/test_dish_scan.py": "466c42a8ca495fcda03fa4aca5338944c9eb2add16e6fe9dee209472d1d99e07",
+    "tests/test_food_vision_context.py": "7dbc5860bbafbf16f1a935ed43d29a1574ba382e5ac6b8bfbbcec084c9d23121"
+  }
+}

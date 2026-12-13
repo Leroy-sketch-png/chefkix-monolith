@@ -1,0 +1,819 @@
+[
+  {
+    "id": "beef_mushroom_greens",
+    "sha256": "c5829b967050ab26adeb7b658743a8f3e7b64d3d3d2d45f4b6e21a329fb4da1f",
+    "elapsed_ms": 4118,
+    "status_code": 200,
+    "response": {
+      "success": true,
+      "data": {
+        "status": "identified",
+        "dishName": "Beef and mushroom greens stir-fry",
+        "possibleDishes": [],
+        "ingredients": [
+          {
+            "name": "beef",
+            "basis": "visible",
+            "evidence": "Sliced brown meat pieces piled on the right side of the dish.",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              0.58,
+              0.0,
+              0.42,
+              0.54
+            ]
+          },
+          {
+            "name": "mushroom",
+            "basis": "visible",
+            "evidence": "Sliced brown button mushrooms distributed throughout the top and center.",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              0.0,
+              0.28,
+              0.72,
+              0.51
+            ]
+          },
+          {
+            "name": "greens",
+            "basis": "visible",
+            "evidence": "Green leafy vegetables visible beneath the mushrooms and beef.",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              0.26,
+              0.25,
+              0.74,
+              0.75
+            ]
+          },
+          {
+            "name": "rice",
+            "basis": "visible",
+            "evidence": "White grains piled on the left side of the bowl.",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              0.0,
+              0.13,
+              0.41,
+              0.87
+            ]
+          }
+        ],
+        "uncertainIngredients": [],
+        "source": "backend",
+        "model": "gemini-3.5-flash-lite",
+        "scanMetadata": {
+          "pipelineVersion": "dish-evidence-v1",
+          "reviewStatus": "not_needed",
+          "width": 440,
+          "height": 230,
+          "lowResolution": true,
+          "elapsedMs": 4047
+        }
+      }
+    }
+  },
+  {
+    "id": "chicken_stir_fry",
+    "sha256": "a6f1e22ef58ead8f69e5d92e66e311fb8df29fda024a2eac75e6051670e53bb4",
+    "elapsed_ms": 4456,
+    "status_code": 200,
+    "response": {
+      "success": true,
+      "data": {
+        "status": "identified",
+        "dishName": "Chicken stir-fry",
+        "possibleDishes": [],
+        "ingredients": [
+          {
+            "name": "chicken",
+            "basis": "visible",
+            "evidence": "Sliced cooked chicken strips near the top center and throughout the dish",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              355.0,
+              334.0,
+              185.0,
+              417.0
+            ]
+          },
+          {
+            "name": "noodle",
+            "basis": "visible",
+            "evidence": "Long wavy stir-fry noodles mixed throughout the bowl",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              0.38,
+              0.44,
+              0.58,
+              0.53
+            ]
+          },
+          {
+            "name": "carrot",
+            "basis": "visible",
+            "evidence": "Orange matchstick-cut pieces mixed in with the noodles",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              152.0,
+              576.0,
+              179.0,
+              172.0
+            ]
+          },
+          {
+            "name": "sesame seed",
+            "basis": "visible",
+            "evidence": "Small white seeds sprinkled across the top of the dish",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              11.0,
+              414.0,
+              219.0,
+              290.0
+            ]
+          },
+          {
+            "name": "coriander",
+            "basis": "visible",
+            "evidence": "Green leafy herb garnishing the top and sides of the dish",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              259.0,
+              616.0,
+              274.0,
+              194.0
+            ]
+          }
+        ],
+        "uncertainIngredients": [],
+        "source": "backend",
+        "model": "gemini-3.5-flash-lite",
+        "scanMetadata": {
+          "pipelineVersion": "dish-evidence-v1",
+          "reviewStatus": "not_needed",
+          "width": 440,
+          "height": 230,
+          "lowResolution": true,
+          "elapsedMs": 4445
+        }
+      }
+    }
+  },
+  {
+    "id": "coleslaw",
+    "sha256": "00eafd32932121b988f38d689ef8fc29516d6f6b6e9f3763d5deb5d6dbda37ad",
+    "elapsed_ms": 3621,
+    "status_code": 200,
+    "response": {
+      "success": true,
+      "data": {
+        "status": "identified",
+        "dishName": "Coleslaw",
+        "possibleDishes": [],
+        "ingredients": [
+          {
+            "name": "cabbage",
+            "basis": "visible",
+            "evidence": "Shredded white/green cabbage strands visible throughout the bowl.",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              0.08,
+              0.05,
+              0.88,
+              0.94
+            ]
+          },
+          {
+            "name": "carrot",
+            "basis": "visible",
+            "evidence": "Thin orange matchstick shreds mixed throughout the coleslaw.",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              0.12,
+              0.23,
+              0.77,
+              0.73
+            ]
+          },
+          {
+            "name": "red onion",
+            "basis": "visible",
+            "evidence": "Thin purple and white curved slices interspersed throughout the salad.",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              0.16,
+              0.22,
+              0.57,
+              0.45
+            ]
+          },
+          {
+            "name": "dill",
+            "basis": "visible",
+            "evidence": "Small green feathery herb flecks scattered across the top.",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              0.14,
+              0.17,
+              0.69,
+              0.72
+            ]
+          },
+          {
+            "name": "paprika",
+            "basis": "visible",
+            "evidence": "Reddish powder sprinkled over the center of the salad.",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              0.38,
+              0.36,
+              0.31,
+              0.26
+            ]
+          }
+        ],
+        "uncertainIngredients": [],
+        "source": "backend",
+        "model": "gemini-3.5-flash-lite",
+        "scanMetadata": {
+          "pipelineVersion": "dish-evidence-v1",
+          "reviewStatus": "not_needed",
+          "width": 900,
+          "height": 471,
+          "lowResolution": false,
+          "elapsedMs": 3606
+        }
+      }
+    }
+  },
+  {
+    "id": "egg_fried_rice",
+    "sha256": "d2440b6723ae3892a52cad502b18e2320be18d25b5dacf3862a303c9e4a50954",
+    "elapsed_ms": 3101,
+    "status_code": 200,
+    "response": {
+      "success": true,
+      "data": {
+        "status": "identified",
+        "dishName": "Egg Fried Rice",
+        "possibleDishes": [],
+        "ingredients": [
+          {
+            "name": "rice",
+            "basis": "visible",
+            "evidence": "White grain shapes spread throughout the bowl making up the base of the dish.",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              0.07,
+              0.0,
+              0.93,
+              1.0
+            ]
+          },
+          {
+            "name": "egg",
+            "basis": "visible",
+            "evidence": "Yellow scrambled pieces mixed throughout the fried rice.",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              0.08,
+              0.08,
+              0.88,
+              0.9
+            ]
+          },
+          {
+            "name": "green onion",
+            "basis": "visible",
+            "evidence": "Sliced green onion rings scattered across the top center of the dish.",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              0.03,
+              0.28,
+              0.74,
+              0.73
+            ]
+          }
+        ],
+        "uncertainIngredients": [],
+        "source": "backend",
+        "model": "gemini-3.5-flash-lite",
+        "scanMetadata": {
+          "pipelineVersion": "dish-evidence-v1",
+          "reviewStatus": "not_needed",
+          "width": 440,
+          "height": 230,
+          "lowResolution": true,
+          "elapsedMs": 3083
+        }
+      }
+    }
+  },
+  {
+    "id": "mushroom_omelette",
+    "sha256": "7dfaf0ee4ed94b39dec103db7b76d0746fc9c4fc9c61d5f91e43ce9467a2daca",
+    "elapsed_ms": 7169,
+    "status_code": 200,
+    "response": {
+      "success": true,
+      "data": {
+        "status": "identified",
+        "dishName": "mushroom omelette",
+        "possibleDishes": [],
+        "ingredients": [
+          {
+            "name": "omelette",
+            "basis": "visible",
+            "evidence": "folded yellow cooked egg structure on top of the filling in the pan",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              0.183,
+              0.159,
+              0.646,
+              0.631
+            ]
+          },
+          {
+            "name": "mushroom",
+            "basis": "visible",
+            "evidence": "sliced brown mushrooms visible underneath the omelette",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              0.438,
+              0.242,
+              0.606,
+              0.551
+            ]
+          }
+        ],
+        "uncertainIngredients": [
+          {
+            "name": "herbs",
+            "basis": "visible",
+            "evidence": "small green chopped leaves mixed with the mushrooms",
+            "evidence_source": "image",
+            "needs_review": true,
+            "region": [
+              0.557,
+              0.493,
+              0.715,
+              0.723
+            ]
+          }
+        ],
+        "source": "backend",
+        "model": "gemini-3.5-flash-lite",
+        "scanMetadata": {
+          "pipelineVersion": "dish-evidence-v1",
+          "reviewStatus": "completed",
+          "width": 440,
+          "height": 230,
+          "lowResolution": true,
+          "elapsedMs": 7153
+        }
+      }
+    }
+  },
+  {
+    "id": "potato_salad",
+    "sha256": "c3407778de7dbbbc4f0e987cf1c50a79f14d43aa177fde98ac88de205d6d1232",
+    "elapsed_ms": 2774,
+    "status_code": 200,
+    "response": {
+      "success": true,
+      "data": {
+        "status": "identified",
+        "dishName": "Potato salad",
+        "possibleDishes": [],
+        "ingredients": [
+          {
+            "name": "potato",
+            "basis": "visible",
+            "evidence": "Yellow, chunked potato pieces visible throughout the bowl",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              0.12,
+              0.11,
+              0.73,
+              0.85
+            ]
+          },
+          {
+            "name": "parsley",
+            "basis": "visible",
+            "evidence": "Green chopped leaves scattered across the top surface",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              0.19,
+              0.0,
+              0.68,
+              0.48
+            ]
+          },
+          {
+            "name": "mayonnaise",
+            "basis": "visible",
+            "evidence": "White creamy dressing coating the potato chunks",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              0.15,
+              0.16,
+              0.65,
+              0.76
+            ]
+          }
+        ],
+        "uncertainIngredients": [],
+        "source": "backend",
+        "model": "gemini-3.5-flash-lite",
+        "scanMetadata": {
+          "pipelineVersion": "dish-evidence-v1",
+          "reviewStatus": "not_needed",
+          "width": 440,
+          "height": 230,
+          "lowResolution": true,
+          "elapsedMs": 2763
+        }
+      }
+    }
+  },
+  {
+    "id": "prawn_stir_fry",
+    "sha256": "b5d8d7cae3d8f28b6c41230def47d789486f397d61904aa6a4448658496ad2fd",
+    "elapsed_ms": 4469,
+    "status_code": 200,
+    "response": {
+      "success": true,
+      "data": {
+        "status": "identified",
+        "dishName": "Prawn & black pepper stir-fry",
+        "possibleDishes": [],
+        "ingredients": [
+          {
+            "name": "shrimp",
+            "basis": "visible",
+            "evidence": "curled pink and brown speckled prawns scattered throughout the wok",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              438.0,
+              456.0,
+              185.0,
+              281.0
+            ]
+          },
+          {
+            "name": "noodle",
+            "basis": "visible",
+            "evidence": "yellow stir-fry noodles mixed throughout the wok",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              80.0,
+              147.0,
+              711.0,
+              700.0
+            ]
+          },
+          {
+            "name": "bok choy",
+            "basis": "visible",
+            "evidence": "light green leafy vegetable with thick white stems near the top and right side",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              107.0,
+              224.0,
+              518.0,
+              521.0
+            ]
+          },
+          {
+            "name": "bean sprout",
+            "basis": "visible",
+            "evidence": "thin white sprouts with small yellow heads scattered over the dish",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              122.0,
+              291.0,
+              761.0,
+              434.0
+            ]
+          },
+          {
+            "name": "baby corn",
+            "basis": "visible",
+            "evidence": "small yellow miniature corn cobs with kernel rows visible",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              551.0,
+              296.0,
+              356.0,
+              383.0
+            ]
+          },
+          {
+            "name": "chili pepper",
+            "basis": "visible",
+            "evidence": "bright red sliced chili pieces near the center",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              335.0,
+              316.0,
+              300.0,
+              121.0
+            ]
+          },
+          {
+            "name": "carrot",
+            "basis": "visible",
+            "evidence": "orange matchstick-cut pieces mixed in",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              310.0,
+              354.0,
+              228.0,
+              137.0
+            ]
+          }
+        ],
+        "uncertainIngredients": [],
+        "source": "backend",
+        "model": "gemini-3.5-flash-lite",
+        "scanMetadata": {
+          "pipelineVersion": "dish-evidence-v1",
+          "reviewStatus": "not_needed",
+          "width": 440,
+          "height": 230,
+          "lowResolution": true,
+          "elapsedMs": 4458
+        }
+      }
+    }
+  },
+  {
+    "id": "salmon_lemon",
+    "sha256": "dd2ff9d04bbd97c6a98089f7fbc172ace410cb358bd9f272c0debd380d69db4d",
+    "elapsed_ms": 3422,
+    "status_code": 200,
+    "response": {
+      "success": true,
+      "data": {
+        "status": "identified",
+        "dishName": "Salmon en papillote",
+        "possibleDishes": [],
+        "ingredients": [
+          {
+            "name": "salmon",
+            "basis": "visible",
+            "evidence": "Pinkish orange fish fillet visible inside the parchment paper packet.",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              0.41,
+              0.46,
+              0.51,
+              0.53
+            ]
+          },
+          {
+            "name": "lemon",
+            "basis": "visible",
+            "evidence": "Yellow round slices of lemon placed on top of the salmon fillets.",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              0.57,
+              0.69,
+              0.26,
+              0.35
+            ]
+          },
+          {
+            "name": "dill",
+            "basis": "visible",
+            "evidence": "Green feathery herb fronds scattered over the salmon and lemon slices.",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              0.52,
+              0.56,
+              0.18,
+              0.28
+            ]
+          }
+        ],
+        "uncertainIngredients": [],
+        "source": "backend",
+        "model": "gemini-3.5-flash-lite",
+        "scanMetadata": {
+          "pipelineVersion": "dish-evidence-v1",
+          "reviewStatus": "not_needed",
+          "width": 440,
+          "height": 230,
+          "lowResolution": true,
+          "elapsedMs": 3408
+        }
+      }
+    }
+  },
+  {
+    "id": "tofu_stir_fry",
+    "sha256": "105af865a43f7601f7430e991c8173a0601c73c4ad6ed123925b8d0598199ce1",
+    "elapsed_ms": 3677,
+    "status_code": 200,
+    "response": {
+      "success": true,
+      "data": {
+        "status": "identified",
+        "dishName": "Tofu stir-fry",
+        "possibleDishes": [],
+        "ingredients": [
+          {
+            "name": "tofu",
+            "basis": "visible",
+            "evidence": "cubed golden-brown protein pieces in the pan and bowl",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              0.0,
+              0.05,
+              0.1,
+              0.88
+            ]
+          },
+          {
+            "name": "broccoli",
+            "basis": "visible",
+            "evidence": "green florets visible in both pan and bowl",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              0.07,
+              0.74,
+              0.22,
+              0.26
+            ]
+          },
+          {
+            "name": "bell pepper",
+            "basis": "visible",
+            "evidence": "red pepper slices throughout the dish",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              0.65,
+              0.51,
+              0.31,
+              0.28
+            ]
+          },
+          {
+            "name": "carrot",
+            "basis": "visible",
+            "evidence": "orange matchstick or strip cuts in the pan and bowl",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              0.15,
+              0.68,
+              0.09,
+              0.14
+            ]
+          },
+          {
+            "name": "white rice",
+            "basis": "visible",
+            "evidence": "cooked white grains in the blue bowl",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              0.65,
+              0.0,
+              0.24,
+              0.28
+            ]
+          },
+          {
+            "name": "sesame seeds",
+            "basis": "visible",
+            "evidence": "small white seeds sprinkled on top of the food in the bowl",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              0.77,
+              0.0,
+              0.23,
+              0.17
+            ]
+          },
+          {
+            "name": "green onion",
+            "basis": "visible",
+            "evidence": "thinly sliced green onion rings garnishing the bowl",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              0.74,
+              0.13,
+              0.26,
+              0.35
+            ]
+          },
+          {
+            "name": "coriander",
+            "basis": "visible",
+            "evidence": "leafy green herbs mixed into the bowl",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              0.65,
+              0.71,
+              0.29,
+              0.26
+            ]
+          }
+        ],
+        "uncertainIngredients": [],
+        "source": "backend",
+        "model": "gemini-3.5-flash-lite",
+        "scanMetadata": {
+          "pipelineVersion": "dish-evidence-v1",
+          "reviewStatus": "not_needed",
+          "width": 900,
+          "height": 471,
+          "lowResolution": false,
+          "elapsedMs": 3664
+        }
+      }
+    }
+  },
+  {
+    "id": "tomato_soup",
+    "sha256": "642182aa3fbb6ff97b3ead0285f3930c1b240db9940ab590817e3d1188d2a320",
+    "elapsed_ms": 2422,
+    "status_code": 200,
+    "response": {
+      "success": true,
+      "data": {
+        "status": "identified",
+        "dishName": "Tomato soup",
+        "possibleDishes": [],
+        "ingredients": [
+          {
+            "name": "tomato",
+            "basis": "visible",
+            "evidence": "Smooth orange-red blended liquid filling the pot, characteristic of tomato soup.",
+            "evidence_source": "image",
+            "needs_review": false,
+            "region": [
+              0.08,
+              0.05,
+              0.84,
+              0.75
+            ]
+          }
+        ],
+        "uncertainIngredients": [],
+        "source": "backend",
+        "model": "gemini-3.5-flash-lite",
+        "scanMetadata": {
+          "pipelineVersion": "dish-evidence-v1",
+          "reviewStatus": "not_needed",
+          "width": 440,
+          "height": 230,
+          "lowResolution": true,
+          "elapsedMs": 2411
+        }
+      }
+    }
+  }
+]

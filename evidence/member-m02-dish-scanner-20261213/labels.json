@@ -1,0 +1,183 @@
+{
+  "beef_mushroom_greens": {
+    "target": "Beef & mushroom greens stir-fry",
+    "visible_core": [
+      "beef",
+      "mushroom",
+      "rice",
+      "greens"
+    ],
+    "recipe_ingredients": [
+      "beef",
+      "ginger",
+      "spring greens",
+      "mushroom",
+      "oyster sauce",
+      "dark soy sauce",
+      "vegetable oil"
+    ],
+    "notes": "Rice appears in the photographed serving but the recipe page suggests serving over rice/noodles."
+  },
+  "chicken_stir_fry": {
+    "target": "Easy chicken stir-fry",
+    "visible_core": [
+      "chicken",
+      "carrot",
+      "egg noodles"
+    ],
+    "recipe_ingredients": [
+      "egg noodles",
+      "sunflower oil",
+      "cooked chicken",
+      "carrot",
+      "honey",
+      "soy sauce",
+      "lime",
+      "sesame seeds",
+      "coriander"
+    ],
+    "notes": "Provider/API error: no model output."
+  },
+  "coleslaw": {
+    "target": "Classic homemade coleslaw",
+    "visible_core": [
+      "cabbage",
+      "carrot",
+      "red onion"
+    ],
+    "recipe_ingredients": [
+      "white cabbage",
+      "carrot",
+      "red onion",
+      "dill (optional)",
+      "Dijon mustard",
+      "mayonnaise",
+      "yogurt or sour cream",
+      "white wine vinegar",
+      "paprika"
+    ],
+    "notes": "Dressing ingredients are not all visually verifiable."
+  },
+  "egg_fried_rice": {
+    "target": "Easy egg-fried rice",
+    "visible_core": [
+      "rice",
+      "egg",
+      "green onion"
+    ],
+    "recipe_ingredients": [
+      "long-grain rice",
+      "vegetable oil",
+      "onion",
+      "egg",
+      "spring onion"
+    ],
+    "notes": "Oil/seasoning are not visually verifiable."
+  },
+  "mushroom_omelette": {
+    "target": "Mushroom omelette",
+    "visible_core": [
+      "egg",
+      "mushroom"
+    ],
+    "recipe_ingredients": [
+      "olive oil",
+      "mushroom",
+      "vegetarian cheddar",
+      "parsley",
+      "egg"
+    ],
+    "notes": "Model additionally claimed onion visible; onion is not in this page recipe and should be reviewed as a possible false positive."
+  },
+  "potato_salad": {
+    "target": "Classic potato salad",
+    "visible_core": [
+      "potato"
+    ],
+    "recipe_ingredients": [
+      "new potato",
+      "shallot",
+      "capers (optional)",
+      "cornichons (optional)",
+      "mayonnaise",
+      "extra-virgin olive oil",
+      "white wine vinegar",
+      "parsley"
+    ],
+    "notes": "Some components are chopped/mixed; not every recipe item can be judged from image."
+  },
+  "prawn_stir_fry": {
+    "target": "Prawn & black pepper stir-fry",
+    "visible_core": [
+      "prawn/shrimp",
+      "noodles"
+    ],
+    "recipe_ingredients": [
+      "black peppercorns",
+      "prawns",
+      "sunflower oil",
+      "mixed vegetables and noodles",
+      "oyster sauce"
+    ],
+    "notes": "Model called this Shrimp Chow Mein (approximate dish label); shrimp/noodles/vegetables were recognized."
+  },
+  "salmon_lemon": {
+    "target": "Salmon en papillote with dill crème fraîche",
+    "visible_core": [
+      "salmon",
+      "lemon",
+      "dill"
+    ],
+    "recipe_ingredients": [
+      "salmon",
+      "lemon",
+      "olive oil or butter",
+      "crème fraîche",
+      "garlic mayonnaise",
+      "dill"
+    ],
+    "notes": "Baked salmon in parchment is a semantically matching name."
+  },
+  "tofu_stir_fry": {
+    "target": "Tofu stir-fry",
+    "visible_core": [
+      "tofu",
+      "carrot",
+      "red bell pepper",
+      "broccoli"
+    ],
+    "recipe_ingredients": [
+      "soy sauce",
+      "honey",
+      "white wine vinegar",
+      "tofu",
+      "sunflower oil",
+      "garlic",
+      "ginger",
+      "carrot",
+      "broccoli",
+      "red pepper",
+      "cornflour",
+      "spring onion",
+      "sesame seeds",
+      "coriander"
+    ],
+    "notes": "Recipe page says serve with rice; image shows rice too."
+  },
+  "tomato_soup": {
+    "target": "Tomato soup",
+    "visible_core": [],
+    "recipe_ingredients": [
+      "tomato",
+      "onion",
+      "carrot",
+      "celery",
+      "olive oil",
+      "tomato purée",
+      "sugar",
+      "bay leaves",
+      "vegetable stock"
+    ],
+    "notes": "Pureed soup makes ingredient identities visually hidden; tomato is a recipe-level/inferred label, not a visually confirmed ingredient."
+  }
+}

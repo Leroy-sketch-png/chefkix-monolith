@@ -1,0 +1,82 @@
+[
+  {
+    "id": "egg_fried_rice",
+    "page": "https://www.bbcgoodfood.com/recipes/egg-fried-rice",
+    "image_url": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/egg-fried-rice-70b2cce.jpg?resize=440%2C230",
+    "file": "egg_fried_rice.jpg",
+    "bytes": 32761,
+    "status": "downloaded"
+  },
+  {
+    "id": "mushroom_omelette",
+    "page": "https://www.bbcgoodfood.com/recipes/cheesy-mushroom-omelette",
+    "image_url": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/recipe-image-legacy-id-1475_12-16ef63a.jpg?resize=440%2C230",
+    "file": "mushroom_omelette.jpg",
+    "bytes": 34553,
+    "status": "downloaded"
+  },
+  {
+    "id": "tofu_stir_fry",
+    "page": "https://www.bbcgoodfood.com/recipes/tofu-stir-fry",
+    "image_url": "https://images.production.immediate.co.uk/volatile/sites/30/2022/01/Tofu-stir-fry-16f5101.jpg?resize=900%2C471",
+    "file": "tofu_stir_fry.jpg",
+    "bytes": 118261,
+    "status": "downloaded"
+  },
+  {
+    "id": "tomato_soup",
+    "page": "https://www.bbcgoodfood.com/recipes/tomato-soup",
+    "image_url": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/recipe-image-legacy-id-1116452_11-a8988c1.jpg?resize=440%2C230",
+    "file": "tomato_soup.jpg",
+    "bytes": 26406,
+    "status": "downloaded"
+  },
+  {
+    "id": "beef_mushroom_greens",
+    "page": "https://www.bbcgoodfood.com/recipes/10360/beef-mushroom-and-greens-stirfry",
+    "image_url": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/recipe-image-legacy-id-24194_11-8ffe520.jpg?resize=440%2C230",
+    "file": "beef_mushroom_greens.jpg",
+    "bytes": 25439,
+    "status": "downloaded"
+  },
+  {
+    "id": "chicken_stir_fry",
+    "page": "https://www.bbcgoodfood.com/recipes/zingy-chicken-stir-fry",
+    "image_url": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/recipe-image-legacy-id-14362_11-f85caa7.jpg?resize=440%2C230",
+    "file": "chicken_stir_fry.jpg",
+    "bytes": 31579,
+    "status": "downloaded"
+  },
+  {
+    "id": "salmon_lemon",
+    "page": "https://www.bbcgoodfood.com/recipes/salmon-en-papillote-with-dill-creme-fraiche",
+    "image_url": "https://images.production.immediate.co.uk/volatile/sites/30/2024/10/AirFryerSalmonEnPapilloteDillCremeFraiche-c423de5.jpg?resize=440%2C230",
+    "file": "salmon_lemon.jpg",
+    "bytes": 34997,
+    "status": "downloaded"
+  },
+  {
+    "id": "prawn_stir_fry",
+    "page": "https://www.bbcgoodfood.com/recipes/prawn-black-pepper-stir-fry",
+    "image_url": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/recipe-image-legacy-id-4330_11-bced893.jpg?resize=440%2C230",
+    "file": "prawn_stir_fry.jpg",
+    "bytes": 34616,
+    "status": "downloaded"
+  },
+  {
+    "id": "potato_salad",
+    "page": "https://www.bbcgoodfood.com/recipes/classic-potato-salad",
+    "image_url": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/potato-salad-main-272de70.jpg?resize=440%2C230",
+    "file": "potato_salad.jpg",
+    "bytes": 37918,
+    "status": "downloaded"
+  },
+  {
+    "id": "coleslaw",
+    "page": "https://www.bbcgoodfood.com/recipes/classic-homemade-coleslaw",
+    "image_url": "https://images.production.immediate.co.uk/volatile/sites/30/2021/03/Classic-homemade-coleslaw-cd8edba.jpg?resize=900%2C471",
+    "file": "coleslaw.jpg",
+    "bytes": 156882,
+    "status": "downloaded"
+  }
+]

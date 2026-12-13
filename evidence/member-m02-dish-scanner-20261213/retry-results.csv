@@ -1,0 +1,2 @@
+﻿id,target_dish,http_status,predicted_dish,model_status,visible_predictions,inferred_predictions,elapsed_ms,sha256,image_file,source_url,notes
+chicken_stir_fry_retry_1,Easy chicken stir-fry,200,Chicken Chow Mein,identified,chicken; noodles; bell pepper; sesame seeds; cilantro,soy sauce; garlic; ginger,4099,a6f1e22ef58ead8f69e5d92e66e311fb8df29fda024a2eac75e6051670e53bb4,chicken_stir_fry.jpg,https://www.bbcgoodfood.com/recipes/zingy-chicken-stir-fry,Retry 1 after original baseline HTTP 502; semantic dish label is approximate (Chicken Chow Mein); 4.099 s exceeds 3 s.

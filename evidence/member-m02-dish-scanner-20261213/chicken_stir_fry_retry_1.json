@@ -1,0 +1,54 @@
+{
+  "id": "chicken_stir_fry_retry_1",
+  "retries_original_baseline": 1,
+  "status_code": 200,
+  "elapsed_ms": 4099,
+  "sha256": "a6f1e22ef58ead8f69e5d92e66e311fb8df29fda024a2eac75e6051670e53bb4",
+  "response": {
+    "success": true,
+    "data": {
+      "status": "identified",
+      "dishName": "Chicken Chow Mein",
+      "possibleDishes": [
+        "Chicken Chow Mein",
+        "Chicken Stir-Fry Noodles"
+      ],
+      "ingredients": [
+        {
+          "name": "chicken",
+          "basis": "visible"
+        },
+        {
+          "name": "noodles",
+          "basis": "visible"
+        },
+        {
+          "name": "bell pepper",
+          "basis": "visible"
+        },
+        {
+          "name": "sesame seeds",
+          "basis": "visible"
+        },
+        {
+          "name": "cilantro",
+          "basis": "visible"
+        },
+        {
+          "name": "soy sauce",
+          "basis": "inferred"
+        },
+        {
+          "name": "garlic",
+          "basis": "inferred"
+        },
+        {
+          "name": "ginger",
+          "basis": "inferred"
+        }
+      ],
+      "source": "backend",
+      "model": "gemini-3.5-flash-lite"
+    }
+  }
+}

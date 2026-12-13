@@ -1,0 +1,206 @@
+{
+  "scope": "Development diagnostic; labels derived from already seen examples, not independent benchmark. Core recall uses only visible_core; recipe reference is not complete pixel truth.",
+  "cases": [
+    {
+      "id": "beef_mushroom_greens",
+      "file": "beef_mushroom_greens.jpg",
+      "sha256": "c5829b967050ab26adeb7b658743a8f3e7b64d3d3d2d45f4b6e21a329fb4da1f",
+      "context": "Beef & mushroom greens stir-fry",
+      "visible_core": [
+        "beef",
+        "mushroom",
+        "rice",
+        "greens"
+      ],
+      "recipe_reference": [
+        "beef",
+        "ginger",
+        "spring greens",
+        "mushroom",
+        "oyster sauce",
+        "dark soy sauce",
+        "vegetable oil"
+      ]
+    },
+    {
+      "id": "chicken_stir_fry",
+      "file": "chicken_stir_fry.jpg",
+      "sha256": "a6f1e22ef58ead8f69e5d92e66e311fb8df29fda024a2eac75e6051670e53bb4",
+      "context": "Easy chicken stir-fry",
+      "visible_core": [
+        "chicken",
+        "carrot",
+        "egg noodles"
+      ],
+      "recipe_reference": [
+        "egg noodles",
+        "sunflower oil",
+        "cooked chicken",
+        "carrot",
+        "honey",
+        "soy sauce",
+        "lime",
+        "sesame seeds",
+        "coriander"
+      ]
+    },
+    {
+      "id": "coleslaw",
+      "file": "coleslaw.jpg",
+      "sha256": "00eafd32932121b988f38d689ef8fc29516d6f6b6e9f3763d5deb5d6dbda37ad",
+      "context": "Classic homemade coleslaw",
+      "visible_core": [
+        "cabbage",
+        "carrot",
+        "red onion"
+      ],
+      "recipe_reference": [
+        "white cabbage",
+        "carrot",
+        "red onion",
+        "dill (optional)",
+        "Dijon mustard",
+        "mayonnaise",
+        "yogurt or sour cream",
+        "white wine vinegar",
+        "paprika"
+      ]
+    },
+    {
+      "id": "egg_fried_rice",
+      "file": "egg_fried_rice.jpg",
+      "sha256": "d2440b6723ae3892a52cad502b18e2320be18d25b5dacf3862a303c9e4a50954",
+      "context": "Easy egg-fried rice",
+      "visible_core": [
+        "rice",
+        "egg",
+        "green onion"
+      ],
+      "recipe_reference": [
+        "long-grain rice",
+        "vegetable oil",
+        "onion",
+        "egg",
+        "spring onion"
+      ]
+    },
+    {
+      "id": "mushroom_omelette",
+      "file": "mushroom_omelette.jpg",
+      "sha256": "7dfaf0ee4ed94b39dec103db7b76d0746fc9c4fc9c61d5f91e43ce9467a2daca",
+      "context": "Mushroom omelette",
+      "visible_core": [
+        "egg",
+        "mushroom"
+      ],
+      "recipe_reference": [
+        "olive oil",
+        "mushroom",
+        "vegetarian cheddar",
+        "parsley",
+        "egg"
+      ]
+    },
+    {
+      "id": "potato_salad",
+      "file": "potato_salad.jpg",
+      "sha256": "c3407778de7dbbbc4f0e987cf1c50a79f14d43aa177fde98ac88de205d6d1232",
+      "context": "Classic potato salad",
+      "visible_core": [
+        "potato"
+      ],
+      "recipe_reference": [
+        "new potato",
+        "shallot",
+        "capers (optional)",
+        "cornichons (optional)",
+        "mayonnaise",
+        "extra-virgin olive oil",
+        "white wine vinegar",
+        "parsley"
+      ]
+    },
+    {
+      "id": "prawn_stir_fry",
+      "file": "prawn_stir_fry.jpg",
+      "sha256": "b5d8d7cae3d8f28b6c41230def47d789486f397d61904aa6a4448658496ad2fd",
+      "context": "Prawn & black pepper stir-fry",
+      "visible_core": [
+        "prawn/shrimp",
+        "noodles"
+      ],
+      "recipe_reference": [
+        "black peppercorns",
+        "prawns",
+        "sunflower oil",
+        "mixed vegetables and noodles",
+        "oyster sauce"
+      ]
+    },
+    {
+      "id": "salmon_lemon",
+      "file": "salmon_lemon.jpg",
+      "sha256": "dd2ff9d04bbd97c6a98089f7fbc172ace410cb358bd9f272c0debd380d69db4d",
+      "context": "Salmon en papillote with dill crème fraîche",
+      "visible_core": [
+        "salmon",
+        "lemon",
+        "dill"
+      ],
+      "recipe_reference": [
+        "salmon",
+        "lemon",
+        "olive oil or butter",
+        "crème fraîche",
+        "garlic mayonnaise",
+        "dill"
+      ]
+    },
+    {
+      "id": "tofu_stir_fry",
+      "file": "tofu_stir_fry.jpg",
+      "sha256": "105af865a43f7601f7430e991c8173a0601c73c4ad6ed123925b8d0598199ce1",
+      "context": "Tofu stir-fry",
+      "visible_core": [
+        "tofu",
+        "carrot",
+        "red bell pepper",
+        "broccoli"
+      ],
+      "recipe_reference": [
+        "soy sauce",
+        "honey",
+        "white wine vinegar",
+        "tofu",
+        "sunflower oil",
+        "garlic",
+        "ginger",
+        "carrot",
+        "broccoli",
+        "red pepper",
+        "cornflour",
+        "spring onion",
+        "sesame seeds",
+        "coriander"
+      ]
+    },
+    {
+      "id": "tomato_soup",
+      "file": "tomato_soup.jpg",
+      "sha256": "642182aa3fbb6ff97b3ead0285f3930c1b240db9940ab590817e3d1188d2a320",
+      "context": "Tomato soup",
+      "visible_core": [],
+      "recipe_reference": [
+        "tomato",
+        "onion",
+        "carrot",
+        "celery",
+        "olive oil",
+        "tomato purée",
+        "sugar",
+        "bay leaves",
+        "vegetable stock"
+      ]
+    }
+  ]
+}

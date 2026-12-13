@@ -1,0 +1,479 @@
+[
+  {
+    "id": "beef_mushroom_greens",
+    "status_code": 200,
+    "elapsed_ms": 3097,
+    "sha256": "c5829b967050ab26adeb7b658743a8f3e7b64d3d3d2d45f4b6e21a329fb4da1f",
+    "response": {
+      "success": true,
+      "data": {
+        "status": "identified",
+        "dishName": "Beef and Mushroom Stir-Fry with Rice",
+        "possibleDishes": [
+          "Beef and Mushroom Stir-Fry with Rice",
+          "Beef with Mushrooms over Rice"
+        ],
+        "ingredients": [
+          {
+            "name": "beef",
+            "basis": "visible"
+          },
+          {
+            "name": "mushrooms",
+            "basis": "visible"
+          },
+          {
+            "name": "rice",
+            "basis": "visible"
+          },
+          {
+            "name": "greens",
+            "basis": "visible"
+          },
+          {
+            "name": "soy sauce",
+            "basis": "inferred"
+          },
+          {
+            "name": "garlic",
+            "basis": "inferred"
+          },
+          {
+            "name": "cooking oil",
+            "basis": "inferred"
+          }
+        ],
+        "source": "backend",
+        "model": "gemini-3.5-flash-lite"
+      }
+    }
+  },
+  {
+    "id": "chicken_stir_fry",
+    "status_code": 502,
+    "elapsed_ms": 1822,
+    "sha256": "a6f1e22ef58ead8f69e5d92e66e311fb8df29fda024a2eac75e6051670e53bb4",
+    "response": {
+      "success": false,
+      "data": null,
+      "message": "Food image analysis failed",
+      "statusCode": 502
+    }
+  },
+  {
+    "id": "coleslaw",
+    "status_code": 200,
+    "elapsed_ms": 2301,
+    "sha256": "00eafd32932121b988f38d689ef8fc29516d6f6b6e9f3763d5deb5d6dbda37ad",
+    "response": {
+      "success": true,
+      "data": {
+        "status": "identified",
+        "dishName": "Coleslaw",
+        "possibleDishes": [
+          "Coleslaw",
+          "Cabbage salad"
+        ],
+        "ingredients": [
+          {
+            "name": "cabbage",
+            "basis": "visible"
+          },
+          {
+            "name": "carrot",
+            "basis": "visible"
+          },
+          {
+            "name": "red onion",
+            "basis": "visible"
+          },
+          {
+            "name": "dill",
+            "basis": "visible"
+          },
+          {
+            "name": "paprika",
+            "basis": "visible"
+          },
+          {
+            "name": "mayonnaise",
+            "basis": "inferred"
+          },
+          {
+            "name": "vinegar",
+            "basis": "inferred"
+          },
+          {
+            "name": "salt",
+            "basis": "inferred"
+          },
+          {
+            "name": "black pepper",
+            "basis": "inferred"
+          }
+        ],
+        "source": "backend",
+        "model": "gemini-3.5-flash-lite"
+      }
+    }
+  },
+  {
+    "id": "egg_fried_rice",
+    "status_code": 200,
+    "elapsed_ms": 2575,
+    "sha256": "d2440b6723ae3892a52cad502b18e2320be18d25b5dacf3862a303c9e4a50954",
+    "response": {
+      "success": true,
+      "data": {
+        "status": "identified",
+        "dishName": "Egg Fried Rice",
+        "possibleDishes": [
+          "Egg Fried Rice"
+        ],
+        "ingredients": [
+          {
+            "name": "rice",
+            "basis": "visible"
+          },
+          {
+            "name": "egg",
+            "basis": "visible"
+          },
+          {
+            "name": "green onion",
+            "basis": "visible"
+          },
+          {
+            "name": "cooking oil",
+            "basis": "inferred"
+          },
+          {
+            "name": "soy sauce",
+            "basis": "inferred"
+          },
+          {
+            "name": "salt",
+            "basis": "inferred"
+          }
+        ],
+        "source": "backend",
+        "model": "gemini-3.5-flash-lite"
+      }
+    }
+  },
+  {
+    "id": "mushroom_omelette",
+    "status_code": 200,
+    "elapsed_ms": 2738,
+    "sha256": "7dfaf0ee4ed94b39dec103db7b76d0746fc9c4fc9c61d5f91e43ce9467a2daca",
+    "response": {
+      "success": true,
+      "data": {
+        "status": "identified",
+        "dishName": "Mushroom Omelette",
+        "possibleDishes": [
+          "Mushroom Omelette"
+        ],
+        "ingredients": [
+          {
+            "name": "egg",
+            "basis": "visible"
+          },
+          {
+            "name": "mushroom",
+            "basis": "visible"
+          },
+          {
+            "name": "parsley",
+            "basis": "visible"
+          },
+          {
+            "name": "onion",
+            "basis": "visible"
+          },
+          {
+            "name": "butter",
+            "basis": "inferred"
+          },
+          {
+            "name": "salt",
+            "basis": "inferred"
+          },
+          {
+            "name": "black pepper",
+            "basis": "inferred"
+          }
+        ],
+        "source": "backend",
+        "model": "gemini-3.5-flash-lite"
+      }
+    }
+  },
+  {
+    "id": "potato_salad",
+    "status_code": 200,
+    "elapsed_ms": 2331,
+    "sha256": "c3407778de7dbbbc4f0e987cf1c50a79f14d43aa177fde98ac88de205d6d1232",
+    "response": {
+      "success": true,
+      "data": {
+        "status": "identified",
+        "dishName": "Potato Salad",
+        "possibleDishes": [
+          "Potato Salad"
+        ],
+        "ingredients": [
+          {
+            "name": "potato",
+            "basis": "visible"
+          },
+          {
+            "name": "parsley",
+            "basis": "visible"
+          },
+          {
+            "name": "onion",
+            "basis": "visible"
+          },
+          {
+            "name": "mayonnaise",
+            "basis": "visible"
+          },
+          {
+            "name": "salt",
+            "basis": "inferred"
+          },
+          {
+            "name": "black pepper",
+            "basis": "inferred"
+          }
+        ],
+        "source": "backend",
+        "model": "gemini-3.5-flash-lite"
+      }
+    }
+  },
+  {
+    "id": "prawn_stir_fry",
+    "status_code": 200,
+    "elapsed_ms": 2325,
+    "sha256": "b5d8d7cae3d8f28b6c41230def47d789486f397d61904aa6a4448658496ad2fd",
+    "response": {
+      "success": true,
+      "data": {
+        "status": "identified",
+        "dishName": "Shrimp Chow Mein",
+        "possibleDishes": [
+          "Shrimp Chow Mein",
+          "Shrimp Lo Mein",
+          "Stir-fried Noodles with Shrimp and Vegetables"
+        ],
+        "ingredients": [
+          {
+            "name": "shrimp",
+            "basis": "visible"
+          },
+          {
+            "name": "noodles",
+            "basis": "visible"
+          },
+          {
+            "name": "baby corn",
+            "basis": "visible"
+          },
+          {
+            "name": "bok choy",
+            "basis": "visible"
+          },
+          {
+            "name": "bean sprouts",
+            "basis": "visible"
+          },
+          {
+            "name": "carrot",
+            "basis": "visible"
+          },
+          {
+            "name": "chili pepper",
+            "basis": "visible"
+          },
+          {
+            "name": "soy sauce",
+            "basis": "inferred"
+          },
+          {
+            "name": "garlic",
+            "basis": "inferred"
+          },
+          {
+            "name": "ginger",
+            "basis": "inferred"
+          },
+          {
+            "name": "cooking oil",
+            "basis": "inferred"
+          }
+        ],
+        "source": "backend",
+        "model": "gemini-3.5-flash-lite"
+      }
+    }
+  },
+  {
+    "id": "salmon_lemon",
+    "status_code": 200,
+    "elapsed_ms": 2364,
+    "sha256": "dd2ff9d04bbd97c6a98089f7fbc172ace410cb358bd9f272c0debd380d69db4d",
+    "response": {
+      "success": true,
+      "data": {
+        "status": "identified",
+        "dishName": "Baked Salmon in Parchment",
+        "possibleDishes": [
+          "Baked Salmon in Parchment",
+          "Salmon en Papillote",
+          "Roasted Salmon Fillet"
+        ],
+        "ingredients": [
+          {
+            "name": "salmon",
+            "basis": "visible"
+          },
+          {
+            "name": "lemon",
+            "basis": "visible"
+          },
+          {
+            "name": "dill",
+            "basis": "visible"
+          },
+          {
+            "name": "parchment paper",
+            "basis": "visible"
+          },
+          {
+            "name": "olive oil",
+            "basis": "inferred"
+          },
+          {
+            "name": "salt",
+            "basis": "inferred"
+          },
+          {
+            "name": "black pepper",
+            "basis": "inferred"
+          }
+        ],
+        "source": "backend",
+        "model": "gemini-3.5-flash-lite"
+      }
+    }
+  },
+  {
+    "id": "tofu_stir_fry",
+    "status_code": 200,
+    "elapsed_ms": 2988,
+    "sha256": "105af865a43f7601f7430e991c8173a0601c73c4ad6ed123925b8d0598199ce1",
+    "response": {
+      "success": true,
+      "data": {
+        "status": "identified",
+        "dishName": "Tofu and Vegetable Stir-Fry",
+        "possibleDishes": [
+          "Tofu and Vegetable Stir-Fry",
+          "Tofu Stir-Fry with Rice"
+        ],
+        "ingredients": [
+          {
+            "name": "Tofu",
+            "basis": "visible"
+          },
+          {
+            "name": "Broccoli",
+            "basis": "visible"
+          },
+          {
+            "name": "Red bell pepper",
+            "basis": "visible"
+          },
+          {
+            "name": "Carrot",
+            "basis": "visible"
+          },
+          {
+            "name": "Rice",
+            "basis": "visible"
+          },
+          {
+            "name": "Sesame seeds",
+            "basis": "visible"
+          },
+          {
+            "name": "Cilantro",
+            "basis": "visible"
+          },
+          {
+            "name": "Green onion",
+            "basis": "visible"
+          },
+          {
+            "name": "Soy sauce",
+            "basis": "inferred"
+          },
+          {
+            "name": "Vegetable oil",
+            "basis": "inferred"
+          },
+          {
+            "name": "Garlic",
+            "basis": "inferred"
+          },
+          {
+            "name": "Ginger",
+            "basis": "inferred"
+          }
+        ],
+        "source": "backend",
+        "model": "gemini-3.5-flash-lite"
+      }
+    }
+  },
+  {
+    "id": "tomato_soup",
+    "status_code": 200,
+    "elapsed_ms": 2043,
+    "sha256": "642182aa3fbb6ff97b3ead0285f3930c1b240db9940ab590817e3d1188d2a320",
+    "response": {
+      "success": true,
+      "data": {
+        "status": "identified",
+        "dishName": "Tomato Soup",
+        "possibleDishes": [
+          "Tomato Soup",
+          "Pumpkin Soup",
+          "Butternut Squash Soup"
+        ],
+        "ingredients": [
+          {
+            "name": "Tomato",
+            "basis": "inferred"
+          },
+          {
+            "name": "Broth",
+            "basis": "inferred"
+          },
+          {
+            "name": "Onion",
+            "basis": "inferred"
+          },
+          {
+            "name": "Garlic",
+            "basis": "inferred"
+          }
+        ],
+        "source": "backend",
+        "model": "gemini-3.5-flash-lite"
+      }
+    }
+  }
+]

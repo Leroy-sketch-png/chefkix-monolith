@@ -1,0 +1,372 @@
+[
+  {
+    "id": "beef_mushroom_greens",
+    "context": "Beef & mushroom greens stir-fry",
+    "sha256": "c5829b967050ab26adeb7b658743a8f3e7b64d3d3d2d45f4b6e21a329fb4da1f",
+    "elapsed_ms": 2194,
+    "status_code": 200,
+    "response": {
+      "success": true,
+      "data": {
+        "status": "identified",
+        "dishName": "Beef and mushroom greens stir-fry",
+        "possibleDishes": [],
+        "ingredients": [
+          {
+            "name": "beef",
+            "basis": "visible"
+          },
+          {
+            "name": "mushroom",
+            "basis": "visible"
+          },
+          {
+            "name": "greens",
+            "basis": "visible"
+          },
+          {
+            "name": "rice",
+            "basis": "visible"
+          }
+        ],
+        "source": "backend",
+        "model": "gemini-3.5-flash-lite"
+      }
+    }
+  },
+  {
+    "id": "chicken_stir_fry",
+    "context": "Easy chicken stir-fry",
+    "sha256": "a6f1e22ef58ead8f69e5d92e66e311fb8df29fda024a2eac75e6051670e53bb4",
+    "elapsed_ms": 2348,
+    "status_code": 200,
+    "response": {
+      "success": true,
+      "data": {
+        "status": "identified",
+        "dishName": "Chicken stir-fry",
+        "possibleDishes": [],
+        "ingredients": [
+          {
+            "name": "noodles",
+            "basis": "visible"
+          },
+          {
+            "name": "chicken",
+            "basis": "visible"
+          },
+          {
+            "name": "bell pepper",
+            "basis": "visible"
+          },
+          {
+            "name": "sesame seeds",
+            "basis": "visible"
+          },
+          {
+            "name": "cilantro",
+            "basis": "visible"
+          }
+        ],
+        "source": "backend",
+        "model": "gemini-3.5-flash-lite"
+      }
+    }
+  },
+  {
+    "id": "coleslaw",
+    "context": "Classic homemade coleslaw",
+    "sha256": "00eafd32932121b988f38d689ef8fc29516d6f6b6e9f3763d5deb5d6dbda37ad",
+    "elapsed_ms": 6057,
+    "status_code": 200,
+    "response": {
+      "success": true,
+      "data": {
+        "status": "identified",
+        "dishName": "Coleslaw",
+        "possibleDishes": [],
+        "ingredients": [
+          {
+            "name": "cabbage",
+            "basis": "visible"
+          },
+          {
+            "name": "carrot",
+            "basis": "visible"
+          },
+          {
+            "name": "red onion",
+            "basis": "visible"
+          },
+          {
+            "name": "dill",
+            "basis": "visible"
+          },
+          {
+            "name": "paprika",
+            "basis": "visible"
+          }
+        ],
+        "source": "backend",
+        "model": "gemini-3.5-flash-lite"
+      }
+    }
+  },
+  {
+    "id": "egg_fried_rice",
+    "context": "Easy egg-fried rice",
+    "sha256": "d2440b6723ae3892a52cad502b18e2320be18d25b5dacf3862a303c9e4a50954",
+    "elapsed_ms": 2078,
+    "status_code": 200,
+    "response": {
+      "success": true,
+      "data": {
+        "status": "identified",
+        "dishName": "Egg-fried rice",
+        "possibleDishes": [],
+        "ingredients": [
+          {
+            "name": "rice",
+            "basis": "visible"
+          },
+          {
+            "name": "egg",
+            "basis": "visible"
+          },
+          {
+            "name": "scallion",
+            "basis": "visible"
+          }
+        ],
+        "source": "backend",
+        "model": "gemini-3.5-flash-lite"
+      }
+    }
+  },
+  {
+    "id": "mushroom_omelette",
+    "context": "Mushroom omelette",
+    "sha256": "7dfaf0ee4ed94b39dec103db7b76d0746fc9c4fc9c61d5f91e43ce9467a2daca",
+    "elapsed_ms": 2912,
+    "status_code": 200,
+    "response": {
+      "success": true,
+      "data": {
+        "status": "identified",
+        "dishName": "Mushroom omelette",
+        "possibleDishes": [],
+        "ingredients": [
+          {
+            "name": "egg",
+            "basis": "visible"
+          },
+          {
+            "name": "mushroom",
+            "basis": "visible"
+          },
+          {
+            "name": "onion",
+            "basis": "visible"
+          },
+          {
+            "name": "herbs",
+            "basis": "visible"
+          }
+        ],
+        "source": "backend",
+        "model": "gemini-3.5-flash-lite"
+      }
+    }
+  },
+  {
+    "id": "potato_salad",
+    "context": "Classic potato salad",
+    "sha256": "c3407778de7dbbbc4f0e987cf1c50a79f14d43aa177fde98ac88de205d6d1232",
+    "elapsed_ms": 1874,
+    "status_code": 200,
+    "response": {
+      "success": true,
+      "data": {
+        "status": "identified",
+        "dishName": "Potato salad",
+        "possibleDishes": [],
+        "ingredients": [
+          {
+            "name": "potato",
+            "basis": "visible"
+          },
+          {
+            "name": "parsley",
+            "basis": "visible"
+          },
+          {
+            "name": "mayonnaise",
+            "basis": "visible"
+          }
+        ],
+        "source": "backend",
+        "model": "gemini-3.5-flash-lite"
+      }
+    }
+  },
+  {
+    "id": "prawn_stir_fry",
+    "context": "Prawn & black pepper stir-fry",
+    "sha256": "b5d8d7cae3d8f28b6c41230def47d789486f397d61904aa6a4448658496ad2fd",
+    "elapsed_ms": 3069,
+    "status_code": 200,
+    "response": {
+      "success": true,
+      "data": {
+        "status": "identified",
+        "dishName": "Prawn and vegetable stir-fry with noodles",
+        "possibleDishes": [],
+        "ingredients": [
+          {
+            "name": "prawn",
+            "basis": "visible"
+          },
+          {
+            "name": "noodle",
+            "basis": "visible"
+          },
+          {
+            "name": "bok choy",
+            "basis": "visible"
+          },
+          {
+            "name": "bean sprout",
+            "basis": "visible"
+          },
+          {
+            "name": "baby corn",
+            "basis": "visible"
+          },
+          {
+            "name": "chili pepper",
+            "basis": "visible"
+          },
+          {
+            "name": "carrot",
+            "basis": "visible"
+          },
+          {
+            "name": "black pepper",
+            "basis": "visible"
+          }
+        ],
+        "source": "backend",
+        "model": "gemini-3.5-flash-lite"
+      }
+    }
+  },
+  {
+    "id": "salmon_lemon",
+    "context": "Salmon en papillote with dill crème fraîche",
+    "sha256": "dd2ff9d04bbd97c6a98089f7fbc172ace410cb358bd9f272c0debd380d69db4d",
+    "elapsed_ms": 2340,
+    "status_code": 200,
+    "response": {
+      "success": true,
+      "data": {
+        "status": "identified",
+        "dishName": "Salmon en papillote",
+        "possibleDishes": [],
+        "ingredients": [
+          {
+            "name": "salmon",
+            "basis": "visible"
+          },
+          {
+            "name": "lemon",
+            "basis": "visible"
+          },
+          {
+            "name": "dill",
+            "basis": "visible"
+          },
+          {
+            "name": "crème fraîche",
+            "basis": "visible"
+          }
+        ],
+        "source": "backend",
+        "model": "gemini-3.5-flash-lite"
+      }
+    }
+  },
+  {
+    "id": "tofu_stir_fry",
+    "context": "Tofu stir-fry",
+    "sha256": "105af865a43f7601f7430e991c8173a0601c73c4ad6ed123925b8d0598199ce1",
+    "elapsed_ms": 2346,
+    "status_code": 200,
+    "response": {
+      "success": true,
+      "data": {
+        "status": "identified",
+        "dishName": "Tofu stir-fry",
+        "possibleDishes": [],
+        "ingredients": [
+          {
+            "name": "tofu",
+            "basis": "visible"
+          },
+          {
+            "name": "broccoli",
+            "basis": "visible"
+          },
+          {
+            "name": "carrot",
+            "basis": "visible"
+          },
+          {
+            "name": "bell pepper",
+            "basis": "visible"
+          },
+          {
+            "name": "rice",
+            "basis": "visible"
+          },
+          {
+            "name": "sesame seeds",
+            "basis": "visible"
+          },
+          {
+            "name": "scallion",
+            "basis": "visible"
+          },
+          {
+            "name": "cilantro",
+            "basis": "visible"
+          }
+        ],
+        "source": "backend",
+        "model": "gemini-3.5-flash-lite"
+      }
+    }
+  },
+  {
+    "id": "tomato_soup",
+    "context": "Tomato soup",
+    "sha256": "642182aa3fbb6ff97b3ead0285f3930c1b240db9940ab590817e3d1188d2a320",
+    "elapsed_ms": 3821,
+    "status_code": 200,
+    "response": {
+      "success": true,
+      "data": {
+        "status": "identified",
+        "dishName": "Tomato soup",
+        "possibleDishes": [],
+        "ingredients": [
+          {
+            "name": "tomato",
+            "basis": "inferred"
+          }
+        ],
+        "source": "backend",
+        "model": "gemini-3.5-flash-lite"
+      }
+    }
+  }
+]
