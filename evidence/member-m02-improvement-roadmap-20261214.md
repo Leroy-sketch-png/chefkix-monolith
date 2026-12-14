@@ -9,7 +9,7 @@ Ngày lập: 2026-12-14 (Asia/Saigon). Đây là roadmap; chưa phải kết qu�
 - Rerun 13 ảnh cũ: chế độ một nguyên liệu có 7 ứng viên, 5 nhãn khớp và 2 sai (muối → rice; bơ → tofu). Đây là bộ chẩn đoán cũ, không phải cohort độc lập.
 - Graph từng trả lựa chọn cho Lemon, Garlic, Tofu và Onion; Chicken/Rice cùng một số nhãn khác trả `source_not_in_graph`. Các kết quả này là quan sát local cũ, không bảo đảm cặp thay thế phù hợp hoặc an toàn.
 - Đã chuẩn bị bộ 14 ảnh và phiếu 42 lượt trong [run plan](member-m02-integrated-pipeline-run-plan-20261214.md). Chưa chạy cohort đó.
-- Đường hiện tại thấy trong code là YOLO → người dùng xác nhận → graph; CLIP chưa được gọi trong đường đó. Adapter retrieveRecipesFromDishPhoto chưa có call site. DishPhotoRetrievalPanel gọi analyzeDishPhoto qua food-image-analysis endpoint; đây là adapter khác. CLIP route hiện có dùng CROSS_MODAL_RETRIEVAL_BACKEND_URL và trả 503 INTEGRATION_PENDING nếu cấu hình upstream trống. Chưa xác minh runtime có cấu hình upstream; không phát sinh model call.
+- Đường hiện tại thấy trong code là YOLO → người dùng xác nhận → graph; CLIP chưa được gọi trong đường đó. Adapter retrieveRecipesFromDishPhoto chưa có call site. DishPhotoRetrievalPanel gọi analyzeDishPhoto qua food-image-analysis endpoint; đây là adapter khác. CLIP route hiện có dùng CROSS_MODAL_RETRIEVAL_BACKEND_URL và trả 503 INTEGRATION_PENDING nếu upstream trống. FE .env.local có key này, nhưng giá trị được kiểm tra không parse được thành absolute HTTP(S) URL (có whitespace, không có scheme/colon); không in giá trị và không phát sinh model call.
 
 ## Thứ tự cải thiện
 
