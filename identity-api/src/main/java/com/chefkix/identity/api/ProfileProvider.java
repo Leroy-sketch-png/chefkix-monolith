@@ -84,7 +84,7 @@ public interface ProfileProvider {
      */
     PlanningPreferences getPlanningPreferences(String userId);
 
-    /** Empty optional means the authenticated user's profile could not be found. */
+    /** Empty optional means the authenticated user's profile is missing or its allergen flags are invalid. */
     Optional<List<String>> findAllergenFlags(String userId);
 
     /**

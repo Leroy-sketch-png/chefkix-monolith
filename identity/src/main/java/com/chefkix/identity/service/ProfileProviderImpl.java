@@ -204,7 +204,16 @@ public class ProfileProviderImpl implements ProfileProvider {
     @Override
     public Optional<List<String>> findAllergenFlags(String userId) {
         return userProfileRepository.findByUserId(userId)
-                .map(profile -> AllergenFlagNormalizer.normalize(profile.getAllergenFlags()));
+                .flatMap(profile -> {
+                    List<String> allergenFlags = profile.getAllergenFlags();
+                    // A missing or malformed field is not the same as a user
+                    // explicitly saving an empty allergen list. Callers use an
+                    // empty Optional to fail closed when the profile is unclear.
+                    if (!knownRestrictionList(allergenFlags)) {
+                        return Optional.empty();
+                    }
+                    return Optional.of(AllergenFlagNormalizer.normalize(allergenFlags));
+                });
     }
 
     @Override
