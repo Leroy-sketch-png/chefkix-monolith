@@ -113,6 +113,8 @@ public class RecipeProviderImpl implements RecipeProvider {
                         ? recipe.getCoverImageUrl().get(0)
                         : null)
                 .authorId(recipe.getUserId())
+                .recipeStatus(recipe.getStatus() != null ? recipe.getStatus().name() : null)
+                .recipeVisibility(recipe.getRecipeVisibility() != null ? recipe.getRecipeVisibility().name() : null)
                 .build();
     }
 

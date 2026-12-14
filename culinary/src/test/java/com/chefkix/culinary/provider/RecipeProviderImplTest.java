@@ -102,7 +102,23 @@ class RecipeProviderImplTest {
                         "recipe-1", RecipeStatus.PUBLISHED, RecipeVisibility.PUBLIC))
                 .thenReturn(Optional.of(recipe));
 
-        assertThat(provider.getPublicRecipeSummary("recipe-1").getTitle()).isEqualTo("Pho");
+        assertThat(provider.getPublicRecipeSummary("recipe-1"))
+                .satisfies(summary -> {
+                    assertThat(summary.getTitle()).isEqualTo("Pho");
+                    assertThat(summary.getRecipeStatus()).isEqualTo("PUBLISHED");
+                    assertThat(summary.getRecipeVisibility()).isEqualTo("PUBLIC");
+                });
+        verify(recipeRepository).findByIdAndStatusAndRecipeVisibility(
+                "recipe-1", RecipeStatus.PUBLISHED, RecipeVisibility.PUBLIC);
+    }
+
+    @Test
+    void getPublicRecipeSummaryReturnsNoRecordWhenStrictPublishedPublicLookupMisses() {
+        when(recipeRepository.findByIdAndStatusAndRecipeVisibility(
+                        "recipe-1", RecipeStatus.PUBLISHED, RecipeVisibility.PUBLIC))
+                .thenReturn(Optional.empty());
+
+        assertThat(provider.getPublicRecipeSummary("recipe-1")).isNull();
         verify(recipeRepository).findByIdAndStatusAndRecipeVisibility(
                 "recipe-1", RecipeStatus.PUBLISHED, RecipeVisibility.PUBLIC);
     }

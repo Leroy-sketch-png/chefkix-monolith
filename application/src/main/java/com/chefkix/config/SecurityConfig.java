@@ -77,6 +77,7 @@ public class SecurityConfig {
 "/recipes/search",
 "/recipes/trending",
 "/recipes/*",
+"/recipes/public-summary/*",
 "/recipes/*/social-proof",
 "/recipes/*/similar",
 "/recipes/user/*",

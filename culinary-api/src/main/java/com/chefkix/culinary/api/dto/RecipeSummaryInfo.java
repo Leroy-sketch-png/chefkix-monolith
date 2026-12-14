@@ -20,4 +20,6 @@ public class RecipeSummaryInfo {
     String coverImageUrl;
     String authorId;
     String authorDisplayName;
+    String recipeStatus;
+    String recipeVisibility;
 }
