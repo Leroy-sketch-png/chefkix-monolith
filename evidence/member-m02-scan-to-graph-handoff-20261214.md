@@ -4,7 +4,7 @@ Recorded 2026-12-14 (Asia/Saigon). This is a bounded handoff trace assembled fro
 
 ## Revision and source of each claim
 
-- Frontend implementation reviewed: local FE commit `212b6283076f43e6bef675a3c22645ba0eba2a67` (`Improve photo ingredient scan safety flow`). This receipt does not establish that the commit is present on the remote default branch.
+- Frontend implementation reviewed: local FE commit `212b6283076f43e6bef675a3c22645ba0eba2a67` (`Improve photo ingredient scan safety flow`). At preparation, FE `main` was one commit ahead of the current local `origin/main` tracking ref, so this revision was not in that recorded remote-default tip. No fresh fetch or push was done for this receipt.
 - Existing detector results: [`m02-p0-p1-rerun-20261213.json`](local-only/m02-p0-p1-rerun-20261213.json), from the local AI container at threshold `0.20`.
 - Existing scan/UI and graph results: [`m02-p0-p1-ui-rerun-20261213.json`](local-only/m02-p0-p1-ui-rerun-20261213.json) and [`member-m02-p0-p1-rerun-20261213.md`](member-m02-p0-p1-rerun-20261213.md). These record the earlier local run, not a new run on the current remote default.
 - State transitions below are traced in FE `IngredientScanner.tsx`, `ScanIngredientWorkspace.tsx`, and `scanIngredientDraftStore.ts`. They are implementation evidence, not a new runtime observation.
