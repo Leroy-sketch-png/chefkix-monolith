@@ -9,30 +9,42 @@ Ngày lập: 2026-12-14 (Asia/Saigon). Đây là roadmap; chưa phải kết qu�
 - Rerun 13 ảnh cũ: chế độ một nguyên liệu có 7 ứng viên, 5 nhãn khớp và 2 sai (muối → rice; bơ → tofu). Đây là bộ chẩn đoán cũ, không phải cohort độc lập.
 - Graph từng trả lựa chọn cho Lemon, Garlic, Tofu và Onion; Chicken/Rice cùng một số nhãn khác trả `source_not_in_graph`. Các kết quả này là quan sát local cũ, không bảo đảm cặp thay thế phù hợp hoặc an toàn.
 - Đã chuẩn bị bộ 14 ảnh và phiếu 42 lượt trong [run plan](member-m02-integrated-pipeline-run-plan-20261214.md). Chưa chạy cohort đó.
-- Đường hiện tại thấy trong code là YOLO → người dùng xác nhận → graph; CLIP chưa được gọi trong đường đó. Adapter retrieveRecipesFromDishPhoto chưa có call site. DishPhotoRetrievalPanel gọi analyzeDishPhoto qua food-image-analysis endpoint; đây là adapter khác. CLIP route hiện có dùng CROSS_MODAL_RETRIEVAL_BACKEND_URL và trả 503 INTEGRATION_PENDING nếu upstream trống. FE .env.local có key này, nhưng giá trị không parse được thành absolute HTTP(S) URL (có whitespace, không có scheme/colon). AI service hiện chỉ có vector search nhận JSON 512-D vector và text search; không có image-to-CLIP route tương thích FE multipart adapter, còn food-image-analysis dùng Gemini. Dockerfile production cũng không đóng gói FAISS/CLIP artifacts. Không dùng nhầm vector route làm photo endpoint; không in giá trị và không phát sinh model call.
+- LEAD đã xác nhận (2026-12-14): chưa có multipart CLIP image endpoint bên ngoài repos để MEMBER dùng; CROSS_MODAL_RETRIEVAL_BACKEND_URL chưa được thiết lập ở local và staging; phần CLIP/artifacts do LEAD sở hữu. MEMBER không chờ hoặc tự xây lại phần này. M-02 của MEMBER tiếp tục theo ảnh → YOLO nhận diện → người dùng xác nhận → graph gợi ý thay thế đến khi gợi ý thật sự hiển thị. Tìm công thức bằng ảnh là luồng riêng; không tính recipe card vào đường M-02 và không trỏ URL sang vector endpoint.
 
 ## Thứ tự cải thiện
 
 ### 1. Khóa đúng vai trò từng model và đường đi
 
 1. Giữ hợp đồng hiện có: chỉ nguyên liệu được người dùng xác nhận mới được gửi tới graph; nhập tay vẫn tách riêng.
-2. Ghi lại vai trò mong muốn của CLIP trong M-02 trước khi nối code. CLIP hiện truy xuất món/công thức từ ảnh; kết quả công thức không phải đề xuất thay thế nguyên liệu.
-3. Nếu yêu cầu là YOLO và CLIP cùng xuất hiện trong một hành trình, dùng đường adapter hiện có nếu đáp ứng được; hiển thị rõ nguồn từng kết quả và không cho CLIP tự thêm nguyên liệu đã xác nhận. Không tạo endpoint mới. Nếu yêu cầu là CLIP phải ảnh hưởng trực tiếp tới lựa chọn thay thế, cần chốt hợp đồng và bằng chứng cần thiết trước khi sửa.
-4. Cho tới khi CLIP thực sự chạy trong luồng được trình diễn, ghi M-02 là còn thiếu tích hợp; không mô tả panel ảnh món ăn riêng như bằng chứng YOLO/CLIP fusion.
+2. Giữ CLIP và tìm công thức bằng ảnh ở luồng riêng do LEAD sở hữu; không đưa chúng thành điều kiện chạy hay đo latency của M-02 MEMBER.
+3. Đo thời gian từ submit ảnh tới gợi ý thay thế của graph hiển thị thật trên UI. Detection, confirmation, recipe card hoặc API response chưa render không phải timestamp kết thúc.
+4. Giữ nguyên contract: chỉ nguyên liệu người dùng xác nhận mới được gửi tới graph; manual entries tách riêng. Ghi miss, reject, no-suggestion, withheld, lỗi và timeout; không biến chúng thành pass.
 
-**Đầu ra:** sơ đồ photo → YOLO/CLIP → xác nhận → identity → graph → allergen disposition → đề xuất nhìn thấy được, kèm trạng thái từng cạnh: code-traced, runtime-observed hoặc chưa có.
+**Đầu ra:** bằng chứng cho photo → YOLO → xác nhận → identity → graph → allergen disposition/abstention → gợi ý hiển thị; đánh dấu từng cạnh code-traced hoặc runtime-observed. Luồng CLIP/photo-to-recipe được ghi chú riêng và nằm ngoài phạm vi đo M-02 MEMBER.
 
 ### 2. Thu hẹp ingredient để có positive path thật
 
 | Mức | Ingredient | Cách dùng |
 | --- | --- | --- |
-| Primary | **Lemon → Lime** | Ưu tiên làm positive path đầu tiên: đã có 3 ảnh Lemon được đóng băng và có lịch sử trả Lime. Chỉ tính Lime là positive khi identity và evidence cho đúng cặp hiển thị; không mặc định Rice vinegar là thay thế hợp lệ. |
-| Tiếp theo | **Garlic** | Có lịch sử graph Garlic powder/Shallot. Chỉ thêm vào cohort sau khi có ảnh được phép, nhãn kiểm tra được và xác nhận cặp/evidence trong phiên chạy mới. |
-| Thử thách | **Tofu** | Giữ như hard case vì model từng nhầm sữa đậu nành và bơ thành tofu. Dùng để bắt lỗi dương tính; chưa dùng làm positive đại diện cho đến khi nhận diện được kiểm tra trên ảnh mới. |
-| Chưa vào positive | **Onion** | Lịch sử graph có Shallot/Leek nhưng các ảnh camera cũ chưa có truth label và nguồn không đủ để làm cohort. Chỉ thêm sau khi có ảnh gốc được phép và nhãn độc lập. |
+| Primary scan target | **Lemon** | Dùng Lemon làm target scan đầu tiên vì đã có ảnh và lịch sử quan sát đường graph. Đây là lựa chọn target để kiểm tra luồng, không tự xác nhận cặp thay thế. Ba ảnh Lemon trong bộ đóng băng vẫn chỉ là 3 ảnh riêng; chạy lặp lại không tạo ảnh độc lập mới. |
+| Candidate pair to verify | **Lemon → Lime** | Backlog nêu đây là ví dụ hợp lệ cho câu hỏi scan-target exploration, không phải quyết định Lime thay thế Lemon. Chỉ ghi nhận positive path nếu phiên chạy hiện tại hiển thị đúng identity, graph suggestion và evidence cho đúng cặp; không mặc định Rice vinegar hợp lệ. Giữ riêng chiều nấu ăn: thiếu lime + có lemon không cho phép hệ thống đảo chiều hay tự áp dụng swap. |
+| Tiếp theo, chỉ sau khi qua gate | **Garlic** | Có lịch sử graph Garlic powder/Shallot. Chỉ mở rộng sau khi xác minh exact identity, ngữ cảnh cặp, evidence, allergen disposition và ảnh được phép có nhãn kiểm tra được. |
+| Hard-negative/control | **Tofu** | Dùng để kiểm tra false accept vì model từng nhầm sữa đậu nành/bơ thành tofu. Không tính Tofu là positive đại diện cho đến khi được nhận diện đúng trên ảnh mới và có đường thay thế được xác minh. |
+| Để sau | **Onion** | Lịch sử graph có Shallot/Leek nhưng ảnh cũ chưa có truth label đủ tốt. Chỉ thêm sau khi có ảnh gốc được phép, nhãn độc lập và cặp có provenance. |
 | Kiểm tra ranh giới | **Chicken, Rice** | Giữ trong bộ hiện tại để xem nhận diện và trạng thái thiếu graph. Nếu graph vẫn trả `source_not_in_graph`, tính là no-suggestion, không tính là positive substitution hay latency pass. |
 
-Tiêu chí nhận thêm ingredient: model có nhãn tương ứng; graph có ít nhất một cặp với identity và provenance rõ; cặp có ngữ cảnh phù hợp; có đường xử lý allergen; và tìm được ảnh có quyền sử dụng, truth label và biến thiên hình ảnh. Không mở rộng cả 30 lớp chỉ để tăng số lượng.
+Tiêu chí nhận thêm ingredient: nhãn nằm trong vocabulary của checkpoint đang pin; graph có ứng viên với exact identity và provenance; cặp có ngữ cảnh phù hợp nhưng vẫn là ứng viên cho tới khi luồng thật hiển thị; có đường allergen disposition/abstention; và có ảnh được phép, truth label, biến thiên hình ảnh. Không mở rộng cả 30 lớp chỉ để tăng số lượng. Benchmark 30 lớp là việc bổ sung, không phải acceptance gate M-02.
+
+### Resource checklist theo ingredient
+
+Mỗi target/control chỉ được đưa vào cohort khi có một hàng trong ingredient ledger với các trường sau:
+
+1. **Model fit:** tên lớp chính xác theo vocabulary của checkpoint; revision và SHA-256 checkpoint; ngưỡng đang dùng; dạng ingredient trong ảnh. Không đổi tên lớp để ép khớp graph.
+2. **Ảnh và quyền sử dụng:** file gốc; URL trang nguồn; tác giả; license/điều kiện attribution; ngày lấy; SHA-256; nhãn hiện diện/vắng mặt cho vocabulary đã pin; ghi chú dạng nguyên/cắt/chế biến, góc chụp, ánh sáng và nền. Dùng nguồn được phép và đa dạng; không bắt buộc ảnh điện thoại hay nguồn hoàn toàn sau thời điểm train. Không dùng ảnh riêng tư mới. Giữ nguyên manifest đã freeze; ảnh mới nằm trong cohort phát triển riêng cho tới khi được review và freeze độc lập.
+3. **Identity và graph:** identity/source ID hai đầu; hướng cặp; trạng thái response thực tế; provenance/version; lý do ghi nhận no-suggestion/abstain/error. Không suy ra cặp từ tên gần giống hoặc recipe match.
+4. **Pair evidence:** ghi FooDB ID/snapshot và evidence đúng cặp khi UI cung cấp; shared compounds chỉ là evidence được trích dẫn, không tự chứng minh suitability hay safety. Không tạo identity join với FDC/T395 trong M-02.
+5. **Allergen disposition:** profile test tổng hợp được lưu rõ; restriction được kiểm tra; candidate visible/withheld/abstained; bằng chứng khôi phục profile. Đây là kiểm tra hành vi fail-closed, không phải cam kết an toàn.
+6. **Run provenance:** FE/monolith/AI revisions và image digests; running model hash; browser/host; profile state; timestamp submit → detection/abstention → user decision → graph → visible result/evidence. Lưu cả failure, timeout và no-suggestion.
 
 ### 3. Bổ sung ảnh đúng cách, không làm nhiễm cohort
 
@@ -63,18 +75,23 @@ Mỗi lượt ghi submit, detection/abstention visible, confirm/reject, graph re
 
 Baseline 14 ảnh chỉ trả lời “đường tích hợp hiện tại hoạt động ra sao trên bộ đã đóng băng”; 9 lượt Lemon lặp lại vẫn chỉ là 3 ảnh riêng biệt. Không gọi đó là xác nhận rộng hoặc đóng M-02.
 
-M-02 chỉ được đề xuất đóng khi có: (1) vai trò YOLO/CLIP được chứng minh đúng phạm vi; (2) ảnh được phép, đa dạng, nhãn và hash đóng băng; (3) đường xác nhận → identity → thay thế thực tế → allergen disposition/abstention → evidence cặp; (4) latency end-to-end dưới 3 giây được báo trên nhiều ảnh riêng, cùng toàn bộ kết quả không thành công; và (5) build/runtime được pin để tái lập. Nếu runner hoặc integration còn thiếu, ghi chính xác thao tác chưa chạy và để acceptance mở.
+M-02 chỉ được đề xuất đóng khi có: (1) ảnh → YOLO → xác nhận → identity → graph gợi ý thay thế được quan sát trên đúng UI; (2) ảnh được phép, đa dạng, nhãn và hash đóng băng; (3) allergen disposition/abstention cùng evidence cặp khi UI cung cấp; (4) latency từ submit ảnh đến gợi ý thay thế thật sự hiển thị dưới 3 giây, báo cả kết quả không thành công; và (5) build/runtime được pin để tái lập. CLIP/photo-to-recipe là luồng riêng do LEAD sở hữu, không phải điều kiện chặn acceptance của MEMBER. Nếu runner/path scan-to-graph còn thiếu, ghi chính xác thao tác chưa chạy và để acceptance mở.
 
 ## Mốc đề xuất
 
-- **14–19/12:** chốt vai trò CLIP, ingredient ledger, nguồn ảnh và runtime pin.
+- **14–19/12:** hoàn tất handoff receipt, pin runtime và chuẩn bị baseline M-02 scan-to-graph.
 - **20–24/12:** chạy baseline giới hạn trên bộ 14 ảnh, cập nhật run sheet và báo các ca lỗi.
 - **25/12–08/01:** khắc phục failure đã xác nhận bằng cohort phát triển tách biệt, rồi thu bằng chứng evaluation trên bộ đã freeze; giữ benchmark 30 lớp ở trạng thái tùy chọn như backlog quy định.
 
 ## Ràng buộc
 
-Theo backlog MEMBER hiện tại: không thêm endpoint, không retrain, không sửa Cook Now; không dùng ảnh riêng tư mới. Thay đổi hợp đồng scan/confirmed list phải được báo LEAD trước. Kế hoạch này không thay thế quyền sử dụng nguồn ảnh hay quyết định về integration CLIP.
+Theo backlog MEMBER hiện tại: không thêm endpoint, không retrain, không sửa Cook Now; không dùng ảnh riêng tư mới. CLIP endpoint/artifacts thuộc LEAD và không phải phần MEMBER phải chờ hoặc dựng lại. Thay đổi contract scan/confirmed list phải được báo LEAD trước.
 
 
 
-For the next handoff receipt, use existing evidence or a fixed response, name its origin, and show the confirmed-list state before confirmation, after confirmation, and after removal, including one unconfirmed detection. No new model call or private photos are needed for that receipt.
+## Việc kế tiếp
+
+1. **Handoff receipt trên remote default:** dùng evidence sẵn có hoặc fixed response; ghi rõ nguồn/revision FE. Cho thấy confirmed list trước xác nhận, sau xác nhận và sau khi gỡ; kèm một detection chưa xác nhận vẫn bị loại khỏi danh sách. Ghi rõ control nào còn thiếu. Không cần model call mới hay ảnh riêng tư.
+2. **Pin và chuẩn bị runtime scan-to-graph:** dùng FE/monolith/AI revisions và image digests mới nhất cùng model hash; cấu hình luồng scan hiện có. Không cần CROSS_MODAL_RETRIEVAL_BACKEND_URL hoặc CLIP upstream cho lượt M-02 này.
+3. **Baseline 14 ảnh:** chạy phiếu 42 lượt sau khi runtime FE/monolith/AI và model hash được pin; đo submit ảnh → graph suggestion hiển thị. Không tính detection/recipe card/API response chưa render là hoàn tất. Báo riêng miss, wrong label, no-suggestion, withheld, error và timeout.
+4. **Sửa và mở rộng:** dùng cohort phát triển riêng để chẩn đoán lỗi đã xác nhận; chỉ mở Garlic/Onion hoặc thêm positive target sau khi ingredient ledger đủ model fit, ảnh/quyền, graph identity, pair evidence và allergen disposition.
