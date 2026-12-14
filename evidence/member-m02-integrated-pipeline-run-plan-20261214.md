@@ -61,3 +61,13 @@ Outside the 42-row latency cohort, run one explicitly labeled Lemon case with a 
 The run can establish bounded local pipeline behavior and latency for these frozen inputs only. It cannot close M-02 by itself if the positive path, allergen disposition, same-pair evidence where offered, model roles, or strict latency result are missing. Report counts for suggestion, no-suggestion, withheld, error, timeout, and under-target positive attempts. Do not claim the optional comprehensive detector benchmark or broad model accuracy.
 
 The capture sheet is [`m02-integrated-pipeline-run-template-20261214.csv`](m02-integrated-pipeline-run-template-20261214.csv). It contains 42 latency attempts, one separately reported warm-up, and one separate allergen-disposition row; only the 42 latency attempts count in the latency cohort. Case IDs, hashes, labels, and source/license references are prefilled; runtime outputs and timestamps are intentionally blank.
+
+## Runtime preflight snapshot (2026-12-14)
+
+This is a read-only inventory, not an integrated run.
+
+- FE source: `212b6283076f43e6bef675a3c22645ba0eba2a67`, committed 2026-12-14 04:41 +07; the FE working copy has no running FE container in the current Docker inventory.
+- Monolith source: `4522d18d149ac97296035bda2d4768073ecc2603`, committed 2026-12-14 07:47 +07. The running `chefkix-monolith` container uses image digest `sha256:b049fe6a505b7806f6da25d480105bdcbebc72f191b61b947eec362a92b2ba42`, created 2026-12-13 10:10 UTC, before this source revision.
+- AI-service source: `d8209ed04e019bb690d02f1e0e0de0950bfd8996`, committed 2026-12-13 16:45 +07. The running `chefkix-ai` container uses `chefkix-ai-service:m02-local-02fad9f`, digest `sha256:3a42f5dd74ea45155ed64d268e7b90a0927d1f03f78c7e2a7d12149e474ebfba`, created 2026-12-13 09:35 UTC, before that source revision. The model hash is pinned separately above; matching weights do not make the service code revision current.
+- Therefore the 14-image run is **not ready against current source**. Build and pin the FE, monolith, and AI-service runtime first, then record each digest and the model hash from the running image. This inventory did not restart or mutate the running containers.
+- CLIP remains a separate integration gate: the FE proxy reads `CROSS_MODAL_RETRIEVAL_BACKEND_URL` and returns `503 INTEGRATION_PENDING` if the upstream is empty. No UI call site was found for `retrieveRecipesFromDishPhoto`; runtime configuration was not inspected and no model call was made.
