@@ -1,5 +1,6 @@
 package com.chefkix.config;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.chefkix.culinary.features.knowledge.evidence.GraphEvidenceConfiguration;
 import com.chefkix.culinary.features.knowledge.evidence.GraphEvidenceController;
 import org.junit.jupiter.api.Assumptions;
@@ -19,6 +20,8 @@ import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
+import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.HexFormat;
 
@@ -39,9 +42,12 @@ class GraphEvidenceEndpointCleanArtifactTest {
 
     @Test
     void cleanArtifactServesHttp200AvailableOnRealData() throws Exception {
-        Path bundle = Path.of("d:/code/chefkix/ai/out/graph_eval_v4_clean").toAbsolutePath().normalize();
-        Assumptions.assumeTrue(Files.exists(bundle.resolve("manifest.json")),
-                "Clean graph_eval_v4 bundle must exist at ai/out/graph_eval_v4_clean");
+        String configuredBundle = System.getProperty("chefkix.test.clean-graph-bundle");
+        Assumptions.assumeTrue(configuredBundle != null && !configuredBundle.isBlank(),
+                "Set chefkix.test.clean-graph-bundle to run the local artifact check");
+        Path bundle = Path.of(configuredBundle).toAbsolutePath().normalize();
+        assertFalse(Files.isSymbolicLink(bundle.resolve("manifest.json")),
+                "manifest must not be a symlink");
 
         assertFalse(Files.isSymbolicLink(bundle), "bundle must not be a symlink");
         byte[] manifestBytes = Files.readAllBytes(bundle.resolve("manifest.json"));
@@ -68,7 +74,7 @@ class GraphEvidenceEndpointCleanArtifactTest {
                     .andExpect(jsonPath("$.evidence.decision.decision").value("ABSTAIN"));
 
             // Test snapshot query: verify HTTP 200 AVAILABLE with real nodes and edges
-            mvc.perform(get("/api/v1/graph/evidence/snapshot")
+            var snapshotResult = mvc.perform(get("/api/v1/graph/evidence/snapshot")
                             .contextPath("/api/v1")
                             .param("centerIngredientId", "1")
                             .param("depth", "1")
@@ -81,7 +87,70 @@ class GraphEvidenceEndpointCleanArtifactTest {
                     .andExpect(jsonPath("$.snapshot.stats.totalNodes").value(6633))
                     .andExpect(jsonPath("$.snapshot.stats.totalEdges").value(23185))
                     .andExpect(jsonPath("$.snapshot.stats.returnedNodes").value(greaterThan(0)))
-                    .andExpect(jsonPath("$.snapshot.acceptanceState").value("PROVISIONAL_PRIVATE_CANDIDATE_ACCEPTED"));
+                    .andExpect(jsonPath("$.snapshot.acceptanceState").value("PROVISIONAL_PRIVATE_CANDIDATE_ACCEPTED"))
+                    .andReturn();
+
+            // The local M-03 panel uses this separately approved category pair.
+            var pairResult = mvc.perform(get("/api/v1/graph/evidence")
+                            .contextPath("/api/v1")
+                            .param("sourceIngredientId", "726")
+                            .param("candidateIngredientId", "1351")
+                            .header("Authorization", "Bearer clean-graph-test-token"))
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$.status").value("AVAILABLE"))
+                    .andExpect(jsonPath("$.artifactIntegrity.observedSha256").value(CLEAN_MANIFEST_SHA256))
+                    .andExpect(jsonPath("$.evidence.identityResolution.status").value("RESOLVED"))
+                    .andExpect(jsonPath("$.evidence.identityResolution.sourceIngredientId").value("726"))
+                    .andExpect(jsonPath("$.evidence.identityResolution.candidateIngredientId").value("1351"))
+                    .andExpect(jsonPath("$.evidence.trainPairEvidence.unit").value("TRAIN_PAIRS"))
+                    .andExpect(jsonPath("$.evidence.trainPairEvidence.trainCount").value(106))
+                    .andReturn();
+
+            var repeatedSnapshot = mvc.perform(get("/api/v1/graph/evidence/snapshot")
+                            .contextPath("/api/v1")
+                            .param("centerIngredientId", "1")
+                            .param("depth", "1")
+                            .param("limit", "20")
+                            .header("Authorization", "Bearer clean-graph-test-token"))
+                    .andExpect(status().isOk()).andReturn();
+            var json = new ObjectMapper();
+            assertEquals(json.readTree(snapshotResult.getResponse().getContentAsString()),
+                    json.readTree(repeatedSnapshot.getResponse().getContentAsString()),
+                    "Evidence reads must leave the bounded snapshot unchanged");
+
+            String captureDirectory = System.getProperty("chefkix.test.clean-graph-replay-dir");
+            if (captureDirectory != null && !captureDirectory.isBlank()) {
+                Path tempRoot = Path.of(System.getProperty("java.io.tmpdir")).toRealPath();
+                Path output = Path.of(captureDirectory).toRealPath();
+                if (!output.startsWith(tempRoot) || Files.isSymbolicLink(Path.of(captureDirectory))) {
+                    throw new IllegalArgumentException("Local replay directory must be under the OS temp directory");
+                }
+                var panelSnapshot = mvc.perform(get("/api/v1/graph/evidence/snapshot")
+                                .contextPath("/api/v1")
+                                .param("centerIngredientId", "1")
+                                .param("depth", "0")
+                                .param("limit", "1")
+                                .header("Authorization", "Bearer clean-graph-test-token"))
+                        .andExpect(status().isOk())
+                        .andExpect(jsonPath("$.snapshot.provenance.manifestSha256").value(CLEAN_MANIFEST_SHA256))
+                        .andReturn();
+                Files.writeString(output.resolve("t395-pair.json"),
+                        pairResult.getResponse().getContentAsString(StandardCharsets.UTF_8),
+                        StandardOpenOption.CREATE_NEW);
+                Files.writeString(output.resolve("t395-snapshot.json"),
+                        panelSnapshot.getResponse().getContentAsString(StandardCharsets.UTF_8),
+                        StandardOpenOption.CREATE_NEW);
+            }
+
+            mvc.perform(get("/api/v1/graph/evidence/snapshot")
+                            .contextPath("/api/v1")
+                            .param("centerIngredientId", "726")
+                            .param("depth", "0")
+                            .param("limit", "1")
+                            .header("Authorization", "Bearer clean-graph-test-token"))
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$.artifactIntegrity.observedSha256").value(CLEAN_MANIFEST_SHA256))
+                    .andExpect(jsonPath("$.snapshot.provenance.manifestSha256").value(CLEAN_MANIFEST_SHA256));
         }
     }
 

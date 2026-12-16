@@ -112,8 +112,10 @@ public class KnowledgeGraphService {
                     List.of(), 0, 0);
         }
 
-        List<KnowledgeIngredient.Substitution> edges = source.ingredient().getSubstitutions() == null
-                ? List.of() : source.ingredient().getSubstitutions();
+        List<KnowledgeIngredient.Substitution> edges = KnowledgeIngredientSeedCatalog
+                .projectExactLegacyButter(source.ingredient())
+                .orElseGet(() -> source.ingredient().getSubstitutions() == null
+                        ? List.of() : source.ingredient().getSubstitutions());
         if (edges.isEmpty()) {
             return photoSubstitutionResult("no_graph_edges", dishName,
                     source.ingredient().getCanonicalName(), allergens, List.of(), 0, 0);
@@ -127,7 +129,9 @@ public class KnowledgeGraphService {
                         return new PhotoSubstitutionResponse.Candidate(
                                 edge.getAlternative(), edge.getContext(), edge.getRatio(),
                                 target.ingredient() != null,
-                                FoodbIngredientIdentityCatalog.resolvePair(sourceText, edge.getAlternative()));
+                                FoodbIngredientIdentityCatalog.resolvePair(sourceText, edge.getAlternative()),
+                                MemberPhotoGraphCatalog.culinaryUses(source.ingredient(), edge),
+                                PhotoSubstitutionContextSources.forRelation(source.ingredient(), edge));
                     })
                     .toList();
             return photoSubstitutionResult("recommendations", dishName,

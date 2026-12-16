@@ -21,6 +21,7 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -28,6 +29,23 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 class KnowledgeGraphControllerTest {
+    @Test
+    void unauthenticatedPhotoSubstitutionReturnsNoCandidatesWithoutReadingAProfile() {
+        var profiles = mock(ProfileProvider.class);
+        var controller = new KnowledgeGraphController(
+                new KnowledgeGraphService(
+                        mock(KnowledgeIngredientRepository.class),
+                        mock(KnowledgeTechniqueRepository.class)),
+                profiles);
+        var request = new PhotoSubstitutionRequest("Lemon", "", List.of("Lemon"), List.of(), List.of());
+
+        var response = controller.resolvePhotoSubstitutions(request, null).getData();
+
+        assertEquals("allergen_profile_unavailable", response.status());
+        assertTrue(response.candidates().isEmpty());
+        verifyNoInteractions(profiles);
+    }
+
     @Test
     void savedMilkProfileFiltersGheeEvenWhenClientSendsAnEmptyList() {
         var ingredients = mock(KnowledgeIngredientRepository.class);

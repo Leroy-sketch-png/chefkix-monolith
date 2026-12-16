@@ -60,6 +60,7 @@ String context;
 Double ratio;
         List<CulinaryUse> culinaryUses;
         TechniqueEvidence techniqueEvidence;
+        String memberCatalogVersion;
     }
 
     /** A source example tied to one exact saved substitution relation and cooking job. */
