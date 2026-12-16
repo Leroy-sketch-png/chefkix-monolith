@@ -91,16 +91,18 @@ public class SearchController {
                 difficulty, cuisine, dietary, maxTime, minRating, qualityTier);
 
         if ("all".equals(type) || "recipes".equals(type)) {
-            results.put("recipes", searchRecipesWithVector(q, limit, page, recipeFilter));
+            results.put("recipes", new PublicRecipeDiscovery(mongoTemplate, difficulty, cuisine,
+                    dietary, maxTime, minRating, qualityTier).search(q, limit, page,
+                    () -> searchRecipesWithVector(q, PublicRecipeDiscovery.WINDOW, 1, recipeFilter)));
         }
         if ("all".equals(type) || "posts".equals(type)) {
-            results.put("posts", searchCollection("posts", q, "content,authorName,recipeTitle", limit, page));
+            results.put("posts", searchCollection(type, "posts", q, "content,authorName,recipeTitle", limit, page));
         }
         if ("all".equals(type) || "users".equals(type)) {
-            results.put("users", searchCollection("users", q, "username,displayName,firstName,lastName,bio", limit, page));
+            results.put("users", searchCollection(type, "users", q, "username,displayName,firstName,lastName,bio", limit, page));
         }
         if ("all".equals(type) || "ingredients".equals(type)) {
-            results.put("ingredients", searchCollection("ingredients", q, "name,aliases", limit, page));
+            results.put("ingredients", searchCollection(type, "ingredients", q, "name,aliases", limit, page));
         }
 
         return ResponseEntity.ok(ApiResponse.success(results));
@@ -115,8 +117,9 @@ public class SearchController {
         Map<String, Object> results = new LinkedHashMap<>();
 
         if ("all".equals(type) || "recipes".equals(type)) {
-            results.put("recipes", typesenseService.searchOrEmpty(
-                    "recipes", recipeSearchParams(q, "title,ingredients", limit, 1)));
+            results.put("recipes", new PublicRecipeDiscovery(mongoTemplate, null, null, null, null, null, null)
+                    .search(q, limit, 1, () -> typesenseService.searchOrEmpty(
+                            "recipes", recipeSearchParams(q, "title,ingredients", limit, 1))));
         }
         if ("all".equals(type) || "ingredients".equals(type)) {
             results.put("ingredients", searchCollectionOrEmpty("ingredients", q, "name,aliases", limit, 1));
@@ -155,7 +158,8 @@ public class SearchController {
     }
 
     private Map<String, Object> searchCollection(
-            String collection, String query, String queryBy, int perPage, int page) {
+            String type, String collection, String query, String queryBy, int perPage, int page) {
+        if ("all".equals(type)) return searchCollectionOrEmpty(collection, query, queryBy, perPage, page);
         return typesenseService.search(collection, searchParams(query, queryBy, perPage, page));
     }
 

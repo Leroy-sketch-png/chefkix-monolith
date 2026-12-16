@@ -16,7 +16,11 @@ import java.util.Optional;
 
 @Repository
 public interface RecipeRepository extends MongoRepository<Recipe,String>, RecipeRepositoryCustom {
-    Page<Recipe> findAllByUserIdInOrderByCreatedAtDesc(List<String> userIds, Pageable pageable);
+    Page<Recipe> findAllByUserIdInAndStatusAndRecipeVisibilityInOrderByCreatedAtDesc(
+            List<String> userIds, RecipeStatus status, List<RecipeVisibility> visibility, Pageable pageable);
+
+    Page<Recipe> findByUserIdAndStatusAndRecipeVisibilityOrderByCreatedAtDesc(
+            String userId, RecipeStatus status, RecipeVisibility visibility, Pageable pageable);
 
     List<Recipe> findByUserIdAndStatusOrderByUpdatedAtDesc(String currentUserId, RecipeStatus recipeStatus);
     
@@ -28,7 +32,7 @@ public interface RecipeRepository extends MongoRepository<Recipe,String>, Recipe
             RecipeStatus status,
             Class<CreatorInsightsRecipeProjection> projectionType);
     
-    Page<Recipe> findByStatus(RecipeStatus status, Pageable pageable);
+    Page<Recipe> findByStatusAndRecipeVisibility(RecipeStatus status, RecipeVisibility visibility, Pageable pageable);
 
     Optional<Recipe> findByIdAndStatusAndRecipeVisibility(
             String id, RecipeStatus status, RecipeVisibility recipeVisibility);

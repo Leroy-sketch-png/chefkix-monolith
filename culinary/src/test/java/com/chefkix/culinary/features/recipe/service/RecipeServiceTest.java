@@ -34,6 +34,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
+import com.chefkix.culinary.common.enums.RecipeVisibility;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.context.ApplicationEventPublisher;
@@ -66,6 +67,27 @@ class RecipeServiceTest {
 
     @InjectMocks
     private RecipeService recipeService;
+
+    @Test
+    void profileIncludesFriendsOnlyOnlyWhileFriendshipVerified() {
+        SecurityContextHolder.getContext().setAuthentication(
+                new UsernamePasswordAuthenticationToken("viewer", null, List.of()));
+        when(profileProvider.getFriendIds("viewer")).thenReturn(List.of("author", "other"))
+                .thenReturn(List.of("other")).thenThrow(new IllegalStateException());
+        when(recipeRepository.findAllByUserIdInAndStatusAndRecipeVisibilityInOrderByCreatedAtDesc(
+                eq(List.of("author")), eq(RecipeStatus.PUBLISHED),
+                eq(List.of(RecipeVisibility.PUBLIC, RecipeVisibility.FRIENDS_ONLY)), any()))
+                .thenReturn(new PageImpl<>(List.of()));
+        when(recipeRepository.findByUserIdAndStatusAndRecipeVisibilityOrderByCreatedAtDesc(
+                eq("author"), eq(RecipeStatus.PUBLISHED), eq(RecipeVisibility.PUBLIC), any()))
+                .thenReturn(new PageImpl<>(List.of()));
+        recipeService.getRecipesByUser("author", 0, 10);
+        recipeService.getRecipesByUser("author", 0, 10);
+        recipeService.getRecipesByUser("author", 0, 10);
+        org.mockito.Mockito.verify(recipeRepository, org.mockito.Mockito.times(2))
+                .findByUserIdAndStatusAndRecipeVisibilityOrderByCreatedAtDesc(
+                        eq("author"), eq(RecipeStatus.PUBLISHED), eq(RecipeVisibility.PUBLIC), any());
+    }
 
     @AfterEach
     void clearSecurityContext() {
@@ -122,7 +144,8 @@ class RecipeServiceTest {
         when(profileProvider.getUserLevel("viewer-1")).thenReturn(1);
         when(cookingSessionRepository.findTop20ByUserIdOrderByStartedAtDesc("viewer-1"))
                 .thenReturn(List.of());
-        when(recipeRepository.findByStatus(eq(RecipeStatus.PUBLISHED), any()))
+        when(recipeRepository.findByStatusAndRecipeVisibility(eq(RecipeStatus.PUBLISHED),
+                eq(com.chefkix.culinary.common.enums.RecipeVisibility.PUBLIC), any()))
                 .thenReturn(new PageImpl<>(List.of(recipe)));
         when(recipeMapper.toRecipeDetailResponse(recipe)).thenReturn(mappedRecipe);
 
@@ -154,7 +177,8 @@ class RecipeServiceTest {
         when(profileProvider.getUserLevel("viewer-1")).thenReturn(1);
         when(cookingSessionRepository.findTop20ByUserIdOrderByStartedAtDesc("viewer-1"))
                 .thenReturn(List.of());
-        when(recipeRepository.findByStatus(eq(RecipeStatus.PUBLISHED), any()))
+        when(recipeRepository.findByStatusAndRecipeVisibility(eq(RecipeStatus.PUBLISHED),
+                eq(com.chefkix.culinary.common.enums.RecipeVisibility.PUBLIC), any()))
                 .thenReturn(new PageImpl<>(List.of(recipe)));
         when(recipeMapper.toRecipeDetailResponse(recipe)).thenReturn(mappedRecipe);
 

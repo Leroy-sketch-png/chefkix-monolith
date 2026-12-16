@@ -8,6 +8,7 @@ import static org.mockito.Mockito.when;
 
 import com.chefkix.culinary.features.knowledge.repository.KnowledgeIngredientRepository;
 import com.chefkix.culinary.common.enums.RecipeStatus;
+import com.chefkix.culinary.common.enums.RecipeVisibility;
 import com.chefkix.culinary.features.recipe.entity.Recipe;
 import java.util.Date;
 import java.util.List;
@@ -75,6 +76,8 @@ class TypesenseDataSyncerTest {
     void mapsMongoDocumentsAndPrunesOnlyStaleRecipeIdsAfterCompleteImport() {
         ObjectId id = new ObjectId();
         Document recipe = new Document("_id", id)
+                .append("status", "PUBLISHED")
+                .append("recipeVisibility", "PUBLIC")
                 .append("title", "Peri-Peri Chicken")
                 .append("description", "Charred chile chicken")
                 .append("cuisineType", "Portuguese-African")
@@ -180,6 +183,7 @@ class TypesenseDataSyncerTest {
                 .userId("cook-live")
                 .title("Ginger fish")
                 .status(RecipeStatus.PUBLISHED)
+                .recipeVisibility(RecipeVisibility.PUBLIC)
                 .xpReward(180)
                 .build();
         when(mongoTemplate.findOne(
@@ -192,6 +196,7 @@ class TypesenseDataSyncerTest {
                 .append("verified", true));
 
         when(typesenseService.isHealthy()).thenReturn(true);
+        when(typesenseService.upsertDocument(eq("recipes"), any())).thenReturn(true);
 
         stagingSyncer.onRecipeIndexEvent(
                 com.chefkix.culinary.features.recipe.events.RecipeIndexEvent.index(recipe));
@@ -210,7 +215,8 @@ class TypesenseDataSyncerTest {
 
     @Test
     void neverPrunesWhenAuthoritativeImportIsIncomplete() {
-        Document recipe = new Document("_id", new ObjectId()).append("status", "PUBLISHED");
+        Document recipe = new Document("_id", new ObjectId()).append("status", "PUBLISHED")
+                .append("recipeVisibility", "PUBLIC");
         when(mongoTemplate.find(any(Query.class), eq(Document.class), eq("recipes")))
                 .thenReturn(List.of(recipe));
         when(typesenseService.importDocuments(eq("recipes"), any())).thenReturn(0);

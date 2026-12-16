@@ -20,7 +20,6 @@ public class RecipeSpecification {
         if (queryDto.getCurrentUserId() != null) {
             List<Criteria> visibilityCriteria = new ArrayList<>();
             visibilityCriteria.add(Criteria.where("recipeVisibility").is("PUBLIC"));
-            visibilityCriteria.add(Criteria.where("recipeVisibility").is(null));
             visibilityCriteria.add(Criteria.where("userId").is(queryDto.getCurrentUserId()));
             if (queryDto.getFriendIds() != null && !queryDto.getFriendIds().isEmpty()) {
                 visibilityCriteria.add(new Criteria().andOperator(
@@ -30,10 +29,7 @@ public class RecipeSpecification {
             }
             criteriaList.add(new Criteria().orOperator(visibilityCriteria.toArray(new Criteria[0])));
         } else {
-            criteriaList.add(new Criteria().orOperator(
-                    Criteria.where("recipeVisibility").is("PUBLIC"),
-                    Criteria.where("recipeVisibility").is(null)
-            ));
+            criteriaList.add(Criteria.where("recipeVisibility").is("PUBLIC"));
         }
 
         if (StringUtils.hasText(queryDto.getQuery())) {

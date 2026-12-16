@@ -39,7 +39,9 @@ class SearchControllerTest {
         @SuppressWarnings("unchecked")
         ArgumentCaptor<Map<String, String>> params = ArgumentCaptor.forClass(Map.class);
         verify(typesenseService).search(eq("recipes"), params.capture());
-        assertEquals("2", params.getValue().get("page"));
+        // Only the verified, deduplicated list is paged.
+        assertEquals("1", params.getValue().get("page"));
+        assertEquals("250", params.getValue().get("per_page"));
         assertEquals(
                 "difficulty:=[`Beginner`, `Advanced`]"
                         + " && cuisine:=[`Vietnamese`, `Italian`]"

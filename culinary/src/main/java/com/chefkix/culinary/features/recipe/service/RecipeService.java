@@ -149,15 +149,7 @@ public class RecipeService {
         Recipe recipe = recipeRepository.findById(recipeId)
                 .orElseThrow(() -> new AppException(ErrorCode.RECIPE_NOT_FOUND));
 
-        boolean isOwner = recipe.getUserId().equals(viewerId);
-        if (!isOwner) {
-            if (recipe.getStatus() == RecipeStatus.DRAFT || recipe.getStatus() == RecipeStatus.ARCHIVED) {
-                throw new AppException(ErrorCode.RECIPE_NOT_FOUND);
-            }
-            if (recipe.getRecipeVisibility() == RecipeVisibility.PRIVATE) {
-                throw new AppException(ErrorCode.RECIPE_NOT_FOUND);
-            }
-        }
+        requireVisible(recipe, viewerId);
 
         CompletableFuture<AuthorResponse> authorFuture = asyncHelper.getProfileAsync(recipe.getUserId())
                 .exceptionally(ex -> {
@@ -184,11 +176,28 @@ public class RecipeService {
         return response;
     }
 
+    private void requireVisible(Recipe recipe, String viewerId) {
+        boolean signedIn = viewerId != null && !viewerId.isBlank() && !"anonymousUser".equals(viewerId);
+        if (signedIn && viewerId.equals(recipe.getUserId())) return;
+        if (recipe.getStatus() == RecipeStatus.PUBLISHED) {
+            if (recipe.getRecipeVisibility() == RecipeVisibility.PUBLIC) return;
+            if (signedIn && recipe.getRecipeVisibility() == RecipeVisibility.FRIENDS_ONLY) {
+                var friends = profileProvider.getFriendIds(viewerId);
+                if (friends != null && friends.contains(recipe.getUserId())) return;
+            }
+        }
+        throw new AppException(ErrorCode.RECIPE_NOT_FOUND);
+    }
+
     public Page<RecipeDetailResponse> searchRecipes(RecipeSearchQuery query, Pageable pageable) {
+        query.setCurrentUserId(null);
+        query.setFriendIds(List.of());
         try {
             String currentUserId = SecurityContextHolder.getContext().getAuthentication().getName();
-            query.setCurrentUserId(currentUserId);
-            query.setFriendIds(profileProvider.getFriendIds(currentUserId));
+            if (currentUserId != null && !"anonymousUser".equals(currentUserId)) {
+                query.setCurrentUserId(currentUserId);
+                query.setFriendIds(profileProvider.getFriendIds(currentUserId));
+            }
         } catch (Exception e) {
             log.debug("Could not resolve user context for recipe search ({})",
                     e.getClass().getSimpleName());
@@ -198,7 +207,8 @@ public class RecipeService {
 
     public Page<RecipeDetailResponse> getTrendingRecipes(int page, int size) {
         Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "trendingScore"));
-        return recipeRepository.findByStatus(RecipeStatus.PUBLISHED, pageable).map(recipeMapper::toRecipeDetailResponse);
+        return recipeRepository.findByStatusAndRecipeVisibility(RecipeStatus.PUBLISHED, RecipeVisibility.PUBLIC, pageable)
+                .map(recipeMapper::toRecipeDetailResponse);
     }
 
     public Page<RecipeSummaryResponse> getFriendsFeed(int page, int size) {
@@ -218,7 +228,8 @@ public class RecipeService {
         }
 
         Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "createdAt"));
-        Page<Recipe> pageResult = recipeRepository.findAllByUserIdInOrderByCreatedAtDesc(friendIds, pageable);
+        Page<Recipe> pageResult = recipeRepository.findAllByUserIdInAndStatusAndRecipeVisibilityInOrderByCreatedAtDesc(
+                friendIds, RecipeStatus.PUBLISHED, List.of(RecipeVisibility.PUBLIC, RecipeVisibility.FRIENDS_ONLY), pageable);
 
         if (pageResult.isEmpty()) return Page.empty(pageable);
 
@@ -254,8 +265,28 @@ public class RecipeService {
         String currentUserId = SecurityContextHolder.getContext().getAuthentication().getName();
         Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "createdAt"));
 
-        Page<Recipe> recipesPage = recipeRepository.findByUserIdAndStatusOrderByCreatedAtDesc(
-                targetUserId, RecipeStatus.PUBLISHED, pageable);
+        boolean signedIn = currentUserId != null && !currentUserId.isBlank() && !"anonymousUser".equals(currentUserId);
+        Page<Recipe> recipesPage;
+        if (signedIn && targetUserId.equals(currentUserId)) {
+            recipesPage = recipeRepository.findByUserIdAndStatusOrderByCreatedAtDesc(
+                    targetUserId, RecipeStatus.PUBLISHED, pageable);
+        } else {
+            boolean friend = false;
+            if (signedIn) {
+                try {
+                    var friends = profileProvider.getFriendIds(currentUserId);
+                    friend = friends != null && friends.contains(targetUserId);
+                } catch (RuntimeException unavailable) {
+                    log.warn("Friend lookup unavailable; returning public recipes only");
+                }
+            }
+            recipesPage = friend
+                    ? recipeRepository.findAllByUserIdInAndStatusAndRecipeVisibilityInOrderByCreatedAtDesc(
+                            List.of(targetUserId), RecipeStatus.PUBLISHED,
+                            List.of(RecipeVisibility.PUBLIC, RecipeVisibility.FRIENDS_ONLY), pageable)
+                    : recipeRepository.findByUserIdAndStatusAndRecipeVisibilityOrderByCreatedAtDesc(
+                            targetUserId, RecipeStatus.PUBLISHED, RecipeVisibility.PUBLIC, pageable);
+        }
 
         return recipesPage.map(recipe -> {
             RecipeSummaryResponse response = recipeMapper.toRecipeSummaryResponse(recipe);
@@ -356,8 +387,8 @@ public class RecipeService {
         int currentMonth = java.time.LocalDate.now(java.time.ZoneOffset.UTC).getMonthValue();
         Set<String> seasonalTags = SEASONAL_TAGS.getOrDefault(currentMonth, Set.of());
 
-        Page<Recipe> candidatePage = recipeRepository.findByStatus(
-                RecipeStatus.PUBLISHED,
+        Page<Recipe> candidatePage = recipeRepository.findByStatusAndRecipeVisibility(
+                RecipeStatus.PUBLISHED, RecipeVisibility.PUBLIC,
                 PageRequest.of(0, 50, Sort.by(Sort.Direction.DESC, "trendingScore")));
 
         if (candidatePage.isEmpty()) {
@@ -460,7 +491,8 @@ public class RecipeService {
         }
 
         String recipeId = recommendation.getRecipe().getId();
-        return recipeId != null && !recipeId.isBlank() && recipeRepository.existsById(recipeId);
+        return recipeId != null && !recipeId.isBlank() && recipeRepository.findByIdAndStatusAndRecipeVisibility(
+                recipeId, RecipeStatus.PUBLISHED, RecipeVisibility.PUBLIC).isPresent();
     }
 
     private String buildTonightsPickCacheKey(String userId, boolean authenticated) {
@@ -537,7 +569,8 @@ difficultyScore = 0.5;
      */
     @Transactional(readOnly = true)
     public Page<RecipeDetailResponse> getSimilarRecipes(String recipeId, int size) {
-        Recipe source = recipeRepository.findById(recipeId)
+        Recipe source = recipeRepository.findByIdAndStatusAndRecipeVisibility(
+                        recipeId, RecipeStatus.PUBLISHED, RecipeVisibility.PUBLIC)
                 .orElseThrow(() -> new AppException(ErrorCode.RECIPE_NOT_FOUND));
 
         RecipeSearchQuery query = new RecipeSearchQuery();
@@ -873,15 +906,7 @@ if (durationMs > 0 && durationMs < 7200000) {
         Recipe recipe = recipeRepository.findById(recipeId)
                 .orElseThrow(() -> new AppException(ErrorCode.RECIPE_NOT_FOUND));
 
-        boolean isOwner = recipe.getUserId().equals(viewerId);
-        if (!isOwner) {
-            if (recipe.getStatus() == RecipeStatus.DRAFT || recipe.getStatus() == RecipeStatus.ARCHIVED) {
-                throw new AppException(ErrorCode.RECIPE_NOT_FOUND);
-            }
-            if (recipe.getRecipeVisibility() == RecipeVisibility.PRIVATE) {
-                throw new AppException(ErrorCode.RECIPE_NOT_FOUND);
-            }
-        }
+        requireVisible(recipe, viewerId);
 
         long postCount = cookingSessionRepository.countByRecipeIdAndStatus(recipeId, SessionStatus.POSTED);
 

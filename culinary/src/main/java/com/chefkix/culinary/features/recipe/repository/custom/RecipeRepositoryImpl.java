@@ -86,7 +86,8 @@ public class RecipeRepositoryImpl implements RecipeRepositoryCustom {
 
     @Override
     public List<Recipe> findPublishedForIngredientMatching() {
-        Query query = Query.query(Criteria.where("status").is(RecipeStatus.PUBLISHED));
+        Query query = Query.query(Criteria.where("status").is(RecipeStatus.PUBLISHED)
+                .and("recipeVisibility").is(RecipeVisibility.PUBLIC));
         query.fields()
                 .include("id")
                 .include("title")
@@ -107,9 +108,7 @@ public class RecipeRepositoryImpl implements RecipeRepositoryCustom {
     public List<Recipe> findChallengeCandidates(Map<String, Object> challengeCriteria, int limit) {
         List<Criteria> filters = new java.util.ArrayList<>();
         filters.add(Criteria.where("status").is(RecipeStatus.PUBLISHED));
-        filters.add(new Criteria().orOperator(
-                Criteria.where("recipeVisibility").is(RecipeVisibility.PUBLIC),
-                Criteria.where("recipeVisibility").is(null)));
+        filters.add(Criteria.where("recipeVisibility").is(RecipeVisibility.PUBLIC));
 
         Integer maxTimeMinutes = numericCriteria(challengeCriteria, "maxTimeMinutes");
         if (maxTimeMinutes != null) {

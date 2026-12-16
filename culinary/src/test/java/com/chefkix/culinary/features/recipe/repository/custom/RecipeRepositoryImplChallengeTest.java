@@ -46,7 +46,7 @@ class RecipeRepositoryImplChallengeTest {
         assertThat(filter)
                 .contains("status=PUBLISHED")
                 .contains("recipeVisibility=PUBLIC")
-                .contains("recipeVisibility=null")
+                .doesNotContain("recipeVisibility=null")
                 .contains("totalTimeMinutes")
                 .contains("$gt=0")
                 .contains("$lte=45")

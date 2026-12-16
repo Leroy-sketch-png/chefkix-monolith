@@ -3,6 +3,7 @@ package com.chefkix.config;
 import com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient;
 import com.chefkix.culinary.features.knowledge.repository.KnowledgeIngredientRepository;
 import com.chefkix.culinary.common.enums.RecipeStatus;
+import com.chefkix.culinary.common.enums.RecipeVisibility;
 import java.util.*;
 import java.util.stream.Collectors;
 import lombok.AccessLevel;
@@ -63,21 +64,20 @@ public class TypesenseDataSyncer {
     }
 
     void syncRecipes() {
-        Query query = new Query(Criteria.where("status").is(RecipeStatus.PUBLISHED));
-        List<Document> recipes = mongoTemplate.find(query, Document.class, "recipes");
+        Query query = new Query(Criteria.where("status").is(RecipeStatus.PUBLISHED)
+                .and("recipeVisibility").is(RecipeVisibility.PUBLIC));
+        List<Document> recipes = mongoTemplate.find(query, Document.class, "recipes").stream()
+                .filter(recipe -> RecipeStatus.PUBLISHED.name().equals(Objects.toString(recipe.get("status"), ""))
+                        && RecipeVisibility.PUBLIC.name().equals(Objects.toString(recipe.get("recipeVisibility"), "")))
+                .toList();
 
-        if (recipes.isEmpty()) {
-            log.info("No published recipes to sync");
-            return;
-        }
-
-        Map<String, PublicAuthor> authorsByUserId = loadPublicAuthors();
+        Map<String, PublicAuthor> authorsByUserId = recipes.isEmpty() ? Map.of() : loadPublicAuthors();
         List<Map<String, Object>> docs = recipes.stream()
                 .map(this::recipeToDocument)
                 .map(doc -> withAuthor(doc, authorsByUserId.get(Objects.toString(doc.get("authorId"), ""))))
                 .collect(Collectors.toList());
 
-        int synced = typesenseService.importDocuments("recipes", docs);
+        int synced = docs.isEmpty() ? 0 : typesenseService.importDocuments("recipes", docs);
         log.info("Synced {}/{} recipes to Typesense", synced, recipes.size());
         if (synced != docs.size()) {
             log.warn("Skipping stale recipe pruning because the authoritative import was incomplete");
@@ -212,7 +212,7 @@ public class TypesenseDataSyncer {
         return doc;
     }
 
-    private Map<String, Object> mongoRecipeToDocument(Document recipe) {
+    static Map<String, Object> mongoRecipeToDocument(Document recipe) {
         Map<String, Object> doc = new LinkedHashMap<>();
         Object rawId = recipe.get("_id");
         doc.put("id", rawId != null ? rawId.toString() : "");
@@ -252,11 +252,11 @@ public class TypesenseDataSyncer {
         return doc;
     }
 
-    private Number numberValue(Object value) {
+    private static Number numberValue(Object value) {
         return value instanceof Number number ? number : 0;
     }
 
-    private String qualityTierValue(Object value) {
+    private static String qualityTierValue(Object value) {
         if (value == null) return "";
         Object displayValue = invokeNoArg(value, "getValue");
         if (displayValue != null) return displayValue.toString();
@@ -269,18 +269,34 @@ public class TypesenseDataSyncer {
         };
     }
 
-    public void indexRecipe(Object recipe) {
-        Object status = invokeNoArg(recipe, "getStatus");
-        if (status == null || !RecipeStatus.PUBLISHED.name().equals(status.toString())) {
-            return;
+    private boolean isPublicRecipe(Object recipe) {
+        return RecipeStatus.PUBLISHED.name().equals(getStringValue(recipe, "getStatus"))
+                && RecipeVisibility.PUBLIC.name().equals(getStringValue(recipe, "getRecipeVisibility"));
+    }
+
+    public boolean indexRecipe(Object recipe) {
+        if (!isPublicRecipe(recipe)) {
+            return removeRecipe(getStringValue(recipe, "getId"));
         }
         Map<String, Object> document = recipeToDocument(recipe);
         String authorId = Objects.toString(document.get("authorId"), "");
-        typesenseService.upsertDocument("recipes", withAuthor(document, findPublicAuthor(authorId)));
+        boolean indexed = typesenseService.upsertDocument("recipes", withAuthor(document, findPublicAuthor(authorId)));
+        if (!indexed) {
+            log.error("Could not upsert public recipe {} in Typesense", document.get("id"));
+        }
+        return indexed;
     }
 
-    public void removeRecipe(String recipeId) {
-        typesenseService.deleteDocument("recipes", recipeId);
+    public boolean removeRecipe(String recipeId) {
+        if (recipeId == null || recipeId.isBlank()) {
+            log.error("Cannot remove recipe from Typesense without an ID");
+            return false;
+        }
+        boolean removed = typesenseService.deleteDocument("recipes", recipeId);
+        if (!removed) {
+            log.warn("Could not confirm removal of recipe {} from Typesense", recipeId);
+        }
+        return removed;
     }
 
     /**
@@ -301,11 +317,14 @@ public class TypesenseDataSyncer {
         }
         try {
             if ("INDEX".equals(action)) {
-                indexRecipe(recipe);
-                log.info("Real-time indexed recipe {} in Typesense", recipeId);
+                boolean publicRecipe = isPublicRecipe(recipe);
+                if (indexRecipe(recipe)) {
+                    log.info("Real-time {} recipe {} in Typesense", publicRecipe ? "indexed" : "removed", recipeId);
+                }
             } else if ("REMOVE".equals(action)) {
-                removeRecipe(recipeId);
-                log.info("Real-time removed recipe {} from Typesense", recipeId);
+                if (removeRecipe(recipeId)) {
+                    log.info("Real-time removed recipe {} from Typesense", recipeId);
+                }
             }
         } catch (Exception e) {
             log.error("Real-time Typesense index failed for recipe {} ({})", recipeId, e.getClass().getSimpleName());
@@ -389,7 +408,7 @@ public class TypesenseDataSyncer {
         }
 
         return profiles.stream()
-                .map(this::publicAuthorFrom)
+                .map(TypesenseDataSyncer::publicAuthorFrom)
                 .filter(author -> !author.userId().isBlank())
                 .collect(Collectors.toMap(PublicAuthor::userId, author -> author, (left, right) -> left));
     }
@@ -406,7 +425,7 @@ public class TypesenseDataSyncer {
         return profile != null ? publicAuthorFrom(profile) : null;
     }
 
-    private PublicAuthor publicAuthorFrom(Document profile) {
+    static PublicAuthor publicAuthorFrom(Document profile) {
         String displayName = Objects.toString(profile.get("displayName"), "").trim();
         if (displayName.isBlank()) {
             displayName = Objects.toString(profile.get("username"), "").trim();
@@ -419,7 +438,7 @@ public class TypesenseDataSyncer {
         );
     }
 
-    private Map<String, Object> withAuthor(Map<String, Object> document, PublicAuthor author) {
+    static Map<String, Object> withAuthor(Map<String, Object> document, PublicAuthor author) {
         if (author != null) {
             document.put("authorName", author.name());
             document.put("authorAvatarUrl", author.avatarUrl());
@@ -428,7 +447,7 @@ public class TypesenseDataSyncer {
         return document;
     }
 
-    private record PublicAuthor(String userId, String name, String avatarUrl, boolean verified) {}
+    record PublicAuthor(String userId, String name, String avatarUrl, boolean verified) {}
 
     @EventListener
     public void onPostIndexEvent(Object event) {
@@ -502,7 +521,7 @@ public class TypesenseDataSyncer {
         }
     }
 
-    private Object invokeNoArg(Object target, String methodName) {
+    private static Object invokeNoArg(Object target, String methodName) {
         if (target == null) {
             return null;
         }
