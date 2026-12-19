@@ -16,12 +16,16 @@ COPY social/pom.xml social/
 COPY notification/pom.xml notification/
 COPY application/pom.xml application/
 
-RUN sed -i 's/\r$//' mvnw && chmod +x mvnw && ./mvnw dependency:go-offline -B -q
+RUN sed -i 's/\r$//' mvnw && chmod +x mvnw && \
+    ./mvnw -U dependency:get -Dartifact=org.projectlombok:lombok:1.18.36 -Dtransitive=false -B -q && \
+    ./mvnw -U dependency:get -Dartifact=org.projectlombok:lombok-mapstruct-binding:0.2.0 -Dtransitive=false -B -q && \
+    ./mvnw -U dependency:get -Dartifact=org.mapstruct:mapstruct-processor:1.6.3 -Dtransitive=false -B -q && \
+    ./mvnw -U dependency:go-offline -B -q
 
 # Copy source and build
 COPY lombok.config ./
 COPY . .
-RUN sed -i 's/\r$//' mvnw && ./mvnw package -DskipTests -B -q -pl application -am
+RUN sed -i 's/\r$//' mvnw && ./mvnw -U package -DskipTests -B -q -pl application -am
 
 # === Runtime ===
 FROM eclipse-temurin:21-jre-alpine
