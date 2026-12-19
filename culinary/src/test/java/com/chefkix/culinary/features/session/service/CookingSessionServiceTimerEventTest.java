@@ -133,7 +133,7 @@ class CookingSessionServiceTimerEventTest {
   }
 
   @Test
-  void logTimerEventCompleteInitializesCompletedStepsAndAdvancesStep() {
+  void logTimerEventCompleteInitializesCompletedStepsWithoutAdvancingStep() {
     String userId = "user-1";
     String sessionId = "session-1";
     String recipeId = "recipe-1";
@@ -170,7 +170,38 @@ class CookingSessionServiceTimerEventTest {
     assertThat(session.getTimerEvents()).hasSize(1);
     assertThat(session.getActiveTimers()).isEmpty();
     assertThat(session.getCompletedSteps()).containsExactly(2);
-    assertThat(session.getCurrentStep()).isEqualTo(3);
+    assertThat(session.getCurrentStep()).isEqualTo(2);
+    verify(sessionRepository).save(session);
+  }
+
+  @Test
+  void logTimerEventSkipMarksTheTimerWithoutAdvancingStep() {
+    String userId = "user-1";
+    String sessionId = "session-skip-1";
+    String recipeId = "recipe-skip-1";
+    CookingSession session = CookingSession.builder()
+        .id(sessionId)
+        .userId(userId)
+        .recipeId(recipeId)
+        .status(SessionStatus.IN_PROGRESS)
+        .currentStep(2)
+        .activeTimers(new ArrayList<>())
+        .completedSteps(new ArrayList<>())
+        .timerEvents(new ArrayList<>())
+        .build();
+
+    when(sessionRepository.findById(sessionId)).thenReturn(Optional.of(session));
+    when(recipeRepository.findById(recipeId)).thenReturn(Optional.of(recipeWithSteps(recipeId, 3, 2, 900)));
+
+    TimerEventRequest request = new TimerEventRequest();
+    request.setStepNumber(2);
+    request.setEvent(TimerEventType.SKIP);
+    request.setClientTimestamp(LocalDateTime.now(ZoneOffset.UTC));
+
+    cookingSessionService.logTimerEvent(userId, sessionId, request);
+
+    assertThat(session.getCompletedSteps()).containsExactly(2);
+    assertThat(session.getCurrentStep()).isEqualTo(2);
     verify(sessionRepository).save(session);
   }
 

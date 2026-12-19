@@ -156,11 +156,9 @@ public class RecipeHelper {
             throw new AppException(ErrorCode.INVALID_ACTION, "Invalid step number");
         }
 
-        int currentStep = session.getCurrentStep() != null ? session.getCurrentStep() : 1;
-        if (stepNumber >= currentStep) {
-            int nextStep = Math.min(stepNumber + 1, recipe.getSteps().size());
-            session.setCurrentStep(nextStep);
-        }
+        // Timer completion is an observation, not navigation. The cook may be
+        // reviewing a substitution or another step when the timer expires;
+        // only the explicit step-navigation command may change currentStep.
     }
 
     public TimerEventType validateAndParseTimerEvent(String userId, CookingSession session, TimerEventRequest request) {
