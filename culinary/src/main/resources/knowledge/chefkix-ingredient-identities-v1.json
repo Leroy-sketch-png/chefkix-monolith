@@ -11,7 +11,7 @@
     "seedSources": [
       {
         "path": "culinary/src/main/java/com/chefkix/culinary/features/knowledge/service/KnowledgeGraphSeeder.java",
-        "sha256": "AA1F4FC99B516D9F8704831B649902677456BBAD5F45C37EFECFE7CF6E84858C"
+        "sha256": "4D451E1AC69EF9004F1E47C643B6FDF886F48D226A3E989192C757B32B686A40"
       },
       {
         "path": "culinary/src/main/java/com/chefkix/culinary/features/knowledge/service/KnowledgeIngredientSeedCatalog.java",
@@ -36,7 +36,7 @@
     {"id":"CKI-0011","canonicalName":"cashew cream","displayName":"cashew cream","endpointRole":"CANDIDATE","graphAliases":[],"forms":[],"foodb":null},
     {"id":"CKI-0012","canonicalName":"cauliflower rice","displayName":"cauliflower rice","endpointRole":"CANDIDATE","graphAliases":[],"forms":[],"foodb":null},
     {"id":"CKI-0013","canonicalName":"chia eggs","displayName":"chia eggs","endpointRole":"CANDIDATE","graphAliases":[],"forms":[],"foodb":null},
-    {"id":"CKI-0014","canonicalName":"chicken","displayName":"Chicken","endpointRole":"SOURCE","graphAliases":["chicken breast","chicken thigh","chicken drumstick","whole chicken","chicken leg"],"forms":[],"foodb":{"foodId":"334","officialName":"Chicken","publicId":"FOOD00329"}},
+    {"id":"CKI-0014","canonicalName":"chicken","displayName":"Chicken","endpointRole":"SOURCE","graphAliases":["chicken breast","chicken thigh","chicken drumstick","whole chicken","chicken leg","thịt gà"],"forms":[],"foodb":{"foodId":"334","officialName":"Chicken","publicId":"FOOD00329"}},
     {"id":"CKI-0015","canonicalName":"cilantro","displayName":"Cilantro","endpointRole":"SOURCE","graphAliases":["coriander","coriander leaves","fresh coriander","Chinese parsley"],"forms":[],"foodb":null},
     {"id":"CKI-0016","canonicalName":"coconut aminos","displayName":"coconut aminos","endpointRole":"CANDIDATE","graphAliases":[],"forms":[],"foodb":null},
     {"id":"CKI-0017","canonicalName":"coconut cream","displayName":"coconut cream","endpointRole":"CANDIDATE","graphAliases":[],"forms":[],"foodb":null},
@@ -80,7 +80,7 @@
     {"id":"CKI-0055","canonicalName":"pecorino romano","displayName":"pecorino romano","endpointRole":"CANDIDATE","graphAliases":[],"forms":[],"foodb":null},
     {"id":"CKI-0056","canonicalName":"plain yogurt","displayName":"plain yogurt","endpointRole":"CANDIDATE","graphAliases":[],"forms":[],"foodb":null},
     {"id":"CKI-0057","canonicalName":"quinoa","displayName":"quinoa","endpointRole":"CANDIDATE","graphAliases":[],"forms":[],"foodb":{"foodId":"450","officialName":"Quinoa","publicId":"FOOD00441"}},
-    {"id":"CKI-0058","canonicalName":"rice","displayName":"Rice","endpointRole":"SOURCE","graphAliases":["white rice","brown rice","jasmine rice","basmati rice","sushi rice","long grain rice"],"forms":[],"foodb":{"foodId":"125","officialName":"Rice","publicId":"FOOD00125"}},
+    {"id":"CKI-0058","canonicalName":"rice","displayName":"Rice","endpointRole":"SOURCE","graphAliases":["white rice","brown rice","jasmine rice","basmati rice","sushi rice","long grain rice","gạo"],"forms":[],"foodb":{"foodId":"125","officialName":"Rice","publicId":"FOOD00125"}},
     {"id":"CKI-0059","canonicalName":"rice noodles","displayName":"rice noodles","endpointRole":"CANDIDATE","graphAliases":[],"forms":[],"foodb":null},
     {"id":"CKI-0060","canonicalName":"roasted red peppers","displayName":"roasted red peppers","endpointRole":"CANDIDATE","graphAliases":[],"forms":[],"foodb":null},
     {"id":"CKI-0061","canonicalName":"salt","displayName":"Salt","endpointRole":"SOURCE","graphAliases":["table salt","sea salt","kosher salt","flaky salt","finishing salt"],"forms":[],"foodb":{"foodId":"666","officialName":"Salt","publicId":"FOOD00647"}},

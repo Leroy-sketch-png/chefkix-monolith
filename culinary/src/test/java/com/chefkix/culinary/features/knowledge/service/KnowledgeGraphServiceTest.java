@@ -64,6 +64,43 @@ class KnowledgeGraphServiceTest {
     }
 
     @Test
+    void photoGraphResolvesReviewedVietnameseAliasWithoutInventingFooDbIdentity() {
+        var chicken = KnowledgeIngredient.builder()
+                .canonicalName("chicken")
+                .name("Chicken")
+                .aliases(List.of("thịt gà"))
+                .category("ingredient")
+                .allergenFlags(List.of())
+                .substitutions(List.of(
+                        KnowledgeIngredient.Substitution.builder()
+                                .alternative("tofu").context("recorded context").ratio(1.0).build(),
+                        KnowledgeIngredient.Substitution.builder()
+                                .alternative("turkey").context("recorded context").ratio(1.0).build()))
+                .build();
+        var tofu = ingredient("tofu", null, null);
+        var turkey = ingredient("turkey", null, null);
+        when(ingredientRepo.searchByNameOrAlias("^" + Pattern.quote("thịt gà") + "$"))
+                .thenReturn(List.of(chicken));
+        when(ingredientRepo.searchByNameOrAlias("^" + Pattern.quote("tofu") + "$"))
+                .thenReturn(List.of(tofu));
+        when(ingredientRepo.searchByNameOrAlias("^" + Pattern.quote("turkey") + "$"))
+                .thenReturn(List.of(turkey));
+
+        var result = service.resolvePhotoSubstitutions(new PhotoSubstitutionRequest(
+                "thịt gà", "rice bowl", List.of("thịt gà"), List.of(), List.of()));
+
+        assertThat(result.candidates()).hasSize(2);
+        assertThat(result.candidates()).allSatisfy(candidate -> {
+            assertThat(candidate.targetResolved()).isTrue();
+            assertThat(candidate.productGraphIdentity().status()).isEqualTo("unresolved");
+            assertThat(candidate.productGraphIdentity().originalChefKixIdentityId()).isEqualTo("CKI-0014");
+            assertThat(candidate.productGraphIdentity().originalFoodId()).isNull();
+        });
+        assertThat(result.candidates()).extracting(candidate -> candidate.productGraphIdentity().candidateFoodId())
+                .containsExactly("718", "505");
+    }
+
+    @Test
     void photoGraphCandidateKeepsExactFoodbIdentityWhenTargetNodeIsMissingFromKnowledgeGraph() {
         var butter = ingredient("butter", "coconut oil", 1.0);
         when(ingredientRepo.searchByNameOrAlias("^" + Pattern.quote("butter") + "$"))

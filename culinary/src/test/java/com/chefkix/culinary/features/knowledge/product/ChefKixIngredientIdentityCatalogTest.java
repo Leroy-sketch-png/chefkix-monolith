@@ -49,13 +49,33 @@ class ChefKixIngredientIdentityCatalogTest {
     }
 
     @Test
+    void resolvesReviewedVietnameseGraphAliasesWithoutFooDbInheritanceOrCookedFormGuessing() {
+        var meat = ChefKixIngredientIdentityCatalog.resolveGraphName("thịt gà");
+        assertThat(meat.kind()).isEqualTo(ChefKixIngredientIdentityCatalog.ResolutionKind.GRAPH_ALIAS_ONLY);
+        assertThat(meat.identity().id()).isEqualTo("CKI-0014");
+        assertThat(ChefKixIngredientIdentityCatalog.resolveCanonicalName("thịt gà")).isEmpty();
+        assertThat(FoodbIngredientIdentityCatalog.resolve("thịt gà")).isEmpty();
+
+        var grain = ChefKixIngredientIdentityCatalog.resolveGraphName("gạo");
+        assertThat(grain.kind()).isEqualTo(ChefKixIngredientIdentityCatalog.ResolutionKind.GRAPH_ALIAS_ONLY);
+        assertThat(grain.identity().id()).isEqualTo("CKI-0058");
+        assertThat(ChefKixIngredientIdentityCatalog.resolveCanonicalName("gạo")).isEmpty();
+        assertThat(FoodbIngredientIdentityCatalog.resolve("gạo")).isEmpty();
+
+        assertThat(ChefKixIngredientIdentityCatalog.resolveGraphName("gà").kind())
+                .isEqualTo(ChefKixIngredientIdentityCatalog.ResolutionKind.UNKNOWN);
+        assertThat(ChefKixIngredientIdentityCatalog.resolveGraphName("cơm").kind())
+                .isEqualTo(ChefKixIngredientIdentityCatalog.ResolutionKind.UNKNOWN);
+    }
+
+    @Test
     void preservesSeedAndFooDbProvenanceAndLeavesCompositesUnmapped() {
         var provenance = ChefKixIngredientIdentityCatalog.provenance();
 
         assertThat(provenance.seedSources()).hasSize(2);
         assertThat(provenance.seedSources()).extracting(ChefKixIngredientIdentityCatalog.SeedSource::sha256)
                 .containsExactly(
-                        "AA1F4FC99B516D9F8704831B649902677456BBAD5F45C37EFECFE7CF6E84858C",
+                        "4D451E1AC69EF9004F1E47C643B6FDF886F48D226A3E989192C757B32B686A40",
                         "635C2E6728680646FF8B8A84CED7BA13ECCAC5487DFA26FF62F36197EDD3FEDF");
         assertThat(provenance.foodbRelease()).isEqualTo(FoodbIngredientIdentityCatalog.RELEASE);
         assertThat(provenance.foodJsonSha256()).isEqualTo(FoodbIngredientIdentityCatalog.FOOD_JSON_SHA256);

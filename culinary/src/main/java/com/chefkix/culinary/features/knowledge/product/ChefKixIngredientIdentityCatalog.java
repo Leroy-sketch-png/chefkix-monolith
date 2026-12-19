@@ -25,7 +25,7 @@ public final class ChefKixIngredientIdentityCatalog {
             "IDs are explicit values, not generated from labels; retain assigned IDs across label changes and never recycle retired IDs.";
     private static final List<SeedSource> EXPECTED_SEED_SOURCES = List.of(
             new SeedSource("culinary/src/main/java/com/chefkix/culinary/features/knowledge/service/KnowledgeGraphSeeder.java",
-                    "AA1F4FC99B516D9F8704831B649902677456BBAD5F45C37EFECFE7CF6E84858C"),
+                    "4D451E1AC69EF9004F1E47C643B6FDF886F48D226A3E989192C757B32B686A40"),
             new SeedSource("culinary/src/main/java/com/chefkix/culinary/features/knowledge/service/KnowledgeIngredientSeedCatalog.java",
                     "635C2E6728680646FF8B8A84CED7BA13ECCAC5487DFA26FF62F36197EDD3FEDF"));
     private static final String EXPECTED_ENDPOINT_INVENTORY =

@@ -32,10 +32,8 @@ public final class FoodbIngredientIdentityCatalog {
             String originalName, String candidateName) {
         Identity original = resolve(originalName).orElse(null);
         Identity candidate = resolve(candidateName).orElse(null);
-        String originalIdentityId = ChefKixIngredientIdentityCatalog.resolveCanonicalName(originalName)
-                .map(ChefKixIngredientIdentityCatalog.Identity::id).orElse(null);
-        String candidateIdentityId = ChefKixIngredientIdentityCatalog.resolveCanonicalName(candidateName)
-                .map(ChefKixIngredientIdentityCatalog.Identity::id).orElse(null);
+        String originalIdentityId = graphIdentityId(originalName);
+        String candidateIdentityId = graphIdentityId(candidateName);
         return new PhotoSubstitutionResponse.ProductGraphPairIdentity(
                 original != null && candidate != null ? "resolved" : "unresolved",
                 originalIdentityId,
@@ -48,6 +46,15 @@ public final class FoodbIngredientIdentityCatalog {
                 candidate == null ? null : candidate.publicId(),
                 RELEASE,
                 FOOD_JSON_SHA256);
+    }
+
+    /** Keep a reviewed graph alias attached to its ChefKix identity without promoting it to FooDB. */
+    private static String graphIdentityId(String name) {
+        var resolution = ChefKixIngredientIdentityCatalog.resolveGraphName(name);
+        return switch (resolution.kind()) {
+            case CANONICAL, GRAPH_ALIAS_ONLY -> resolution.identity().id();
+            case FORM_VARIANT, AMBIGUOUS, UNKNOWN -> null;
+        };
     }
 
     public record Identity(String chefkixIdentityId, String foodId, String officialName, String publicId,
