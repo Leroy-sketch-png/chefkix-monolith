@@ -11,6 +11,7 @@ import com.chefkix.shared.exception.AppException;
 import com.chefkix.shared.exception.ErrorCode;
 import com.chefkix.culinary.features.recipe.mapper.RecipeMapper;
 import com.chefkix.culinary.features.recipe.repository.RecipeRepository;
+import com.chefkix.culinary.features.recipe.service.RecipeIngredientIdentityResolver;
 import com.chefkix.culinary.common.client.AIRestClient;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -154,6 +155,7 @@ public class AiIntegrationService {
         ing.setName(dto.getName());
         ing.setQuantity(dto.getQuantity());
         ing.setUnit(dto.getUnit());
+        ing.setIdentity(RecipeIngredientIdentityResolver.resolve(dto.getName()));
         return ing;
     }
 

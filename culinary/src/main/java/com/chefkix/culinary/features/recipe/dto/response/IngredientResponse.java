@@ -13,4 +13,5 @@ public class IngredientResponse {
     private String name;
     private String quantity;
     private String unit;
+    private IngredientIdentityResponse identity;
 }

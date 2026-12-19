@@ -293,6 +293,7 @@ public class DraftService {
             copy.setName(i.getName());
             copy.setQuantity(i.getQuantity());
             copy.setUnit(i.getUnit());
+            copy.setIdentity(RecipeIngredientIdentityResolver.resolve(i.getName()));
             return copy;
         }).collect(java.util.stream.Collectors.toList());
     }
