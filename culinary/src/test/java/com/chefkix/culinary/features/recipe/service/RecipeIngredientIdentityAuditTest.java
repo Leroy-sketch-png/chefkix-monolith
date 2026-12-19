@@ -2,8 +2,12 @@ package com.chefkix.culinary.features.recipe.service;
 
 import org.junit.jupiter.api.Test;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -14,18 +18,22 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /** Executes every maintained seed ingredient through the production resolver. */
 class RecipeIngredientIdentityAuditTest {
+    private static final String SEED_SHA256 =
+            "2A6A14A00133CE3A0730EE9DC95EDBE76580B51AE89BB088364E581B95097F17";
     private static final Pattern INGREDIENT_NAME = Pattern.compile(
             "\\{\\s*name:\\s*\"((?:\\\\.|[^\"\\\\])*)\"\\s*,\\s*quantity:");
 
     @Test
     void resolvesAllMaintainedSeedIngredientsWithoutChangingIdentityRules() throws Exception {
+        List<String> names = loadProjection();
         Path seed = findSeed();
-        assertThat(Files.isRegularFile(seed)).as("maintained recipe seed").isTrue();
-
-        String source = Files.readString(seed);
-        var matcher = INGREDIENT_NAME.matcher(source);
-        List<String> names = new ArrayList<>();
-        while (matcher.find()) names.add(unescapeJavaString(matcher.group(1)));
+        if (Files.isRegularFile(seed)) {
+            byte[] seedBytes = Files.readAllBytes(seed);
+            assertThat(sha256(seedBytes)).as("maintained recipe seed hash").isEqualTo(SEED_SHA256);
+            assertThat(extractNames(new String(seedBytes, StandardCharsets.UTF_8)))
+                    .as("projection matches maintained recipe seed")
+                    .containsExactlyElementsOf(names);
+        }
 
         assertThat(names).hasSize(264);
         Map<String, Long> counts = names.stream()
@@ -41,8 +49,35 @@ class RecipeIngredientIdentityAuditTest {
         assertThat(counts.getOrDefault("unknown", 0L)).isZero();
     }
 
+    private static List<String> loadProjection() throws IOException {
+        try (InputStream stream = RecipeIngredientIdentityAuditTest.class.getResourceAsStream(
+                "/maintained-recipe-ingredient-names-v1.txt")) {
+            assertThat(stream).as("pinned maintained recipe projection").isNotNull();
+            List<String> names = stream == null ? List.of() : new String(stream.readAllBytes(), StandardCharsets.UTF_8)
+                    .lines()
+                    .filter(line -> !line.isBlank() && !line.startsWith("#"))
+                    .toList();
+            assertThat(names).as("projection count").hasSize(264);
+            return names;
+        }
+    }
+
+    private static List<String> extractNames(String source) {
+        var matcher = INGREDIENT_NAME.matcher(source);
+        List<String> names = new ArrayList<>();
+        while (matcher.find()) names.add(unescapeJavaString(matcher.group(1)));
+        return names;
+    }
+
     private static String unescapeJavaString(String value) {
         return value.replace("\\\\", "\\").replace("\\\"", "\"");
+    }
+
+    private static String sha256(byte[] bytes) throws Exception {
+        byte[] digest = MessageDigest.getInstance("SHA-256").digest(bytes);
+        StringBuilder result = new StringBuilder(digest.length * 2);
+        for (byte value : digest) result.append(String.format("%02X", value));
+        return result.toString();
     }
 
     private static Path findSeed() {

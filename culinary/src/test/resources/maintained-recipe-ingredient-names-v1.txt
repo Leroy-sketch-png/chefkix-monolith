@@ -1,0 +1,267 @@
+# source_sha256=2A6A14A00133CE3A0730EE9DC95EDBE76580B51AE89BB088364E581B95097F17
+# source=chefkix-infrastructure/seed/modules/02-recipes.js
+# count=264
+Beef bones
+Beef brisket
+Rice noodles
+Star anise
+Cinnamon stick
+Fish sauce
+Rock sugar
+Onion
+Ginger
+Thai basil
+Vietnamese baguettes
+Cha lua
+Pate
+Daikon
+Carrots
+Fresh cilantro
+Cucumber
+Jalapeno
+Pork hock
+Beef shank
+Lemongrass
+Shrimp paste
+Annatto oil
+Thick rice noodles
+Pork bones
+Pork belly
+Ramen noodles
+Eggs
+Soy sauce
+Mirin
+Garlic
+Ginger
+Ground pork
+Cabbage
+Gyoza wrappers
+Garlic
+Ginger
+Green onion
+Pork loin
+Panko breadcrumbs
+Japanese curry blocks
+Onion
+Carrot
+Potato
+Chicken thighs
+Yogurt
+Heavy cream
+Tomato puree
+Butter
+Garam masala
+Kasuri methi
+Ginger-garlic paste
+Whole black urad dal
+Rajma (kidney beans)
+Butter
+Cream
+Tomato puree
+Ginger-garlic paste
+Basmati rice
+Goat meat
+Yogurt
+Fried onions
+Saffron
+Ghee
+Spaghetti
+Guanciale
+Pecorino Romano
+Eggs
+Egg yolks
+Black pepper
+Tonnarelli or spaghetti
+Pecorino Romano
+Black pepper
+Veal shanks
+White wine
+Chicken stock
+Onion
+Celery
+Carrot
+Aged kimchi
+Pork belly
+Silken tofu
+Gochugaru
+Gochujang
+Green onion
+Short grain rice
+Bulgogi beef
+Spinach
+Bean sprouts
+Carrot
+Gochujang
+Eggs
+Sesame oil
+Chicken wings
+Cornstarch
+Rice flour
+Gochujang
+Honey
+Soy sauce
+Rice noodles
+Shrimp
+Firm tofu
+Tamarind paste
+Fish sauce
+Peanuts
+Bean sprouts
+Lime
+Coconut milk
+Chicken thighs
+Thai eggplant
+Thai basil
+Green curry paste
+Fish sauce
+Pork shoulder
+Orange
+Lime
+Garlic
+Cumin
+Lard
+Pork shoulder
+Dried guajillo chiles
+Pineapple
+Achiote paste
+Corn tortillas
+Onion
+Whole packer brisket
+Coarse black pepper
+Coarse salt
+Post oak wood
+Ground beef 80/20
+American cheese
+Potato buns
+Pickles
+Onion
+Butter
+Canned tomatoes
+Eggs
+Bell pepper
+Onion
+Cumin
+Paprika
+Feta cheese
+Eggplant
+Ground lamb
+Tomato sauce
+Milk
+Butter
+Flour
+Nutmeg
+Yellow onions
+Butter
+Beef stock
+Dry white wine
+Gruyere cheese
+Baguette
+Chicken pieces
+Red wine (Burgundy)
+Lardons
+Pearl onions
+Mushrooms
+Cognac
+Dried chickpeas
+Fresh parsley
+Fresh cilantro
+Cumin
+Garlic
+Baking powder
+Sweet potato
+Chickpeas
+Quinoa
+Kale
+Avocado
+Tahini
+Arborio rice
+Mixed mushrooms
+Vegetable stock
+White wine
+Parmesan
+Butter
+Day-old rice
+Garlic
+Eggs
+Soy sauce
+Oil
+Chicken stock
+Eggs
+Cornstarch
+Green onion
+Chicken breast
+Sweet potato
+Mixed greens
+Quinoa
+Avocado
+Lemon
+Rolled oats
+Greek yogurt
+Milk
+Chia seeds
+Honey
+Mixed berries
+Chicken leg quarters
+Scotch bonnet peppers
+Allspice
+Thyme
+Green onion
+Soy sauce
+Lamb shoulder
+Preserved lemons
+Green olives
+Saffron
+Onion
+Cilantro
+All-purpose flour
+Ground pork
+Napa cabbage
+Ginger
+Soy sauce
+Sesame oil
+Spaghetti
+Garlic
+Extra virgin olive oil
+Chili flakes
+Parsley
+Bread flour
+Sourdough starter
+Water
+Salt
+Heavy cream
+Egg yolks
+Sugar
+Vanilla bean
+Overripe bananas
+Butter
+Sugar
+Eggs
+Flour
+Baking soda
+Chicken
+Bird's eye chili
+Lemon
+Garlic
+Paprika
+Olive oil
+Egg noodles
+Chicken thighs
+Coconut milk
+Red curry paste
+Turmeric
+Shallots
+Pre-cooked corn flour
+Water
+Salt
+Oil
+Black cod fillets
+White miso
+Mirin
+Sake
+Sugar
+Bread flour
+Ube halaya
+Yeast
+Sugar
+Butter
+Milk
