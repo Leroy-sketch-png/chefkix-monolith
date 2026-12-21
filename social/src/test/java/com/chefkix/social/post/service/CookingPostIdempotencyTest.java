@@ -229,7 +229,11 @@ class CookingPostIdempotencyTest {
         noSession.setSessionId(null);
         for (Post allowed : List.of(manual, review)) {
             when(posts.findById(allowed.getId())).thenReturn(Optional.of(allowed));
-            assertThat(service.linkingResponse(allowed.getId()).getPostId()).isEqualTo(allowed.getId());
+            var link = service.linkingResponse(allowed.getId());
+            assertThat(link.getPostId()).isEqualTo(allowed.getId());
+            assertThat(link.getSessionId()).isEqualTo(allowed.getSessionId());
+            assertThat(link.getManualCookingPost()).isEqualTo(allowed.getManualCookingPost());
+            assertThat(link.getPostType()).isEqualTo(allowed.getPostType().name());
         }
         for (Post denied : List.of(automatic, ambiguous, personal, group, noSession)) {
             when(posts.findById(denied.getId())).thenReturn(Optional.of(denied));
