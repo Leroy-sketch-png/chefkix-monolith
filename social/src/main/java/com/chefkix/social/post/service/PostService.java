@@ -1514,6 +1514,11 @@ Criteria.where("postType").ne(PostType.GROUP.name()),
         Post post = postRepository.findById(postId)
                 .orElseThrow(() -> new AppException(ErrorCode.POST_NOT_FOUND));
 
+        if (!isCookingPostType(post.getPostType()) || post.getGroupId() != null
+                || !StringUtils.hasText(post.getSessionId()) || Boolean.FALSE.equals(post.getManualCookingPost())
+                || (post.getManualCookingPost() == null && post.getPostType() == PostType.RECENT_COOK)) {
+            throw new AppException(ErrorCode.POST_NOT_FOUND);
+        }
         int photoCount = post.getPhotoUrls() != null ? post.getPhotoUrls().size() : 0;
         return PostLinkInfo.builder()
                 .postId(postId)

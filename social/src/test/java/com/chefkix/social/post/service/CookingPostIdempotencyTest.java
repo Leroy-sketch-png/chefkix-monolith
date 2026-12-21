@@ -8,6 +8,7 @@ import com.chefkix.identity.api.dto.BasicProfileInfo;
 import com.chefkix.shared.exception.AppException;
 import com.chefkix.shared.exception.ErrorCode;
 import com.chefkix.social.post.controller.PostController;
+import com.chefkix.social.group.repository.GroupMemberRepository;
 import com.chefkix.social.post.dto.request.PostCreationRequest;
 import com.chefkix.social.post.dto.response.PostResponse;
 import com.chefkix.social.post.entity.Post;
@@ -16,6 +17,7 @@ import com.chefkix.social.post.mapper.PostMapper;
 import com.chefkix.social.post.repository.PostRepository;
 import com.mongodb.client.MongoClients;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CyclicBarrier;
@@ -66,6 +68,7 @@ class CookingPostIdempotencyTest {
     @Mock KafkaTemplate<String, Object> kafka;
     @Mock ApplicationEventPublisher events;
     @Mock Executor executor;
+    @Mock GroupMemberRepository groupMembers;
     @InjectMocks PostService service;
 
     private void prepareSession() {
@@ -211,6 +214,47 @@ class CookingPostIdempotencyTest {
                 .isNotEqualTo(CookingPostKey.forOwnerAndSession("other", SESSION));
         assertThat(CookingPostKey.forOwnerAndSession("ab", "c"))
                 .isNotEqualTo(CookingPostKey.forOwnerAndSession("a", "bc"));
+    }
+
+    @Test
+    void linkingRejectsAutomaticAmbiguousAndNonCookingPosts() {
+        var manual = post("manual", PostType.RECENT_COOK, true);
+        var review = post("review", PostType.RECIPE_REVIEW, null);
+        var automatic = post("auto", PostType.RECENT_COOK, false);
+        var ambiguous = post("legacy", PostType.RECENT_COOK, null);
+        var personal = post("personal", PostType.PERSONAL, true);
+        var group = post("group", PostType.RECENT_COOK, true);
+        group.setGroupId("group-1");
+        var noSession = post("no-session", PostType.RECENT_COOK, true);
+        noSession.setSessionId(null);
+        for (Post allowed : List.of(manual, review)) {
+            when(posts.findById(allowed.getId())).thenReturn(Optional.of(allowed));
+            assertThat(service.linkingResponse(allowed.getId()).getPostId()).isEqualTo(allowed.getId());
+        }
+        for (Post denied : List.of(automatic, ambiguous, personal, group, noSession)) {
+            when(posts.findById(denied.getId())).thenReturn(Optional.of(denied));
+            assertError(ErrorCode.POST_NOT_FOUND, () -> service.linkingResponse(denied.getId()));
+        }
+    }
+
+    @Test
+    void ordinaryGroupSharingStillWorksWithoutASession() {
+        when(groupMembers.existsByGroupIdAndUserId("group-1", OWNER)).thenReturn(true);
+        when(moderation.moderate("my meal", "post")).thenReturn(ContentModerationProvider.ModerationResult.approved());
+        when(profiles.getBasicProfile(OWNER)).thenReturn(BasicProfileInfo.builder().userId(OWNER).build());
+        doAnswer(call -> { call.<Runnable>getArgument(0).run(); return null; }).when(executor).execute(any());
+        when(mapper.toPost(any())).thenReturn(Post.builder().content("my meal").build());
+        when(posts.save(any(Post.class))).thenAnswer(call -> {
+            Post post = call.getArgument(0);
+            post.setId("group-post");
+            return post;
+        });
+        when(mapper.toPostResponse(any())).thenAnswer(call -> PostResponse.builder()
+                .id(call.<Post>getArgument(0).getId()).build());
+        var result = service.createGroupPost("group-1", PostCreationRequest.builder().content("my meal").build(), OWNER);
+        assertThat(result.getId()).isEqualTo("group-post");
+        verify(posts, never()).insert(any(Post.class));
+        verify(sessions, never()).getSession(any());
     }
 
     @Test
