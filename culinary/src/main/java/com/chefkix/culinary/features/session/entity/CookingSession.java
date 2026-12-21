@@ -56,6 +56,14 @@ LocalDateTime pausedAt;
     @Indexed
     LocalDateTime resumeDeadline;
 LocalDateTime completedAt;
+    LocalDateTime completionClaimedAt;
+    boolean completionChallengeCompleted;
+    boolean completionRewardV2;
+    boolean linkRewardV2;
+    @com.fasterxml.jackson.annotation.JsonIgnore
+    boolean completionDeliveryPending;
+    @com.fasterxml.jackson.annotation.JsonIgnore
+    boolean linkDeliveryPending;
 LocalDateTime abandonedAt;
 
     @Builder.Default

@@ -59,6 +59,41 @@ class StatisticsServiceTest {
     private StatisticsService statisticsService;
 
     @Test
+    void durableCompletionAndRedeliveryShareOneReceiptWhileLinkIsSeparate() throws Exception {
+        UserProfile profile = UserProfile.builder().userId("u")
+                .statistics(Statistics.builder().currentXP(100.0).currentXPGoal(1000.0).currentLevel(1).build())
+                .build();
+        when(userProfileRepository.findByUserId("u")).thenReturn(Optional.of(profile));
+        String key = com.chefkix.shared.event.CookingXpKey.of("COOKING_SESSION", "u", "s");
+        InternalCompletionRequest request = InternalCompletionRequest.builder().userId("u").sessionId("s")
+                .recipeId("r").xpAmount(40).idempotencyKey(key).build();
+        statisticsService.updateAfterCompletion(request);
+        statisticsService.updateAfterCompletion(request);
+        statisticsService.rewardXpFull("u", 40, null, false, "r", "COOKING_SESSION", "s");
+        statisticsService.rewardXpFull("u", 30, null, false, "r", "LINKING_POST", "s");
+        statisticsService.rewardXpFull("u", 30, null, false, "r", "LINKING_POST", "s");
+        assertThat(profile.getStatistics().getCurrentXP()).isEqualTo(170.0);
+        assertThat(profile.getCookingXpReceipts()).hasSize(2);
+        verify(userProfileRepository, org.mockito.Mockito.times(2)).save(profile);
+        verify(idempotencyService, never()).tryProcess(any(), any());
+        String json = new com.fasterxml.jackson.databind.ObjectMapper().findAndRegisterModules().writeValueAsString(profile);
+        assertThat(json).doesNotContain("cookingXpReceipts", key);
+    }
+
+    @Test
+    void creatorBonusRedeliveryDoesNotCreditOrIncrementTwice() {
+        UserProfile profile = UserProfile.builder().userId("creator")
+                .statistics(Statistics.builder().currentXP(100.0).currentXPGoal(1000.0).currentLevel(1).build())
+                .build();
+        when(userProfileRepository.findByUserId("creator")).thenReturn(Optional.of(profile));
+        statisticsService.applyCreatorCookingReward("creator", 6, "s");
+        statisticsService.applyCreatorCookingReward("creator", 6, "s");
+        assertThat(profile.getStatistics().getCurrentXP()).isEqualTo(106.0);
+        assertThat(profile.getStatistics().getTotalCooksOfYourRecipes()).isEqualTo(1L);
+        verify(userProfileRepository, org.mockito.Mockito.times(1)).save(profile);
+    }
+
+    @Test
     void updateAfterCompletionSkipsDuplicateIdempotencyKeyWithoutSavingAgain() {
         String userId = "user-1";
         String idempotencyKey = "xp:COOKING_SESSION:user-1:session-1";

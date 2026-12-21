@@ -17,6 +17,9 @@ import lombok.experimental.FieldDefaults;
 public class PostLinkInfo {
 
     String postId;
+    String sessionId;
+    Boolean manualCookingPost;
+    String postType;
 
     int photoCount;
 

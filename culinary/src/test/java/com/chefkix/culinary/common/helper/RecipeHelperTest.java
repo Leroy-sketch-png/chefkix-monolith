@@ -108,7 +108,7 @@ class RecipeHelperTest {
 
     AppException thrown = assertThrows(
         AppException.class,
-        () -> helper.validateSessionForLinking("session-1", "user-1"));
+        () -> helper.validateSessionForLinking("session-1", "user-1", "post-1"));
 
     assertThat(thrown.getErrorCode()).isEqualTo(ErrorCode.INVALID_ACTION);
     assertThat(thrown.getMessage()).contains("Session must be COMPLETED");
@@ -126,13 +126,15 @@ class RecipeHelperTest {
 
     AppException thrown = assertThrows(
         AppException.class,
-        () -> helper.validateSessionForLinking("session-1", "user-1"));
+        () -> helper.validateSessionForLinking("session-1", "user-1", "post-1"));
 
     assertThat(thrown.getErrorCode()).isEqualTo(ErrorCode.SESSION_ALREADY_LINKED);
   }
 
   @Test
   void sendXpEventWithBadgesPublishesRecipeContextForLinkingPost() {
+    when(kafkaTemplate.send(eq("xp-delivery"), org.mockito.ArgumentMatchers.any())).thenReturn(
+        java.util.concurrent.CompletableFuture.completedFuture(null));
     helper.sendXpEventWithBadges(
         "user-1",
         70.0,
@@ -149,7 +151,7 @@ class RecipeHelperTest {
     assertThat(event.getAmount()).isEqualTo(70.0);
     assertThat(event.getSource()).isEqualTo("LINKING_POST");
     assertThat(event.getSessionId()).isEqualTo("session-1");
-    assertThat(event.getEventId()).isEqualTo("xp:LINKING_POST:user-1:session-1");
+    assertThat(event.getEventId()).isEqualTo("xp:v2:LINKING_POST:user-1:session-1");
     assertThat(event.getRecipeId()).isEqualTo("recipe-1");
     assertThat(event.getBadges()).containsExactly("broth-master");
   }
@@ -171,6 +173,8 @@ class RecipeHelperTest {
 
   @Test
   void processCreatorBonusPublishesEventForOtherCooker() {
+    when(kafkaTemplate.send(eq("xp-delivery"), org.mockito.ArgumentMatchers.any())).thenReturn(
+        java.util.concurrent.CompletableFuture.completedFuture(null));
     Recipe recipe = Recipe.builder()
         .id("recipe-1")
         .userId("creator-1")

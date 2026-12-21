@@ -30,6 +30,7 @@ import java.time.ZoneOffset;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Map;
 
 @Component
@@ -173,11 +174,12 @@ public class RecipeHelper {
     }
 
 
-    public CookingSession validateSessionForLinking(String sessionId, String userId) {
+    public CookingSession validateSessionForLinking(String sessionId, String userId, String postId) {
         CookingSession session = sessionRepository.findById(sessionId)
                 .orElseThrow(() -> new AppException(ErrorCode.SESSION_NOT_FOUND));
 
         if (!session.getUserId().equals(userId)) throw new AppException(ErrorCode.DO_NOT_HAVE_PERMISSION);
+        if (session.getStatus() == SessionStatus.POSTED && Objects.equals(session.getPostId(), postId)) return session;
         if (session.getStatus().hasClaimedPostXp()) throw new AppException(ErrorCode.SESSION_ALREADY_LINKED);
         if (session.getStatus() != SessionStatus.COMPLETED) throw new AppException(ErrorCode.INVALID_ACTION, "Session must be COMPLETED");
 
@@ -208,6 +210,15 @@ throw e;
                 .inc("cookCount", cookCountInc)
                 .inc("creatorXpEarned", xpEarnedInc)
             .set("lastCookedAt", utcNow());
+        mongoTemplate.updateFirst(query, update, Recipe.class);
+    }
+
+    public void updateSessionRecipeStatsOnce(String recipeId, String sessionId, boolean link, int xp) {
+        String receiptField = link ? "linkRewardSessionIds" : "completedCookSessionIds";
+        Query query = Query.query(Criteria.where("_id").is(recipeId).and(receiptField).ne(sessionId));
+        Update update = new Update().addToSet(receiptField, sessionId)
+                .inc("cookCount", link ? 0 : 1).inc("creatorXpEarned", link ? xp : 0)
+                .set("lastCookedAt", utcNow());
         mongoTemplate.updateFirst(query, update, Recipe.class);
     }
 
@@ -256,7 +267,14 @@ throw e;
                 .badges(badges)
                 .challengeCompleted(challengeCompleted)
                 .build();
-        kafkaTemplate.send("xp-delivery", xpEvent);
+        if ("COOKING_SESSION".equals(source) || "LINKING_POST".equals(source)) {
+            xpEvent.setEventId(com.chefkix.shared.event.CookingXpKey.of(source, userId, sessionId));
+        }
+        if ("COOKING_SESSION".equals(source) || "LINKING_POST".equals(source)) {
+            kafkaTemplate.send("xp-delivery", xpEvent).join();
+        } else {
+            kafkaTemplate.send("xp-delivery", xpEvent);
+        }
         log.info("Sent XP event: userId={}, amount={}, source={}, badges={}, challengeCompleted={}", 
                 userId, amount, source, badges, challengeCompleted);
     }
@@ -278,7 +296,8 @@ throw e;
                     .source("CREATOR_BONUS")
                     .description("Bonus from others cooking: " + recipe.getTitle())
                     .build();
-            kafkaTemplate.send("xp-delivery", xpEvent);
+            xpEvent.setEventId(com.chefkix.shared.event.CookingXpKey.of("CREATOR_BONUS", recipe.getUserId(), sessionId));
+            kafkaTemplate.send("xp-delivery", xpEvent).join();
             return true;
         }
         return false;

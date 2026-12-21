@@ -79,6 +79,9 @@ import org.springframework.transaction.annotation.Transactional;
     String userId = request.getUserId();
         String idempotencyKey = request.getIdempotencyKey();
         boolean reservedSyncIdempotency = false;
+        boolean durableCooking = request.getSessionId() != null && !request.getSessionId().isBlank()
+                && com.chefkix.shared.event.CookingXpKey.of("COOKING_SESSION", userId, request.getSessionId())
+                    .equals(idempotencyKey);
     if (userId == null || userId.isEmpty()) {
       var auth = SecurityContextHolder.getContext().getAuthentication();
       if (auth != null) {
@@ -89,7 +92,7 @@ import org.springframework.transaction.annotation.Transactional;
     }
 
         try {
-            if (idempotencyKey != null && !idempotencyKey.isBlank()) {
+            if (!durableCooking && idempotencyKey != null && !idempotencyKey.isBlank()) {
                 reservedSyncIdempotency = idempotencyService.tryProcess(idempotencyKey, "xp-delivery");
                 if (!reservedSyncIdempotency) {
                     log.info("Duplicate completion request detected for user {} with key {}", userId, idempotencyKey);
@@ -114,6 +117,13 @@ import org.springframework.transaction.annotation.Transactional;
                     userProfileRepository
                             .findByUserId(userId)
                             .orElseThrow(() -> new AppException(ErrorCode.USER_NOT_FOUND));
+
+            if (durableCooking && !CookingXpReceipt.mark(profile, "COOKING_SESSION", request.getSessionId())) {
+                Statistics existing = profile.getStatistics() != null
+                        ? profile.getStatistics() : Statistics.builder().build();
+                int level = existing.getCurrentLevel() != null ? existing.getCurrentLevel() : 1;
+                return buildCompletionResponse(userId, existing, new XpLevelResult(false, level, level, null));
+            }
 
             Statistics stats =
                     (profile.getStatistics() != null) ? profile.getStatistics() : Statistics.builder().build();
@@ -428,6 +438,9 @@ import org.springframework.transaction.annotation.Transactional;
 
         UserProfile profile = userProfileRepository.findByUserId(userId)
                 .orElseThrow(() -> new AppException(ErrorCode.USER_NOT_FOUND));
+        if (com.chefkix.shared.event.CookingXpKey.supports(normalizedSource, sessionId)
+                && !"CREATOR_BONUS".equals(normalizedSource)
+                && !CookingXpReceipt.mark(profile, normalizedSource, sessionId)) return;
         Statistics stats = (profile.getStatistics() != null) ? profile.getStatistics() : Statistics.builder().build();
 
         XpLevelResult levelResult = applyXpAndLevelLogic(stats, amount);
@@ -506,10 +519,23 @@ import org.springframework.transaction.annotation.Transactional;
     @Transactional
     @Retryable(retryFor = {OptimisticLockingFailureException.class}, maxAttempts = 5)
     public void applyCreatorReward(String creatorId, double xpAmount) {
+        applyCreatorRewardInternal(creatorId, xpAmount, null);
+  }
+
+  @Transactional
+  @Retryable(retryFor = {OptimisticLockingFailureException.class}, maxAttempts = 5)
+  public void applyCreatorCookingReward(String creatorId, double xpAmount, String sessionId) {
+        applyCreatorRewardInternal(creatorId, xpAmount, sessionId);
+  }
+
+  private void applyCreatorRewardInternal(String creatorId, double xpAmount, String sessionId) {
         log.info("Applying Creator Reward for User {}: +{} XP", creatorId, xpAmount);
 
         UserProfile profile = userProfileRepository.findByUserId(creatorId)
                 .orElseThrow(() -> new AppException(ErrorCode.USER_NOT_FOUND));
+
+        if (sessionId != null && !sessionId.isBlank()
+                && !CookingXpReceipt.mark(profile, "CREATOR_BONUS", sessionId)) return;
 
         Statistics stats = (profile.getStatistics() != null)
                 ? profile.getStatistics()

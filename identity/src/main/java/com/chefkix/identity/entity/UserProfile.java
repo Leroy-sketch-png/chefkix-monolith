@@ -4,6 +4,8 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.springframework.data.annotation.*;
@@ -57,6 +59,11 @@ String accountType;
 
 
   Statistics statistics;
+
+  // Saved with statistics in the same versioned Mongo document.
+  @com.fasterxml.jackson.annotation.JsonIgnore
+  @Builder.Default
+  Set<String> cookingXpReceipts = new HashSet<>();
 
   List<Friendship> friends;
 

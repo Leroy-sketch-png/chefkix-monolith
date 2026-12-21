@@ -33,6 +33,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -51,6 +52,7 @@ import java.util.Optional;
 public class CookingSessionService {
 
     private static final String SHARE_URL_BASE = "https://chefkix.app/recipes/";
+    private static final int COMPLETION_CLAIM_MINUTES = 2;
 
     private final CookingSessionRepository sessionRepository;
     private final RecipeRepository recipeRepository;
@@ -67,7 +69,7 @@ public class CookingSessionService {
     @Transactional
     public StartSessionResponse startSession(String userId, StartSessionRequest request) {
         Optional<CookingSession> activeSessionOpt = sessionRepository
-                .findFirstByUserIdAndStatusIn(userId, List.of(SessionStatus.IN_PROGRESS, SessionStatus.PAUSED));
+                .findFirstByUserIdAndStatusIn(userId, List.of(SessionStatus.IN_PROGRESS, SessionStatus.PAUSED, SessionStatus.COMPLETING));
 
         if (activeSessionOpt.isPresent()) {
             throw new AppException(ErrorCode.SESSION_ALREADY_ACTIVE);
@@ -138,7 +140,13 @@ public class CookingSessionService {
                 .orElseThrow(() -> new AppException(ErrorCode.SESSION_NOT_FOUND));
 
         if (!session.getUserId().equals(userId)) throw new AppException(ErrorCode.UNAUTHORIZED);
-        if (session.getStatus() != SessionStatus.IN_PROGRESS) throw new AppException(ErrorCode.INVALID_ACTION);
+        if (session.getStatus() != null && session.getStatus().countsAsCompletedCook()) return replayCompletion(userId, session);
+        boolean expiredClaim = session.getStatus() == SessionStatus.COMPLETING
+                && session.getCompletionClaimedAt() != null
+                && session.getCompletionClaimedAt().plusMinutes(COMPLETION_CLAIM_MINUTES).isBefore(utcNow());
+        if (session.getStatus() != SessionStatus.IN_PROGRESS && !expiredClaim) {
+            throw new AppException(ErrorCode.INVALID_ACTION);
+        }
 
         Recipe recipe = recipeRepository.findById(session.getRecipeId())
                 .orElseThrow(() -> new AppException(ErrorCode.RECIPE_NOT_FOUND));
@@ -146,6 +154,17 @@ public class CookingSessionService {
         helper.validateAntiCheat(session, recipe);
 
         if (session.getCompletedSteps() == null || session.getCompletedSteps().isEmpty()) {
+            throw new AppException(ErrorCode.INVALID_ACTION);
+        }
+
+        // Claim the versioned document before challenge or reward side effects.
+        session.setStatus(SessionStatus.COMPLETING);
+        session.setCompletionClaimedAt(utcNow());
+        session.setRating(request.getRating());
+        session.setNotes(request.getNotes());
+        try {
+            sessionRepository.save(session);
+        } catch (OptimisticLockingFailureException e) {
             throw new AppException(ErrorCode.INVALID_ACTION);
         }
 
@@ -199,6 +218,10 @@ public class CookingSessionService {
 
         LocalDateTime now = utcNow();
         session.setStatus(SessionStatus.COMPLETED);
+        session.setCompletionClaimedAt(null);
+        session.setCompletionChallengeCompleted(challengeCompleted);
+        session.setCompletionRewardV2(true);
+        session.setCompletionDeliveryPending(true);
         session.setCompletedAt(now);
         session.setPostDeadline(now.plusDays(14));
         session.setBaseXpAwarded(baseXp);
@@ -210,7 +233,7 @@ public class CookingSessionService {
         sessionRepository.save(session);
         removeActiveCookingPresence(userId);
 
-        helper.updateRecipeStats(recipe.getId(), 1, 0);
+        helper.updateSessionRecipeStatsOnce(recipe.getId(), sessionId, false, 0);
 
         try {
             if (isPublicCookingRecipe(recipe) && profileProvider.isShowCookingActivity(userId)) {
@@ -241,7 +264,7 @@ public class CookingSessionService {
                 .toList());
         String description = "Completed cooking: " + recipe.getTitle()
                 + (!challengeTitles.isBlank() ? " & Challenge: " + challengeTitles : "");
-        String idempotencyKey = "xp:COOKING_SESSION:" + userId + ":" + sessionId;
+        String idempotencyKey = com.chefkix.shared.event.CookingXpKey.of("COOKING_SESSION", userId, sessionId);
         CompletionRequest completionRequest = CompletionRequest.builder()
                 .userId(userId)
                 .xpAmount((int) baseXp)
@@ -275,6 +298,9 @@ public class CookingSessionService {
                     challengeCompleted,
                     recipe.getId());
         }
+
+        session.setCompletionDeliveryPending(false);
+        saveDeliveryProgress(session);
 
         List<String> newAchievements = List.of();
         try {
@@ -325,14 +351,101 @@ public class CookingSessionService {
         return responseBuilder.build();
     }
 
+    private SessionCompletionResponse replayCompletion(String userId, CookingSession session) {
+        if (!session.isCompletionRewardV2() || !session.isCompletionDeliveryPending()) {
+            return SessionCompletionResponse.builder().sessionId(session.getId()).status(session.getStatus().name())
+                    .completedAt(session.getCompletedAt()).baseXpAwarded(0).recipeXpAwarded(0).coOpBonusXp(0)
+                    .pendingXp(session.getPendingXp() == null ? 0 : (int) Math.round(session.getPendingXp()))
+                    .postDeadline(session.getPostDeadline()).xpDeliveryStatus("UNKNOWN")
+                    .completedChallengeRewards(List.of()).newAchievements(List.of())
+                    .message("Cooking was already completed; no additional XP was requested.").build();
+        }
+        Recipe recipe = recipeRepository.findById(session.getRecipeId())
+                .orElseThrow(() -> new AppException(ErrorCode.RECIPE_NOT_FOUND));
+        int amount = session.getBaseXpAwarded() == null ? 0 : (int) Math.round(session.getBaseXpAwarded());
+        String sessionId = session.getId();
+        String delivery = "APPLIED";
+        try {
+            helper.updateSessionRecipeStatsOnce(recipe.getId(), sessionId, false, 0);
+            CompletionResult result = profileProvider.updateAfterCompletion(CompletionRequest.builder()
+                    .userId(userId).xpAmount(amount).sessionId(sessionId).recipeId(recipe.getId())
+                    .challengeCompleted(session.isCompletionChallengeCompleted())
+                    .idempotencyKey(com.chefkix.shared.event.CookingXpKey.of("COOKING_SESSION", userId, sessionId)).build());
+            if (result == null) throw new IllegalStateException("Identity completion returned no result");
+        } catch (Exception e) {
+            delivery = "QUEUED";
+            helper.sendXpEventWithChallenge(userId, amount, "COOKING_SESSION", sessionId,
+                    "Completed cooking: " + recipe.getTitle(), session.isCompletionChallengeCompleted(), recipe.getId());
+        }
+        session.setCompletionDeliveryPending(false);
+        saveDeliveryProgress(session);
+        return SessionCompletionResponse.builder().sessionId(sessionId).status(session.getStatus().name())
+                .completedAt(session.getCompletedAt()).baseXpAwarded(0).recipeXpAwarded(0).coOpBonusXp(0)
+                .pendingXp(session.getPendingXp() == null ? 0 : (int) Math.round(session.getPendingXp()))
+                .postDeadline(session.getPostDeadline()).xpDeliveryStatus(delivery)
+                .completedChallengeRewards(List.of()).newAchievements(List.of())
+                .message("Cooking was already completed; reward delivery was reconciled.").build();
+    }
+
+    private void saveDeliveryProgress(CookingSession session) {
+        try {
+            sessionRepository.save(session);
+        } catch (OptimisticLockingFailureException e) {
+            // Another delivery attempt owns the newer document; the durable pending flag remains retryable.
+            log.info("Concurrent reward delivery progress for session {}", session.getId());
+        }
+    }
+
     @Transactional
     public SessionLinkingResponse linkSession(String userId, String sessionId, SessionLinkingRequest request) {
-        CookingSession session = helper.validateSessionForLinking(sessionId, userId);
+        CookingSession session = helper.validateSessionForLinking(sessionId, userId, request.getPostId());
         PostLinkInfo postData = helper.validateAndGetPost(request.getPostId(), userId);
+        if (!Objects.equals(postData.getPostId(), request.getPostId())
+                || !Objects.equals(postData.getUserId(), userId)
+                || !Objects.equals(postData.getSessionId(), sessionId)
+                || Boolean.FALSE.equals(postData.getManualCookingPost())
+                || !("RECENT_COOK".equals(postData.getPostType()) || "RECIPE_REVIEW".equals(postData.getPostType()))
+                || (postData.getManualCookingPost() == null && !"RECIPE_REVIEW".equals(postData.getPostType()))) {
+            throw new AppException(ErrorCode.DO_NOT_HAVE_PERMISSION);
+        }
         Recipe recipe = recipeRepository.findById(session.getRecipeId())
                 .orElseThrow(() -> new AppException(ErrorCode.RECIPE_NOT_FOUND));
 
-        int finalXpToAward = helper.calculateFinalXpForLinking(session, postData);
+        boolean replay = session.getStatus() == SessionStatus.POSTED;
+        int finalXpToAward = replay
+                ? (session.getRemainingXpAwarded() == null ? 0 : (int) Math.round(session.getRemainingXpAwarded()))
+                : helper.calculateFinalXpForLinking(session, postData);
+
+        if (!replay) {
+            session.setStatus(SessionStatus.POSTED);
+            session.setLinkRewardV2(true);
+            session.setLinkDeliveryPending(true);
+            session.setPostId(request.getPostId());
+            session.setPendingXp(0.0);
+            session.setRemainingXpAwarded((double) finalXpToAward);
+            session.setLinkedAt(utcNow());
+            try {
+                sessionRepository.save(session);
+            } catch (OptimisticLockingFailureException e) {
+                CookingSession latest = sessionRepository.findById(sessionId)
+                        .orElseThrow(() -> new AppException(ErrorCode.SESSION_NOT_FOUND));
+                if (!Objects.equals(latest.getUserId(), userId) || latest.getStatus() != SessionStatus.POSTED
+                        || !Objects.equals(latest.getPostId(), request.getPostId())) {
+                    throw new AppException(ErrorCode.SESSION_ALREADY_LINKED);
+                }
+                session = latest;
+                finalXpToAward = latest.getRemainingXpAwarded() == null ? 0
+                        : (int) Math.round(latest.getRemainingXpAwarded());
+                replay = true;
+            }
+        }
+
+        if (replay && (!session.isLinkRewardV2() || !session.isLinkDeliveryPending())) {
+            return SessionLinkingResponse.builder().sessionId(sessionId).postId(request.getPostId())
+                    .badgesEarned(List.of()).xpAwarded(0)
+                    .totalXpForRecipe((int) Math.round((session.getBaseXpAwarded() == null ? 0 : session.getBaseXpAwarded())
+                            + finalXpToAward)).creatorBonusAwarded(false).build();
+        }
 
         List<String> badgesEarned = (recipe.getRewardBadges() != null) 
                 ? new ArrayList<>(recipe.getRewardBadges()) 
@@ -349,7 +462,7 @@ public class CookingSessionService {
             throw new AppException(ErrorCode.POST_SERVICE_ERROR);
         }
 
-        helper.updateRecipeStats(recipe.getId(), 0, finalXpToAward);
+        helper.updateSessionRecipeStatsOnce(recipe.getId(), sessionId, true, finalXpToAward);
         helper.sendXpEventWithBadges(
             userId,
             finalXpToAward,
@@ -359,22 +472,17 @@ public class CookingSessionService {
             badgesEarned,
             recipe.getId());
 
-        boolean creatorBonusAwarded = helper.processCreatorBonus(recipe, userId, sessionId);
-
-        session.setStatus(SessionStatus.POSTED);
-        session.setPostId(request.getPostId());
-        session.setPendingXp(0.0);
-        session.setRemainingXpAwarded((double) finalXpToAward);
-        session.setLinkedAt(utcNow());
-        sessionRepository.save(session);
+        boolean creatorBonusQueued = helper.processCreatorBonus(recipe, userId, sessionId);
+        session.setLinkDeliveryPending(false);
+        saveDeliveryProgress(session);
 
         return SessionLinkingResponse.builder()
                 .sessionId(session.getId())
                 .postId(request.getPostId())
-                .badgesEarned(badgesEarned)
-                .xpAwarded(finalXpToAward)
+                .badgesEarned(replay ? List.of() : badgesEarned)
+                .xpAwarded(replay ? 0 : finalXpToAward)
                 .totalXpForRecipe((int) Math.round((session.getBaseXpAwarded() != null ? session.getBaseXpAwarded() : 0) + finalXpToAward))
-                .creatorBonusAwarded(creatorBonusAwarded)
+                .creatorBonusAwarded(!replay && creatorBonusQueued)
                 .build();
     }
 
@@ -431,6 +539,10 @@ public class CookingSessionService {
 
         LocalDateTime deletedAt = utcNow();
         linkedSessions.forEach(session -> {
+            if (session.isLinkDeliveryPending()) {
+                log.warn("Post deleted before link reward recovery for session {}", session.getId());
+                session.setLinkDeliveryPending(false);
+            }
             session.setStatus(SessionStatus.POST_DELETED);
             session.setPostDeletedAt(deletedAt);
             session.setPostId(null);
@@ -623,6 +735,7 @@ public class CookingSessionService {
             throw new AppException(ErrorCode.DO_NOT_HAVE_PERMISSION);
         }
 
+        if (session.getStatus() == SessionStatus.COMPLETING) throw new AppException(ErrorCode.INVALID_ACTION);
         if (session.getStatus() == SessionStatus.COMPLETED || session.getStatus().hasClaimedPostXp()) {
             throw new AppException(ErrorCode.SESSION_COMPLETED);
         }

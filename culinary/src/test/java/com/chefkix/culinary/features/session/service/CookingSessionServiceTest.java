@@ -242,6 +242,8 @@ class CookingSessionServiceTest {
         String postId = "post-1";
         PostLinkInfo postLinkInfo = PostLinkInfo.builder()
             .postId(postId)
+            .sessionId(sessionId)
+            .postType("RECENT_COOK").manualCookingPost(true)
             .userId(userId)
             .photoCount(2)
             .build();
@@ -263,7 +265,7 @@ class CookingSessionServiceTest {
         SessionLinkingRequest request = new SessionLinkingRequest();
         request.setPostId(postId);
 
-        when(helper.validateSessionForLinking(sessionId, userId)).thenReturn(session);
+        when(helper.validateSessionForLinking(sessionId, userId, postId)).thenReturn(session);
         when(helper.validateAndGetPost(postId, userId)).thenReturn(postLinkInfo);
         when(recipeRepository.findById("recipe-1")).thenReturn(Optional.of(recipe));
         when(helper.calculateFinalXpForLinking(session, postLinkInfo)).thenReturn(70);
@@ -312,6 +314,8 @@ class CookingSessionServiceTest {
         String postId = "post-1";
         PostLinkInfo postLinkInfo = PostLinkInfo.builder()
             .postId(postId)
+            .sessionId(sessionId)
+            .postType("RECENT_COOK").manualCookingPost(true)
             .userId(userId)
             .photoCount(1)
             .build();
@@ -333,7 +337,7 @@ class CookingSessionServiceTest {
         SessionLinkingRequest request = new SessionLinkingRequest();
         request.setPostId(postId);
 
-        when(helper.validateSessionForLinking(sessionId, userId)).thenReturn(session);
+        when(helper.validateSessionForLinking(sessionId, userId, postId)).thenReturn(session);
         when(helper.validateAndGetPost(postId, userId)).thenReturn(postLinkInfo);
         when(recipeRepository.findById("recipe-1")).thenReturn(Optional.of(recipe));
         when(helper.calculateFinalXpForLinking(session, postLinkInfo)).thenReturn(17);
@@ -354,8 +358,8 @@ class CookingSessionServiceTest {
         assertThat(session.getLinkedAt()).isNotNull();
 
         verify(postProvider).updatePostXp(postId, 17.0);
-        verify(helper).updateRecipeStats("recipe-1", 0, 17);
-        verify(sessionRepository).save(session);
+        verify(helper).updateSessionRecipeStatsOnce("recipe-1", sessionId, true, 17);
+        verify(sessionRepository, times(2)).save(session);
     }
 
     @Test
@@ -381,15 +385,19 @@ class CookingSessionServiceTest {
         SessionLinkingRequest request = new SessionLinkingRequest();
         request.setPostId(postId);
 
-        when(helper.validateSessionForLinking(sessionId, userId)).thenReturn(session);
+        when(helper.validateSessionForLinking(sessionId, userId, postId)).thenReturn(session);
         when(helper.validateAndGetPost(postId, userId)).thenReturn(PostLinkInfo.builder()
             .postId(postId)
+            .sessionId(sessionId)
+            .postType("RECENT_COOK").manualCookingPost(true)
             .userId(userId)
             .photoCount(2)
             .build());
         when(recipeRepository.findById("recipe-1")).thenReturn(Optional.of(recipe));
         when(helper.calculateFinalXpForLinking(session, PostLinkInfo.builder()
             .postId(postId)
+            .sessionId(sessionId)
+            .postType("RECENT_COOK").manualCookingPost(true)
             .userId(userId)
             .photoCount(2)
             .build())).thenReturn(70);
@@ -405,7 +413,7 @@ class CookingSessionServiceTest {
         verify(helper, never()).updateRecipeStats(any(), eq(0), eq(70));
         verify(helper, never()).sendXpEventWithBadges(any(), anyDouble(), any(), any(), any(), any(), any());
         verify(helper, never()).processCreatorBonus(any(), any(), any());
-        verify(sessionRepository, never()).save(org.mockito.ArgumentMatchers.same(session));
+        verify(sessionRepository).save(org.mockito.ArgumentMatchers.same(session));
     }
 
     @Test
@@ -416,7 +424,7 @@ class CookingSessionServiceTest {
         SessionLinkingRequest request = new SessionLinkingRequest();
         request.setPostId(postId);
 
-        when(helper.validateSessionForLinking(sessionId, userId))
+        when(helper.validateSessionForLinking(sessionId, userId, postId))
             .thenThrow(new AppException(ErrorCode.SESSION_ALREADY_LINKED));
 
         AppException thrown = assertThrows(
@@ -1018,7 +1026,7 @@ class CookingSessionServiceTest {
     }
 
     @Test
-    void completeSessionRejectsWhenSessionAlreadyCompleted() {
+    void completeSessionReturnsNoNewXpWhenLegacySessionAlreadyCompleted() {
         String userId = "user-1";
         String sessionId = "session-1";
         CookingSession session = CookingSession.builder()
@@ -1030,11 +1038,8 @@ class CookingSessionServiceTest {
 
         when(sessionRepository.findById(sessionId)).thenReturn(Optional.of(session));
 
-        AppException thrown = assertThrows(
-            AppException.class,
-            () -> cookingSessionService.completeSession(userId, sessionId, buildCompletionRequest()));
-
-        assertThat(thrown.getErrorCode()).isEqualTo(ErrorCode.INVALID_ACTION);
+        SessionCompletionResponse response = cookingSessionService.completeSession(userId, sessionId, buildCompletionRequest());
+        assertThat(response.getBaseXpAwarded()).isZero();
         verify(recipeRepository, never()).findById(anyString());
         verify(profileProvider, never()).updateAfterCompletion(any());
         verify(sessionRepository, never()).save(org.mockito.ArgumentMatchers.same(session));
@@ -1047,7 +1052,7 @@ class CookingSessionServiceTest {
         SessionLinkingRequest request = new SessionLinkingRequest();
         request.setPostId("post-1");
 
-        when(helper.validateSessionForLinking(sessionId, attackerId))
+        when(helper.validateSessionForLinking(sessionId, attackerId, "post-1"))
             .thenThrow(new AppException(ErrorCode.DO_NOT_HAVE_PERMISSION));
 
         AppException thrown = assertThrows(
@@ -1066,7 +1071,7 @@ class CookingSessionServiceTest {
         SessionLinkingRequest request = new SessionLinkingRequest();
         request.setPostId("post-1");
 
-        when(helper.validateSessionForLinking(sessionId, userId))
+        when(helper.validateSessionForLinking(sessionId, userId, "post-1"))
             .thenThrow(new AppException(ErrorCode.INVALID_ACTION, "Session must be COMPLETED"));
 
         AppException thrown = assertThrows(
@@ -1474,7 +1479,7 @@ class CookingSessionServiceTest {
 
         when(sessionRepository.findFirstByUserIdAndStatusIn(
             eq(userId),
-            eq(List.of(SessionStatus.IN_PROGRESS, SessionStatus.PAUSED))))
+            eq(List.of(SessionStatus.IN_PROGRESS, SessionStatus.PAUSED, SessionStatus.COMPLETING))))
             .thenReturn(Optional.of(session));
         when(sessionRepository.findById(sessionId)).thenReturn(Optional.of(session));
 
@@ -1496,7 +1501,7 @@ class CookingSessionServiceTest {
 
         when(sessionRepository.findFirstByUserIdAndStatusIn(
             eq(userId),
-            eq(List.of(SessionStatus.IN_PROGRESS, SessionStatus.PAUSED))))
+            eq(List.of(SessionStatus.IN_PROGRESS, SessionStatus.PAUSED, SessionStatus.COMPLETING))))
             .thenReturn(Optional.empty());
 
         SessionAbandonResponse response = cookingSessionService.abandonActiveSession();
@@ -1521,7 +1526,7 @@ class CookingSessionServiceTest {
 
         when(sessionRepository.findFirstByUserIdAndStatusIn(
             eq(userId),
-            eq(List.of(SessionStatus.IN_PROGRESS, SessionStatus.PAUSED))))
+            eq(List.of(SessionStatus.IN_PROGRESS, SessionStatus.PAUSED, SessionStatus.COMPLETING))))
             .thenReturn(Optional.of(CookingSession.builder().id("session-existing").build()));
 
         AppException ex = assertThrows(AppException.class,
@@ -1539,7 +1544,7 @@ class CookingSessionServiceTest {
 
         when(sessionRepository.findFirstByUserIdAndStatusIn(
             eq(userId),
-            eq(List.of(SessionStatus.IN_PROGRESS, SessionStatus.PAUSED))))
+            eq(List.of(SessionStatus.IN_PROGRESS, SessionStatus.PAUSED, SessionStatus.COMPLETING))))
             .thenReturn(Optional.empty());
         when(recipeRepository.findById("recipe-missing")).thenReturn(Optional.empty());
 
@@ -1834,6 +1839,89 @@ class CookingSessionServiceTest {
             () -> cookingSessionService.getCookCardData(sessionId));
 
         assertThat(ex.getErrorCode()).isEqualTo(ErrorCode.INVALID_ACTION);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"owner", "session", "post", "missing-session", "automatic", "ambiguous"})
+    void linkRejectsMismatchedPostIdentityBeforeAnyWrite(String mismatch) {
+        CookingSession session = CookingSession.builder().id("s").userId("u").recipeId("r")
+                .status(SessionStatus.COMPLETED).build();
+        SessionLinkingRequest request = new SessionLinkingRequest();
+        request.setPostId("p");
+        when(helper.validateSessionForLinking("s", "u", "p")).thenReturn(session);
+        when(helper.validateAndGetPost("p", "u")).thenReturn(PostLinkInfo.builder()
+                .userId(mismatch.equals("owner") ? "other" : "u")
+                .postId(mismatch.equals("post") ? "other" : "p")
+                .sessionId(mismatch.equals("missing-session") ? null : mismatch.equals("session") ? "other" : "s")
+                .postType("RECENT_COOK").manualCookingPost(mismatch.equals("ambiguous") ? null : !mismatch.equals("automatic"))
+                .build());
+        assertThrows(AppException.class, () -> cookingSessionService.linkSession("u", "s", request));
+        verify(sessionRepository, never()).save(any());
+        verify(postProvider, never()).updatePostXp(anyString(), anyDouble());
+        verify(helper, never()).processCreatorBonus(any(), any(), any());
+    }
+
+    @Test
+    void interruptedLinkRecoversButCompletedSamePostReplayDoesNotRepeatEffects() {
+        CookingSession session = CookingSession.builder().id("s").userId("u").recipeId("r")
+                .status(SessionStatus.COMPLETED).baseXpAwarded(30.0).pendingXp(70.0).build();
+        Recipe recipe = Recipe.builder().id("r").userId("creator").build();
+        PostLinkInfo post = PostLinkInfo.builder().postId("p").userId("u").sessionId("s")
+                .postType("RECENT_COOK").manualCookingPost(true).build();
+        SessionLinkingRequest request = new SessionLinkingRequest();
+        request.setPostId("p");
+        when(helper.validateSessionForLinking("s", "u", "p")).thenReturn(session);
+        when(helper.validateAndGetPost("p", "u")).thenReturn(post);
+        when(recipeRepository.findById("r")).thenReturn(Optional.of(recipe));
+        when(helper.calculateFinalXpForLinking(session, post)).thenReturn(70);
+        doThrow(new RuntimeException("unavailable")).doNothing().when(postProvider).updatePostXp("p", 70);
+        assertThrows(AppException.class, () -> cookingSessionService.linkSession("u", "s", request));
+        assertThat(session.isLinkDeliveryPending()).isTrue();
+        SessionLinkingResponse recovered = cookingSessionService.linkSession("u", "s", request);
+        assertThat(recovered.getXpAwarded()).isZero();
+        assertThat(session.isLinkDeliveryPending()).isFalse();
+        cookingSessionService.linkSession("u", "s", request);
+        verify(helper, times(1)).updateSessionRecipeStatsOnce("r", "s", true, 70);
+        verify(helper, times(1)).sendXpEventWithBadges(eq("u"), eq(70.0), eq("LINKING_POST"),
+                eq("s"), anyString(), any(), eq("r"));
+        verify(helper, times(1)).processCreatorBonus(recipe, "u", "s");
+    }
+
+    @Test
+    void concurrentDifferentPostCannotWinOrDispatchRewards() {
+        CookingSession stale = CookingSession.builder().id("s").userId("u").recipeId("r")
+                .status(SessionStatus.COMPLETED).pendingXp(70.0).build();
+        CookingSession winner = CookingSession.builder().id("s").userId("u").recipeId("r")
+                .status(SessionStatus.POSTED).postId("other").build();
+        Recipe recipe = Recipe.builder().id("r").build();
+        PostLinkInfo post = PostLinkInfo.builder().postId("p").userId("u").sessionId("s")
+                .postType("RECENT_COOK").manualCookingPost(true).build();
+        SessionLinkingRequest request = new SessionLinkingRequest();
+        request.setPostId("p");
+        when(helper.validateSessionForLinking("s", "u", "p")).thenReturn(stale);
+        when(helper.validateAndGetPost("p", "u")).thenReturn(post);
+        when(recipeRepository.findById("r")).thenReturn(Optional.of(recipe));
+        when(helper.calculateFinalXpForLinking(stale, post)).thenReturn(70);
+        doThrow(new org.springframework.dao.OptimisticLockingFailureException("race"))
+                .when(sessionRepository).save(stale);
+        when(sessionRepository.findById("s")).thenReturn(Optional.of(winner));
+        AppException ex = assertThrows(AppException.class, () -> cookingSessionService.linkSession("u", "s", request));
+        assertThat(ex.getErrorCode()).isEqualTo(ErrorCode.SESSION_ALREADY_LINKED);
+        verify(postProvider, never()).updatePostXp(anyString(), anyDouble());
+        verify(helper, never()).processCreatorBonus(any(), any(), any());
+    }
+
+    @Test
+    void concurrentCompletionClaimFailureDoesNotRunChallengesOrRewards() {
+        CookingSession session = buildActiveSession("u", "s", "r");
+        session.setCompletedSteps(List.of(1));
+        when(sessionRepository.findById("s")).thenReturn(Optional.of(session));
+        when(recipeRepository.findById("r")).thenReturn(Optional.of(buildRecipe("r", "Recipe", 100)));
+        doThrow(new org.springframework.dao.OptimisticLockingFailureException("race"))
+                .when(sessionRepository).save(session);
+        assertThrows(AppException.class, () -> cookingSessionService.completeSession("u", "s", buildCompletionRequest()));
+        verify(challengeService, never()).checkAndCompleteChallenge(anyString(), any());
+        verify(profileProvider, never()).updateAfterCompletion(any());
     }
 
     @Test

@@ -1,6 +1,9 @@
 package com.chefkix.identity.listener;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyBoolean;
+import static org.mockito.ArgumentMatchers.anyDouble;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -19,6 +22,24 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 @ExtendWith(MockitoExtension.class)
 class XpRewardListenerTest {
+    @Test
+    void durableCookingEventsUseProfileReceiptInsteadOfExpiringRedisReservation() {
+        XpRewardEvent event = XpRewardEvent.builder().userId("u").sessionId("s")
+                .source("LINKING_POST").amount(30).build();
+        event.setEventId(com.chefkix.shared.event.CookingXpKey.of("LINKING_POST", "u", "s"));
+        listener.listenXpRewardDelivery(event);
+        verify(idempotencyService, never()).tryProcess(any(), any());
+        verify(statisticsService).rewardXpFull("u", 30, null, false, null, "LINKING_POST", "s");
+    }
+
+    @Test
+    void rejectsMismatchedDurableIdentityBeforeCredit() {
+        XpRewardEvent event = XpRewardEvent.builder().userId("u").sessionId("s")
+                .source("LINKING_POST").amount(30).build();
+        event.setEventId(com.chefkix.shared.event.CookingXpKey.of("LINKING_POST", "other", "s"));
+        assertThrows(IllegalArgumentException.class, () -> listener.listenXpRewardDelivery(event));
+        verify(statisticsService, never()).rewardXpFull(any(), anyDouble(), any(), anyBoolean(), any(), any(), any());
+    }
 
     private static final String XP_SCOPE = "xp-delivery";
 

@@ -1517,6 +1517,9 @@ Criteria.where("postType").ne(PostType.GROUP.name()),
         int photoCount = post.getPhotoUrls() != null ? post.getPhotoUrls().size() : 0;
         return PostLinkInfo.builder()
                 .postId(postId)
+                .sessionId(post.getSessionId())
+                .manualCookingPost(post.getManualCookingPost())
+                .postType(post.getGroupId() == null && post.getPostType() != null ? post.getPostType().name() : null)
                 .photoCount(photoCount)
                 .userId(post.getUserId())
                 .build();

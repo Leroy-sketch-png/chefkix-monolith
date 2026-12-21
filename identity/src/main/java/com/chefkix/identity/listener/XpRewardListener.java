@@ -5,6 +5,7 @@ import com.chefkix.shared.event.XpRewardEvent;
 import com.chefkix.shared.exception.AppException;
 import com.chefkix.shared.exception.ErrorCode;
 import com.chefkix.identity.service.StatisticsService;
+import com.chefkix.shared.event.CookingXpKey;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.annotation.KafkaListener;
@@ -45,7 +46,12 @@ public class XpRewardListener {
       return;
     }
 
-    if (!idempotencyService.tryProcess(event.getEventId(), XP_IDEMPOTENCY_SCOPE)) {
+    boolean durableCooking = CookingXpKey.supports(event.getSource(), event.getSessionId())
+        && CookingXpKey.of(event.getSource(), event.getUserId(), event.getSessionId()).equals(event.getEventId());
+    if (event.getEventId().startsWith("xp:v2:") && !durableCooking) {
+      throw new IllegalArgumentException("Invalid cooking XP receipt identity");
+    }
+    if (!durableCooking && !idempotencyService.tryProcess(event.getEventId(), XP_IDEMPOTENCY_SCOPE)) {
       return;
     }
 
@@ -60,7 +66,11 @@ public class XpRewardListener {
     try {
       String source = event.getSource();
       if ("CREATOR_BONUS".equals(source)) {
-        statisticsService.applyCreatorReward(event.getUserId(), event.getAmount());
+        if (durableCooking) {
+          statisticsService.applyCreatorCookingReward(event.getUserId(), event.getAmount(), event.getSessionId());
+        } else {
+          statisticsService.applyCreatorReward(event.getUserId(), event.getAmount());
+        }
       } else if (source != null && source.startsWith("SOCIAL_")) {
         statisticsService.rewardSocialXp(event.getUserId(), event.getAmount(), source);
       } else {
@@ -83,10 +93,10 @@ public class XpRewardListener {
             e);
         return;
       }
-      idempotencyService.removeProcessed(event.getEventId(), XP_IDEMPOTENCY_SCOPE);
+      if (!durableCooking) idempotencyService.removeProcessed(event.getEventId(), XP_IDEMPOTENCY_SCOPE);
       throw e;
     } catch (Exception e) {
-      idempotencyService.removeProcessed(event.getEventId(), XP_IDEMPOTENCY_SCOPE);
+      if (!durableCooking) idempotencyService.removeProcessed(event.getEventId(), XP_IDEMPOTENCY_SCOPE);
       log.error("Failed to process XP event: userId={}, amount={}, source={}, eventId={}",
           event.getUserId(), event.getAmount(), event.getSource(), event.getEventId(), e);
 throw e;

@@ -30,6 +30,13 @@ public interface CookingSessionRepository extends MongoRepository<CookingSession
 
     List<CookingSession> findAllByPostIdAndStatus(String postId, SessionStatus status);
 
+    List<CookingSession> findTop100ByCompletionDeliveryPendingTrueOrderByCompletedAtAsc();
+
+    List<CookingSession> findTop100ByLinkDeliveryPendingTrueOrderByLinkedAtAsc();
+
+    List<CookingSession> findTop100ByStatusAndCompletionClaimedAtBeforeOrderByCompletionClaimedAtAsc(
+            SessionStatus status, LocalDateTime before);
+
     Page<CookingSession> findAllByUserIdAndStatusIn(String userId, List<SessionStatus> statuses, Pageable pageable);
 
     /**

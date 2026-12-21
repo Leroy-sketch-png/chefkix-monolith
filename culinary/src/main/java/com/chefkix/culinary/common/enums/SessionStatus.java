@@ -9,6 +9,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
  */
 public enum SessionStatus {
 IN_PROGRESS("in_progress"),
+COMPLETING("completing"),
 PAUSED("paused"),
 COMPLETED("completed"),
 POSTED("posted"),
