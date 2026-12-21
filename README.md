@@ -37,6 +37,9 @@ npm run dev
 The monolith runs at `http://localhost:8080` with context-path `/api/v1`.
 All API endpoints are at `http://localhost:8080/api/v1/...`.
 
+For the isolated MongoDB cooking-post replay check, see
+[Hướng dẫn tiếng Việt](docs/cooking-replay-local.vi.md).
+
 ## Module Dependencies
 
 ```

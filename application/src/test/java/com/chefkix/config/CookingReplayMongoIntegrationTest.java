@@ -17,6 +17,7 @@ import com.chefkix.culinary.provider.SessionProviderImpl;
 import com.chefkix.identity.api.ProfileProvider;
 import com.chefkix.identity.api.dto.BasicProfileInfo;
 import com.chefkix.shared.event.XpRewardEvent;
+import com.chefkix.shared.event.CookingXpKey;
 import com.chefkix.social.api.PostProvider;
 import com.chefkix.social.post.controller.PostController;
 import com.chefkix.social.post.entity.Post;
@@ -25,7 +26,11 @@ import com.chefkix.social.post.repository.PostRepository;
 import com.chefkix.social.post.service.PostService;
 import com.chefkix.social.provider.PostProviderImpl;
 import com.chefkix.support.CookingLinkXpProbe;
+import com.chefkix.support.LoopbackMvcBridge;
 import com.mongodb.client.MongoClients;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.Arrays;
@@ -83,6 +88,8 @@ class CookingReplayMongoIntegrationTest {
             throw new IllegalArgumentException("Use a disposable non-default loopback Mongo port");
         }
         String database = "mission230_cook_replay_" + UUID.randomUUID().toString().replace("-", "");
+        String bridgeFile = System.getProperty("mission230BridgeFile");
+        boolean bridgeMode = bridgeFile != null && !bridgeFile.isBlank();
         try (var client = MongoClients.create("mongodb://127.0.0.1:" + port + "/?serverSelectionTimeoutMS=3000");
              var spring = new GenericApplicationContext()) {
             var mongo = new MongoTemplate(client, database);
@@ -105,7 +112,7 @@ class CookingReplayMongoIntegrationTest {
             var moderation = mock(ContentModerationProvider.class);
             var createBarrier = new CyclicBarrier(2);
             when(moderation.moderate(anyString(), eq("post"))).thenAnswer(call -> {
-                createBarrier.await(10, TimeUnit.SECONDS);
+                if (!bridgeMode) createBarrier.await(10, TimeUnit.SECONDS);
                 return ContentModerationProvider.ModerationResult.approved();
             });
             var profiles = mock(ProfileProvider.class);
@@ -118,7 +125,7 @@ class CookingReplayMongoIntegrationTest {
             when(kafka.send(eq("xp-delivery"), any())).thenAnswer(call -> {
                 XpRewardEvent event = call.getArgument(1);
                 events.add(event);
-                if ("LINKING_POST".equals(event.getSource())) {
+                if (!bridgeMode && "LINKING_POST".equals(event.getSource())) {
                     linkBarrier.await(10, TimeUnit.SECONDS);
                 }
                 return CompletableFuture.completedFuture(null);
@@ -154,6 +161,28 @@ class CookingReplayMongoIntegrationTest {
                     new CookingSessionController(spring.getBean(CookingSessionService.class)))
                     .setControllerAdvice(new com.chefkix.shared.exception.GlobalExceptionHandler()).build();
 
+            if (bridgeMode) {
+                Path ready = Path.of(bridgeFile);
+                Path done = Path.of(bridgeFile + ".done");
+                if (!ready.isAbsolute() || Files.exists(ready) || Files.exists(done)) {
+                    throw new IllegalArgumentException("Use a new absolute bridge readiness path");
+                }
+                try (var bridge = new LoopbackMvcBridge(mvc, COOK)) {
+                    String info = new com.fasterxml.jackson.databind.ObjectMapper().writeValueAsString(Map.of(
+                            "baseUrl", bridge.baseUrl(), "userId", COOK, "sessionId", SESSION, "recipeId", RECIPE));
+                    Files.writeString(ready, info, StandardOpenOption.CREATE_NEW);
+                    long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(180);
+                    while (!Files.exists(done) && System.nanoTime() < deadline) Thread.sleep(100);
+                    if (!Files.exists(done)) throw new IllegalStateException("Browser bridge timed out");
+                    assertThat(bridge.createRequests()).isEqualTo(1);
+                    assertThat(posts.count()).isEqualTo(1);
+                    int linkEvents = (int) events.stream().filter(e -> "LINKING_POST".equals(e.getSource())).count();
+                    assertThat(linkEvents).isBetween(1, 2);
+                    verifyStored(posts, sessions, xp, events, posts.findAll().getFirst().getId(), linkEvents);
+                }
+                return;
+            }
+
             try (var workers = Executors.newFixedThreadPool(2)) {
                 var first = workers.submit(() -> create(mvc, "first draft"));
                 var second = workers.submit(() -> create(mvc, "second draft"));
@@ -183,25 +212,37 @@ class CookingReplayMongoIntegrationTest {
                 assertThat(List.of(link1.get(20, TimeUnit.SECONDS), link2.get(20, TimeUnit.SECONDS)))
                         .containsOnly(200);
                 assertThat(link(mvc, postId)).isEqualTo(200);
-                assertThat(events.stream().filter(e -> "LINKING_POST".equals(e.getSource())).count()).isEqualTo(2);
-                assertThat(events.stream().filter(e -> "CREATOR_BONUS".equals(e.getSource())).count()).isEqualTo(2);
-                // Replay the actual producer objects, not reconstructed events.
-                for (XpRewardEvent event : events) {
-                    assertThat(event.getSessionId()).isEqualTo(SESSION);
-                    xp.deliver(event);
-                    xp.deliver(event);
-                }
-                assertThat(xp.storedXp(COOK)).isEqualTo(135.0);
-                assertThat(xp.storedXp(CREATOR)).isEqualTo(14.0);
-                var storedSession = sessions.findById(SESSION).orElseThrow();
-                assertThat(storedSession.getStatus()).isEqualTo(SessionStatus.POSTED);
-                assertThat(storedSession.getPostId()).isEqualTo(postId);
-                assertThat(storedSession.getPendingXp()).isZero();
-                assertThat(storedSession.getRemainingXpAwarded()).isEqualTo(35.0);
-                assertThat(posts.findById(postId).orElseThrow().getXpEarned()).isEqualTo(35.0);
-                assertThat(posts.count()).isEqualTo(1);
+                verifyStored(posts, sessions, xp, events, postId, 2);
             }
         }
+    }
+
+    private static void verifyStored(PostRepository posts, CookingSessionRepository sessions,
+            CookingLinkXpProbe xp, ConcurrentLinkedQueue<XpRewardEvent> events, String postId, int deliveries) {
+        assertThat(events).hasSize(deliveries * 2);
+        assertThat(events.stream().filter(e -> "LINKING_POST".equals(e.getSource())).count()).isEqualTo(deliveries);
+        assertThat(events.stream().filter(e -> "CREATOR_BONUS".equals(e.getSource())).count()).isEqualTo(deliveries);
+        // Replay the actual producer objects, not reconstructed events.
+        for (XpRewardEvent event : events) {
+            boolean cookAward = "LINKING_POST".equals(event.getSource());
+            assertThat(event.getUserId()).isEqualTo(cookAward ? COOK : CREATOR);
+            assertThat(event.getSessionId()).isEqualTo(SESSION);
+            assertThat(event.getEventId()).isEqualTo(CookingXpKey.of(event.getSource(), event.getUserId(), SESSION));
+            assertThat(event.getAmount()).isEqualTo(cookAward ? 35.0 : 4.0);
+            xp.deliver(event);
+            xp.deliver(event);
+        }
+        assertThat(xp.storedXp(COOK)).isEqualTo(135.0);
+        assertThat(xp.storedXp(CREATOR)).isEqualTo(14.0);
+        assertThat(xp.storedReceipts(COOK)).containsExactly(CookingXpKey.of("LINKING_POST", COOK, SESSION));
+        assertThat(xp.storedReceipts(CREATOR)).containsExactly(CookingXpKey.of("CREATOR_BONUS", CREATOR, SESSION));
+        var storedSession = sessions.findById(SESSION).orElseThrow();
+        assertThat(storedSession.getStatus()).isEqualTo(SessionStatus.POSTED);
+        assertThat(storedSession.getPostId()).isEqualTo(postId);
+        assertThat(storedSession.getPendingXp()).isZero();
+        assertThat(storedSession.getRemainingXpAwarded()).isEqualTo(35.0);
+        assertThat(posts.findById(postId).orElseThrow().getXpEarned()).isEqualTo(35.0);
+        assertThat(posts.count()).isEqualTo(1);
     }
 
     private static int create(MockMvc mvc, String content) throws Exception {
