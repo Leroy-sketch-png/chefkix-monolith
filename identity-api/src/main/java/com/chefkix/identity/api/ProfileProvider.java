@@ -4,6 +4,7 @@ import com.chefkix.identity.api.dto.AchievementStatsSnapshot;
 import com.chefkix.identity.api.dto.BasicProfileInfo;
 import com.chefkix.identity.api.dto.CompletionRequest;
 import com.chefkix.identity.api.dto.CompletionResult;
+import com.chefkix.identity.api.dto.CookingCreditSnapshot;
 import com.chefkix.identity.api.dto.PlanningPreferences;
 
 import java.time.Instant;
@@ -30,6 +31,8 @@ public interface ProfileProvider {
      *
      */
     CompletionResult updateAfterCompletion(CompletionRequest request);
+
+    CookingCreditSnapshot readCookingCredits(String userId, String sessionId);
 
     /**
      *

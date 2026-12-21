@@ -222,8 +222,34 @@ class CookingReplayMongoIntegrationTest {
                         .containsOnly(200);
                 assertThat(link(mvc, postId)).isEqualTo(200);
                 verifyStored(posts, sessions, xp, events, postId, 2);
+                verifyCreditReadback(mvc, profiles, xp, postId);
             }
         }
+    }
+
+    private static void verifyCreditReadback(MockMvc mvc, ProfileProvider profiles, CookingLinkXpProbe xp,
+            String postId) throws Exception {
+        when(profiles.readCookingCredits(COOK, SESSION)).thenAnswer(call -> xp.readCredits(COOK, SESSION));
+        var completion = XpRewardEvent.builder().userId(COOK).sessionId(SESSION).recipeId(RECIPE)
+                .source("COOKING_SESSION").amount(30).build();
+        completion.setEventId(CookingXpKey.of("COOKING_SESSION", COOK, SESSION));
+        xp.deliver(completion);
+        xp.deliver(completion);
+        assertThat(xp.storedXp(COOK)).isEqualTo(165);
+        var response = asUser(COOK, () -> mvc.perform(get("/cooking-sessions/{id}/xp-credit", SESSION)
+                .param("postId", postId).principal(principal(COOK))).andReturn().getResponse());
+        assertThat(response.getStatus()).isEqualTo(200);
+        assertThat(response.getHeader("Cache-Control")).contains("no-store");
+        var data = new com.fasterxml.jackson.databind.ObjectMapper().readTree(response.getContentAsString()).path("data");
+        assertThat(data.path("sessionId").asText()).isEqualTo(SESSION);
+        assertThat(data.path("postId").asText()).isEqualTo(postId);
+        assertThat(data.path("cook").path("completion").path("state").asText()).isEqualTo("RECORDED");
+        assertThat(data.path("cook").path("completion").path("creditedXp").asDouble()).isEqualTo(30);
+        assertThat(data.path("cook").path("link").path("state").asText()).isEqualTo("RECORDED");
+        assertThat(data.path("cook").path("link").path("creditedXp").asDouble()).isEqualTo(35);
+        assertThat(response.getContentAsString()).doesNotContain("cookingXpReceipts", "cookingCreditAmounts", "CREATOR_BONUS");
+        assertThat(asUser("other", () -> mvc.perform(get("/cooking-sessions/{id}/xp-credit", SESSION)
+                .param("postId", postId).principal(principal("other"))).andReturn().getResponse().getStatus())).isEqualTo(403);
     }
 
     private static void verifyStored(PostRepository posts, CookingSessionRepository sessions,

@@ -65,6 +65,10 @@ String accountType;
   @Builder.Default
   Set<String> cookingXpReceipts = new HashSet<>();
 
+  @com.fasterxml.jackson.annotation.JsonIgnore
+  @Builder.Default
+  List<CookingCreditAmount> cookingCreditAmounts = new ArrayList<>();
+
   List<Friendship> friends;
 
   @Builder.Default

@@ -23,6 +23,7 @@ import static org.mockito.Mockito.mock;
 public final class CookingLinkXpProbe {
     private final UserProfileRepository profiles;
     private final XpRewardListener listener;
+    private final StatisticsService statistics;
 
     public CookingLinkXpProbe(MongoTemplate mongo) {
         if (!mongo.getDb().getName().startsWith("mission230_")) {
@@ -30,7 +31,7 @@ public final class CookingLinkXpProbe {
         }
         profiles = new MongoRepositoryFactory(mongo).getRepository(UserProfileRepository.class);
         var idempotency = mock(KafkaIdempotencyService.class);
-        var statistics = new StatisticsService(mongo, profiles, mock(ProfileMapper.class),
+        statistics = new StatisticsService(mongo, profiles, mock(ProfileMapper.class),
                 mock(KafkaTemplate.class), mock(SettingsService.class), mock(BlockService.class),
                 idempotency, mock(RecipeProvider.class), mock(SessionProvider.class));
         listener = new XpRewardListener(statistics, idempotency);
@@ -53,5 +54,9 @@ public final class CookingLinkXpProbe {
 
     public Set<String> storedReceipts(String userId) {
         return Set.copyOf(profiles.findByUserId(userId).orElseThrow().getCookingXpReceipts());
+    }
+
+    public com.chefkix.identity.api.dto.CookingCreditSnapshot readCredits(String userId, String sessionId) {
+        return statistics.readCookingCredits(userId, sessionId);
     }
 }

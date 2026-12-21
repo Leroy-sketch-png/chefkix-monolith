@@ -399,15 +399,7 @@ public class CookingSessionService {
     @Transactional
     public SessionLinkingResponse linkSession(String userId, String sessionId, SessionLinkingRequest request) {
         CookingSession session = helper.validateSessionForLinking(sessionId, userId, request.getPostId());
-        PostLinkInfo postData = helper.validateAndGetPost(request.getPostId(), userId);
-        if (!Objects.equals(postData.getPostId(), request.getPostId())
-                || !Objects.equals(postData.getUserId(), userId)
-                || !Objects.equals(postData.getSessionId(), sessionId)
-                || Boolean.FALSE.equals(postData.getManualCookingPost())
-                || !("RECENT_COOK".equals(postData.getPostType()) || "RECIPE_REVIEW".equals(postData.getPostType()))
-                || (postData.getManualCookingPost() == null && !"RECIPE_REVIEW".equals(postData.getPostType()))) {
-            throw new AppException(ErrorCode.DO_NOT_HAVE_PERMISSION);
-        }
+        PostLinkInfo postData = validateLinkPost(userId, sessionId, request.getPostId());
         Recipe recipe = recipeRepository.findById(session.getRecipeId())
                 .orElseThrow(() -> new AppException(ErrorCode.RECIPE_NOT_FOUND));
 
@@ -484,6 +476,41 @@ public class CookingSessionService {
                 .totalXpForRecipe((int) Math.round((session.getBaseXpAwarded() != null ? session.getBaseXpAwarded() : 0) + finalXpToAward))
                 .creatorBonusAwarded(!replay && creatorBonusQueued)
                 .build();
+    }
+
+    private PostLinkInfo validateLinkPost(String userId, String sessionId, String postId) {
+        PostLinkInfo postData = helper.validateAndGetPost(postId, userId);
+        if (!Objects.equals(postData.getPostId(), postId)
+                || !Objects.equals(postData.getUserId(), userId)
+                || !Objects.equals(postData.getSessionId(), sessionId)
+                || Boolean.FALSE.equals(postData.getManualCookingPost())
+                || !("RECENT_COOK".equals(postData.getPostType()) || "RECIPE_REVIEW".equals(postData.getPostType()))
+                || (postData.getManualCookingPost() == null && !"RECIPE_REVIEW".equals(postData.getPostType()))) {
+            throw new AppException(ErrorCode.DO_NOT_HAVE_PERMISSION);
+        }
+        return postData;
+    }
+
+    public CookCreditResponse getCookCredit(String userId, String sessionId, String postId) {
+        if (userId == null || userId.isBlank() || postId == null || postId.isBlank()) {
+            throw new AppException(ErrorCode.DO_NOT_HAVE_PERMISSION);
+        }
+        CookingSession session = sessionRepository.findById(sessionId)
+                .orElseThrow(() -> new AppException(ErrorCode.SESSION_NOT_FOUND));
+        if (!Objects.equals(session.getUserId(), userId)) throw new AppException(ErrorCode.DO_NOT_HAVE_PERMISSION);
+        if (session.getStatus() != SessionStatus.POSTED) throw new AppException(ErrorCode.INVALID_ACTION);
+        if (!Objects.equals(session.getPostId(), postId)) throw new AppException(ErrorCode.SESSION_ALREADY_LINKED);
+        validateLinkPost(userId, sessionId, postId);
+        var credits = profileProvider.readCookingCredits(userId, sessionId);
+        return new CookCreditResponse(sessionId, postId, new CookCreditResponse.Cook(
+                creditState(credits.completion(), session.isCompletionRewardV2()),
+                creditState(credits.link(), session.isLinkRewardV2())));
+    }
+
+    private CookCreditResponse.Credit creditState(
+            com.chefkix.identity.api.dto.CookingCreditSnapshot.Credit credit, boolean tracked) {
+        String state = credit.recorded() ? "RECORDED" : tracked ? "UNCONFIRMED" : "LEGACY_UNKNOWN";
+        return new CookCreditResponse.Credit(state, credit.recorded() ? credit.creditedXp() : null);
     }
 
     public CurrentSessionResponse getCurrentSession() {

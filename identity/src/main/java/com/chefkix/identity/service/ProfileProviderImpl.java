@@ -42,6 +42,11 @@ import java.util.Optional;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class ProfileProviderImpl implements ProfileProvider {
 
+    @Override
+    public com.chefkix.identity.api.dto.CookingCreditSnapshot readCookingCredits(String userId, String sessionId) {
+        return statisticsService.readCookingCredits(userId, sessionId);
+    }
+
     ProfileService profileService;
     StatisticsService statisticsService;
     SocialService socialService;

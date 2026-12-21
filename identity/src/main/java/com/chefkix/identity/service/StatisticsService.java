@@ -118,7 +118,7 @@ import org.springframework.transaction.annotation.Transactional;
                             .findByUserId(userId)
                             .orElseThrow(() -> new AppException(ErrorCode.USER_NOT_FOUND));
 
-            if (durableCooking && !CookingXpReceipt.mark(profile, "COOKING_SESSION", request.getSessionId())) {
+            if (durableCooking && !CookingXpReceipt.markCookCredit(profile, "COOKING_SESSION", request.getSessionId(), request.getXpAmount())) {
                 Statistics existing = profile.getStatistics() != null
                         ? profile.getStatistics() : Statistics.builder().build();
                 int level = existing.getCurrentLevel() != null ? existing.getCurrentLevel() : 1;
@@ -224,6 +224,14 @@ import org.springframework.transaction.annotation.Transactional;
     /**
    * 
    */
+  public com.chefkix.identity.api.dto.CookingCreditSnapshot readCookingCredits(String userId, String sessionId) {
+    UserProfile profile = userProfileRepository.findByUserId(userId)
+        .orElseThrow(() -> new AppException(ErrorCode.USER_NOT_FOUND));
+    return new com.chefkix.identity.api.dto.CookingCreditSnapshot(
+        CookingXpReceipt.readCookCredit(profile, "COOKING_SESSION", sessionId),
+        CookingXpReceipt.readCookCredit(profile, "LINKING_POST", sessionId));
+  }
+
   private XpLevelResult applyXpAndLevelLogic(Statistics stats, double xpAmount) {
     if (xpAmount < 0) {
       throw new IllegalArgumentException("XP amount cannot be negative: " + xpAmount);
@@ -440,7 +448,7 @@ import org.springframework.transaction.annotation.Transactional;
                 .orElseThrow(() -> new AppException(ErrorCode.USER_NOT_FOUND));
         if (com.chefkix.shared.event.CookingXpKey.supports(normalizedSource, sessionId)
                 && !"CREATOR_BONUS".equals(normalizedSource)
-                && !CookingXpReceipt.mark(profile, normalizedSource, sessionId)) return;
+                && !CookingXpReceipt.markCookCredit(profile, normalizedSource, sessionId, amount)) return;
         Statistics stats = (profile.getStatistics() != null) ? profile.getStatistics() : Statistics.builder().build();
 
         XpLevelResult levelResult = applyXpAndLevelLogic(stats, amount);

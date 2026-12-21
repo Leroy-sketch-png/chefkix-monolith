@@ -14,6 +14,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.CacheControl;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
@@ -157,6 +159,14 @@ public class CookingSessionController {
         String userId = SecurityContextHolder.getContext().getAuthentication().getName();
         SessionLinkingResponse response = sessionService.linkSession(userId, sessionId, request);
         return ApiResponse.success(response);
+    }
+
+    @GetMapping("/{sessionId:[a-fA-F0-9]{24}}/xp-credit")
+    public ResponseEntity<ApiResponse<CookCreditResponse>> getCookCredit(
+            @PathVariable String sessionId, @RequestParam String postId) {
+        String userId = SecurityContextHolder.getContext().getAuthentication().getName();
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore())
+                .body(ApiResponse.success(sessionService.getCookCredit(userId, sessionId, postId)));
     }
 
     /**
