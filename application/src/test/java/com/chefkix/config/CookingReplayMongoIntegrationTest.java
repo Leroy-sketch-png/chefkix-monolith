@@ -1,0 +1,240 @@
+package com.chefkix.config;
+
+import com.chefkix.culinary.api.ContentModerationProvider;
+import com.chefkix.culinary.api.SessionProvider;
+import com.chefkix.culinary.common.enums.RecipeStatus;
+import com.chefkix.culinary.common.enums.SessionStatus;
+import com.chefkix.culinary.common.helper.RecipeHelper;
+import com.chefkix.culinary.features.recipe.entity.Recipe;
+import com.chefkix.culinary.features.recipe.repository.RecipeRepository;
+import com.chefkix.culinary.features.recipe.repository.custom.RecipeRepositoryImpl;
+import com.chefkix.culinary.features.session.controller.CookingSessionController;
+import com.chefkix.culinary.features.session.entity.CookingSession;
+import com.chefkix.culinary.features.session.repository.CookingSessionRepository;
+import com.chefkix.culinary.features.session.repository.custom.CookingSessionRepositoryImpl;
+import com.chefkix.culinary.features.session.service.CookingSessionService;
+import com.chefkix.culinary.provider.SessionProviderImpl;
+import com.chefkix.identity.api.ProfileProvider;
+import com.chefkix.identity.api.dto.BasicProfileInfo;
+import com.chefkix.shared.event.XpRewardEvent;
+import com.chefkix.social.api.PostProvider;
+import com.chefkix.social.post.controller.PostController;
+import com.chefkix.social.post.entity.Post;
+import com.chefkix.social.post.mapper.PostMapper;
+import com.chefkix.social.post.repository.PostRepository;
+import com.chefkix.social.post.service.PostService;
+import com.chefkix.social.provider.PostProviderImpl;
+import com.chefkix.support.CookingLinkXpProbe;
+import com.mongodb.client.MongoClients;
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.concurrent.CyclicBarrier;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
+import org.mapstruct.factory.Mappers;
+import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.context.support.GenericApplicationContext;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.repository.support.MongoRepositoryFactory;
+import org.springframework.data.repository.core.support.RepositoryComposition.RepositoryFragments;
+import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.test.util.ReflectionTestUtils;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+
+/**
+ * Opt-in, loopback-only integration. Every business document is stored in a fresh
+ * synthetic database. Only moderation, profile presentation and Kafka transport
+ * are controlled; repositories and reward processing use the real code.
+ */
+@EnabledIfSystemProperty(named = "cookReplayMongoPort", matches = "[0-9]{4,5}")
+class CookingReplayMongoIntegrationTest {
+    private static final String COOK = "cook-230";
+    private static final String CREATOR = "creator-230";
+    private static final String SESSION = "230000000000000000000001";
+    private static final String RECIPE = "230000000000000000000002";
+
+    @Test
+    void lostCreateAndConcurrentLinkDeliverActualRewardOnce() throws Exception {
+        int port = Integer.parseInt(System.getProperty("cookReplayMongoPort"));
+        if (port <= 1024 || port == 27017 || port > 65535) {
+            throw new IllegalArgumentException("Use a disposable non-default loopback Mongo port");
+        }
+        String database = "mission230_cook_replay_" + UUID.randomUUID().toString().replace("-", "");
+        try (var client = MongoClients.create("mongodb://127.0.0.1:" + port + "/?serverSelectionTimeoutMS=3000");
+             var spring = new GenericApplicationContext()) {
+            var mongo = new MongoTemplate(client, database);
+            var factory = new MongoRepositoryFactory(mongo);
+            var posts = factory.getRepository(PostRepository.class);
+            var recipes = factory.getRepository(RecipeRepository.class,
+                    RepositoryFragments.just(new RecipeRepositoryImpl(mongo)));
+            var sessions = factory.getRepository(CookingSessionRepository.class,
+                    RepositoryFragments.just(new CookingSessionRepositoryImpl(mongo)));
+            var xp = new CookingLinkXpProbe(mongo);
+            xp.seedProfile(COOK, 100.0);
+            xp.seedProfile(CREATOR, 10.0);
+            recipes.save(Recipe.builder().id(RECIPE).userId(CREATOR).title("Local test soup")
+                    .status(RecipeStatus.PUBLISHED).xpReward(100).build());
+            sessions.save(CookingSession.builder().id(SESSION).userId(COOK).recipeId(RECIPE)
+                    .recipeTitle("Local test soup").status(SessionStatus.COMPLETED)
+                    .completedAt(LocalDateTime.now(ZoneOffset.UTC)).baseXpAwarded(30.0)
+                    .pendingXp(70.0).build());
+
+            var moderation = mock(ContentModerationProvider.class);
+            var createBarrier = new CyclicBarrier(2);
+            when(moderation.moderate(anyString(), eq("post"))).thenAnswer(call -> {
+                createBarrier.await(10, TimeUnit.SECONDS);
+                return ContentModerationProvider.ModerationResult.approved();
+            });
+            var profiles = mock(ProfileProvider.class);
+            when(profiles.getBasicProfile(COOK)).thenReturn(BasicProfileInfo.builder()
+                    .userId(COOK).displayName("Local cook").build());
+            @SuppressWarnings("unchecked")
+            KafkaTemplate<String, Object> kafka = mock(KafkaTemplate.class);
+            var events = new ConcurrentLinkedQueue<XpRewardEvent>();
+            var linkBarrier = new CyclicBarrier(2);
+            when(kafka.send(eq("xp-delivery"), any())).thenAnswer(call -> {
+                XpRewardEvent event = call.getArgument(1);
+                events.add(event);
+                if ("LINKING_POST".equals(event.getSource())) {
+                    linkBarrier.await(10, TimeUnit.SECONDS);
+                }
+                return CompletableFuture.completedFuture(null);
+            });
+
+            Map<Class<?>, Object> deps = new ConcurrentHashMap<>();
+            deps.put(MongoTemplate.class, mongo);
+            deps.put(PostRepository.class, posts);
+            deps.put(RecipeRepository.class, recipes);
+            deps.put(CookingSessionRepository.class, sessions);
+            deps.put(PostMapper.class, Mappers.getMapper(PostMapper.class));
+            deps.put(ProfileProvider.class, profiles);
+            deps.put(ContentModerationProvider.class, moderation);
+            deps.put(KafkaTemplate.class, kafka);
+            deps.put(Executor.class, (Executor) Runnable::run);
+            deps.put(ApplicationEventPublisher.class, (ApplicationEventPublisher) event -> {});
+            var postService = wire(PostService.class, deps);
+            deps.put(PostService.class, postService);
+            var postProvider = wire(PostProviderImpl.class, deps);
+            deps.put(PostProvider.class, postProvider);
+            var helper = wire(RecipeHelper.class, deps);
+            deps.put(RecipeHelper.class, helper);
+            var cookingService = wire(CookingSessionService.class, deps);
+            deps.put(CookingSessionService.class, cookingService);
+            var sessionProvider = wire(SessionProviderImpl.class, deps);
+            ReflectionTestUtils.setField(postService, "sessionProvider", sessionProvider);
+
+            spring.getBeanFactory().registerSingleton("postService", postService);
+            spring.getBeanFactory().registerSingleton("cookingSessionService", cookingService);
+            spring.refresh();
+            MockMvc mvc = MockMvcBuilders.standaloneSetup(
+                    new PostController(spring.getBean(PostService.class)),
+                    new CookingSessionController(spring.getBean(CookingSessionService.class)))
+                    .setControllerAdvice(new com.chefkix.shared.exception.GlobalExceptionHandler()).build();
+
+            try (var workers = Executors.newFixedThreadPool(2)) {
+                var first = workers.submit(() -> create(mvc, "first draft"));
+                var second = workers.submit(() -> create(mvc, "second draft"));
+                // Discard the successful response body, as if the connection were lost
+                // after the controller committed the insert.
+                assertThat(List.of(first.get(20, TimeUnit.SECONDS), second.get(20, TimeUnit.SECONDS)))
+                        .containsExactlyInAnyOrder(201, 409);
+                assertThat(posts.count()).isEqualTo(1);
+                Post original = posts.findAll().getFirst();
+                String postId = original.getId();
+                assertThat(original.getContent()).isIn("first draft", "second draft");
+                String savedContent = original.getContent();
+
+                var identity = asUser(COOK, () -> mvc.perform(get("/posts/cooking-session/{id}", SESSION)
+                        .principal(principal(COOK)))
+                        .andReturn().getResponse());
+                assertThat(identity.getStatus()).isEqualTo(200);
+                assertThat(identity.getContentAsString()).contains(postId, SESSION, COOK);
+                assertThat(asUser("other", () -> mvc.perform(get("/posts/cooking-session/{id}", SESSION)
+                        .principal(principal("other")))
+                        .andReturn().getResponse().getStatus())).isEqualTo(404);
+                assertThat(create(mvc, "conflicting draft")).isEqualTo(409);
+                assertThat(posts.findById(postId).orElseThrow().getContent()).isEqualTo(savedContent);
+
+                var link1 = workers.submit(() -> link(mvc, postId));
+                var link2 = workers.submit(() -> link(mvc, postId));
+                assertThat(List.of(link1.get(20, TimeUnit.SECONDS), link2.get(20, TimeUnit.SECONDS)))
+                        .containsOnly(200);
+                assertThat(link(mvc, postId)).isEqualTo(200);
+                assertThat(events.stream().filter(e -> "LINKING_POST".equals(e.getSource())).count()).isEqualTo(2);
+                assertThat(events.stream().filter(e -> "CREATOR_BONUS".equals(e.getSource())).count()).isEqualTo(2);
+                // Replay the actual producer objects, not reconstructed events.
+                for (XpRewardEvent event : events) {
+                    assertThat(event.getSessionId()).isEqualTo(SESSION);
+                    xp.deliver(event);
+                    xp.deliver(event);
+                }
+                assertThat(xp.storedXp(COOK)).isEqualTo(135.0);
+                assertThat(xp.storedXp(CREATOR)).isEqualTo(14.0);
+                var storedSession = sessions.findById(SESSION).orElseThrow();
+                assertThat(storedSession.getStatus()).isEqualTo(SessionStatus.POSTED);
+                assertThat(storedSession.getPostId()).isEqualTo(postId);
+                assertThat(storedSession.getPendingXp()).isZero();
+                assertThat(storedSession.getRemainingXpAwarded()).isEqualTo(35.0);
+                assertThat(posts.findById(postId).orElseThrow().getXpEarned()).isEqualTo(35.0);
+                assertThat(posts.count()).isEqualTo(1);
+            }
+        }
+    }
+
+    private static int create(MockMvc mvc, String content) throws Exception {
+        return asUser(COOK, () -> mvc.perform(multipart("/posts").param("content", content)
+                .param("sessionId", SESSION).param("postType", "RECENT_COOK"))
+                .andReturn().getResponse().getStatus());
+    }
+
+    private static int link(MockMvc mvc, String postId) throws Exception {
+        return asUser(COOK, () -> mvc.perform(post("/cooking-sessions/{id}/link-post", SESSION)
+                .contentType("application/json").content("{\"postId\":\"" + postId + "\"}"))
+                .andReturn().getResponse().getStatus());
+    }
+
+    private static <T> T asUser(String user, java.util.concurrent.Callable<T> action) throws Exception {
+        SecurityContextHolder.getContext().setAuthentication(principal(user));
+        try {
+            return action.call();
+        } finally {
+            SecurityContextHolder.clearContext();
+        }
+    }
+
+    private static UsernamePasswordAuthenticationToken principal(String user) {
+        return new UsernamePasswordAuthenticationToken(user, null, List.of());
+    }
+
+    // Unused constructor dependencies stay null so an unexpected external path fails.
+    private static <T> T wire(Class<T> type, Map<Class<?>, Object> dependencies) throws Exception {
+        var constructors = type.getConstructors();
+        if (constructors.length != 1) throw new IllegalStateException("Unexpected constructor: " + type);
+        var constructor = constructors[0];
+        Object[] args = Arrays.stream(constructor.getParameterTypes()).map(dependencies::get).toArray();
+        return type.cast(constructor.newInstance(args));
+    }
+}
