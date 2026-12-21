@@ -1479,7 +1479,7 @@ class CookingSessionServiceTest {
 
         when(sessionRepository.findFirstByUserIdAndStatusIn(
             eq(userId),
-            eq(List.of(SessionStatus.IN_PROGRESS, SessionStatus.PAUSED, SessionStatus.COMPLETING))))
+            eq(List.of(SessionStatus.IN_PROGRESS, SessionStatus.PAUSED))))
             .thenReturn(Optional.of(session));
         when(sessionRepository.findById(sessionId)).thenReturn(Optional.of(session));
 
@@ -1501,7 +1501,7 @@ class CookingSessionServiceTest {
 
         when(sessionRepository.findFirstByUserIdAndStatusIn(
             eq(userId),
-            eq(List.of(SessionStatus.IN_PROGRESS, SessionStatus.PAUSED, SessionStatus.COMPLETING))))
+            eq(List.of(SessionStatus.IN_PROGRESS, SessionStatus.PAUSED))))
             .thenReturn(Optional.empty());
 
         SessionAbandonResponse response = cookingSessionService.abandonActiveSession();
@@ -1569,7 +1569,7 @@ class CookingSessionServiceTest {
 
         when(sessionRepository.findFirstByUserIdAndStatusIn(
             eq(userId),
-            eq(List.of(SessionStatus.IN_PROGRESS, SessionStatus.PAUSED))))
+            eq(List.of(SessionStatus.IN_PROGRESS, SessionStatus.PAUSED, SessionStatus.COMPLETING))))
             .thenReturn(Optional.empty());
         when(recipeRepository.findById("recipe-draft")).thenReturn(Optional.of(draftRecipe));
 
@@ -1597,7 +1597,7 @@ class CookingSessionServiceTest {
 
         when(sessionRepository.findFirstByUserIdAndStatusIn(
             eq(userId),
-            eq(List.of(SessionStatus.IN_PROGRESS, SessionStatus.PAUSED))))
+            eq(List.of(SessionStatus.IN_PROGRESS, SessionStatus.PAUSED, SessionStatus.COMPLETING))))
             .thenReturn(Optional.empty());
         when(recipeRepository.findById(recipeId)).thenReturn(Optional.of(recipe));
         when(profileProvider.isShowCookingActivity(userId)).thenReturn(true);

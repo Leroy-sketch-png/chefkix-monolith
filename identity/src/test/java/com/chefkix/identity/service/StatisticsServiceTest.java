@@ -94,6 +94,22 @@ class StatisticsServiceTest {
     }
 
     @Test
+    void conflictingProfileSaveCanRetryAgainstTheWinningReceipt() {
+        UserProfile stale = UserProfile.builder().userId("u")
+                .statistics(Statistics.builder().currentXP(100.0).currentXPGoal(1000.0).currentLevel(1).build()).build();
+        UserProfile winner = UserProfile.builder().userId("u")
+                .statistics(Statistics.builder().currentXP(130.0).currentXPGoal(1000.0).currentLevel(1).build()).build();
+        CookingXpReceipt.mark(winner, "LINKING_POST", "s");
+        when(userProfileRepository.findByUserId("u")).thenReturn(Optional.of(stale), Optional.of(winner));
+        when(userProfileRepository.save(stale)).thenThrow(new org.springframework.dao.OptimisticLockingFailureException("race"));
+        assertThrows(org.springframework.dao.OptimisticLockingFailureException.class,
+                () -> statisticsService.rewardXpFull("u", 30, null, false, "r", "LINKING_POST", "s"));
+        statisticsService.rewardXpFull("u", 30, null, false, "r", "LINKING_POST", "s");
+        assertThat(winner.getStatistics().getCurrentXP()).isEqualTo(130.0);
+        verify(userProfileRepository, never()).save(winner);
+    }
+
+    @Test
     void updateAfterCompletionSkipsDuplicateIdempotencyKeyWithoutSavingAgain() {
         String userId = "user-1";
         String idempotencyKey = "xp:COOKING_SESSION:user-1:session-1";
