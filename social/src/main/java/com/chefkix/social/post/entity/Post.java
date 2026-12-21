@@ -49,6 +49,9 @@ public class Post {
 @Indexed String sessionId;
 @Indexed String recipeId;
 
+  // Null denotes a legacy post whose creation source was not recorded.
+  Boolean manualCookingPost;
+
   @TextIndexed(weight = 7)
 String recipeTitle;
 @Builder.Default boolean isPrivateRecipe = false;

@@ -29,6 +29,7 @@ import com.chefkix.social.post.dto.request.PostCreationRequest;
 import com.chefkix.social.post.dto.request.PostUpdateRequest;
 import com.chefkix.shared.event.PostCreatedEvent;
 import com.chefkix.social.post.dto.response.PostLikeResponse;
+import com.chefkix.social.post.dto.response.CookingPostIdentity;
 import com.chefkix.social.post.dto.response.PostResponse;
 import com.chefkix.social.post.dto.response.PostSaveResponse;
 import com.chefkix.social.post.dto.response.PollVoteResponse;
@@ -178,6 +179,16 @@ public class PostService {
         log.info("Starting to create post for user: {}", userId);
 
         try {
+            boolean cookingPost = isCookingPostType(type);
+            boolean hasSession = StringUtils.hasText(request.getSessionId());
+            if ((cookingPost && !hasSession) || (!cookingPost && StringUtils.hasLength(request.getSessionId()))) {
+                throw new AppException(ErrorCode.INVALID_INPUT, "A cooking session requires a cooking post type");
+            }
+            SessionInfo session = cookingPost ? loadOwnedSession(request.getSessionId(), userId) : null;
+            if (session != null && findManualCookingPost(userId, session.getId()).isPresent()) {
+                throw new AppException(ErrorCode.SESSION_ALREADY_LINKED, "A cooking post already exists for this session");
+            }
+
             // Reject unapproved text before uploading media or starting dependent I/O.
             moderatePostContent(request.getContent(), userId);
 
@@ -202,44 +213,14 @@ public class PostService {
                     taskExecutor
             );
 
-            CompletableFuture<SessionInfo> sessionFuture;
-            if (StringUtils.hasText(request.getSessionId())) {
-                sessionFuture = CompletableFuture.supplyAsync(
-                        () -> {
-                            try {
-                                SessionInfo session = sessionProvider.getSession(request.getSessionId());
-                                if (session == null) throw new AppException(ErrorCode.SESSION_NOT_FOUND);
-
-                                if (!session.getUserId().equals(userId)) {
-                                    throw new AppException(ErrorCode.DO_NOT_HAVE_PERMISSION);
-                                }
-                                return session;
-                            } catch (AppException e) {
-                                throw e;
-                            } catch (Exception e) {
-                                log.error("Error fetching cooking session ({})",
-                                        e.getClass().getSimpleName());
-                                throw new AppException(
-                                        ErrorCode.INTERNAL_SERVER_ERROR,
-                                        "Failed to load cooking session for post creation");
-                            }
-                        },
-                        taskExecutor
-                );
-            } else {
-                sessionFuture = CompletableFuture.completedFuture(null);
-            }
-
             CompletableFuture<Void> allUploads = CompletableFuture.allOf(uploadFutures.toArray(new CompletableFuture[0]));
-            CompletableFuture.allOf(allUploads, profileFuture, sessionFuture).join();
+            CompletableFuture.allOf(allUploads, profileFuture).join();
 
             List<String> photoUrls = uploadFutures.stream()
                     .map(CompletableFuture::join)
                     .collect(Collectors.toList());
 
             BasicProfileInfo userProfile = profileFuture.join();
-            SessionInfo session = sessionFuture.join();
-
             log.info("I/O processing completed in {}ms", System.currentTimeMillis() - startTime);
 
             return savePostToDb(request, userId, userProfile, photoUrls, session, type, groupId, status, isHidden);
@@ -354,7 +335,18 @@ post.setBattleEndsAt(Instant.now().plusSeconds(48 * 60 * 60));
             }
         }
 
-        post = postRepository.save(post);
+        if (session != null && isCookingPostType(type)) {
+            // The insert-only key also protects against concurrent requests after the legacy check.
+            post.setManualCookingPost(true);
+            post.setId(CookingPostKey.forOwnerAndSession(userId, session.getId()));
+            try {
+                post = postRepository.insert(post);
+            } catch (DuplicateKeyException e) {
+                throw new AppException(ErrorCode.SESSION_ALREADY_LINKED, "A cooking post already exists for this session");
+            }
+        } else {
+            post = postRepository.save(post);
+        }
 
         final Post savedPost = post;
         if (request.getTaggedUserIds() != null && !request.getTaggedUserIds().isEmpty()) {
@@ -407,6 +399,54 @@ if (taggedUserId.equals(userId)) continue;
             log.warn("Post content was not approved by AI moderation for user {}", userId);
             throw new AppException(ErrorCode.CONTENT_MODERATION_FAILED);
         }
+    }
+
+    private boolean isCookingPostType(PostType type) {
+        return type == PostType.RECENT_COOK || type == PostType.RECIPE_REVIEW;
+    }
+
+    private SessionInfo loadOwnedSession(String sessionId, String userId) {
+        SessionInfo session = sessionProvider.getSession(sessionId);
+        if (session == null) throw new AppException(ErrorCode.SESSION_NOT_FOUND);
+        if (!Objects.equals(session.getUserId(), userId) || !Objects.equals(session.getId(), sessionId)) {
+            throw new AppException(ErrorCode.DO_NOT_HAVE_PERMISSION);
+        }
+        return session;
+    }
+
+    private Optional<Post> findManualCookingPost(String userId, String sessionId) {
+        List<Post> posts = postRepository.findAllByUserIdAndSessionIdAndGroupIdIsNullAndPostTypeIn(
+                userId, sessionId, List.of(PostType.RECENT_COOK, PostType.RECIPE_REVIEW));
+        Post found = null;
+        for (Post post : posts) {
+            if (!Objects.equals(userId, post.getUserId()) || !Objects.equals(sessionId, post.getSessionId())
+                    || post.getGroupId() != null || !isCookingPostType(post.getPostType())
+                    || Boolean.FALSE.equals(post.getManualCookingPost())) {
+                continue;
+            }
+            // Legacy reviews were only created manually. Legacy recent-cook posts may be
+            // automatic, so their missing provenance cannot establish a safe identity.
+            if (!StringUtils.hasText(post.getId())
+                    || (post.getManualCookingPost() == null && post.getPostType() == PostType.RECENT_COOK)
+                    || found != null) {
+                throw new AppException(ErrorCode.SESSION_ALREADY_LINKED, "Cooking post identity is ambiguous");
+            }
+            found = post;
+        }
+        return Optional.ofNullable(found);
+    }
+
+    public CookingPostIdentity getCookingPostIdentity(String userId, String sessionId) {
+        if (!StringUtils.hasText(userId) || !StringUtils.hasText(sessionId) || sessionId.length() > 100) {
+            throw new AppException(ErrorCode.POST_NOT_FOUND);
+        }
+        SessionInfo session = sessionProvider.getSession(sessionId);
+        if (session == null || !Objects.equals(userId, session.getUserId())
+                || !Objects.equals(sessionId, session.getId())) {
+            throw new AppException(ErrorCode.POST_NOT_FOUND);
+        }
+        String postId = findManualCookingPost(userId, sessionId).map(Post::getId).orElse(null);
+        return new CookingPostIdentity(postId, sessionId, userId);
     }
 
     @Transactional
@@ -1674,6 +1714,7 @@ Criteria.where("postType").ne(PostType.GROUP.name()),
                 .displayName(request.getDisplayName())
                 .avatarUrl(request.getAvatarUrl())
                 .sessionId(request.getSessionId())
+                .manualCookingPost(false)
                 .recipeId(request.getRecipeId())
                 .recipeTitle(request.getRecipeTitle())
                 .postType(PostType.RECENT_COOK)

@@ -318,11 +318,7 @@ class PostServiceTest {
                 .thenReturn(SessionInfo.builder().id("session-1").userId("user-1").recipeId("recipe-1").build());
         when(postMapper.toPost(any())).thenAnswer(call ->
                 Post.builder().content(call.<PostCreationRequest>getArgument(0).getContent()).build());
-        when(postRepository.save(any(Post.class))).thenAnswer(call -> {
-            Post post = call.getArgument(0);
-            post.setId("post-1");
-            return post;
-        });
+        when(postRepository.insert(any(Post.class))).thenAnswer(call -> call.getArgument(0));
         when(postMapper.toPostResponse(any(Post.class))).thenAnswer(call -> {
             Post post = call.getArgument(0);
             return PostResponse.builder().id(post.getId()).sessionId(post.getSessionId())
@@ -334,13 +330,13 @@ class PostServiceTest {
         mvc.perform(multipart("/posts").file(photo).param("content", "")
                         .param("postType", "RECENT_COOK").param("sessionId", "session-1"))
                 .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.data.id").value("post-1"))
+                .andExpect(jsonPath("$.data.id").value(CookingPostKey.forOwnerAndSession("user-1", "session-1")))
                 .andExpect(jsonPath("$.data.sessionId").value("session-1"))
                 .andExpect(jsonPath("$.data.photoUrls[0]").value("https://example.test/dish.png"))
                 .andExpect(jsonPath("$.data.xpEarned").value(0.0));
 
         verify(contentModerationProvider, never()).moderate(any(), any());
-        verify(postRepository).save(any(Post.class));
+        verify(postRepository).insert(any(Post.class));
     }
 
     @Test

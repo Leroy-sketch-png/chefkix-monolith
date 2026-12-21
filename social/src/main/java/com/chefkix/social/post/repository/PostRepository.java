@@ -14,6 +14,9 @@ import java.util.List;
 
 @Repository
 public interface PostRepository extends MongoRepository<Post, String> {
+    List<Post> findAllByUserIdAndSessionIdAndGroupIdIsNullAndPostTypeIn(
+            String userId, String sessionId, List<PostType> postTypes);
+
     Page<Post> findByHiddenFalseOrderByCreatedAtDesc(Pageable pageable);
 
     Page<Post> findByHiddenFalseOrderByHotScoreDesc(Pageable pageable);

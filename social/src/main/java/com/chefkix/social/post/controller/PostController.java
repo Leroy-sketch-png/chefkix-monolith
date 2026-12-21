@@ -5,6 +5,9 @@ import com.chefkix.social.post.dto.request.PostUpdateRequest;
 import com.chefkix.shared.dto.ApiResponse;
 import com.chefkix.social.post.dto.response.BattleVoteResponse;
 import com.chefkix.social.post.dto.response.PostResponse;
+import com.chefkix.social.post.dto.response.CookingPostIdentity;
+import com.chefkix.shared.exception.AppException;
+import com.chefkix.shared.exception.ErrorCode;
 import com.chefkix.social.post.dto.response.RecipeReviewStatsResponse;
 import com.chefkix.social.post.dto.response.TasteProfileResponse;
 import com.chefkix.social.post.service.PostService;
@@ -19,6 +22,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
@@ -143,6 +147,17 @@ public class PostController {
         PostResponse result = postService.getPostById(postId, currentUserId);
 
         return ResponseEntity.ok(ApiResponse.success(result));
+    }
+
+    @GetMapping("/cooking-session/{sessionId}")
+    public ResponseEntity<ApiResponse<CookingPostIdentity>> getCookingPostIdentity(
+            @PathVariable String sessionId, Authentication authentication) {
+        if (authentication == null || !authentication.isAuthenticated()
+                || authentication instanceof AnonymousAuthenticationToken) {
+            throw new AppException(ErrorCode.UNAUTHENTICATED);
+        }
+        return ResponseEntity.ok(ApiResponse.success(
+                postService.getCookingPostIdentity(authentication.getName(), sessionId)));
     }
 
     /**
