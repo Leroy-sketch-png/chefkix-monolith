@@ -28,9 +28,13 @@ Do not requeue the already observed standalone Explorer interactions as new work
 | **4. H4 / C4 — Bounded-record participant outcome · LEAD + HUMAN** | HUMAN reported v2 invitations were sent; whether anyone started or submitted is unknown, and the ledger was not inspected. By 24/12, HUMAN provides the written institutional determination for this exact v2 protocol/population/data handling and an aggregate invite/start/response count only; LEAD binds 12 cases with documented source/display rights. No further invitations, case distribution or ledger access meanwhile. If determination or case clearance is absent, keep C4 open and record the exact missing action by 03/01. | Report only an authorized, version-specific aggregate with denominators, missingness and the frozen ≥20/24 completion floor with 12 scoreable answers each, or state no result by 03/01. Do not pool v1, v2 or BB-01; no response or outcome is claimed here. |
 | **5. L-03 — Supplementary qualitative explanation study · LEAD** | The human-selected scope is to supplement H4, not replace it. Start from the [desk-only draft](tools/research/l03-explanation-study/QUALITATIVE_STUDY_DRAFT.md). By 24/12, submit this exact method, population, language, stimulus and data plan for supervisor/institutional determination and source-rights review. No participant contact, source display or data collection before clearance. | Freeze only after approval, rights, independent wording review, consent/data terms and a hash-pinned plan. Deliver an authorized qualitative report or record the unmet result by 03/01; no H4, causal, suitability or safety claim. |
 
-### H4 recruitment readiness — v2 only (2026-12-10)
+### H4 participant link — Bếp
 
-LEAD selected [H4 v2](https://desktop-buiavs5.tail3c6ec8.ts.net/h4/v2/) for recruitment readiness. Do not distribute v1 or pool either version with the other or with BB-01. HUMAN reports v2 invitations were sent, but delivery, institutional approval, and response status remain unknown; this reconciliation did not inspect the ledger. No further invitations, recruitment, or response access until written institutional determination covers v2 and LEAD confirms 12 source/rights-cleared cases.
+Only participant URL: [Khảo sát Bếp](https://desktop-buiavs5.tail3c6ec8.ts.net/khao-sat-bep/). The invitation supplied by HUMAN describes four scenarios, 5–7 minutes, adults 18+ who cook. Keep H4 frozen. Do not infer the URL from an internal version, old checkout or deployment check.
+
+### Historical H4 v2 readiness (2026-12-10) — not recruitment instructions
+
+Do not distribute v1 or pool either version with the other or with BB-01. HUMAN reports that v2 invitations have since been sent; this reconciliation did not verify delivery, inspect responses, or infer outcomes. Do not send further invitations from this backlog item.
 
 The invitation report is not a response count or outcome. This reconciliation did not access participant data or change the service.
 
