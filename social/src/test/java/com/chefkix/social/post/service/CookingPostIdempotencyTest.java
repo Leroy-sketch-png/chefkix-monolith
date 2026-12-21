@@ -61,6 +61,7 @@ class CookingPostIdempotencyTest {
     private static final String SESSION = "session-1";
 
     @Mock PostRepository posts;
+    @Mock MongoTemplate mongoTemplate;
     @Mock PostMapper mapper;
     @Mock ProfileProvider profiles;
     @Mock SessionProvider sessions;

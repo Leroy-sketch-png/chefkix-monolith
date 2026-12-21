@@ -19,6 +19,7 @@ import com.chefkix.identity.api.dto.BasicProfileInfo;
 import com.chefkix.shared.event.XpRewardEvent;
 import com.chefkix.shared.event.CookingXpKey;
 import com.chefkix.social.api.PostProvider;
+import com.chefkix.social.api.dto.RecentCookRequest;
 import com.chefkix.social.post.controller.PostController;
 import com.chefkix.social.post.entity.Post;
 import com.chefkix.social.post.mapper.PostMapper;
@@ -183,6 +184,12 @@ class CookingReplayMongoIntegrationTest {
                 return;
             }
 
+            postService.createRecentCookPost(RecentCookRequest.builder().userId(COOK).sessionId(SESSION)
+                    .recipeId(RECIPE).recipeTitle("Local test soup").displayName("Local cook").build());
+            String automaticId = posts.findAll().getFirst().getId();
+            assertThat(postService.getCookingPostIdentity(COOK, SESSION).postId()).isNull();
+            assertThat(link(mvc, automaticId)).isEqualTo(404);
+
             try (var workers = Executors.newFixedThreadPool(2)) {
                 var first = workers.submit(() -> create(mvc, "first draft"));
                 var second = workers.submit(() -> create(mvc, "second draft"));
@@ -193,6 +200,8 @@ class CookingReplayMongoIntegrationTest {
                 assertThat(posts.count()).isEqualTo(1);
                 Post original = posts.findAll().getFirst();
                 String postId = original.getId();
+                assertThat(postId).isEqualTo(automaticId);
+                assertThat(original.getManualCookingPost()).isTrue();
                 assertThat(original.getContent()).isIn("first draft", "second draft");
                 String savedContent = original.getContent();
 

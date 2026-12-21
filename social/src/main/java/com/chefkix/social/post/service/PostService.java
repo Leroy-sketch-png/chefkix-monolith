@@ -79,6 +79,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.FindAndModifyOptions;
 import org.springframework.data.mongodb.core.aggregation.Aggregation;
 import org.springframework.data.mongodb.core.aggregation.AggregationOperation;
 import org.springframework.data.mongodb.core.query.Criteria;
@@ -335,6 +336,7 @@ post.setBattleEndsAt(Instant.now().plusSeconds(48 * 60 * 60));
             }
         }
 
+        boolean promoted = false;
         if (session != null && isCookingPostType(type)) {
             // The insert-only key also protects against concurrent requests after the legacy check.
             post.setManualCookingPost(true);
@@ -342,7 +344,12 @@ post.setBattleEndsAt(Instant.now().plusSeconds(48 * 60 * 60));
             try {
                 post = postRepository.insert(post);
             } catch (DuplicateKeyException e) {
-                throw new AppException(ErrorCode.SESSION_ALREADY_LINKED, "A cooking post already exists for this session");
+                Post updated = promoteAutomaticCookingPost(post);
+                if (updated == null) {
+                    throw new AppException(ErrorCode.SESSION_ALREADY_LINKED, "A cooking post already exists for this session");
+                }
+                post = updated;
+                promoted = true;
             }
         } else {
             post = postRepository.save(post);
@@ -377,11 +384,13 @@ if (taggedUserId.equals(userId)) continue;
             }
         }
 
-        kafkaTemplate.send("post-delivery",
-                PostCreatedEvent.builder()
-                        .userId(userId)
-                        .postId(post.getId())
-                        .build());
+        if (!promoted) {
+            kafkaTemplate.send("post-delivery",
+                    PostCreatedEvent.builder()
+                            .userId(userId)
+                            .postId(post.getId())
+                            .build());
+        }
 
         eventPublisher.publishEvent(PostIndexEvent.index(post));
 
@@ -403,6 +412,60 @@ if (taggedUserId.equals(userId)) continue;
 
     private boolean isCookingPostType(PostType type) {
         return type == PostType.RECENT_COOK || type == PostType.RECIPE_REVIEW;
+    }
+
+    private Post promoteAutomaticCookingPost(Post manual) {
+        Query eligible = Query.query(Criteria.where("id").is(manual.getId())
+                .and("userId").is(manual.getUserId())
+                .and("sessionId").is(manual.getSessionId())
+                .and("recipeId").is(manual.getRecipeId())
+                .and("groupId").is(null)
+                .and("manualCookingPost").is(false)
+                .and("postType").is(PostType.RECENT_COOK)
+                .and("status").is(PostStatus.ACTIVE)
+                .and("hidden").is(false));
+        // Keep identity, XP and engagement; replace only the authored presentation.
+        Update update = new Update().set("content", manual.getContent())
+                .set("displayName", manual.getDisplayName()).set("avatarUrl", manual.getAvatarUrl())
+                .set("verified", manual.isVerified()).set("photoUrls", manual.getPhotoUrls())
+                .set("videoUrl", manual.getVideoUrl()).set("slug", manual.getSlug())
+                .set("postUrl", manual.getPostUrl()).set("tags", manual.getTags())
+                .set("taggedUserIds", manual.getTaggedUserIds()).set("postType", manual.getPostType())
+                .set("groupId", manual.getGroupId()).set("status", manual.getStatus())
+                .set("hidden", manual.isHidden()).set("reviewRating", manual.getReviewRating())
+                .set("isPrivateRecipe", manual.isPrivateRecipe()).set("roomCode", manual.getRoomCode())
+                .set("coChefs", manual.getCoChefs()).set("manualCookingPost", true)
+                .set("createdAt", manual.getCreatedAt()).set("updatedAt", manual.getUpdatedAt());
+        return mongoTemplate.findAndModify(eligible, update,
+                FindAndModifyOptions.options().returnNew(true), Post.class);
+    }
+
+    private record CookingActivityKey(String owner, String session, String recipe) {
+        static CookingActivityKey from(Post post) {
+            return new CookingActivityKey(post.getUserId(), post.getSessionId(), post.getRecipeId());
+        }
+    }
+
+    private boolean automaticCookingActivity(Post post) {
+        return Boolean.FALSE.equals(post.getManualCookingPost()) && post.getPostType() == PostType.RECENT_COOK
+                && post.getGroupId() == null && StringUtils.hasText(post.getUserId())
+                && StringUtils.hasText(post.getSessionId()) && StringUtils.hasText(post.getRecipeId());
+    }
+
+    private List<Post> withoutSupersededCookingActivity(List<Post> posts) {
+        Set<String> sessions = posts.stream().filter(this::automaticCookingActivity)
+                .map(Post::getSessionId).collect(Collectors.toSet());
+        if (sessions.isEmpty()) return posts;
+
+        Query query = Query.query(Criteria.where("sessionId").in(sessions).and("groupId").is(null)
+                .and("postType").in(PostType.RECENT_COOK, PostType.RECIPE_REVIEW));
+        Set<CookingActivityKey> manual = mongoTemplate.find(query, Post.class).stream()
+                .filter(p -> Boolean.TRUE.equals(p.getManualCookingPost())
+                        || (p.getManualCookingPost() == null && p.getPostType() == PostType.RECIPE_REVIEW))
+                .map(CookingActivityKey::from).collect(Collectors.toSet());
+        // Legacy activity is not rewritten, even when its manual counterpart is private or deleted.
+        return posts.stream().filter(p -> !automaticCookingActivity(p)
+                || !manual.contains(CookingActivityKey.from(p))).toList();
     }
 
     private SessionInfo loadOwnedSession(String sessionId, String userId) {
@@ -698,7 +761,7 @@ if (taggedUserId.equals(userId)) continue;
         query.skip((long) sortedPageable.getPageNumber() * sortedPageable.getPageSize());
         query.limit(sortedPageable.getPageSize());
 
-        List<Post> posts = mongoTemplate.find(query, Post.class);
+        List<Post> posts = withoutSupersededCookingActivity(mongoTemplate.find(query, Post.class));
         long total = mongoTemplate.count(new Query(criteria), Post.class);
 
         List<PostResponse> responses = posts.stream()
@@ -797,7 +860,7 @@ if (taggedUserId.equals(userId)) continue;
                 .with(Sort.by(Sort.Direction.DESC, "createdAt"))
                 .limit(candidatePoolSize + skipCount);
 
-        List<Post> candidates = mongoTemplate.find(candidateQuery, Post.class);
+        List<Post> candidates = withoutSupersededCookingActivity(mongoTemplate.find(candidateQuery, Post.class));
 
         if (candidates.isEmpty()) {
             return getAllPosts(1, pageable, currentUserId);
@@ -1190,7 +1253,7 @@ if (normalized.length() >= 3) {
         query.skip((long) sortedPageable.getPageNumber() * sortedPageable.getPageSize());
         query.limit(sortedPageable.getPageSize());
 
-        List<Post> posts = mongoTemplate.find(query, Post.class);
+        List<Post> posts = withoutSupersededCookingActivity(mongoTemplate.find(query, Post.class));
         long total = mongoTemplate.count(new Query(criteria), Post.class);
 
         List<PostResponse> responses = posts.stream()
@@ -1238,7 +1301,7 @@ Criteria.where("postType").ne(PostType.GROUP.name()),
                 .skip((long) pageable.getPageNumber() * pageable.getPageSize())
                 .limit(pageable.getPageSize());
 
-        List<Post> posts = mongoTemplate.find(searchQuery, Post.class);
+        List<Post> posts = withoutSupersededCookingActivity(mongoTemplate.find(searchQuery, Post.class));
         List<PostResponse> responses = posts.stream()
                 .map(postMapper::toPostResponse)
                 .collect(Collectors.toList());
@@ -1272,7 +1335,7 @@ Criteria.where("postType").ne(PostType.GROUP.name()),
         query.skip((long) pageable.getPageNumber() * pageable.getPageSize());
         query.limit(pageable.getPageSize());
 
-        List<Post> posts = mongoTemplate.find(query, Post.class);
+        List<Post> posts = withoutSupersededCookingActivity(mongoTemplate.find(query, Post.class));
         long total = mongoTemplate.count(new Query(criteria), Post.class);
 
         List<PostResponse> responses = posts.stream()
@@ -1514,7 +1577,7 @@ Criteria.where("postType").ne(PostType.GROUP.name()),
         Post post = postRepository.findById(postId)
                 .orElseThrow(() -> new AppException(ErrorCode.POST_NOT_FOUND));
 
-        if (!isCookingPostType(post.getPostType()) || post.getGroupId() != null
+        if (post.getStatus() == PostStatus.DELETED || !isCookingPostType(post.getPostType()) || post.getGroupId() != null
                 || !StringUtils.hasText(post.getSessionId()) || Boolean.FALSE.equals(post.getManualCookingPost())
                 || (post.getManualCookingPost() == null && post.getPostType() == PostType.RECENT_COOK)) {
             throw new AppException(ErrorCode.POST_NOT_FOUND);
@@ -1552,10 +1615,19 @@ Criteria.where("postType").ne(PostType.GROUP.name()),
      */
     @Transactional
     public void updatePostXpEarned(String postId, double xpEarned) {
-        Post post = postRepository.findById(postId)
-                .orElseThrow(() -> new AppException(ErrorCode.POST_NOT_FOUND));
-        post.setXpEarned(xpEarned);
-        postRepository.save(post);
+        Criteria manual = new Criteria().orOperator(
+                Criteria.where("manualCookingPost").is(true),
+                new Criteria().andOperator(Criteria.where("manualCookingPost").is(null),
+                        Criteria.where("postType").is(PostType.RECIPE_REVIEW)));
+        Query query = new Query(new Criteria().andOperator(
+                Criteria.where("id").is(postId), Criteria.where("status").ne(PostStatus.DELETED),
+                Criteria.where("groupId").is(null), Criteria.where("sessionId").ne(null),
+                Criteria.where("postType").in(PostType.RECENT_COOK, PostType.RECIPE_REVIEW), manual));
+        var result = mongoTemplate.updateFirst(query,
+                new Update().set("xpEarned", xpEarned).set("updatedAt", Instant.now()), Post.class);
+        if (result.getMatchedCount() == 0) {
+            throw new AppException(ErrorCode.POST_NOT_FOUND);
+        }
         log.info("Updated post {} with xpEarned={}", postId, xpEarned);
     }
 
@@ -1715,6 +1787,16 @@ Criteria.where("postType").ne(PostType.GROUP.name()),
      */
     @Transactional
     public void createRecentCookPost(RecentCookRequest request) {
+        if (!StringUtils.hasText(request.getUserId()) || !StringUtils.hasText(request.getSessionId())
+                || !StringUtils.hasText(request.getRecipeId())) {
+            throw new AppException(ErrorCode.INVALID_INPUT, "Cooking activity requires an owner, session and recipe");
+        }
+        // Do not recreate or rewrite legacy activity, including a previously removed post.
+        List<Post> existing = postRepository.findAllByUserIdAndSessionIdAndGroupIdIsNullAndPostTypeIn(
+                request.getUserId(), request.getSessionId(), List.of(PostType.RECENT_COOK, PostType.RECIPE_REVIEW));
+        if (!existing.isEmpty()) {
+            return;
+        }
         Post post = Post.builder()
                 .userId(request.getUserId())
                 .content(request.getDisplayName() + " cooked " + request.getRecipeTitle()
@@ -1733,12 +1815,23 @@ Criteria.where("postType").ne(PostType.GROUP.name()),
                 .updatedAt(Instant.now())
                 .build();
         post.generateSlug();
+        post.setId(CookingPostKey.forOwnerAndSession(request.getUserId(), request.getSessionId()));
 
         if (request.getCoverImageUrl() != null && !request.getCoverImageUrl().isBlank()) {
             post.setPhotoUrls(List.of(request.getCoverImageUrl()));
         }
 
-        postRepository.save(post);
+        try {
+            post = postRepository.insert(post);
+        } catch (DuplicateKeyException e) {
+            Post winner = postRepository.findById(post.getId()).orElse(null);
+            if (winner != null && Objects.equals(winner.getUserId(), request.getUserId())
+                    && Objects.equals(winner.getSessionId(), request.getSessionId())
+                    && Objects.equals(winner.getRecipeId(), request.getRecipeId())) {
+                return;
+            }
+            throw e;
+        }
 
         kafkaTemplate.send("post-delivery",
                 PostCreatedEvent.builder()
