@@ -38,13 +38,14 @@ class RecipeIngredientIdentityResolverTest {
     }
 
     @Test
-    void usesExactNativeGraphIdentityWithoutPromotingSourceEvidence() {
+    void keepsNativeIdentitySeparateFromTheExplicitFoodbSourceReference() {
         var cabbage = RecipeIngredientIdentityResolver.resolve("Cabbage");
 
         assertThat(cabbage.getResolution()).isEqualTo("native_exact");
         assertThat(cabbage.getNativeGraphNodeId()).isEqualTo("823");
         assertThat(cabbage.getChefkixIdentityId()).isNull();
-        assertThat(cabbage.getFoodbFoodId()).isNull();
+        assertThat(cabbage.getFoodbFoodId()).isEqualTo("881");
+        assertThat(cabbage.getFoodbPublicId()).isEqualTo("FOOD00851");
     }
 
     @Test

@@ -9,7 +9,8 @@ import java.util.Optional;
  *
  * FooDB's numeric Food.id values are used by the pinned product graph namespace. FooDB's public_id
  * is recorded as a cross-check because it is a separate field and must not replace Food.id. Lookup
- * accepts exact canonical ChefKix names only; graph aliases and forms do not inherit source IDs.
+ * accepts reviewed seed names and the separately pinned exact-name expansion.
+ * Graph aliases and forms do not inherit source IDs.
  */
 public final class FoodbIngredientIdentityCatalog {
     public static final String RELEASE = "FooDB 1.0 JSON 2020-04-07";
@@ -18,13 +19,20 @@ public final class FoodbIngredientIdentityCatalog {
 
     private FoodbIngredientIdentityCatalog() {}
 
-    /** Exact ChefKix canonical identity lookup; graph aliases and forms do not inherit source IDs. */
+    /** Exact source-record references; graph aliases and forms do not inherit source IDs. */
     public static Optional<Identity> resolve(String graphCanonicalName) {
-        return ChefKixIngredientIdentityCatalog.resolveCanonicalName(graphCanonicalName)
+        var seed = ChefKixIngredientIdentityCatalog.resolveCanonicalName(graphCanonicalName)
                 .filter(identity -> identity.foodb() != null)
                 .map(identity -> new Identity(identity.id(), identity.foodb().foodId(),
                         identity.foodb().officialName(), identity.foodb().publicId(),
                         RELEASE, FOOD_JSON_SHA256));
+        if (seed.isPresent()) return seed;
+        // Keep every existing seed, alias and preparation boundary in force.
+        if (graphCanonicalName == null || graphCanonicalName.isBlank()
+                || ChefKixIngredientIdentityCatalog.resolveGraphName(
+                        FoodbExactNameExpansion.normalize(graphCanonicalName)).kind()
+                != ChefKixIngredientIdentityCatalog.ResolutionKind.UNKNOWN) return Optional.empty();
+        return FoodbExactNameExpansion.resolve(graphCanonicalName);
     }
 
     /** Resolve both ends only through the reviewed, pinned exact-name crosswalk. */

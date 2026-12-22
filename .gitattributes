@@ -12,3 +12,5 @@
 /evidence/lead-shareable-claim-evidence-20261105/claims/r13-profile-pair-arithmetic-reproduction-20261021-v2.json text eol=lf
 /evidence/lead-shareable-claim-evidence-20261105/tools/reproduce_foodb_service_inventory.py text eol=lf
 /evidence/lead-shareable-claim-evidence-20261105/tools/reproduce_foodb_profile_pair_arithmetic.py text eol=lf
+/culinary/src/main/resources/knowledge/native-ingredient-catalog-v4.jsonl text eol=lf
+/culinary/src/main/resources/knowledge/foodb-exact-name-expansion-v1.json text eol=lf
