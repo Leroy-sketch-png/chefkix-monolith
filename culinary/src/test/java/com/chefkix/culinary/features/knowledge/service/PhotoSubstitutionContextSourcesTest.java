@@ -1,0 +1,122 @@
+package com.chefkix.culinary.features.knowledge.service;
+
+import com.chefkix.culinary.features.knowledge.dto.PhotoSubstitutionRequest;
+import com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient;
+import com.chefkix.culinary.features.knowledge.repository.KnowledgeIngredientRepository;
+import com.chefkix.culinary.features.knowledge.repository.KnowledgeTechniqueRepository;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.junit.jupiter.api.Test;
+
+import java.util.List;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
+
+class PhotoSubstitutionContextSourcesTest {
+    @Test
+    void chickenExamplesRequireTheExactSeededRelationAndDiscloseTheirScope() {
+        var chicken = KnowledgeIngredient.builder().canonicalName("chicken").name("Chicken")
+                .aliases(List.of("chicken breast", "chicken thigh", "chicken drumstick", "whole chicken", "chicken leg"))
+                .category("protein").commonUnits(List.of("piece", "lb", "g", "kg", "oz"))
+                .allergenFlags(List.of()).substitutions(List.of(
+                        KnowledgeIngredient.Substitution.builder().alternative("tofu")
+                                .context("vegetarian alternative, press well").ratio(1.0).build(),
+                        KnowledgeIngredient.Substitution.builder().alternative("turkey")
+                                .context("leaner, similar cooking times").ratio(1.0).build())).build();
+        var tofu = chicken.getSubstitutions().get(0);
+        var turkey = chicken.getSubstitutions().get(1);
+        assertThat(PhotoSubstitutionContextSources.forRelation(chicken, tofu))
+                .extracting(source -> source.url()).containsExactly("https://dh.mit.edu/recipes/868/");
+        assertThat(PhotoSubstitutionContextSources.forRelation(chicken, turkey))
+                .extracting(source -> source.url()).containsExactly(
+                        "https://www.nutrition.va.gov/NUTRITION/docs/Recipes/MainDishes/Rosemary-Chicken-Salad-Sandwiches2020.pdf");
+        tofu.setContext("raw salad");
+        turkey.setRatio(2.0);
+        assertThat(PhotoSubstitutionContextSources.forRelation(chicken, tofu)).isEmpty();
+        assertThat(PhotoSubstitutionContextSources.forRelation(chicken, turkey)).isEmpty();
+    }
+
+    private KnowledgeIngredient garlic() {
+        return KnowledgeIngredient.builder().canonicalName("garlic").name("Garlic")
+                .aliases(List.of("ail", "ajo", "toi")).category("produce")
+                .commonUnits(List.of("cloves", "heads", "tsp minced")).allergenFlags(List.of())
+                .substitutions(List.of(KnowledgeIngredient.Substitution.builder()
+                        .alternative("Garlic powder").context("general")
+                        .ratio(0.25).build())).build();
+    }
+
+    @Test
+    void exposesSeparatelyAttributedSourcesOnTheExactGraphCandidate() throws Exception {
+        var repo = mock(KnowledgeIngredientRepository.class);
+        var garlic = garlic();
+        when(repo.searchByNameOrAlias("^\\QGarlic\\E$")).thenReturn(List.of(garlic));
+        var service = new KnowledgeGraphService(repo, mock(KnowledgeTechniqueRepository.class));
+        var response = service.resolvePhotoSubstitutions(new PhotoSubstitutionRequest(
+                "Garlic", "", List.of("Garlic"), List.of(), List.of()));
+        var sources = response.candidates().getFirst().contextSources();
+        assertThat(sources).extracting(source -> source.kind())
+                .containsExactly("SUBSTITUTION_GUIDE", "RECIPE_EXAMPLE");
+        var json = new ObjectMapper().valueToTree(response);
+        assertThat(json.at("/candidates/0/contextSources/0/url").asText())
+                .startsWith("https://www.ndsu.edu/");
+        assertThat(json.at("/candidates/0/contextSources/1/url").asText())
+                .startsWith("https://brunswick.ces.ncsu.edu/");
+        assertThat(garlic.getSubstitutions().getFirst().getCulinaryUses()).isNull();
+    }
+
+    @Test
+    void refusesEditedDuplicateOrUnrelatedRelations() {
+        var edited = garlic();
+        edited.getSubstitutions().getFirst().setContext("for soup");
+        assertThat(PhotoSubstitutionContextSources.forRelation(edited, edited.getSubstitutions().getFirst())).isEmpty();
+        var duplicate = garlic();
+        var edge = duplicate.getSubstitutions().getFirst();
+        duplicate.setSubstitutions(List.of(edge, edge.toBuilder().build()));
+        assertThat(PhotoSubstitutionContextSources.forRelation(duplicate, edge)).isEmpty();
+        var unrelated = garlic();
+        unrelated.setCanonicalName("onion");
+        assertThat(PhotoSubstitutionContextSources.forRelation(unrelated, unrelated.getSubstitutions().getFirst())).isEmpty();
+        assertThat(PhotoSubstitutionContextSources.forRelation(garlic(), edge)).isEmpty();
+    }
+
+    @Test
+    void constraintsStillWithholdCandidatesAndTheirSources() {
+        var repo = mock(KnowledgeIngredientRepository.class);
+        when(repo.searchByNameOrAlias("^\\QGarlic\\E$")).thenReturn(List.of(garlic()));
+        var service = new KnowledgeGraphService(repo, mock(KnowledgeTechniqueRepository.class));
+        var response = service.resolvePhotoSubstitutions(new PhotoSubstitutionRequest(
+                "Garlic", "", List.of("Garlic"), List.of("peanuts"), List.of()));
+        assertThat(response.status()).isEqualTo("constraint_evidence_incomplete");
+        assertThat(response.candidates()).isEmpty();
+    }
+
+    @Test
+    void tomatoExampleIsBoundToTheObservedCookingRelation() {
+        var tomato = KnowledgeIngredient.builder().canonicalName("tomato").name("Tomato")
+                .aliases(List.of("tomate")).category("produce")
+                .commonUnits(List.of("whole", "cups diced", "can (400g)")).allergenFlags(List.of())
+                .substitutions(List.of(KnowledgeIngredient.Substitution.builder()
+                        .alternative("Canned tomatoes").context("in cooking").ratio(1.0).build())).build();
+        var edge = tomato.getSubstitutions().getFirst();
+        assertThat(PhotoSubstitutionContextSources.forRelation(tomato, edge))
+                .extracting(source -> source.url())
+                .containsExactly("https://extension.colostate.edu/resource/how-to-use-tomatoes/");
+        edge.setContext("raw salad");
+        assertThat(PhotoSubstitutionContextSources.forRelation(tomato, edge)).isEmpty();
+    }
+
+    @Test
+    void lemonExampleIsLimitedToTheSourceRecipeAndRejectsChangedRecords() {
+        var lemon = KnowledgeIngredient.builder().canonicalName("lemon").name("Lemon")
+                .aliases(List.of()).category("produce").commonUnits(List.of("whole", "tbsp juice", "tsp zest"))
+                .allergenFlags(List.of()).substitutions(List.of(KnowledgeIngredient.Substitution.builder()
+                        .alternative("Lime").context("general").ratio(1.0).build())).build();
+        var edge = lemon.getSubstitutions().getFirst();
+        assertThat(PhotoSubstitutionContextSources.forRelation(lemon, edge))
+                .extracting(source -> source.url())
+                .containsExactly("https://extension.usu.edu/utah/files/recipes-cooking-canning/FruitSaucesSyrups.pdf");
+        edge.setRatio(0.5);
+        assertThat(PhotoSubstitutionContextSources.forRelation(lemon, edge)).isEmpty();
+    }
+}

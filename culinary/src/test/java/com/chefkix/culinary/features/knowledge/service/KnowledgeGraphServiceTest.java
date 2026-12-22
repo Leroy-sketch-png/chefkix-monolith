@@ -189,6 +189,41 @@ class KnowledgeGraphServiceTest {
     }
 
     @Test
+    void photoCandidatesExposeOnlyAuthoredUseTagsWithoutChangingStoredRows() {
+        var butter = legacyButterWithoutUseTags();
+        when(ingredientRepo.searchByNameOrAlias("^" + Pattern.quote("butter") + "$"))
+                .thenReturn(List.of(butter));
+
+        var result = service.resolvePhotoSubstitutions(new PhotoSubstitutionRequest(
+                "butter", "", List.of("butter"), List.of(), List.of()));
+
+        assertThat(result.candidates()).extracting(candidate -> candidate.alternative())
+                .containsExactly("olive oil", "coconut oil", "ghee");
+        assertThat(result.candidates().get(0).culinaryUses()).containsExactly(
+                KnowledgeIngredient.CulinaryUse.SAUTEING, KnowledgeIngredient.CulinaryUse.ROASTING);
+        assertThat(result.candidates().get(1).culinaryUses())
+                .containsExactly(KnowledgeIngredient.CulinaryUse.BAKING);
+        assertThat(result.candidates().get(2).culinaryUses()).isNull();
+        assertThat(butter.getSubstitutions()).allSatisfy(edge -> assertThat(edge.getCulinaryUses()).isNull());
+        JsonNode json = new ObjectMapper().valueToTree(result);
+        assertThat(json.at("/candidates/0/culinaryUses/0").asText()).isEqualTo("SAUTEING");
+        assertThat(json.at("/candidates/1/culinaryUses/0").asText()).isEqualTo("BAKING");
+    }
+
+    @Test
+    void photoCandidatesDoNotInferTagsFromEditedLegacyContext() {
+        var butter = legacyButterWithoutUseTags();
+        butter.getSubstitutions().get(0).setContext("in baking");
+        when(ingredientRepo.searchByNameOrAlias("^" + Pattern.quote("butter") + "$"))
+                .thenReturn(List.of(butter));
+
+        var result = service.resolvePhotoSubstitutions(new PhotoSubstitutionRequest(
+                "butter", "", List.of("butter"), List.of(), List.of()));
+
+        assertThat(result.candidates()).allSatisfy(candidate -> assertThat(candidate.culinaryUses()).isNull());
+    }
+
+    @Test
     void editedButterSeedRemainsUnclassifiedRatherThanReceivingSeedTags() {
         var editedButter = legacyButterWithoutUseTags();
         editedButter.getSubstitutions().get(2).setContext("edited note");
