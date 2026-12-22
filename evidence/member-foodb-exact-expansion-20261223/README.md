@@ -1,5 +1,7 @@
 # Mở rộng tham chiếu nguyên liệu ChefKix sang FooDB
 
+Cập nhật sau kiểm tra runtime được ghi trong [báo cáo M-01 local và web](m01-runtime-review.md). Local có đề xuất model thật hiển thị bằng chứng đúng, web đã phân giải đúng 335 liên kết bổ sung nhưng lượt đề xuất web sau đó gặp giới hạn tần suất.
+
 Theo yêu cầu mở rộng ánh xạ ngày 23/12/2026, bổ sung 335 tham chiếu có tên khớp duy nhất với bản FooDB mà hệ thống sử dụng. Tổng số tên có thể được bộ tra cứu nối sang FooDB tăng từ 25 lên 360. Trong bộ công thức duy trì, số tên được nối tăng từ 16 lên 44 trên 180 tên khác nhau.
 
 ## Phạm vi và kết quả

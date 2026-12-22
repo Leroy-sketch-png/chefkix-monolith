@@ -1,0 +1,203 @@
+{
+  "backendPublishedRevision": "a4a33d9bc2fc45f115de4c9498e6ce469f9a75de",
+  "backendTestedCodeRevision": "9de8e819 (implementation identical to published revision)",
+  "aiRevision": "d217fe8",
+  "frontendScope": "Existing local build from source export based on b9568356 plus pre-existing local modifications. Not a fresh main checkout.",
+  "liveLocalScope": "Authored recipe and account fixtures. Real external provider and live local FooDB APIs.",
+  "provider": {
+    "name": "gemini",
+    "requestedModel": "gemini-3.5-flash-lite",
+    "returnedModelForSuccessfulCalls": "gemini-3.5-flash-lite",
+    "attempts": 3,
+    "succeeded": 2,
+    "failed": 1
+  },
+  "localIdentityApi": {
+    "total": 335,
+    "passed": 335,
+    "failed": []
+  },
+  "liveLocalCases": [
+    {
+      "original": "Cucumber",
+      "recipeOrigin": "authored local recipe fixture",
+      "aiHttp": 200,
+      "aiElapsedMs": 4614,
+      "pairs": [
+        {
+          "candidate": "Zucchini",
+          "identity": {
+            "status": "unresolved",
+            "originalId": "65",
+            "candidateId": null
+          },
+          "expectedShared": null,
+          "displayedShared": null,
+          "correct": true,
+          "provenanceMatches": null
+        },
+        {
+          "candidate": "Jicama",
+          "identity": {
+            "status": "resolved",
+            "originalId": "65",
+            "candidateId": "520"
+          },
+          "expectedShared": 169,
+          "displayedShared": 169,
+          "correct": true,
+          "provenanceMatches": true
+        },
+        {
+          "candidate": "Celery",
+          "identity": {
+            "status": "unresolved",
+            "originalId": "65",
+            "candidateId": null
+          },
+          "expectedShared": null,
+          "displayedShared": null,
+          "correct": true,
+          "provenanceMatches": null
+        }
+      ]
+    },
+    {
+      "original": "Butter",
+      "recipeOrigin": "authored local recipe fixture",
+      "aiHttp": 200,
+      "aiElapsedMs": 6332,
+      "pairs": [
+        {
+          "candidate": "Coconut Oil",
+          "identity": {
+            "status": "resolved",
+            "originalId": "667",
+            "candidateId": "973"
+          },
+          "expectedShared": 17,
+          "displayedShared": 17,
+          "correct": true,
+          "provenanceMatches": true
+        },
+        {
+          "candidate": "Vegetable Oil",
+          "identity": {
+            "status": "unresolved",
+            "originalId": "667",
+            "candidateId": null
+          },
+          "expectedShared": null,
+          "displayedShared": null,
+          "correct": true,
+          "provenanceMatches": null
+        },
+        {
+          "candidate": "Applesauce",
+          "identity": {
+            "status": "unresolved",
+            "originalId": "667",
+            "candidateId": null
+          },
+          "expectedShared": null,
+          "displayedShared": null,
+          "correct": true,
+          "provenanceMatches": null
+        }
+      ]
+    },
+    {
+      "original": "Cabbage",
+      "recipeOrigin": "authored local recipe fixture",
+      "aiHttp": 503,
+      "aiElapsedMs": 6756,
+      "pairs": []
+    }
+  ],
+  "deterministicUiScope": "Deterministic suggestion fixture; actual local identity and FooDB composition APIs. No external model call.",
+  "deterministicUiPairs": [
+    {
+      "candidate": "Jicama",
+      "identity": {
+        "status": "resolved",
+        "originalId": "65",
+        "candidateId": "520"
+      },
+      "expectedShared": 169,
+      "displayedShared": 169,
+      "compoundIdsMatch": true,
+      "provenanceVisible": true,
+      "correct": true
+    },
+    {
+      "candidate": "Daikon radish",
+      "identity": {
+        "status": "resolved",
+        "originalId": "65",
+        "candidateId": "261"
+      },
+      "expectedShared": 198,
+      "displayedShared": 198,
+      "compoundIdsMatch": true,
+      "provenanceVisible": true,
+      "correct": true
+    },
+    {
+      "candidate": "Green apple",
+      "identity": {
+        "status": "resolved",
+        "originalId": "65",
+        "candidateId": "992"
+      },
+      "expectedShared": 140,
+      "displayedShared": 140,
+      "compoundIdsMatch": true,
+      "provenanceVisible": true,
+      "correct": true
+    }
+  ],
+  "staging": {
+    "beforeTime": "2026-12-22T17:42:20.445Z",
+    "beforeMapped": 0,
+    "beforeTested": 4,
+    "afterTime": "2026-12-22T17:52:11.903Z",
+    "afterMapped": 335,
+    "afterTested": 335,
+    "allAfterHttp200": true,
+    "negativeControls": {
+      "http": 200,
+      "rows": [
+        {
+          "name": "applesauce",
+          "status": "unresolved",
+          "id": null
+        },
+        {
+          "name": "daikon",
+          "status": "unresolved",
+          "id": null
+        },
+        {
+          "name": "green apple juice",
+          "status": "unresolved",
+          "id": null
+        },
+        {
+          "name": "salted butter",
+          "status": "unresolved",
+          "id": null
+        },
+        {
+          "name": "cucumber + jicama",
+          "status": "unresolved",
+          "id": null
+        }
+      ]
+    },
+    "m01UiObserved": "Swap: cucumber\nUnavailable\nAllergy\nPreference\n\nThe free substitution service is rate-limited. Please wait and try again.",
+    "m01UiEvidenceCount": 0,
+    "liveContainerRevisionInspected": false,
+    "ciUrl": "https://github.com/Leroy-sketch-png/chefkix-monolith/actions/runs/51125512990",
+    "publishedImageIndexDigest": "sha256:2b46f7f045c4c12a6edc7eeac5fa3d8954ffaedcc5ffdc1104529bc8616cf9f4"
+  }
+}
