@@ -1,0 +1,150 @@
+{
+  "scope": "Allowlisted local acceptance report; no source archives, env, credentials, raw logs, original photo inputs or weights",
+  "files": [
+    {
+      "path": "attempts.json",
+      "bytes": 1362,
+      "sha256": "7a1a2ac925fb3218c72a043357b66604e9dabeef015406e7d41a83f9c8ab9e87"
+    },
+    {
+      "path": "cook-browser.json",
+      "bytes": 3302,
+      "sha256": "3f392e96b574847a953c48e0026e78f60b80a8902fc3d636d7d6180f293f392a"
+    },
+    {
+      "path": "identity-runtime.json",
+      "bytes": 52,
+      "sha256": "7f5675d71c888866063aeee2fc3a63dcb149e6526a631e60feca0bc7b2140edc"
+    },
+    {
+      "path": "images/cook-progress.png",
+      "bytes": 432479,
+      "sha256": "b3dac55190c22237f6b30d36389aa203b8dbcf4600ab5d07aabbf389e533b7f8"
+    },
+    {
+      "path": "images/lemon-confirmation.png",
+      "bytes": 435134,
+      "sha256": "542de9fe1931d42fd3d895f7722c00975429bf9489455cc3854625fc2f357ac1"
+    },
+    {
+      "path": "images/lemon-empty.png",
+      "bytes": 305545,
+      "sha256": "12e224083cf6ada95cf0b9368bb7b41c73c8592672cf0ad5736e973db4200b39"
+    },
+    {
+      "path": "images/lemon-peanuts.png",
+      "bytes": 320392,
+      "sha256": "353d6ee31c6737cb5440d85f6b69899d783050f2433a688528b0847ce668f653"
+    },
+    {
+      "path": "images/m01-butter-1.png",
+      "bytes": 321362,
+      "sha256": "eb4baf12eb9d0ad9ccb0a4dd560f0346e3f910b85d48373ea927bd645f845d6f"
+    },
+    {
+      "path": "images/m01-cucumber-2.png",
+      "bytes": 280243,
+      "sha256": "41f7816da2e53ccdd339da4d9ea14df881191cb95b052194d056f9aed33ce6e9"
+    },
+    {
+      "path": "images/m03-foodb-compare.png",
+      "bytes": 82035,
+      "sha256": "eb271bafb53816c22c32a8a80108292d0563b59bff5ee5d4dc853750e46bd81e"
+    },
+    {
+      "path": "images/m03-research-pair.png",
+      "bytes": 201930,
+      "sha256": "f2e5cf8f5cc6912127003ae811913db2bb99ef3288692f15f4cb69a2618735a0"
+    },
+    {
+      "path": "images/usda-automatic-14.png",
+      "bytes": 258806,
+      "sha256": "0b9c7fdb7fac3728275848a10533d2d61ae88a34e9777f18da78f9eed7ebb131"
+    },
+    {
+      "path": "images/usda-butter-coconut.png",
+      "bytes": 256487,
+      "sha256": "92c0fbc14b673ad49b569d25371211e1d8b474df822094f62b55a0820d8a5c61"
+    },
+    {
+      "path": "images/usda-chicken-forms.png",
+      "bytes": 253149,
+      "sha256": "6ee8e2255e101b64c2748c36052ee10677ee46b436bde453e6cddb8d49618c70"
+    },
+    {
+      "path": "images/usda-cream-oil.png",
+      "bytes": 262364,
+      "sha256": "f8ccc8392223719b0caad7e8922a519525224df54d7fd711f6853ec2e02167a4"
+    },
+    {
+      "path": "images/usda-garlic-oil.png",
+      "bytes": 256056,
+      "sha256": "cf8f7ba02d662bf2787cd67ab429132e8aa134dfd23da1303e789beef013d548"
+    },
+    {
+      "path": "m01-results.json",
+      "bytes": 8604,
+      "sha256": "759de157c13da397c7cedb39fe111921f500562be16cf6876c4fc24f4f617e07"
+    },
+    {
+      "path": "m02-cases.md",
+      "bytes": 2196,
+      "sha256": "644596dffea29a10c0caaf9e8c98d48ba4b147de962ce99af97d8e31d185fe31"
+    },
+    {
+      "path": "m02-cohort.json",
+      "bytes": 39022,
+      "sha256": "47e6a1b55e648b3710af7272adf90a759caf84fed44efe3f6d8ff11e6dbf7d19"
+    },
+    {
+      "path": "m02-summary.json",
+      "bytes": 593,
+      "sha256": "b64ebe4f03d754af51d7d9429ed0db5bf1a3cf9030637e3bba8a0a4f15ba3853"
+    },
+    {
+      "path": "provider-calls.json",
+      "bytes": 553,
+      "sha256": "d5db47a5ea116ba6db7d98b451ac5947193f89235e3e873c9a1cc9af3e2f06d9"
+    },
+    {
+      "path": "README.md",
+      "bytes": 25483,
+      "sha256": "a6a8763a04020db60c2a08b7558c76aaff7161f64636f706c2f06666ecd5e94f"
+    },
+    {
+      "path": "runtime-read-audit.json",
+      "bytes": 10109,
+      "sha256": "3a5156e3a365d30d70e16e5a7e4e2a72995a19e0ae9a6675982388eddaacd465"
+    },
+    {
+      "path": "test-summary.json",
+      "bytes": 3733,
+      "sha256": "71c321a2e9c2bdd667d961582b43c453ae48b72edb245bc558184fbea7e5f523"
+    },
+    {
+      "path": "tools/audit-usda-source.py",
+      "bytes": 5031,
+      "sha256": "413bce80a6f95ab54017d2609162b597ebde2daeaea03d4cc4ad0f34f6de5acb"
+    },
+    {
+      "path": "tools/usda-acceptance-boundaries.test.tsx.txt",
+      "bytes": 2651,
+      "sha256": "cede44fed4369409df060254c0cab30022235be4c1f150e63aafa0ee65e138e4"
+    },
+    {
+      "path": "usda-boundary-results.json",
+      "bytes": 761,
+      "sha256": "dbfffd4372762cc8f8b3a4f847a8468e4969ea874ad632b02882ae0288355cab"
+    },
+    {
+      "path": "usda-browser.json",
+      "bytes": 3829,
+      "sha256": "44a77659b6ee1352295e1cebff06f8098654451d347d74508da7f948e6c8613d"
+    },
+    {
+      "path": "usda-source-audit.json",
+      "bytes": 6682,
+      "sha256": "aeb8beae3130cf96d3b26abffa6b6aad430f06581ce44d94a4477ca67a96ba9e"
+    }
+  ]
+}

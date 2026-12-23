@@ -1,0 +1,320 @@
+{
+  "scope": "Local real provider, actual FooDB source and monolith; disposable synthetic account and authored recipe fixtures",
+  "startedAt": "2026-12-23T10:27:24.577Z",
+  "finishedAt": "2026-12-23T10:29:04.197Z",
+  "manifestPins": {
+    "foodb": "a187fe108dc2e716169344f3cb120c881a8e481b923351acfd49881cf5a6a01f",
+    "t395": "ade85c3312b8d72c851c525d34869e70d759aec144b0d1c2d6d2be6f114c1ef1",
+    "crosswalk": "c3cbfc549d467af14b19917b0a54f9497e20b6a36a4556744d695b8b6a0312d2",
+    "archive": "3a37305b2a46d7fbd41969bdc5c3f9233bd837cde7c6f46e34316d08879a999c"
+  },
+  "apiCases": [
+    {
+      "id": "empty",
+      "http": 200,
+      "status": "recommendations",
+      "expected": "recommendations",
+      "pass": true
+    },
+    {
+      "id": "peanuts",
+      "http": 200,
+      "status": "constraint_evidence_incomplete",
+      "expected": "constraint_evidence_incomplete",
+      "pass": true
+    },
+    {
+      "id": "missing",
+      "http": 200,
+      "status": "allergen_profile_unavailable",
+      "expected": "allergen_profile_unavailable",
+      "pass": true
+    },
+    {
+      "id": "missing_flags",
+      "http": 200,
+      "status": "allergen_profile_unavailable",
+      "expected": "allergen_profile_unavailable",
+      "pass": true
+    },
+    {
+      "id": "null_flags",
+      "http": 200,
+      "status": "allergen_profile_unavailable",
+      "expected": "allergen_profile_unavailable",
+      "pass": true
+    },
+    {
+      "id": "dish_mismatch",
+      "http": 200,
+      "status": "ingredient_not_in_dish",
+      "expected": "ingredient_not_in_dish",
+      "pass": true
+    },
+    {
+      "id": "unauthenticated",
+      "http": 401,
+      "status": null,
+      "expected": 401,
+      "pass": true
+    }
+  ],
+  "readOnly": {
+    "before": {
+      "sha256": "c26dedb851f1621e4b5b8bef56b2376cd7efb0fd33329a6976b63c41845d683e",
+      "graphCount": 32,
+      "profileCount": 4,
+      "mongoOpcounters": {
+        "insert": 58,
+        "query": 19,
+        "update": 6,
+        "delete": 1,
+        "getmore": 0,
+        "command": 183
+      }
+    },
+    "after": {
+      "sha256": "c26dedb851f1621e4b5b8bef56b2376cd7efb0fd33329a6976b63c41845d683e",
+      "graphCount": 32,
+      "profileCount": 4,
+      "mongoOpcounters": {
+        "insert": 58,
+        "query": 37,
+        "update": 6,
+        "delete": 1,
+        "getmore": 0,
+        "command": 190
+      }
+    },
+    "redisBefore": {
+      "cmdstat_info": 1,
+      "cmdstat_auth": 2
+    },
+    "redisAfter": {
+      "cmdstat_info": 2,
+      "cmdstat_auth": 3
+    }
+  },
+  "checks": {
+    "apiCasesPassed": true,
+    "graphAndProfilesUnchanged": true,
+    "unknownIdentityRefused": true,
+    "auditResponsesStable": true,
+    "auditMongoUnchanged": true,
+    "auditRedisUnchanged": true,
+    "auditControlsDetected": true,
+    "provenanceRoutesStable": true,
+    "serverManifestMatches": true,
+    "usdaBrowserCompleted": true
+  },
+  "mutationAudit": {
+    "collectionCount": 60,
+    "changedCollections": [],
+    "mongoProfileCommands": {
+      "find": 23,
+      "aggregate": 2
+    },
+    "mongoWrites": [],
+    "mongoUnknown": [],
+    "mongoProfileEntries": 25,
+    "redisDelta": {
+      "cmdstat_info": 1,
+      "cmdstat_keys": 2,
+      "cmdstat_auth": 3
+    },
+    "redisKeysUnchanged": true,
+    "mongoControl": {
+      "operations": [
+        "insert",
+        "remove"
+      ],
+      "detected": true
+    },
+    "redisControl": true,
+    "responseBefore": "eb6cceeb944d122070344612f0792992077b9d0d811c33277cbeab876fb0061d",
+    "responseDuring": [
+      "eb6cceeb944d122070344612f0792992077b9d0d811c33277cbeab876fb0061d",
+      "eb6cceeb944d122070344612f0792992077b9d0d811c33277cbeab876fb0061d",
+      "eb6cceeb944d122070344612f0792992077b9d0d811c33277cbeab876fb0061d"
+    ]
+  },
+  "provenanceRoutes": {
+    "before": {
+      "suggestions": {
+        "http": 200,
+        "sha256": "93cb4810dc3c97710be0a5ef56c600f9656996a56c246c20fe247deaa6baf15f",
+        "state": null,
+        "integrity": null,
+        "observed": null,
+        "snapshotManifest": null,
+        "hasEvidence": false
+      },
+      "legacyGraph": {
+        "http": 200,
+        "sha256": "4f30b56f89fc5bca5609794c1e8ae50b4f2f7eab5da9fca254ef7cdcee7d8d67",
+        "state": null,
+        "integrity": null,
+        "observed": null,
+        "snapshotManifest": null,
+        "hasEvidence": false
+      },
+      "snapshot": {
+        "http": 200,
+        "sha256": "a34f2c86e9b61d11e295c2aa10b07319a03f100098cfc824d5bd8aefd99533ff",
+        "state": "AVAILABLE",
+        "integrity": "VERIFIED",
+        "observed": "ade85c3312b8d72c851c525d34869e70d759aec144b0d1c2d6d2be6f114c1ef1",
+        "snapshotManifest": "ade85c3312b8d72c851c525d34869e70d759aec144b0d1c2d6d2be6f114c1ef1",
+        "hasEvidence": true
+      },
+      "pair": {
+        "http": 200,
+        "sha256": "f8d34ac3ae8fdc762f6c86da42af679390724ddaaa4bb4c2b55baaeb90270cab",
+        "state": "AVAILABLE",
+        "integrity": "VERIFIED",
+        "observed": "ade85c3312b8d72c851c525d34869e70d759aec144b0d1c2d6d2be6f114c1ef1",
+        "snapshotManifest": null,
+        "hasEvidence": true
+      },
+      "productSearch": {
+        "http": 200,
+        "sha256": "a36b2290156e2fcb08b9290465083bb04b0a42e6e2b07ae87d94390e4dd27749",
+        "state": null,
+        "integrity": null,
+        "observed": "a187fe108dc2e716169344f3cb120c881a8e481b923351acfd49881cf5a6a01f",
+        "snapshotManifest": null,
+        "hasEvidence": false
+      },
+      "productFood": {
+        "http": 200,
+        "sha256": "704c7a101bc6133ddffadcbb5b7308d609b510fbcde0764393014885560b4e03",
+        "state": "AVAILABLE",
+        "integrity": null,
+        "observed": "a187fe108dc2e716169344f3cb120c881a8e481b923351acfd49881cf5a6a01f",
+        "snapshotManifest": null,
+        "hasEvidence": false
+      }
+    },
+    "during": {
+      "suggestions": {
+        "http": 200,
+        "sha256": "93cb4810dc3c97710be0a5ef56c600f9656996a56c246c20fe247deaa6baf15f",
+        "state": null,
+        "integrity": null,
+        "observed": null,
+        "snapshotManifest": null,
+        "hasEvidence": false
+      },
+      "legacyGraph": {
+        "http": 200,
+        "sha256": "4f30b56f89fc5bca5609794c1e8ae50b4f2f7eab5da9fca254ef7cdcee7d8d67",
+        "state": null,
+        "integrity": null,
+        "observed": null,
+        "snapshotManifest": null,
+        "hasEvidence": false
+      },
+      "snapshot": {
+        "http": 200,
+        "sha256": "a34f2c86e9b61d11e295c2aa10b07319a03f100098cfc824d5bd8aefd99533ff",
+        "state": "AVAILABLE",
+        "integrity": "VERIFIED",
+        "observed": "ade85c3312b8d72c851c525d34869e70d759aec144b0d1c2d6d2be6f114c1ef1",
+        "snapshotManifest": "ade85c3312b8d72c851c525d34869e70d759aec144b0d1c2d6d2be6f114c1ef1",
+        "hasEvidence": true
+      },
+      "pair": {
+        "http": 200,
+        "sha256": "f8d34ac3ae8fdc762f6c86da42af679390724ddaaa4bb4c2b55baaeb90270cab",
+        "state": "AVAILABLE",
+        "integrity": "VERIFIED",
+        "observed": "ade85c3312b8d72c851c525d34869e70d759aec144b0d1c2d6d2be6f114c1ef1",
+        "snapshotManifest": null,
+        "hasEvidence": true
+      },
+      "productSearch": {
+        "http": 200,
+        "sha256": "a36b2290156e2fcb08b9290465083bb04b0a42e6e2b07ae87d94390e4dd27749",
+        "state": null,
+        "integrity": null,
+        "observed": "a187fe108dc2e716169344f3cb120c881a8e481b923351acfd49881cf5a6a01f",
+        "snapshotManifest": null,
+        "hasEvidence": false
+      },
+      "productFood": {
+        "http": 200,
+        "sha256": "704c7a101bc6133ddffadcbb5b7308d609b510fbcde0764393014885560b4e03",
+        "state": "AVAILABLE",
+        "integrity": null,
+        "observed": "a187fe108dc2e716169344f3cb120c881a8e481b923351acfd49881cf5a6a01f",
+        "snapshotManifest": null,
+        "hasEvidence": false
+      }
+    },
+    "after": {
+      "suggestions": {
+        "http": 200,
+        "sha256": "93cb4810dc3c97710be0a5ef56c600f9656996a56c246c20fe247deaa6baf15f",
+        "state": null,
+        "integrity": null,
+        "observed": null,
+        "snapshotManifest": null,
+        "hasEvidence": false
+      },
+      "legacyGraph": {
+        "http": 200,
+        "sha256": "4f30b56f89fc5bca5609794c1e8ae50b4f2f7eab5da9fca254ef7cdcee7d8d67",
+        "state": null,
+        "integrity": null,
+        "observed": null,
+        "snapshotManifest": null,
+        "hasEvidence": false
+      },
+      "snapshot": {
+        "http": 200,
+        "sha256": "a34f2c86e9b61d11e295c2aa10b07319a03f100098cfc824d5bd8aefd99533ff",
+        "state": "AVAILABLE",
+        "integrity": "VERIFIED",
+        "observed": "ade85c3312b8d72c851c525d34869e70d759aec144b0d1c2d6d2be6f114c1ef1",
+        "snapshotManifest": "ade85c3312b8d72c851c525d34869e70d759aec144b0d1c2d6d2be6f114c1ef1",
+        "hasEvidence": true
+      },
+      "pair": {
+        "http": 200,
+        "sha256": "f8d34ac3ae8fdc762f6c86da42af679390724ddaaa4bb4c2b55baaeb90270cab",
+        "state": "AVAILABLE",
+        "integrity": "VERIFIED",
+        "observed": "ade85c3312b8d72c851c525d34869e70d759aec144b0d1c2d6d2be6f114c1ef1",
+        "snapshotManifest": null,
+        "hasEvidence": true
+      },
+      "productSearch": {
+        "http": 200,
+        "sha256": "a36b2290156e2fcb08b9290465083bb04b0a42e6e2b07ae87d94390e4dd27749",
+        "state": null,
+        "integrity": null,
+        "observed": "a187fe108dc2e716169344f3cb120c881a8e481b923351acfd49881cf5a6a01f",
+        "snapshotManifest": null,
+        "hasEvidence": false
+      },
+      "productFood": {
+        "http": 200,
+        "sha256": "704c7a101bc6133ddffadcbb5b7308d609b510fbcde0764393014885560b4e03",
+        "state": "AVAILABLE",
+        "integrity": null,
+        "observed": "a187fe108dc2e716169344f3cb120c881a8e481b923351acfd49881cf5a6a01f",
+        "snapshotManifest": null,
+        "hasEvidence": false
+      }
+    }
+  },
+  "unknownIdentity": {
+    "http": 503,
+    "sha256": "497aab3f72ab70227a6f9c3ea21c0834224e69b79740116959f66ea4192906d4",
+    "state": "UNAVAILABLE",
+    "integrity": null,
+    "observed": null,
+    "snapshotManifest": null,
+    "hasEvidence": false
+  }
+}

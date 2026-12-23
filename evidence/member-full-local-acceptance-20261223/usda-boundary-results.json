@@ -1,0 +1,32 @@
+{
+  "total": 6,
+  "passed": 4,
+  "failed": 2,
+  "fixtures": "Synthetic values; not current USDA rows",
+  "cases": [
+    {
+      "name": "keeps source zero and missing amount distinct",
+      "status": "passed"
+    },
+    {
+      "name": "withholds comparisons with a mismatched nutrient unit",
+      "status": "passed"
+    },
+    {
+      "name": "rejects duplicate source descriptions",
+      "status": "passed"
+    },
+    {
+      "name": "shows the quantification bound rather than an exact source amount",
+      "status": "passed"
+    },
+    {
+      "name": "does not compute an exact delta from a censored source value",
+      "status": "failed"
+    },
+    {
+      "name": "treats a nonfinite numeric amount as unknown",
+      "status": "failed"
+    }
+  ]
+}

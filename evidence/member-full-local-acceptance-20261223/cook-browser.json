@@ -1,0 +1,102 @@
+{
+  "steps": [
+    "start_clicked"
+  ],
+  "requests": [
+    {
+      "path": "/api/v1/cooking-sessions/current",
+      "http": 200
+    },
+    {
+      "path": "/api/v1/cooking-sessions",
+      "http": 200
+    },
+    {
+      "path": "/api/v1/cooking-sessions",
+      "http": 200
+    },
+    {
+      "path": "/api/v1/cooking-sessions/current",
+      "http": 200
+    },
+    {
+      "path": "/api/v1/cooking-sessions",
+      "http": 200
+    },
+    {
+      "path": "/api/v1/cooking-sessions/6b2ba2673aa695eb88e1cc04/complete-step",
+      "http": 200
+    },
+    {
+      "path": "/api/v1/cooking-sessions/6b2ba2673aa695eb88e1cc04/navigate",
+      "http": 200
+    }
+  ],
+  "initial": {
+    "http": 200,
+    "body": {
+      "success": true,
+      "statusCode": 200,
+      "data": {
+        "sessionId": "6b2ba2673aa695eb88e1cc04",
+        "recipeId": "6afd5f083c6d3b37d144bd12",
+        "status": "in_progress",
+        "startedAt": "2026-12-23T10:28:55.424",
+        "completedAt": null,
+        "currentStep": 1,
+        "completedSteps": [],
+        "activeTimers": [],
+        "recipe": {
+          "id": "6afd5f083c6d3b37d144bd12",
+          "title": "Banana Bread",
+          "totalSteps": 2,
+          "xpReward": 0,
+          "coverImageUrl": []
+        },
+        "baseXpAwarded": null,
+        "pendingXp": null,
+        "remainingXpAwarded": null,
+        "postId": null,
+        "postDeadline": null,
+        "daysRemaining": null
+      }
+    }
+  },
+  "resumed": true,
+  "progress": {
+    "http": 200,
+    "body": {
+      "success": true,
+      "statusCode": 200,
+      "data": {
+        "sessionId": "6b2ba2673aa695eb88e1cc04",
+        "recipeId": "6afd5f083c6d3b37d144bd12",
+        "status": "in_progress",
+        "startedAt": "2026-12-23T10:28:55.424",
+        "completedAt": null,
+        "currentStep": 2,
+        "completedSteps": [
+          1
+        ],
+        "activeTimers": [],
+        "recipe": {
+          "id": "6afd5f083c6d3b37d144bd12",
+          "title": "Banana Bread",
+          "totalSteps": 2,
+          "xpReward": 0,
+          "coverImageUrl": []
+        },
+        "baseXpAwarded": null,
+        "pendingXp": null,
+        "remainingXpAwarded": null,
+        "postId": null,
+        "postDeadline": null,
+        "daysRemaining": null
+      }
+    }
+  },
+  "stepProgressSaved": true,
+  "pass": true,
+  "visibleText": "Skip to main content\nSkip to content\nChefkix\nEN\nHome\nFeed\nExplore\nCreate\nMessages\nNotifications\nProfile\nMore\n\nRECIPE DETAIL\n\nCooking workspace\nExplore\nBanana Bread\nBeginner\nBanana Bread\n\nMix butter into banana bread batter before baking.\n\nfixture-0\n\n@fixture-0\n\nTotal Time: 10 min\n2 servings\nBeginner\n2 views\nContinue Cooking\n0\nL\nSave\nS\nShare\nTogether\nShopping List\nAI Remix\nManage\nOther\nXP Reward\nEstimated XP Reward\n\nBased on difficulty, steps, and time\n\n+0\nIngredients\n\nFor 2 servings\n\n100 g Butter\nNotes\n1 whole Banana\nNotes\nInstructions\n1\nPrepare\n\nMix butter into banana bread batter before baking.\n\n2\nFinish\n\nFinish this local test step.\n\nBanana Bread\n10 min\n•\n+0 XP\nProgress\n50%\n2\nSTEP 2 OF 2\nFinish\n\nFinish this local test step.\n\n🧾\nIngredients\n100 g Butter\n1 whole Banana\nStep 2 of 2. Finish. Finish this local test step.\nSnap!\nFinish",
+  "cleanupHttp": 200
+}

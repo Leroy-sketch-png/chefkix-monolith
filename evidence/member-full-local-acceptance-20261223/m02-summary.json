@@ -1,0 +1,23 @@
+{
+  "cohort": 26,
+  "extraPeanutsProfileAttempts": 1,
+  "outcomes": {
+    "suggestion_visible": 13,
+    "wrong_or_out_of_scope": 4,
+    "no_candidate": 9,
+    "constraint_evidence_incomplete": 1
+  },
+  "visibleLatencyMs": {
+    "conditionalOnSuggestionN": 13,
+    "min": 759,
+    "median": 899,
+    "max": 2238,
+    "p95NearestRank": 2238,
+    "under3000": 13
+  },
+  "pairCardObservations": {
+    "available": 11,
+    "unresolved": 10
+  },
+  "scope": "One warm local replay of frozen descriptive images with automated confirmation; not prospective 30-class acceptance or production latency"
+}
