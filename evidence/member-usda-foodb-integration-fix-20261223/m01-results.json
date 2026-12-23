@@ -1,0 +1,99 @@
+{
+  "origin": "Two actual Gemini calls through the FE proxy, real monolith identity and compound APIs",
+  "m01": [
+    {
+      "title": "Cucumber salad",
+      "ingredient": "Cucumber",
+      "pairs": [
+        {
+          "candidate": "Zucchini",
+          "text": "Pinned FooDB check for this suggestion\n\nNo trusted FooDB IDs are resolved for this exact pair, so no compound comparison was made.",
+          "identity": {
+            "status": "unresolved",
+            "originalFoodId": "65",
+            "candidateFoodId": null
+          },
+          "pass": true
+        },
+        {
+          "candidate": "Jicama",
+          "text": "Pinned FooDB check for this suggestion\n\nThe source export withheld additional known links for one or both foods. This overlap may be incomplete.\n\nCucumber · foodb:1.0:food-id:65 (FOOD00065) → Jicama · foodb:1.0:food-id:520 (FOOD00509)\n\n169 shared listed compounds matched by exact source compound ID.\n\nShow shared compound IDs\nShow source provenance\n\nListed presence does not establish amount, recipe fit, nutrition, flavor, allergen status, or safety.",
+          "identity": {
+            "status": "resolved",
+            "originalFoodId": "65",
+            "candidateFoodId": "520"
+          },
+          "expectedShared": 169,
+          "actualShared": 169,
+          "pass": true
+        },
+        {
+          "candidate": "Celery",
+          "text": "Pinned FooDB check for this suggestion\n\nNo trusted FooDB IDs are resolved for this exact pair, so no compound comparison was made.",
+          "identity": {
+            "status": "unresolved",
+            "originalFoodId": "65",
+            "candidateFoodId": null
+          },
+          "pass": true
+        }
+      ],
+      "http": 200,
+      "suggestions": [
+        "Zucchini",
+        "Jicama",
+        "Celery"
+      ]
+    },
+    {
+      "title": "Banana Bread",
+      "ingredient": "Butter",
+      "pairs": [
+        {
+          "candidate": "Melted coconut oil",
+          "text": "Pinned FooDB check for this suggestion\n\nNo trusted FooDB IDs are resolved for this exact pair, so no compound comparison was made.",
+          "identity": {
+            "status": "unresolved",
+            "originalFoodId": "667",
+            "candidateFoodId": null
+          },
+          "pass": true
+        },
+        {
+          "candidate": "Vegetable oil",
+          "text": "Pinned FooDB check for this suggestion\n\nNo trusted FooDB IDs are resolved for this exact pair, so no compound comparison was made.",
+          "identity": {
+            "status": "unresolved",
+            "originalFoodId": "667",
+            "candidateFoodId": null
+          },
+          "pass": true
+        },
+        {
+          "candidate": "Applesauce",
+          "text": "Pinned FooDB check for this suggestion\n\nNo trusted FooDB IDs are resolved for this exact pair, so no compound comparison was made.",
+          "identity": {
+            "status": "unresolved",
+            "originalFoodId": "667",
+            "candidateFoodId": null
+          },
+          "pass": true
+        }
+      ],
+      "http": 200,
+      "suggestions": [
+        "Melted coconut oil",
+        "Vegetable oil",
+        "Applesauce"
+      ]
+    }
+  ],
+  "allCardsMatchExpectedDisposition": true,
+  "positiveSameCard": true,
+  "unmappedWithheld": true,
+  "fixedCoconutOilReference": {
+    "origin": "Fixed Coconut oil suggestion, real identity and compound APIs",
+    "pass": true,
+    "text": "Pinned FooDB check for this suggestion\n\nThe source export withheld additional known links for one or both foods. This overlap may be incomplete.\n\nButter · foodb:1.0:food-id:667 (FOOD00648) → Coconut oil · foodb:1.0:food-id:973 (FOOD00941)\n\n17 shared listed compounds matched by exact source compound ID.\n\nShow shared compound IDs\nShow source provenance\n\nListed presence does not establish amount, recipe fit, nutrition, flavor, allergen status, or safety."
+  }
+}

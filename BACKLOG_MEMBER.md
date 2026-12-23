@@ -1,5 +1,11 @@
 # Iron Chef — MEMBER backlog
 
+## USDA/FooDB integration fixes and local revalidation — 2026-12-23
+
+The current user-authorized source/consumer review fixes the two USDA boundary defects and adds a visible 100 g reference basis on FE [`6fb72ccc`](https://github.com/Leroy-sketch-png/chefkix-fe/commit/6fb72ccc77c5eb50b3d44b1c674919ecda4a7c5d). The expanded review preserves all 424 Foundation foods and 2,043 selected nutrient rows, including empty selected profiles, negative source values, reported zero and explicit LOQ limits. Source regeneration matches the tracked index/labels. All 971 pinned FooDB Food nodes and 360 served name references passed local API checks against independently pinned source expectations. FE validation passed 2,102 Jest tests and five Node generator contract tests; 21 Jest tests remain skipped. See the [fix report, runtime receipts and full-viewport images](evidence/member-usda-foodb-integration-fix-20261223/README.md).
+
+This is the current static Foundation consumer and approved FooDB graph scope. It does not create FDC–FooDB–T395 joins, accept the live FDC API, or close M-02's prospective 30-class evaluation, calibration, clinical-safety or offline-demo gates. The old six USDA boundary tests are now committed regressions and pass. The previous report is retained as historical evidence with a follow-up link; LEAD should check the linked FE CI/build before claiming deployed-web acceptance.
+
 **Active: 2026-12-12.** MEMBER owns design, implementation, diagnosis, verification and integration of the graph-to-explanation and image-flow items below. [LEAD owns the independent research comparison](BACKLOG_LEAD.md). The [previous board at `e0be238`](https://github.com/Leroy-sketch-png/chefkix-monolith/blob/e0be2386d899f953ad8e2ad66802e3676209d00b/BACKLOG_MEMBER.md) is history, not an approval gate.
 
 **ID note:** Local M-01–M-03 labels are execution items; strategy §17's proposed M-A–M-I packages are separate and must not be conflated.

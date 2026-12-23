@@ -1,0 +1,587 @@
+{
+  "source": {
+    "frontend": "6fb72ccc77c5eb50b3d44b1c674919ecda4a7c5d",
+    "frontendParent": "0345b309d0781622df03121caa69f0141413dab1",
+    "monolithCheckout": "ac8cebd2ad2da378ed02dce229480f0c0f8ebfad",
+    "monolithJarSource": "b143276d7638ea56d9d503db24b212017fc489d6; subsequent commits are report-only",
+    "ai": "d217fe897be88edb6e5767b42d84d62efb656fc3"
+  },
+  "checks": {
+    "typecheck": 0,
+    "generator-tests": 0,
+    "jest": 0,
+    "lint": 0,
+    "build": 0,
+    "prepare-standalone": 0
+  },
+  "jest": {
+    "numTotalTestSuites": 358,
+    "numPassedTestSuites": 355,
+    "numPendingTestSuites": 3,
+    "numFailedTestSuites": 0,
+    "numTotalTests": 2123,
+    "numPassedTests": 2102,
+    "numPendingTests": 21,
+    "numFailedTests": 0
+  },
+  "nodeGeneratorContract": {
+    "tests": 5,
+    "passed": 5,
+    "failed": 0,
+    "runner": "node --test scripts/generate-usda-foundation-index.contract.mjs"
+  },
+  "affectedSuites": [
+    {
+      "file": "usda-acceptance-boundaries.test.tsx",
+      "status": "passed",
+      "cases": [
+        {
+          "name": "keeps source zero and missing amount distinct",
+          "status": "passed"
+        },
+        {
+          "name": "withholds comparisons with a mismatched nutrient unit",
+          "status": "passed"
+        },
+        {
+          "name": "rejects duplicate source descriptions",
+          "status": "passed"
+        },
+        {
+          "name": "shows the quantification bound rather than an exact source amount",
+          "status": "passed"
+        },
+        {
+          "name": "does not compute an exact delta from a censored source value",
+          "status": "passed"
+        },
+        {
+          "name": "treats a nonfinite numeric amount as unknown",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "usda-foundation-boundaries.test.ts",
+      "status": "passed",
+      "cases": [
+        {
+          "name": "withholds invalid numeric amounts Infinity in both difference directions",
+          "status": "passed"
+        },
+        {
+          "name": "withholds invalid numeric amounts -Infinity in both difference directions",
+          "status": "passed"
+        },
+        {
+          "name": "withholds invalid numeric amounts NaN in both difference directions",
+          "status": "passed"
+        },
+        {
+          "name": "withholds invalid numeric amounts undefined in both difference directions",
+          "status": "passed"
+        },
+        {
+          "name": "withholds invalid numeric amounts 1 in both difference directions",
+          "status": "passed"
+        },
+        {
+          "name": "does not promote unknown or invalid LOQ 0 to exact zero",
+          "status": "passed"
+        },
+        {
+          "name": "does not promote unknown or invalid LOQ -0.2 to exact zero",
+          "status": "passed"
+        },
+        {
+          "name": "does not promote unknown or invalid LOQ NaN to exact zero",
+          "status": "passed"
+        },
+        {
+          "name": "does not promote unknown or invalid LOQ Infinity to exact zero",
+          "status": "passed"
+        },
+        {
+          "name": "does not promote unknown or invalid LOQ -Infinity to exact zero",
+          "status": "passed"
+        },
+        {
+          "name": "does not promote unknown or invalid LOQ undefined to exact zero",
+          "status": "passed"
+        },
+        {
+          "name": "withholds exact deltas for censored, missing or contradictory LOQ amounts 0/0.2",
+          "status": "passed"
+        },
+        {
+          "name": "withholds exact deltas for censored, missing or contradictory LOQ amounts null/0.2",
+          "status": "passed"
+        },
+        {
+          "name": "withholds exact deltas for censored, missing or contradictory LOQ amounts 1/0.2",
+          "status": "passed"
+        },
+        {
+          "name": "keeps zero, missing, negative-source and censored values distinct",
+          "status": "passed"
+        },
+        {
+          "name": "formats finite exact differences without signed zero 1 to 2",
+          "status": "passed"
+        },
+        {
+          "name": "formats finite exact differences without signed zero 2 to 1",
+          "status": "passed"
+        },
+        {
+          "name": "formats finite exact differences without signed zero 0 to 0",
+          "status": "passed"
+        },
+        {
+          "name": "formats finite exact differences without signed zero 1 to 1.000001",
+          "status": "passed"
+        },
+        {
+          "name": "formats finite exact differences without signed zero 1.000001 to 1",
+          "status": "passed"
+        },
+        {
+          "name": "formats finite exact differences without signed zero 0 to 0.0001",
+          "status": "passed"
+        },
+        {
+          "name": "refuses cross-unit, cross-nutrient, blank units and invalid source row identities",
+          "status": "passed"
+        },
+        {
+          "name": "rejects duplicate or invalid FDC IDs even when descriptions differ",
+          "status": "passed"
+        },
+        {
+          "name": "keeps all pinned forms and tests every ordered unambiguous source-form pair",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "usda-reference-integrity.test.tsx",
+      "status": "passed",
+      "cases": [
+        {
+          "name": "shows the 100 g basis and source-only meaning in en",
+          "status": "passed"
+        },
+        {
+          "name": "shows the 100 g basis and source-only meaning in vi",
+          "status": "passed"
+        },
+        {
+          "name": "removes a manually selected reference immediately when the recipe pair changes",
+          "status": "passed"
+        },
+        {
+          "name": "preserves the actual negative carbohydrate source value with an explanation and no delta",
+          "status": "passed"
+        },
+        {
+          "name": "withholds comparison for an existing reference with no selected nutrients",
+          "status": "passed"
+        },
+        {
+          "name": "handles insignificant source-description whitespace for automatic reference Snow crab, legs only, frozen",
+          "status": "passed"
+        },
+        {
+          "name": "handles insignificant source-description whitespace for automatic reference Pasta, dry, whole grain, spaghetti",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "compound-evidence.test.tsx",
+      "status": "passed",
+      "cases": [
+        {
+          "name": "scopes mixed FooDB checks to cards and resets on a new slate in en",
+          "status": "passed"
+        },
+        {
+          "name": "scopes mixed FooDB checks to cards and resets on a new slate in vi",
+          "status": "passed"
+        },
+        {
+          "name": "renders exact-ID FooDB evidence in the substitution explanation consumer",
+          "status": "passed"
+        },
+        {
+          "name": "refreshes pair evidence when exact source names change without changing IDs",
+          "status": "passed"
+        },
+        {
+          "name": "uses exact FooDB evidence instead of conflicting degraded AI compound text",
+          "status": "passed"
+        },
+        {
+          "name": "aborts the old pair request and hides its pending result after context changes",
+          "status": "passed"
+        },
+        {
+          "name": "states that an unresolved AI suggestion was not compared by guessed name",
+          "status": "passed"
+        },
+        {
+          "name": "shows unavailable metrics and no independent safety or grounded claim",
+          "status": "passed"
+        },
+        {
+          "name": "opens the pinned FooDB compare with both exact suggestion names prefilled",
+          "status": "passed"
+        },
+        {
+          "name": "shows evidence status for the exact pair without implying suitability",
+          "status": "passed"
+        },
+        {
+          "name": "does not display evidence attached to a different ingredient pair",
+          "status": "passed"
+        },
+        {
+          "name": "keeps partially populated metrics readable in a responsive layout",
+          "status": "passed"
+        },
+        {
+          "name": "does not display absent confidence as a numeric score",
+          "status": "passed"
+        },
+        {
+          "name": "hides legacy proposal figures when the exact-pair identity is resolved",
+          "status": "passed"
+        },
+        {
+          "name": "hides legacy proposal figures when the exact-pair identity is unresolved",
+          "status": "passed"
+        },
+        {
+          "name": "hides legacy proposal figures when the exact-pair identity is unavailable",
+          "status": "passed"
+        },
+        {
+          "name": "hides legacy figures when only an evidence assessment is present",
+          "status": "passed"
+        },
+        {
+          "name": "labels the source score and its limits in en",
+          "status": "passed"
+        },
+        {
+          "name": "labels the source score and its limits in vi",
+          "status": "passed"
+        },
+        {
+          "name": "omits invalid or absent source score null",
+          "status": "passed"
+        },
+        {
+          "name": "omits invalid or absent source score NaN",
+          "status": "passed"
+        },
+        {
+          "name": "omits invalid or absent source score Infinity",
+          "status": "passed"
+        },
+        {
+          "name": "omits invalid or absent source score -0.1",
+          "status": "passed"
+        },
+        {
+          "name": "omits invalid or absent source score 1.1",
+          "status": "passed"
+        },
+        {
+          "name": "uses the same source-score boundary in legacy comparison cards",
+          "status": "passed"
+        },
+        {
+          "name": "shows the source incompleteness warning on the recipe card in en",
+          "status": "passed"
+        },
+        {
+          "name": "shows the source incompleteness warning on the recipe card in vi",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "PhotoGraphPairEvidence.test.tsx",
+      "status": "passed",
+      "cases": [
+        {
+          "name": "loads exact pair evidence only on request and shows the shared source relation",
+          "status": "passed"
+        },
+        {
+          "name": "reports zero observed overlap only when both source records are available",
+          "status": "passed"
+        },
+        {
+          "name": "does not request composition when an exact pair identity is unresolved",
+          "status": "passed"
+        },
+        {
+          "name": "keeps unavailable source evidence distinct from a zero-overlap result",
+          "status": "passed"
+        },
+        {
+          "name": "aborts an in-flight composition check when the user closes it",
+          "status": "passed"
+        },
+        {
+          "name": "aborts and hides the old pair result when the pair changes in flight",
+          "status": "passed"
+        },
+        {
+          "name": "shows an incomplete-export warning on the photo pair card",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "usda-foundation-inline-difference.test.tsx",
+      "status": "passed",
+      "cases": [
+        {
+          "name": "renders an exact USDA pair without a reference-form input",
+          "status": "passed"
+        },
+        {
+          "name": "requires explicit reference selection for a generic recipe label",
+          "status": "passed"
+        },
+        {
+          "name": "uses measured garlic preparation context without opening a reference picker",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "usda-reference-load-error.test.tsx",
+      "status": "passed",
+      "cases": [
+        {
+          "name": "shows a recoverable failure and retries without an unhandled rejection",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "productGraphService.test.ts",
+      "status": "passed",
+      "cases": [
+        {
+          "name": "resolves cooking proposals only through the exact pinned pair crosswalk",
+          "status": "passed"
+        },
+        {
+          "name": "preserves independent FooDB states for mixed English and Vietnamese labels",
+          "status": "passed"
+        },
+        {
+          "name": "rejects an ambiguous state that smuggles in a FooDB ID",
+          "status": "passed"
+        },
+        {
+          "name": "rejects a pair response that changes the proposed candidate label",
+          "status": "passed"
+        },
+        {
+          "name": "loads a fixed-ID Butter/Coconut oil fixture and intersects by source compound ID",
+          "status": "passed"
+        },
+        {
+          "name": "passes cancellation to both source composition requests",
+          "status": "passed"
+        },
+        {
+          "name": "does not request source compositions when already aborted",
+          "status": "passed"
+        },
+        {
+          "name": "uses crosswalk official FooDB names when scan labels are graph aliases",
+          "status": "passed"
+        },
+        {
+          "name": "does not query FooDB for an unresolved pair identity",
+          "status": "passed"
+        },
+        {
+          "name": "does not query FooDB for an ambiguous pair identity",
+          "status": "passed"
+        },
+        {
+          "name": "withholds evidence when a fixed ID returns a different Food name or identity",
+          "status": "passed"
+        },
+        {
+          "name": "withholds evidence when the source API returns a different Food ID than requested",
+          "status": "passed"
+        },
+        {
+          "name": "uses the product-only endpoint and verifies pinned search provenance",
+          "status": "passed"
+        },
+        {
+          "name": "maps only reviewed Vietnamese labels to canonical search queries and preserves the typed label",
+          "status": "passed"
+        },
+        {
+          "name": "does not translate bare or cooked Vietnamese forms",
+          "status": "passed"
+        },
+        {
+          "name": "rejects a response from a different manifest instead of accepting a graph substitute",
+          "status": "passed"
+        },
+        {
+          "name": "keeps filtered or missing relations explicitly unknown",
+          "status": "passed"
+        },
+        {
+          "name": "rejects composition data for a different Food ID than requested",
+          "status": "passed"
+        },
+        {
+          "name": "rejects contradictory status and data rather than converting it into an empty graph",
+          "status": "passed"
+        },
+        {
+          "name": "requests capped compound neighbors with exact pinned provenance and root exclusion",
+          "status": "passed"
+        },
+        {
+          "name": "rejects wrong compound identity, wrong provenance, root IDs, duplicates and over-cap payloads",
+          "status": "passed"
+        },
+        {
+          "name": "keeps unknown and no-eligible traversal statuses explicit and consistent",
+          "status": "passed"
+        },
+        {
+          "name": "refuses duplicate compounds for Explorer composition as well as pairs",
+          "status": "passed"
+        },
+        {
+          "name": "refuses blank compound names ",
+          "status": "passed"
+        },
+        {
+          "name": "refuses blank compound names    ",
+          "status": "passed"
+        },
+        {
+          "name": "rejects a noninteger search limit NaN without a request",
+          "status": "passed"
+        },
+        {
+          "name": "rejects a noninteger search limit Infinity without a request",
+          "status": "passed"
+        },
+        {
+          "name": "rejects a noninteger search limit 1.5 without a request",
+          "status": "passed"
+        },
+        {
+          "name": "refuses duplicated search identities and responses over the requested limit",
+          "status": "passed"
+        },
+        {
+          "name": "retains source incompleteness on the exact pair, including zero returned overlap",
+          "status": "passed"
+        },
+        {
+          "name": "withholds a pair with contradictory source identity metadata { sourceRelease: 'different release' }",
+          "status": "passed"
+        },
+        {
+          "name": "withholds a pair with contradictory source identity metadata {\n  sourceFoodJsonSha256: '0000000000000000000000000000000000000000000000000000000000000000'\n}",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "usda-foundation.test.ts",
+      "status": "passed",
+      "cases": [
+        {
+          "name": "requires the complete source-native form and rejects generic-to-specific matching",
+          "status": "passed"
+        },
+        {
+          "name": "fails closed on duplicate canonical descriptions",
+          "status": "passed"
+        },
+        {
+          "name": "supports only the pinned whole-label catalog inversions",
+          "status": "passed"
+        },
+        {
+          "name": "admits measured garlic preparation as raw garlic only",
+          "status": "passed"
+        },
+        {
+          "name": "keeps reported zero, unknown, and LOQ states distinct",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "build": {
+    "nextBuildId": "-Ta1vvK_DHWJth-4LK3HO",
+    "monolithJarSha256": "0dbda2629a19984f8217f84915634e61b4247c1d5324aa9325b5c42b3e3f3e56",
+    "mode": "production standalone; local same-origin ingress partitions API ownership as staging"
+  },
+  "sourceDataChanged": false,
+  "sourceAuditCounts": {
+    "usdaFoods": 424,
+    "selectedNutrientRows": 2043,
+    "fieldsCompared": 22473,
+    "orderedPairMatrix": 178084,
+    "foodbFoodNodes": 971,
+    "foodbEligibleRelations": 107496
+  },
+  "runtimeChecks": {
+    "apiCasesPassed": true,
+    "graphAndProfilesUnchanged": true,
+    "unknownIdentityRefused": true,
+    "auditResponsesStable": true,
+    "auditMongoUnchanged": true,
+    "auditRedisUnchanged": true,
+    "auditControlsDetected": true,
+    "provenanceRoutesStable": true,
+    "serverManifestMatches": true,
+    "allFoodbSourceRecordsMatched": true,
+    "usdaBrowserCompleted": true,
+    "realM01Positive": true,
+    "realM01UnmappedWithheld": true,
+    "fullPhotoCohortCompleted": true
+  },
+  "captureChecks": {
+    "apiCasesPassed": true,
+    "graphAndProfilesUnchanged": true,
+    "unknownIdentityRefused": true,
+    "auditResponsesStable": true,
+    "auditMongoUnchanged": true,
+    "auditRedisUnchanged": true,
+    "auditControlsDetected": true,
+    "provenanceRoutesStable": true,
+    "serverManifestMatches": true,
+    "usdaBrowserCompleted": true
+  },
+  "limitations": [
+    "No claim of zero defects for all ChefKix features",
+    "Foundation static index; no live USDA API call",
+    "Six selected nutrient IDs; not full Foundation nutrient coverage",
+    "Synthetic local identities, JWKS and recipes; no Keycloak sign-in or session-expiry acceptance",
+    "Local fixture JWT validity extended to tolerate observed host clock jumps; no production authentication setting changed",
+    "Full 30-class prospective M-02 evaluation and calibration gates are not closed"
+  ]
+}

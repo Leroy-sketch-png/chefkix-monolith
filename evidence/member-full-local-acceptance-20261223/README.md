@@ -1,5 +1,7 @@
 # Nghiệm thu local ChefKix, FooDB và USDA FoodData Central
 
+> Cập nhật sau lượt nghiệm thu này: hai lỗi biên USDA đã được sửa và nhãn 100 g đã được bổ sung, cùng kiểm tra mở rộng toàn bộ bản ghi nguồn đang dùng. Xem [báo cáo khắc phục và kiểm tra lại](../member-usda-foodb-integration-fix-20261223/README.md) và [mã FE đã push](https://github.com/Leroy-sketch-png/chefkix-fe/commit/6fb72ccc77c5eb50b3d44b1c674919ecda4a7c5d). Nội dung dưới đây giữ nguyên kết quả lịch sử trước khi sửa; không dùng hai ca thất bại cũ làm trạng thái của bản FE mới.
+
 Ngày thực hiện 23/12/2026. Người thực hiện MEMBER với công cụ tự động. Trạng thái **đạt các luồng đã quan sát trong phạm vi ghi dưới đây, còn điều kiện mở, chưa nghiệm thu hoàn tất toàn hệ thống**.
 
 ## Kết luận để LEAD quyết định

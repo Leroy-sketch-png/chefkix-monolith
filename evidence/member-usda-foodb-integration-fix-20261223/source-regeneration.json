@@ -1,0 +1,11 @@
+{
+  "indexEqualsTracked": true,
+  "labelsEqualTracked": true,
+  "foodCount": 424,
+  "nutrientRows": 2043,
+  "negativeSourceAmounts": 10,
+  "emptySelectedProfiles": 8,
+  "unambiguousForms": 422,
+  "ambiguousForms": 2,
+  "orderedPairMatrixIncludingSameRecordRefusals": 178084
+}

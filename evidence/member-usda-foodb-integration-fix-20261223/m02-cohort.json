@@ -1,0 +1,1325 @@
+{
+  "fullCohort": true,
+  "assisted": false,
+  "retryIds": [],
+  "frontendMode": "standalone-production",
+  "outcomeCounts": {
+    "suggestion_visible": 13,
+    "wrong_or_out_of_scope": 4,
+    "no_candidate": 9,
+    "constraint_evidence_incomplete": 1
+  },
+  "feSourcePins": {
+    "messages/en.json": "5d9739046769356ce200af487196e125c97ecc77d215b24f7a563bfea9832e64",
+    "messages/vi.json": "f2a01c91032c9eeb0985dad91a2ac9e504ecec9fb9cbed3d694d761d944646fd",
+    "src/components/scan/PhotoGraphSubstitutionCard.tsx": "9788ca3a77ddfc52980d7083c93c83d1cdc71898ba7f928306b255ac420bb286",
+    "src/components/scan/PhotoGraphPairEvidence.tsx": "764f5b49f12c9a54fdf3182e0fd10ef1b884f74a9da2404ff229fca993fda9fc",
+    "src/components/scan/PhotoIngredientGraphSubstitution.tsx": "fdb1487f779cb9b686dab6f2225df41cad63c82466cc6ddd1c601091fe6da63d",
+    "src/features/graph-explorer/services/productGraphService.ts": "07a53e2c2527240ac0696cdaf72342cf63fe4a01d7dc21665db39b148334c4de",
+    "scripts/local-preview-rewrites.cjs": "bdaab54c2da6b8d9ca46d8dfe11a204a7fcc4b1517f5823658a03e7cf1c1d4db",
+    "next.config.mjs": "d3553cde9efc03948a89e8af581461d9cadde6448bfb8862b86ad7ca4894bf41",
+    "src/components/scan/IngredientScanner.tsx": "024c42d6c12e353ad19c956b91c9e6c04bd7a17f93e028a8b6bcb40700853491",
+    "src/components/scan/ScanIngredientWorkspace.tsx": "88f9a51f29c05767c76f00c13bf9798abbbe2b67f7502b3eeb12b24d3d81c08a",
+    "src/lib/single-ingredient-scan.ts": "667228360b0aebf47c4f6878534d2c6f8929c7a146c09c28c0fb628d74ebf646",
+    "src/app/api/ingredient-detection/route.ts": "abe44d39146168889529fb88dbbd106ba3d76a853e95daf9b59c1c8ec005a124",
+    "src/app/api/v1/knowledge/product/[...path]/route.ts": "254ca3585402721ebb45e6adc8809c6278021c065793a857c678bb41994dbeb6",
+    "src/app/api/photo-intelligence/photo-substitutions/route.ts": "e72fcfe7dd643de0afb6efecb1bf4c93477f8528f7ee17f6ee0a503392c384f5"
+  },
+  "nextBuildId": "-Ta1vvK_DHWJth-4LK3HO",
+  "scope": "Real YOLO, Next and Spring JWT/graph; UI identity hydration stub, synthetic profiles, automated confirmation",
+  "cases": [
+    {
+      "caseId": "LEMON-01",
+      "imageSha256": "96db18d709412be732c6b8d815ccddc5feb554ece27a4b9aa7f4e47c2809a751",
+      "profile": "empty",
+      "outcome": "suggestion_visible",
+      "stageTiming": {
+        "detectionResponseMs": 762,
+        "detectionBodyMs": 765,
+        "choiceVisibleMs": 787,
+        "graphResponseMs": 2350,
+        "graphBodyMs": 2366,
+        "suggestionDomMs": 2370
+      },
+      "detectionHttp": 200,
+      "detectionSource": "real",
+      "detectorModel": "yolov8_food_ingredients",
+      "predictedClasses": [
+        "lemon"
+      ],
+      "label": "lemon",
+      "confirmationAutomationMs": 80,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "graphSourceIngredient": "lemon",
+      "firstSuggestionVisibleMs": 2370,
+      "candidates": [
+        "lime",
+        "white vinegar"
+      ],
+      "terminalVisibleMs": 2389,
+      "pairEvidence": [
+        {
+          "alternative": "lime",
+          "identityStatus": "resolved",
+          "originalFoodId": "54",
+          "candidateFoodId": "53",
+          "outcome": "available",
+          "sharedCount": 192,
+          "elapsedMs": 85,
+          "responses": [
+            {
+              "foodId": "53",
+              "http": 200
+            },
+            {
+              "foodId": "54",
+              "http": 200
+            }
+          ]
+        },
+        {
+          "alternative": "white vinegar",
+          "identityStatus": "unresolved",
+          "originalFoodId": "54",
+          "candidateFoodId": null,
+          "outcome": "unresolved"
+        }
+      ],
+      "viewportTiming": {
+        "submitted": true,
+        "confirmationMs": 2204,
+        "graphClickMs": 2292,
+        "optionDomMs": 750,
+        "candidateDomMs": 2338,
+        "firstViewportVisibleMs": 2359,
+        "automatedScroll": false,
+        "graphReadyDomMs": 2204,
+        "excludedInteractionMs": 1542,
+        "estimatedMachineVisibleMs": 817
+      }
+    },
+    {
+      "caseId": "CHICKEN-01",
+      "imageSha256": "eb8dd6b8ce398ae6a2659f3dd6ee2bdff330e63897d30bb8a5f7352053d0bc59",
+      "profile": "empty",
+      "outcome": "suggestion_visible",
+      "stageTiming": {
+        "detectionResponseMs": 423,
+        "detectionBodyMs": 439,
+        "choiceVisibleMs": 450,
+        "graphResponseMs": 627,
+        "graphBodyMs": 638,
+        "suggestionDomMs": 645
+      },
+      "detectionHttp": 200,
+      "detectionSource": "real",
+      "detectorModel": "yolov8_food_ingredients",
+      "predictedClasses": [
+        "chicken"
+      ],
+      "label": "chicken",
+      "confirmationAutomationMs": 79,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "graphSourceIngredient": "chicken",
+      "firstSuggestionVisibleMs": 645,
+      "candidates": [
+        "tofu",
+        "turkey"
+      ],
+      "terminalVisibleMs": 677,
+      "pairEvidence": [
+        {
+          "alternative": "tofu",
+          "identityStatus": "resolved",
+          "originalFoodId": "334",
+          "candidateFoodId": "718",
+          "outcome": "available",
+          "sharedCount": 170,
+          "elapsedMs": 70,
+          "responses": [
+            {
+              "foodId": "334",
+              "http": 200
+            },
+            {
+              "foodId": "718",
+              "http": 200
+            }
+          ]
+        },
+        {
+          "alternative": "turkey",
+          "identityStatus": "resolved",
+          "originalFoodId": "334",
+          "candidateFoodId": "505",
+          "outcome": "available",
+          "sharedCount": 173,
+          "elapsedMs": 79,
+          "responses": [
+            {
+              "foodId": "334",
+              "http": 200
+            },
+            {
+              "foodId": "505",
+              "http": 200
+            }
+          ]
+        }
+      ],
+      "viewportTiming": {
+        "submitted": true,
+        "confirmationMs": 487,
+        "graphClickMs": 568,
+        "optionDomMs": 409,
+        "candidateDomMs": 612,
+        "firstViewportVisibleMs": 650,
+        "automatedScroll": false,
+        "graphReadyDomMs": 487,
+        "excludedInteractionMs": 159,
+        "estimatedMachineVisibleMs": 491
+      }
+    },
+    {
+      "caseId": "RICE-01",
+      "imageSha256": "22e95fa3a53c13ed92fe3aed64336e00cd27ae9ab371abd1482ea4df5565e36c",
+      "profile": "empty",
+      "outcome": "wrong_or_out_of_scope",
+      "stageTiming": {
+        "detectionResponseMs": 503,
+        "detectionBodyMs": 508,
+        "choiceVisibleMs": 534
+      },
+      "detectionHttp": 200,
+      "detectionSource": "real",
+      "detectorModel": "yolov8_food_ingredients",
+      "predictedClasses": [
+        "kiwi",
+        "lemon"
+      ],
+      "label": "lemon",
+      "terminalVisibleMs": 544,
+      "viewportTiming": {
+        "submitted": true,
+        "confirmationMs": null,
+        "graphClickMs": null,
+        "optionDomMs": 475,
+        "candidateDomMs": null,
+        "firstViewportVisibleMs": null,
+        "automatedScroll": false,
+        "graphReadyDomMs": null,
+        "excludedInteractionMs": null,
+        "estimatedMachineVisibleMs": null
+      }
+    },
+    {
+      "caseId": "LEMON-02",
+      "imageSha256": "8c236871e7bd4d56bdb7b7e1327fa95f8a8b6c81772c5171c9411894766afd74",
+      "profile": "empty",
+      "outcome": "suggestion_visible",
+      "stageTiming": {
+        "detectionResponseMs": 567,
+        "detectionBodyMs": 584,
+        "choiceVisibleMs": 596,
+        "graphResponseMs": 766,
+        "graphBodyMs": 782,
+        "suggestionDomMs": 790
+      },
+      "detectionHttp": 200,
+      "detectionSource": "real",
+      "detectorModel": "yolov8_food_ingredients",
+      "predictedClasses": [
+        "lemon"
+      ],
+      "label": "lemon",
+      "confirmationAutomationMs": 84,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "graphSourceIngredient": "lemon",
+      "firstSuggestionVisibleMs": 790,
+      "candidates": [
+        "lime",
+        "white vinegar"
+      ],
+      "terminalVisibleMs": 822,
+      "pairEvidence": [
+        {
+          "alternative": "lime",
+          "identityStatus": "resolved",
+          "originalFoodId": "54",
+          "candidateFoodId": "53",
+          "outcome": "available",
+          "sharedCount": 192,
+          "elapsedMs": 70,
+          "responses": [
+            {
+              "foodId": "54",
+              "http": 200
+            },
+            {
+              "foodId": "53",
+              "http": 200
+            }
+          ]
+        },
+        {
+          "alternative": "white vinegar",
+          "identityStatus": "unresolved",
+          "originalFoodId": "54",
+          "candidateFoodId": null,
+          "outcome": "unresolved"
+        }
+      ],
+      "viewportTiming": {
+        "submitted": true,
+        "confirmationMs": 625,
+        "graphClickMs": 700,
+        "optionDomMs": 539,
+        "candidateDomMs": 738,
+        "firstViewportVisibleMs": 753,
+        "automatedScroll": false,
+        "graphReadyDomMs": 625,
+        "excludedInteractionMs": 161,
+        "estimatedMachineVisibleMs": 592
+      }
+    },
+    {
+      "caseId": "CHICKEN-02",
+      "imageSha256": "c33452414a88aa5f3ffaea8bacda5c810238f19dc76d9b5f4867f34f18da21b4",
+      "profile": "empty",
+      "outcome": "no_candidate",
+      "stageTiming": {
+        "detectionResponseMs": 418,
+        "detectionBodyMs": 420,
+        "choiceVisibleMs": 437
+      },
+      "detectionHttp": 200,
+      "detectionSource": "real",
+      "detectorModel": "yolov8_food_ingredients",
+      "predictedClasses": [
+        "beef",
+        "garlic"
+      ],
+      "terminalVisibleMs": 442,
+      "viewportTiming": {
+        "submitted": true,
+        "confirmationMs": null,
+        "graphClickMs": null,
+        "optionDomMs": null,
+        "candidateDomMs": null,
+        "firstViewportVisibleMs": null,
+        "automatedScroll": false,
+        "graphReadyDomMs": null,
+        "excludedInteractionMs": null,
+        "estimatedMachineVisibleMs": null
+      }
+    },
+    {
+      "caseId": "RICE-02",
+      "imageSha256": "b4abba8be1e833a233ea9ee7e6340fdf5447510de2da477202a9090bbbfb323c",
+      "profile": "empty",
+      "outcome": "no_candidate",
+      "stageTiming": {
+        "detectionResponseMs": 522,
+        "detectionBodyMs": 524,
+        "choiceVisibleMs": 540
+      },
+      "detectionHttp": 200,
+      "detectionSource": "real",
+      "detectorModel": "yolov8_food_ingredients",
+      "predictedClasses": [],
+      "terminalVisibleMs": 544,
+      "viewportTiming": {
+        "submitted": true,
+        "confirmationMs": null,
+        "graphClickMs": null,
+        "optionDomMs": null,
+        "candidateDomMs": null,
+        "firstViewportVisibleMs": null,
+        "automatedScroll": false,
+        "graphReadyDomMs": null,
+        "excludedInteractionMs": null,
+        "estimatedMachineVisibleMs": null
+      }
+    },
+    {
+      "caseId": "LEMON-03",
+      "imageSha256": "33667d5427137a4a10ab87bb3180747dc0e99f8431d2015a2b1b63d553518f2e",
+      "profile": "empty",
+      "outcome": "suggestion_visible",
+      "stageTiming": {
+        "detectionResponseMs": 467,
+        "detectionBodyMs": 484,
+        "choiceVisibleMs": 495,
+        "graphResponseMs": 664,
+        "graphBodyMs": 677,
+        "suggestionDomMs": 681
+      },
+      "detectionHttp": 200,
+      "detectionSource": "real",
+      "detectorModel": "yolov8_food_ingredients",
+      "predictedClasses": [
+        "lemon",
+        "mango"
+      ],
+      "label": "lemon",
+      "confirmationAutomationMs": 75,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "graphSourceIngredient": "lemon",
+      "firstSuggestionVisibleMs": 681,
+      "candidates": [
+        "lime",
+        "white vinegar"
+      ],
+      "terminalVisibleMs": 719,
+      "pairEvidence": [
+        {
+          "alternative": "lime",
+          "identityStatus": "resolved",
+          "originalFoodId": "54",
+          "candidateFoodId": "53",
+          "outcome": "available",
+          "sharedCount": 192,
+          "elapsedMs": 70,
+          "responses": [
+            {
+              "foodId": "54",
+              "http": 200
+            },
+            {
+              "foodId": "53",
+              "http": 200
+            }
+          ]
+        },
+        {
+          "alternative": "white vinegar",
+          "identityStatus": "unresolved",
+          "originalFoodId": "54",
+          "candidateFoodId": null,
+          "outcome": "unresolved"
+        }
+      ],
+      "viewportTiming": {
+        "submitted": true,
+        "confirmationMs": 520,
+        "graphClickMs": 603,
+        "optionDomMs": 439,
+        "candidateDomMs": 637,
+        "firstViewportVisibleMs": 655,
+        "automatedScroll": false,
+        "graphReadyDomMs": 520,
+        "excludedInteractionMs": 164,
+        "estimatedMachineVisibleMs": 491
+      }
+    },
+    {
+      "caseId": "CHICKEN-03",
+      "imageSha256": "3e3f24ceca72845b2501684438fe402ef6f46283495085d0f4ec0499e3ec05a5",
+      "profile": "empty",
+      "outcome": "suggestion_visible",
+      "stageTiming": {
+        "detectionResponseMs": 691,
+        "detectionBodyMs": 696,
+        "choiceVisibleMs": 723,
+        "graphResponseMs": 890,
+        "graphBodyMs": 907,
+        "suggestionDomMs": 915
+      },
+      "detectionHttp": 200,
+      "detectionSource": "real",
+      "detectorModel": "yolov8_food_ingredients",
+      "predictedClasses": [
+        "chicken"
+      ],
+      "label": "chicken",
+      "confirmationAutomationMs": 75,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "graphSourceIngredient": "chicken",
+      "firstSuggestionVisibleMs": 915,
+      "candidates": [
+        "tofu",
+        "turkey"
+      ],
+      "terminalVisibleMs": 947,
+      "pairEvidence": [
+        {
+          "alternative": "tofu",
+          "identityStatus": "resolved",
+          "originalFoodId": "334",
+          "candidateFoodId": "718",
+          "outcome": "available",
+          "sharedCount": 170,
+          "elapsedMs": 71,
+          "responses": [
+            {
+              "foodId": "334",
+              "http": 200
+            },
+            {
+              "foodId": "718",
+              "http": 200
+            }
+          ]
+        },
+        {
+          "alternative": "turkey",
+          "identityStatus": "resolved",
+          "originalFoodId": "334",
+          "candidateFoodId": "505",
+          "outcome": "available",
+          "sharedCount": 173,
+          "elapsedMs": 78,
+          "responses": [
+            {
+              "foodId": "334",
+              "http": 200
+            },
+            {
+              "foodId": "505",
+              "http": 200
+            }
+          ]
+        }
+      ],
+      "viewportTiming": {
+        "submitted": true,
+        "confirmationMs": 760,
+        "graphClickMs": 838,
+        "optionDomMs": 677,
+        "candidateDomMs": 874,
+        "firstViewportVisibleMs": 894,
+        "automatedScroll": false,
+        "graphReadyDomMs": 760,
+        "excludedInteractionMs": 161,
+        "estimatedMachineVisibleMs": 733
+      }
+    },
+    {
+      "caseId": "RICE-03",
+      "imageSha256": "0d579b32abcb12257aa7df8ce1a7b076b76dc71a4d9fa821c883dc392f93a5c6",
+      "profile": "empty",
+      "outcome": "no_candidate",
+      "stageTiming": {
+        "detectionResponseMs": 565,
+        "detectionBodyMs": 566,
+        "choiceVisibleMs": 582
+      },
+      "detectionHttp": 200,
+      "detectionSource": "real",
+      "detectorModel": "yolov8_food_ingredients",
+      "predictedClasses": [],
+      "terminalVisibleMs": 586,
+      "viewportTiming": {
+        "submitted": true,
+        "confirmationMs": null,
+        "graphClickMs": null,
+        "optionDomMs": null,
+        "candidateDomMs": null,
+        "firstViewportVisibleMs": null,
+        "automatedScroll": false,
+        "graphReadyDomMs": null,
+        "excludedInteractionMs": null,
+        "estimatedMachineVisibleMs": null
+      }
+    },
+    {
+      "caseId": "NEG-LEMON-01",
+      "imageSha256": "c0b029fcbefcd0cd9ca1df7c49449d5e1d383662a595ebffd6a99a58071f7965",
+      "profile": "empty",
+      "outcome": "no_candidate",
+      "stageTiming": {
+        "detectionResponseMs": 660,
+        "detectionBodyMs": 661,
+        "choiceVisibleMs": 677
+      },
+      "detectionHttp": 200,
+      "detectionSource": "real",
+      "detectorModel": "yolov8_food_ingredients",
+      "predictedClasses": [
+        "pea"
+      ],
+      "terminalVisibleMs": 681,
+      "viewportTiming": {
+        "submitted": true,
+        "confirmationMs": null,
+        "graphClickMs": null,
+        "optionDomMs": null,
+        "candidateDomMs": null,
+        "firstViewportVisibleMs": null,
+        "automatedScroll": false,
+        "graphReadyDomMs": null,
+        "excludedInteractionMs": null,
+        "estimatedMachineVisibleMs": null
+      }
+    },
+    {
+      "caseId": "OOS-CHICKEN-01",
+      "imageSha256": "d9b0829ab6928b2d716b9fe3c095f4e7b8f301bfe6aaa954d28f3c03ae5d8c30",
+      "profile": "empty",
+      "outcome": "wrong_or_out_of_scope",
+      "stageTiming": {
+        "detectionResponseMs": 425,
+        "detectionBodyMs": 429,
+        "choiceVisibleMs": 453
+      },
+      "detectionHttp": 200,
+      "detectionSource": "real",
+      "detectorModel": "yolov8_food_ingredients",
+      "predictedClasses": [
+        "crab"
+      ],
+      "label": "crab",
+      "terminalVisibleMs": 462,
+      "viewportTiming": {
+        "submitted": true,
+        "confirmationMs": null,
+        "graphClickMs": null,
+        "optionDomMs": 413,
+        "candidateDomMs": null,
+        "firstViewportVisibleMs": null,
+        "automatedScroll": false,
+        "graphReadyDomMs": null,
+        "excludedInteractionMs": null,
+        "estimatedMachineVisibleMs": null
+      }
+    },
+    {
+      "caseId": "OOS-BUTTER-01",
+      "imageSha256": "a767a86e55488d08a62c697a12c7deb74b66be4f46cbe989d897264d872792ac",
+      "profile": "empty",
+      "outcome": "wrong_or_out_of_scope",
+      "stageTiming": {
+        "detectionResponseMs": 438,
+        "detectionBodyMs": 442,
+        "choiceVisibleMs": 465
+      },
+      "detectionHttp": 200,
+      "detectionSource": "real",
+      "detectorModel": "yolov8_food_ingredients",
+      "predictedClasses": [
+        "tofu"
+      ],
+      "label": "tofu",
+      "terminalVisibleMs": 474,
+      "viewportTiming": {
+        "submitted": true,
+        "confirmationMs": null,
+        "graphClickMs": null,
+        "optionDomMs": 409,
+        "candidateDomMs": null,
+        "firstViewportVisibleMs": null,
+        "automatedScroll": false,
+        "graphReadyDomMs": null,
+        "excludedInteractionMs": null,
+        "estimatedMachineVisibleMs": null
+      }
+    },
+    {
+      "caseId": "OOS-MILK-01",
+      "imageSha256": "ec686b1901da6dbe852ef06b2879fc8c4e78af5a87f602a19d4ebf37f8fdcbe4",
+      "profile": "empty",
+      "outcome": "no_candidate",
+      "stageTiming": {
+        "detectionResponseMs": 505,
+        "detectionBodyMs": 506,
+        "choiceVisibleMs": 523
+      },
+      "detectionHttp": 200,
+      "detectionSource": "real",
+      "detectorModel": "yolov8_food_ingredients",
+      "predictedClasses": [],
+      "terminalVisibleMs": 527,
+      "viewportTiming": {
+        "submitted": true,
+        "confirmationMs": null,
+        "graphClickMs": null,
+        "optionDomMs": null,
+        "candidateDomMs": null,
+        "firstViewportVisibleMs": null,
+        "automatedScroll": false,
+        "graphReadyDomMs": null,
+        "excludedInteractionMs": null,
+        "estimatedMachineVisibleMs": null
+      }
+    },
+    {
+      "caseId": "OOS-BREAD-01",
+      "imageSha256": "5db3737e5e9f322784e3c5386a1136a3882a7fb50b448807782657bde1837ff7",
+      "profile": "empty",
+      "outcome": "no_candidate",
+      "stageTiming": {
+        "detectionResponseMs": 427,
+        "detectionBodyMs": 429,
+        "choiceVisibleMs": 445
+      },
+      "detectionHttp": 200,
+      "detectionSource": "real",
+      "detectorModel": "yolov8_food_ingredients",
+      "predictedClasses": [],
+      "terminalVisibleMs": 450,
+      "viewportTiming": {
+        "submitted": true,
+        "confirmationMs": null,
+        "graphClickMs": null,
+        "optionDomMs": null,
+        "candidateDomMs": null,
+        "firstViewportVisibleMs": null,
+        "automatedScroll": false,
+        "graphReadyDomMs": null,
+        "excludedInteractionMs": null,
+        "estimatedMachineVisibleMs": null
+      }
+    },
+    {
+      "caseId": "GARLIC-01",
+      "imageSha256": "45379b93860193b2ce6ce80dbbb2f48917b367bc01f0f252a080c56bcdeb4277",
+      "profile": "empty",
+      "outcome": "suggestion_visible",
+      "stageTiming": {
+        "detectionResponseMs": 506,
+        "detectionBodyMs": 510,
+        "choiceVisibleMs": 533,
+        "graphResponseMs": 701,
+        "graphBodyMs": 715,
+        "suggestionDomMs": 722
+      },
+      "detectionHttp": 200,
+      "detectionSource": "real",
+      "detectorModel": "yolov8_food_ingredients",
+      "predictedClasses": [
+        "garlic"
+      ],
+      "label": "garlic",
+      "confirmationAutomationMs": 71,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "graphSourceIngredient": "garlic",
+      "firstSuggestionVisibleMs": 722,
+      "candidates": [
+        "garlic powder",
+        "garlic paste"
+      ],
+      "terminalVisibleMs": 756,
+      "pairEvidence": [
+        {
+          "alternative": "garlic powder",
+          "identityStatus": "unresolved",
+          "originalFoodId": "8",
+          "candidateFoodId": null,
+          "outcome": "unresolved"
+        },
+        {
+          "alternative": "garlic paste",
+          "identityStatus": "unresolved",
+          "originalFoodId": "8",
+          "candidateFoodId": null,
+          "outcome": "unresolved"
+        }
+      ],
+      "viewportTiming": {
+        "submitted": true,
+        "confirmationMs": 560,
+        "graphClickMs": 646,
+        "optionDomMs": 485,
+        "candidateDomMs": 679,
+        "firstViewportVisibleMs": 696,
+        "automatedScroll": false,
+        "graphReadyDomMs": 560,
+        "excludedInteractionMs": 161,
+        "estimatedMachineVisibleMs": 535
+      }
+    },
+    {
+      "caseId": "GARLIC-02",
+      "imageSha256": "9a879db4266d05920fab392e5afb1163339e1c0a392caa6f8e45e514ffa249c9",
+      "profile": "empty",
+      "outcome": "suggestion_visible",
+      "stageTiming": {
+        "detectionResponseMs": 504,
+        "detectionBodyMs": 511,
+        "choiceVisibleMs": 535,
+        "graphResponseMs": 700,
+        "graphBodyMs": 715,
+        "suggestionDomMs": 720
+      },
+      "detectionHttp": 200,
+      "detectionSource": "real",
+      "detectorModel": "yolov8_food_ingredients",
+      "predictedClasses": [
+        "cabbage",
+        "garlic"
+      ],
+      "label": "garlic",
+      "confirmationAutomationMs": 80,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "graphSourceIngredient": "garlic",
+      "firstSuggestionVisibleMs": 720,
+      "candidates": [
+        "garlic powder",
+        "garlic paste"
+      ],
+      "terminalVisibleMs": 752,
+      "pairEvidence": [
+        {
+          "alternative": "garlic powder",
+          "identityStatus": "unresolved",
+          "originalFoodId": "8",
+          "candidateFoodId": null,
+          "outcome": "unresolved"
+        },
+        {
+          "alternative": "garlic paste",
+          "identityStatus": "unresolved",
+          "originalFoodId": "8",
+          "candidateFoodId": null,
+          "outcome": "unresolved"
+        }
+      ],
+      "viewportTiming": {
+        "submitted": true,
+        "confirmationMs": 551,
+        "graphClickMs": 632,
+        "optionDomMs": 474,
+        "candidateDomMs": 666,
+        "firstViewportVisibleMs": 684,
+        "automatedScroll": false,
+        "graphReadyDomMs": 551,
+        "excludedInteractionMs": 158,
+        "estimatedMachineVisibleMs": 526
+      }
+    },
+    {
+      "caseId": "CARROT-01",
+      "imageSha256": "da9cb6ac33fdaf903bb4d5686dbce8289c3e7f730ce32ad7197f4b3aa3c9cc1a",
+      "profile": "empty",
+      "outcome": "no_candidate",
+      "stageTiming": {
+        "detectionResponseMs": 423,
+        "detectionBodyMs": 425,
+        "choiceVisibleMs": 442
+      },
+      "detectionHttp": 200,
+      "detectionSource": "real",
+      "detectorModel": "yolov8_food_ingredients",
+      "predictedClasses": [
+        "carrot"
+      ],
+      "terminalVisibleMs": 447,
+      "viewportTiming": {
+        "submitted": true,
+        "confirmationMs": null,
+        "graphClickMs": null,
+        "optionDomMs": null,
+        "candidateDomMs": null,
+        "firstViewportVisibleMs": null,
+        "automatedScroll": false,
+        "graphReadyDomMs": null,
+        "excludedInteractionMs": null,
+        "estimatedMachineVisibleMs": null
+      }
+    },
+    {
+      "caseId": "CARROT-03",
+      "imageSha256": "aae481f69aa4376100a5a4f6ca7e61d523fc49e9baa1fe824b58de2cee453596",
+      "profile": "empty",
+      "outcome": "suggestion_visible",
+      "stageTiming": {
+        "detectionResponseMs": 592,
+        "detectionBodyMs": 596,
+        "choiceVisibleMs": 618,
+        "graphResponseMs": 778,
+        "graphBodyMs": 792,
+        "suggestionDomMs": 796
+      },
+      "detectionHttp": 200,
+      "detectionSource": "real",
+      "detectorModel": "yolov8_food_ingredients",
+      "predictedClasses": [
+        "carrot"
+      ],
+      "label": "carrot",
+      "confirmationAutomationMs": 71,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "graphSourceIngredient": "carrot",
+      "firstSuggestionVisibleMs": 796,
+      "candidates": [
+        "zucchini"
+      ],
+      "catalogSourceVisible": true,
+      "terminalVisibleMs": 832,
+      "pairEvidence": [
+        {
+          "alternative": "zucchini",
+          "identityStatus": "unresolved",
+          "originalFoodId": "245",
+          "candidateFoodId": null,
+          "outcome": "unresolved"
+        }
+      ],
+      "viewportTiming": {
+        "submitted": true,
+        "confirmationMs": 635,
+        "graphClickMs": 713,
+        "optionDomMs": 563,
+        "candidateDomMs": 747,
+        "firstViewportVisibleMs": 771,
+        "automatedScroll": false,
+        "graphReadyDomMs": 636,
+        "excludedInteractionMs": 149,
+        "estimatedMachineVisibleMs": 622
+      }
+    },
+    {
+      "caseId": "TOMATO-01",
+      "imageSha256": "8b8ce134acb743239dc07b639875e044caae6810ddef7fd69eb77643fa622437",
+      "profile": "empty",
+      "outcome": "suggestion_visible",
+      "stageTiming": {
+        "detectionResponseMs": 463,
+        "detectionBodyMs": 468,
+        "choiceVisibleMs": 493,
+        "graphResponseMs": 659,
+        "graphBodyMs": 671,
+        "suggestionDomMs": 679
+      },
+      "detectionHttp": 200,
+      "detectionSource": "real",
+      "detectorModel": "yolov8_food_ingredients",
+      "predictedClasses": [
+        "carrot",
+        "tomato"
+      ],
+      "label": "tomato",
+      "confirmationAutomationMs": 83,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "graphSourceIngredient": "tomato",
+      "firstSuggestionVisibleMs": 679,
+      "candidates": [
+        "canned tomatoes",
+        "roasted red peppers"
+      ],
+      "terminalVisibleMs": 713,
+      "pairEvidence": [
+        {
+          "alternative": "canned tomatoes",
+          "identityStatus": "unresolved",
+          "originalFoodId": null,
+          "candidateFoodId": null,
+          "outcome": "unresolved"
+        },
+        {
+          "alternative": "roasted red peppers",
+          "identityStatus": "unresolved",
+          "originalFoodId": null,
+          "candidateFoodId": null,
+          "outcome": "unresolved"
+        }
+      ],
+      "viewportTiming": {
+        "submitted": true,
+        "confirmationMs": 527,
+        "graphClickMs": 603,
+        "optionDomMs": 440,
+        "candidateDomMs": 635,
+        "firstViewportVisibleMs": 662,
+        "automatedScroll": false,
+        "graphReadyDomMs": 527,
+        "excludedInteractionMs": 163,
+        "estimatedMachineVisibleMs": 499
+      }
+    },
+    {
+      "caseId": "TOMATO-03",
+      "imageSha256": "d8a96e1311f647a88f8ce9ed6297cb413db69d629b21332b48ba56d233422bb1",
+      "profile": "empty",
+      "outcome": "no_candidate",
+      "stageTiming": {
+        "detectionResponseMs": 408,
+        "detectionBodyMs": 409,
+        "choiceVisibleMs": 421
+      },
+      "detectionHttp": 200,
+      "detectionSource": "real",
+      "detectorModel": "yolov8_food_ingredients",
+      "predictedClasses": [
+        "tomato"
+      ],
+      "terminalVisibleMs": 428,
+      "viewportTiming": {
+        "submitted": true,
+        "confirmationMs": null,
+        "graphClickMs": null,
+        "optionDomMs": null,
+        "candidateDomMs": null,
+        "firstViewportVisibleMs": null,
+        "automatedScroll": false,
+        "graphReadyDomMs": null,
+        "excludedInteractionMs": null,
+        "estimatedMachineVisibleMs": null
+      }
+    },
+    {
+      "caseId": "POTATO-01",
+      "imageSha256": "254340ebec69ca435b0814f352e04c4caff959bb3dd099232f2a2e2de05126d6",
+      "profile": "empty",
+      "outcome": "no_candidate",
+      "stageTiming": {
+        "detectionResponseMs": 483,
+        "detectionBodyMs": 492,
+        "choiceVisibleMs": 504
+      },
+      "detectionHttp": 200,
+      "detectionSource": "real",
+      "detectorModel": "yolov8_food_ingredients",
+      "predictedClasses": [
+        "potato"
+      ],
+      "terminalVisibleMs": 509,
+      "viewportTiming": {
+        "submitted": true,
+        "confirmationMs": null,
+        "graphClickMs": null,
+        "optionDomMs": null,
+        "candidateDomMs": null,
+        "firstViewportVisibleMs": null,
+        "automatedScroll": false,
+        "graphReadyDomMs": null,
+        "excludedInteractionMs": null,
+        "estimatedMachineVisibleMs": null
+      }
+    },
+    {
+      "caseId": "POTATO-03",
+      "imageSha256": "0560495f3de0d9f70c13ada833833ebf13c20bae3521b09fffc6c0eeeb4fcfec",
+      "profile": "empty",
+      "outcome": "suggestion_visible",
+      "stageTiming": {
+        "detectionResponseMs": 569,
+        "detectionBodyMs": 573,
+        "choiceVisibleMs": 597,
+        "graphResponseMs": 786,
+        "graphBodyMs": 800,
+        "suggestionDomMs": 805
+      },
+      "detectionHttp": 200,
+      "detectionSource": "real",
+      "detectorModel": "yolov8_food_ingredients",
+      "predictedClasses": [
+        "potato"
+      ],
+      "label": "potato",
+      "confirmationAutomationMs": 93,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "graphSourceIngredient": "potato",
+      "firstSuggestionVisibleMs": 805,
+      "candidates": [
+        "sweet potato"
+      ],
+      "catalogSourceVisible": true,
+      "terminalVisibleMs": 843,
+      "pairEvidence": [
+        {
+          "alternative": "sweet potato",
+          "identityStatus": "resolved",
+          "originalFoodId": "175",
+          "candidateFoodId": "92",
+          "outcome": "available",
+          "sharedCount": 199,
+          "elapsedMs": 76,
+          "responses": [
+            {
+              "foodId": "175",
+              "http": 200
+            },
+            {
+              "foodId": "92",
+              "http": 200
+            }
+          ]
+        }
+      ],
+      "viewportTiming": {
+        "submitted": true,
+        "confirmationMs": 637,
+        "graphClickMs": 732,
+        "optionDomMs": 550,
+        "candidateDomMs": 766,
+        "firstViewportVisibleMs": 789,
+        "automatedScroll": false,
+        "graphReadyDomMs": 637,
+        "excludedInteractionMs": 182,
+        "estimatedMachineVisibleMs": 607
+      }
+    },
+    {
+      "caseId": "BANANA-01",
+      "imageSha256": "27d45f346823d2e3c5294b8f7f09368a7eb4641b303f1902c76e67106b1b5253",
+      "profile": "empty",
+      "outcome": "suggestion_visible",
+      "stageTiming": {
+        "detectionResponseMs": 632,
+        "detectionBodyMs": 636,
+        "choiceVisibleMs": 667,
+        "graphResponseMs": 868,
+        "graphBodyMs": 882,
+        "suggestionDomMs": 889
+      },
+      "detectionHttp": 200,
+      "detectionSource": "real",
+      "detectorModel": "yolov8_food_ingredients",
+      "predictedClasses": [
+        "banana"
+      ],
+      "label": "banana",
+      "confirmationAutomationMs": 99,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "graphSourceIngredient": "banana",
+      "firstSuggestionVisibleMs": 889,
+      "candidates": [
+        "apple"
+      ],
+      "catalogSourceVisible": true,
+      "terminalVisibleMs": 927,
+      "pairEvidence": [
+        {
+          "alternative": "apple",
+          "identityStatus": "resolved",
+          "originalFoodId": "208",
+          "candidateFoodId": "105",
+          "outcome": "available",
+          "sharedCount": 172,
+          "elapsedMs": 67,
+          "responses": [
+            {
+              "foodId": "208",
+              "http": 200
+            },
+            {
+              "foodId": "105",
+              "http": 200
+            }
+          ]
+        }
+      ],
+      "viewportTiming": {
+        "submitted": true,
+        "confirmationMs": 704,
+        "graphClickMs": 805,
+        "optionDomMs": 602,
+        "candidateDomMs": 837,
+        "firstViewportVisibleMs": 856,
+        "automatedScroll": false,
+        "graphReadyDomMs": 704,
+        "excludedInteractionMs": 203,
+        "estimatedMachineVisibleMs": 653
+      }
+    },
+    {
+      "caseId": "BANANA-03",
+      "imageSha256": "721e32672cb5de0bc3138243884c4e000a25f42942007b00c0452ae0754150e0",
+      "profile": "empty",
+      "outcome": "wrong_or_out_of_scope",
+      "stageTiming": {
+        "detectionResponseMs": 438,
+        "detectionBodyMs": 444,
+        "choiceVisibleMs": 466
+      },
+      "detectionHttp": 200,
+      "detectionSource": "real",
+      "detectorModel": "yolov8_food_ingredients",
+      "predictedClasses": [
+        "mango"
+      ],
+      "label": "mango",
+      "terminalVisibleMs": 477,
+      "viewportTiming": {
+        "submitted": true,
+        "confirmationMs": null,
+        "graphClickMs": null,
+        "optionDomMs": 427,
+        "candidateDomMs": null,
+        "firstViewportVisibleMs": null,
+        "automatedScroll": false,
+        "graphReadyDomMs": null,
+        "excludedInteractionMs": null,
+        "estimatedMachineVisibleMs": null
+      }
+    },
+    {
+      "caseId": "APPLE-01",
+      "imageSha256": "54128d2068f20b53117c3e31e4d5303035a775708c4df9139886022106b58a5f",
+      "profile": "empty",
+      "outcome": "suggestion_visible",
+      "stageTiming": {
+        "detectionResponseMs": 644,
+        "detectionBodyMs": 648,
+        "choiceVisibleMs": 673,
+        "graphResponseMs": 844,
+        "graphBodyMs": 853,
+        "suggestionDomMs": 861
+      },
+      "detectionHttp": 200,
+      "detectionSource": "real",
+      "detectorModel": "yolov8_food_ingredients",
+      "predictedClasses": [
+        "apple"
+      ],
+      "label": "apple",
+      "confirmationAutomationMs": 84,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "graphSourceIngredient": "apple",
+      "firstSuggestionVisibleMs": 861,
+      "candidates": [
+        "pear"
+      ],
+      "catalogSourceVisible": true,
+      "terminalVisibleMs": 900,
+      "pairEvidence": [
+        {
+          "alternative": "pear",
+          "identityStatus": "resolved",
+          "originalFoodId": "105",
+          "candidateFoodId": "152",
+          "outcome": "available",
+          "sharedCount": 195,
+          "elapsedMs": 83,
+          "responses": [
+            {
+              "foodId": "152",
+              "http": 200
+            },
+            {
+              "foodId": "105",
+              "http": 200
+            }
+          ]
+        }
+      ],
+      "viewportTiming": {
+        "submitted": true,
+        "confirmationMs": 703,
+        "graphClickMs": 780,
+        "optionDomMs": 613,
+        "candidateDomMs": 811,
+        "firstViewportVisibleMs": 848,
+        "automatedScroll": false,
+        "graphReadyDomMs": 703,
+        "excludedInteractionMs": 167,
+        "estimatedMachineVisibleMs": 681
+      }
+    },
+    {
+      "caseId": "APPLE-03",
+      "imageSha256": "8e0135a276bbddbc878076466d7c8584b3e67ee5d71ca43b415fe91a54994eac",
+      "profile": "empty",
+      "outcome": "suggestion_visible",
+      "stageTiming": {
+        "detectionResponseMs": 347,
+        "detectionBodyMs": 351,
+        "choiceVisibleMs": 375,
+        "graphResponseMs": 607,
+        "graphBodyMs": 620,
+        "suggestionDomMs": 625
+      },
+      "detectionHttp": 200,
+      "detectionSource": "real",
+      "detectorModel": "yolov8_food_ingredients",
+      "predictedClasses": [
+        "apple",
+        "mango"
+      ],
+      "label": "apple",
+      "confirmationAutomationMs": 87,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "graphSourceIngredient": "apple",
+      "firstSuggestionVisibleMs": 625,
+      "candidates": [
+        "pear"
+      ],
+      "catalogSourceVisible": true,
+      "terminalVisibleMs": 664,
+      "pairEvidence": [
+        {
+          "alternative": "pear",
+          "identityStatus": "resolved",
+          "originalFoodId": "105",
+          "candidateFoodId": "152",
+          "outcome": "available",
+          "sharedCount": 195,
+          "elapsedMs": 67,
+          "responses": [
+            {
+              "foodId": "105",
+              "http": 200
+            },
+            {
+              "foodId": "152",
+              "http": 200
+            }
+          ]
+        }
+      ],
+      "viewportTiming": {
+        "submitted": true,
+        "confirmationMs": 424,
+        "graphClickMs": 559,
+        "optionDomMs": 332,
+        "candidateDomMs": 591,
+        "firstViewportVisibleMs": 608,
+        "automatedScroll": false,
+        "graphReadyDomMs": 424,
+        "excludedInteractionMs": 227,
+        "estimatedMachineVisibleMs": 381
+      }
+    },
+    {
+      "caseId": "LEMON-01",
+      "imageSha256": "96db18d709412be732c6b8d815ccddc5feb554ece27a4b9aa7f4e47c2809a751",
+      "profile": "peanuts",
+      "outcome": "constraint_evidence_incomplete",
+      "stageTiming": {
+        "detectionResponseMs": 459,
+        "detectionBodyMs": 464,
+        "choiceVisibleMs": 489,
+        "graphResponseMs": 671,
+        "graphBodyMs": 672
+      },
+      "detectionHttp": 200,
+      "detectionSource": "real",
+      "detectorModel": "yolov8_food_ingredients",
+      "predictedClasses": [
+        "lemon"
+      ],
+      "label": "lemon",
+      "confirmationAutomationMs": 87,
+      "graphHttp": 200,
+      "graphStatus": "constraint_evidence_incomplete",
+      "graphSourceIngredient": "lemon",
+      "terminalVisibleMs": 683,
+      "viewportTiming": {
+        "submitted": true,
+        "confirmationMs": 539,
+        "graphClickMs": 622,
+        "optionDomMs": 446,
+        "candidateDomMs": null,
+        "firstViewportVisibleMs": null,
+        "automatedScroll": false,
+        "graphReadyDomMs": 539,
+        "excludedInteractionMs": null,
+        "estimatedMachineVisibleMs": null
+      }
+    }
+  ]
+}

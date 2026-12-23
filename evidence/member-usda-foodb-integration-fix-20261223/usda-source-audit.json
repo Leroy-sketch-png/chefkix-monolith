@@ -1,0 +1,31 @@
+{
+  "scope": "All committed USDA Foundation index rows compared to pinned source JSON and archive; read-only audit authorized by current request",
+  "checks": {
+    "source_json_pin_matches": true,
+    "source_archive_pin_matches": true,
+    "source_id_unique": true,
+    "food_count_matches": true,
+    "archive_contains_exact_json": true,
+    "label_inventory_matches": true,
+    "all_selected_nutrient_fields_match": true
+  },
+  "source_records": 424,
+  "indexed_records": 424,
+  "all_source_nutrient_rows": 22138,
+  "all_source_nutrient_ids": 235,
+  "selected_nutrient_ids": [
+    1003,
+    1004,
+    1005,
+    1008,
+    1089,
+    1093
+  ],
+  "stats": {
+    "fields_checked": 22473,
+    "nutrient_rows": 2043,
+    "reported_zero": 171
+  },
+  "source_loq_fields": {},
+  "differences": []
+}

@@ -1,0 +1,328 @@
+{
+  "origin": "Deterministic suggestion only; actual backend recipes/profile and rebuilt USDA production chunk",
+  "checks": [
+    {
+      "name": "butter-coconut",
+      "first": "Butter, stick, unsalted",
+      "second": "Oil, coconut",
+      "rows": [
+        {
+          "nutrientId": 1004,
+          "first": 81.5,
+          "second": 99.1,
+          "unit": "g",
+          "pass": true
+        },
+        {
+          "nutrientId": 1089,
+          "first": 0.03,
+          "second": 0.05,
+          "unit": "mg",
+          "pass": true
+        },
+        {
+          "nutrientId": 1093,
+          "first": 10,
+          "second": 0,
+          "unit": "mg",
+          "pass": true
+        }
+      ],
+      "sourceVisible": true,
+      "basisVisible": true,
+      "basisFullyVisible": true,
+      "pass": true
+    },
+    {
+      "name": "chicken-forms",
+      "first": "Chicken, breast, boneless, skinless, raw",
+      "second": "Chicken, thigh, boneless, skinless, raw",
+      "rows": [
+        {
+          "nutrientId": 1003,
+          "first": 22.5,
+          "second": 18.6,
+          "unit": "g",
+          "pass": true
+        },
+        {
+          "nutrientId": 1004,
+          "first": 1.93,
+          "second": 7.92,
+          "unit": "g",
+          "pass": true
+        },
+        {
+          "nutrientId": 1005,
+          "first": 0,
+          "second": 0,
+          "unit": "g",
+          "pass": true
+        },
+        {
+          "nutrientId": 1089,
+          "first": 0.354,
+          "second": 0.602,
+          "unit": "mg",
+          "pass": true
+        },
+        {
+          "nutrientId": 1093,
+          "first": 65.8,
+          "second": 62.3,
+          "unit": "mg",
+          "pass": true
+        }
+      ],
+      "sourceVisible": true,
+      "basisVisible": true,
+      "basisFullyVisible": true,
+      "pass": true
+    },
+    {
+      "name": "cream-oil",
+      "first": "Cream, heavy",
+      "second": "Oil, coconut",
+      "rows": [
+        {
+          "nutrientId": 1003,
+          "first": 2.02,
+          "second": 0,
+          "unit": "g",
+          "pass": true
+        },
+        {
+          "nutrientId": 1004,
+          "first": 35.6,
+          "second": 99.1,
+          "unit": "g",
+          "pass": true
+        },
+        {
+          "nutrientId": 1005,
+          "first": 3.8,
+          "second": 0.84,
+          "unit": "g",
+          "pass": true
+        },
+        {
+          "nutrientId": 1089,
+          "first": 0,
+          "second": 0.05,
+          "unit": "mg",
+          "pass": true
+        },
+        {
+          "nutrientId": 1093,
+          "first": 20.6,
+          "second": 0,
+          "unit": "mg",
+          "pass": true
+        }
+      ],
+      "sourceVisible": true,
+      "basisVisible": true,
+      "basisFullyVisible": true,
+      "pass": true
+    },
+    {
+      "name": "garlic-oil",
+      "first": "Garlic, raw",
+      "second": "Oil, coconut",
+      "rows": [
+        {
+          "nutrientId": 1003,
+          "first": 6.62,
+          "second": 0,
+          "unit": "g",
+          "pass": true
+        },
+        {
+          "nutrientId": 1004,
+          "first": 0.38,
+          "second": 99.1,
+          "unit": "g",
+          "pass": true
+        },
+        {
+          "nutrientId": 1005,
+          "first": 28.2,
+          "second": 0.84,
+          "unit": "g",
+          "pass": true
+        },
+        {
+          "nutrientId": 1008,
+          "first": 143,
+          "second": 833,
+          "unit": "kcal",
+          "pass": true
+        }
+      ],
+      "sourceVisible": true,
+      "basisVisible": true,
+      "basisFullyVisible": true,
+      "pass": true
+    },
+    {
+      "name": "no-shared-nutrients",
+      "reason": "noSharedNutrients",
+      "pass": true
+    },
+    {
+      "name": "generic",
+      "reason": "noComparablePair",
+      "pass": true
+    },
+    {
+      "name": "unknown",
+      "reason": "noComparablePair",
+      "pass": true
+    },
+    {
+      "name": "same-record",
+      "reason": "sameReference",
+      "pass": true
+    },
+    {
+      "name": "ambiguous",
+      "reason": "ambiguousReference",
+      "pass": true
+    }
+  ],
+  "negativeSourceRecords": [
+    {
+      "fdcId": 2727566,
+      "description": "Chicken, drumstick, meat and skin, raw",
+      "values": [
+        {
+          "nutrientId": 1005,
+          "amount": -0.475,
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "fdcId": 2727567,
+      "description": "Chicken, thigh, meat and skin, raw",
+      "values": [
+        {
+          "nutrientId": 1005,
+          "amount": -0.173,
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "fdcId": 2727568,
+      "description": "Chicken, wing, meat and skin, raw",
+      "values": [
+        {
+          "nutrientId": 1005,
+          "amount": -0.459,
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "fdcId": 2727569,
+      "description": "Chicken, breast, meat and skin, raw",
+      "values": [
+        {
+          "nutrientId": 1005,
+          "amount": -0.428,
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "fdcId": 2727570,
+      "description": "Lamb, ground, raw",
+      "values": [
+        {
+          "nutrientId": 1005,
+          "amount": -0.251,
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "fdcId": 2727571,
+      "description": "Bison, ground, raw",
+      "values": [
+        {
+          "nutrientId": 1005,
+          "amount": -0.15,
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "fdcId": 2727575,
+      "description": "Pork, chop, center cut, raw",
+      "values": [
+        {
+          "nutrientId": 1005,
+          "amount": -0.562,
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "fdcId": 2727576,
+      "description": "Pork, belly, with skin, raw",
+      "values": [
+        {
+          "nutrientId": 1005,
+          "amount": -0.705,
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "fdcId": 2747656,
+      "description": "Halibut, frozen, wild caught",
+      "values": [
+        {
+          "nutrientId": 1005,
+          "amount": -0.06,
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "fdcId": 2747673,
+      "description": "Tuna, ahi or yellowfin, frozen, wild caught",
+      "values": [
+        {
+          "nutrientId": 1005,
+          "amount": -0.104,
+          "pass": true
+        }
+      ],
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "fooDBReference": {
+    "origin": "Fixed Coconut oil suggestion, real identity and compound APIs",
+    "pass": true,
+    "text": "Pinned FooDB check for this suggestion\n\nThe source export withheld additional known links for one or both foods. This overlap may be incomplete.\n\nButter · foodb:1.0:food-id:667 (FOOD00648) → Coconut oil · foodb:1.0:food-id:973 (FOOD00941)\n\n17 shared listed compounds matched by exact source compound ID.\n\nShow shared compound IDs\nShow source provenance\n\nListed presence does not establish amount, recipe fit, nutrition, flavor, allergen status, or safety."
+  },
+  "loadRetry": {
+    "injectedChunkFailure": true,
+    "errorVisible": true,
+    "retryLoaded": true,
+    "failedRequests": 1
+  },
+  "pass": true
+}

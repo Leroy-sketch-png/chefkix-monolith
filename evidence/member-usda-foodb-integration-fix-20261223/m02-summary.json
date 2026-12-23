@@ -1,0 +1,19 @@
+{
+  "outcomes": {
+    "suggestion_visible": 13,
+    "wrong_or_out_of_scope": 4,
+    "no_candidate": 9,
+    "constraint_evidence_incomplete": 1
+  },
+  "images": 26,
+  "extraPeanutsAttempt": 1,
+  "latencyMs": {
+    "conditionalN": 13,
+    "min": 608,
+    "median": 753,
+    "max": 2359,
+    "p95NearestRank": 2359,
+    "under3000": 13
+  },
+  "scope": "Frozen descriptive images replayed once with warmed YOLO and automated confirmation; misses and withheld retained; not full prospective cohort or a production latency guarantee"
+}

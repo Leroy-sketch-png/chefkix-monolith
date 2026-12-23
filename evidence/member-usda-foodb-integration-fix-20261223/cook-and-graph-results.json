@@ -1,0 +1,51 @@
+{
+  "scope": "Current production local build; synthetic recipes and identity; Cook start and cleanup only",
+  "cook": {
+    "startEnabled": true,
+    "sessionResponse": {
+      "http": 200,
+      "body": {
+        "success": true,
+        "statusCode": 200,
+        "data": {
+          "sessionId": "6b2bee3fe241df5da5265ae0",
+          "recipeId": "6afd5f083c6d3b37d144bd12",
+          "status": "in_progress",
+          "startedAt": "2026-12-23T15:52:31.302",
+          "completedAt": null,
+          "currentStep": 1,
+          "completedSteps": [],
+          "activeTimers": [],
+          "recipe": {
+            "id": "6afd5f083c6d3b37d144bd12",
+            "title": "Banana Bread",
+            "totalSteps": 2,
+            "xpReward": 0,
+            "coverImageUrl": []
+          },
+          "baseXpAwarded": null,
+          "pendingXp": null,
+          "remainingXpAwarded": null,
+          "postId": null,
+          "postDeadline": null,
+          "daysRemaining": null
+        }
+      }
+    },
+    "sessionCreated": true,
+    "uiText": "Skip to main content\nSkip to content\nChefkix\nEN\nHome\nFeed\nExplore\nCreate\nMessages\nNotifications\nProfile\nMore\n\nRECIPE DETAIL\n\nCooking workspace\nExplore\nBanana Bread\nBeginner\nBanana Bread\n\nMix butter into banana bread batter before baking.\n\nfixture-0\n\n@fixture-0\n\nTotal Time: 10 min\n2 servings\nBeginner\n3 views\nContinue Cooking\n0\nL\nSave\nS\nShare\nTogether\nShopping List\nAI Remix\nManage\nOther\nXP Reward\nEstimated XP Reward\n\nBased on difficulty, steps, and time\n\n+0\nIngredients\n\nFor 2 servings\n\n100 g Butter\nNotes\n1 whole Banana\nNotes\nInstructions\n1\nPrepare\n\nMix butter into banana bread batter before baking.\n\n2\nFinish\n\nFinish this local test step.\n\nYou Might Also Like\nCucumber salad\n10 min\nEasy\nLocal lemon salad\n10 min\nEasy\nUSDA reference test\n10 min\nEasy\nMeasured garlic test\n10 min\nEasy\nUnspecified garlic test\n10 min\nEasy\nBanana Bread\n10 min\n•\n+0 XP\nProgress\n0%\n1\n2\nSTEP 1 OF 2\nPrepare\n\nMix butter into banana bread batter before baking.\n\n🧾\nIngredients\n100 g Butter\n1 whole Banana\nStep 1 of 2. Prepare. Mix butter into banana bread batter before baking.\nNext Step\nHow should ChefKix guide this cook?\nGuide me aloud\nStay quiet\n\nTimer chimes and vibration stay available either way.",
+    "cleanupHttp": 200
+  },
+  "graph": {
+    "fooDBCompare": true,
+    "text": "A\n\nSELECTED FOOD\n\nLemon\n\nChange\nB\n\nSELECTED FOOD\n\nLime\n\nChange\n\nWe match the same source compound IDs—not similar-sounding names.\n\nShow what they share\n\nFIRST FOOD\n\nLemon\nfoodb:1.0:food-id:54\n\nSECOND FOOD\n\nLime\nfoodb:1.0:food-id:53\n\nTake either food into recipe search\n\nSearch recipes for Lemon\nSearch recipes for Lime\n\nListed in both records\n\n192matching compounds\n\n192 shared listed compounds found.\n\nThe source export withheld additional known links for one or both foods. This overlap may be incomplete.\n\nIn Lemon’s returned list, not Lime’s\n\n1\n\nIn Lime’s returned list, not Lemon’s\n\n2\n\nFind a listed compound\n\nFilters names in these returned lists; it does not add meaning beyond the source records.\n\nBrowse 192 matching compound names\n›\nBrowse 1 compound listed for Lemon, not Lime\n›\nBrowse 2 compounds listed for Lime, not Lemon\n›\n\nThis comparison covers listed compound presence in a selected FooDB subset only. It does not describe amounts, nutrition, flavor, safety, allergens, or whether one food can replace another.",
+    "research": {
+      "http": 200
+    },
+    "researchUi": {
+      "pinsVisible": true,
+      "text": "Pinned observations\nT395 directed training observation\n726 → 1351 · 106 TRAIN_PAIRS\nFooDB compound presence\n667 → 973 · 17 shared listed compounds\n\nFooDB graph: a187fe108dc2e716169344f3cb120c881a8e481b923351acfd49881cf5a6a01f\nT395 bundle: ade85c3312b8d72c851c525d34869e70d759aec144b0d1c2d6d2be6f114c1ef1\nT395 snapshot: 6,633 nodes · 23,185 edges\n\nIdentity crosswalk source: FooDB 1.0 JSON 2020-04-07 · FooDB Food.json SHA-256 c8a0bcd193ea37b11f7a2e5ade6306fe27309a4bda2e390924548483ec7c881e",
+      "outsidePairRefused": true
+    }
+  }
+}

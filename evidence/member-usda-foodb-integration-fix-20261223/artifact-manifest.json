@@ -1,0 +1,165 @@
+{
+  "scope": "Local USDA/FooDB fix acceptance. No credentials, source ZIP/JSON tables, raw FooDB oracle, raw provider logs, original input images or model weights.",
+  "files": [
+    {
+      "path": "attempts.json",
+      "bytes": 1249,
+      "sha256": "6edf5e9daf71cb90e2f49f4879f6041299757887525327c9689b384c86745aab"
+    },
+    {
+      "path": "ci.json",
+      "bytes": 5020,
+      "sha256": "81ebfd8cc3a66e72080bed5e5ae264deecceb4d964fbdf59012b211f6bdbf33b"
+    },
+    {
+      "path": "cook-and-graph-results.json",
+      "bytes": 4191,
+      "sha256": "95f646219b56268e770cc5914dfa476462de055ee5d310a3a8c7fafce3d10448"
+    },
+    {
+      "path": "foodb-full-api-audit.json",
+      "bytes": 678,
+      "sha256": "b0b7fe8689979f7ba7770b63284a9c67a0bf4ed8dbab9b91eb9dad81aaa152bb"
+    },
+    {
+      "path": "identity-runtime.json",
+      "bytes": 52,
+      "sha256": "8dc424244d75229865c0a5f28e12a86ceff490e1553022e8859e02c9e611ee6d"
+    },
+    {
+      "path": "images/cook-now-session.png",
+      "bytes": 149084,
+      "sha256": "81617c8c76f55e648ca8cdfce15f899170ea319809bd361c2c5cfecadfdad3a6"
+    },
+    {
+      "path": "images/foodb-fixed-butter-coconut.png",
+      "bytes": 267110,
+      "sha256": "d143a67217e77b6957e52562b42a8a702d7359dde49ca92a1502286c79c70f0b"
+    },
+    {
+      "path": "images/lemon-confirmation.png",
+      "bytes": 434859,
+      "sha256": "974d1bd8907219c624467cede4251fc2d62765ea888eb251dc569702df777fcd"
+    },
+    {
+      "path": "images/lemon-empty.png",
+      "bytes": 305218,
+      "sha256": "982bf1bc20952f1c197d9df520587c7291aef35030e3f8785647b0e9f5db8114"
+    },
+    {
+      "path": "images/lemon-peanuts.png",
+      "bytes": 320049,
+      "sha256": "59973d1e2e2860ddc2b21fc211bd0ab5ade9760deb77b664f84756b862206c1b"
+    },
+    {
+      "path": "images/m01-butter-1.png",
+      "bytes": 272664,
+      "sha256": "5a3c44484d7822ddd6fbd4712837b3aba4b15785d89f9618e4a63729d69cb91e"
+    },
+    {
+      "path": "images/m01-cucumber-2.png",
+      "bytes": 318328,
+      "sha256": "c258df14268734a40e812f62cebd618e9074e66908095f6b6c42b904fe7cd698"
+    },
+    {
+      "path": "images/m03-foodb-compare.png",
+      "bytes": 86052,
+      "sha256": "a7da09b5faf1e3874724837f8089d6339c9f0332bd722c9775f13905fc7a8953"
+    },
+    {
+      "path": "images/m03-research-pair.png",
+      "bytes": 202001,
+      "sha256": "7f5db7a3a09f463e4a5cd52581e3b63655b973987b0bbb08d70243932ed1c39b"
+    },
+    {
+      "path": "images/usda-butter-coconut.png",
+      "bytes": 305550,
+      "sha256": "e6068510672927de659a0679b86f7579c8dc5c69c4f64f656dd5e182ab855558"
+    },
+    {
+      "path": "images/usda-chicken-forms.png",
+      "bytes": 304092,
+      "sha256": "9e85c045da64f8d145df447bd22729b3393a8a838e864f62da4861c3e55f042f"
+    },
+    {
+      "path": "images/usda-cream-oil.png",
+      "bytes": 305290,
+      "sha256": "53e8c69afb61cd90ca27d5fe8ba995aaabba31d173ba7d52d5527fde21cea293"
+    },
+    {
+      "path": "images/usda-garlic-oil.png",
+      "bytes": 305170,
+      "sha256": "ea68added4f4891e30bd63bf0fed2ad7f5560c648cacf44f5354e1a63680da7e"
+    },
+    {
+      "path": "images/usda-load-error.png",
+      "bytes": 300812,
+      "sha256": "039d2508db8175ad3f355de6be820e0738148d7cfa819d4e7ede115fa1db4283"
+    },
+    {
+      "path": "images/usda-negative-basis.png",
+      "bytes": 306733,
+      "sha256": "ed3ed9178713bbc98fb4422f87b9e14c3c018a760344d578d8432f3e68f22050"
+    },
+    {
+      "path": "images/usda-negative-source.png",
+      "bytes": 303219,
+      "sha256": "793bbf34bfd93f14a1545b84f741b0820cc6bda6a8d7f1a09ab5d0469d71bcf3"
+    },
+    {
+      "path": "m01-results.json",
+      "bytes": 3954,
+      "sha256": "21da63cb3136df2b81b686de5158a006482f828b5b9c001fd33bdef34a6fbb67"
+    },
+    {
+      "path": "m02-cohort.json",
+      "bytes": 38980,
+      "sha256": "5bda6943422e23866a2bb8089ee903c70aab906a8a4e30026d638a43634a0660"
+    },
+    {
+      "path": "m02-summary.json",
+      "bytes": 530,
+      "sha256": "bea9edab74067bc0f6a802196ffd17bab4114b77a7447586976cac91efe4e976"
+    },
+    {
+      "path": "photo-source.json",
+      "bytes": 625,
+      "sha256": "d49aa48fa1dbc25161985eb5d7cf6372d78f56ab4601445d6f0b60cf40836d73"
+    },
+    {
+      "path": "provider-calls.json",
+      "bytes": 550,
+      "sha256": "cac0bc8f65218318f0b1fe19245acb37f08f7ff81afcb2d3006ed605e930475f"
+    },
+    {
+      "path": "README.md",
+      "bytes": 18064,
+      "sha256": "40e1e70d5639ce29ee26719b6d5b85c523d5a3d9bfccc545fe62381832d3732d"
+    },
+    {
+      "path": "runtime-read-audit.json",
+      "bytes": 10128,
+      "sha256": "4f1b9c6ffef6189d6fee1d5bccc5289c358036806a968a0d276d357e76b2a3d8"
+    },
+    {
+      "path": "source-regeneration.json",
+      "bytes": 276,
+      "sha256": "b86774f49cbf450729d9c7ebb2dfdc470be4c6914a68931b9109e8ae1db99833"
+    },
+    {
+      "path": "test-summary.json",
+      "bytes": 19327,
+      "sha256": "4bfa76b8596e04b5a276023dca27512614fdefade03509d83dc6ed312b38eb76"
+    },
+    {
+      "path": "usda-browser.json",
+      "bytes": 7328,
+      "sha256": "8590d688425c268ee641b96caa7a77aca2a142488703b445a053f148c43875fb"
+    },
+    {
+      "path": "usda-source-audit.json",
+      "bytes": 793,
+      "sha256": "83467bc88f7c1b3d786fda6fbe3e7294fe6802d0b29e239d914460877f788081"
+    }
+  ]
+}

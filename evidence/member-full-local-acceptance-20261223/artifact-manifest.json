@@ -108,8 +108,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 25483,
-      "sha256": "a6a8763a04020db60c2a08b7558c76aaff7161f64636f706c2f06666ecd5e94f"
+      "bytes": 26072,
+      "sha256": "4848af691c5665abec20369f933cca49d2cf54b1907519db3e93817533bef871"
     },
     {
       "path": "runtime-read-audit.json",
