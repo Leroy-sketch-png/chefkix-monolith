@@ -1,0 +1,10 @@
+{
+  "success": true,
+  "numTotalTests": 63,
+  "numPassedTests": 63,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTotalTestSuites": 5,
+  "numPassedTestSuites": 5,
+  "scope": "Five selected scan and substitution suites; no full FE build or suite claimed."
+}

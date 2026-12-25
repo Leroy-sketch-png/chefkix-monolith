@@ -1,0 +1,3011 @@
+[
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a06951c"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "garlic",
+    "name": "Garlic",
+    "aliases": [
+      "ail",
+      "ajo",
+      "toi"
+    ],
+    "category": "produce",
+    "commonUnits": [
+      "cloves",
+      "heads",
+      "tsp minced"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Garlic powder",
+        "context": "general",
+        "ratio": 0.25
+      },
+      {
+        "alternative": "Shallot",
+        "context": "in sauteing",
+        "ratio": 1.5
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-02T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a06951d"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "ginger",
+    "name": "Ginger",
+    "aliases": [
+      "gung",
+      "jengibre"
+    ],
+    "category": "produce",
+    "commonUnits": [
+      "piece",
+      "tbsp grated",
+      "tsp ground"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Ground ginger",
+        "context": "in baking",
+        "ratio": 0.25
+      },
+      {
+        "alternative": "Galangal",
+        "context": "in thai cooking",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-06T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a06951e"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "onion",
+    "name": "Onion",
+    "aliases": [
+      "yellow onion",
+      "brown onion"
+    ],
+    "category": "produce",
+    "commonUnits": [
+      "whole",
+      "cups diced"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Shallot",
+        "context": "general",
+        "ratio": 1.5
+      },
+      {
+        "alternative": "Leek",
+        "context": "in soups",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-28T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a06951f"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "shallot",
+    "name": "Shallot",
+    "aliases": [
+      "echalote"
+    ],
+    "category": "produce",
+    "commonUnits": [
+      "whole",
+      "tbsp minced"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Red onion",
+        "context": "general",
+        "ratio": 0.5
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-15T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069520"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "lemongrass",
+    "name": "Lemongrass",
+    "aliases": [
+      "xa",
+      "serai"
+    ],
+    "category": "produce",
+    "commonUnits": [
+      "stalks",
+      "tbsp minced"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Lemon zest",
+        "context": "general",
+        "ratio": 0.5
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-27T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069521"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "cilantro",
+    "name": "Cilantro",
+    "aliases": [
+      "coriander leaves",
+      "rau mui",
+      "pak chee"
+    ],
+    "category": "produce",
+    "commonUnits": [
+      "bunches",
+      "cups chopped"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Flat-leaf parsley",
+        "context": "general",
+        "ratio": 1
+      },
+      {
+        "alternative": "Thai basil",
+        "context": "in asian dishes",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069522"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "thai basil",
+    "name": "Thai Basil",
+    "aliases": [
+      "hung que",
+      "horapa"
+    ],
+    "category": "produce",
+    "commonUnits": [
+      "bunches",
+      "cups"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Sweet basil + mint",
+        "context": "general",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-09T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069523"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "lime",
+    "name": "Lime",
+    "aliases": [
+      "chanh"
+    ],
+    "category": "produce",
+    "commonUnits": [
+      "whole",
+      "tbsp juice"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Lemon",
+        "context": "general",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-06T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069524"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "lemon",
+    "name": "Lemon",
+    "aliases": [],
+    "category": "produce",
+    "commonUnits": [
+      "whole",
+      "tbsp juice",
+      "tsp zest"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Lime",
+        "context": "general",
+        "ratio": 1
+      },
+      {
+        "alternative": "Rice vinegar",
+        "context": "for acidity",
+        "ratio": 0.5
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-04T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069525"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "avocado",
+    "name": "Avocado",
+    "aliases": [
+      "aguacate"
+    ],
+    "category": "produce",
+    "commonUnits": [
+      "whole",
+      "cups mashed"
+    ],
+    "allergenFlags": [],
+    "substitutions": [],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-26T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069526"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "tomato",
+    "name": "Tomato",
+    "aliases": [
+      "tomate"
+    ],
+    "category": "produce",
+    "commonUnits": [
+      "whole",
+      "cups diced",
+      "can (400g)"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Canned tomatoes",
+        "context": "in cooking",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-29T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069527"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "bell pepper",
+    "name": "Bell Pepper",
+    "aliases": [
+      "capsicum",
+      "sweet pepper"
+    ],
+    "category": "produce",
+    "commonUnits": [
+      "whole",
+      "cups sliced"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Poblano pepper",
+        "context": "for mild heat",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-01T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069528"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "mushrooms",
+    "name": "Mushrooms",
+    "aliases": [
+      "button mushrooms",
+      "champignon"
+    ],
+    "category": "produce",
+    "commonUnits": [
+      "g",
+      "cups sliced"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Shiitake mushrooms",
+        "context": "for umami",
+        "ratio": 1
+      },
+      {
+        "alternative": "Eggplant",
+        "context": "for texture",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-03T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069529"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "spinach",
+    "name": "Spinach",
+    "aliases": [],
+    "category": "produce",
+    "commonUnits": [
+      "g",
+      "cups",
+      "bunches"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Kale",
+        "context": "general",
+        "ratio": 1
+      },
+      {
+        "alternative": "Swiss chard",
+        "context": "in cooking",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-16T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a06952a"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "sweet potato",
+    "name": "Sweet Potato",
+    "aliases": [
+      "yam"
+    ],
+    "category": "produce",
+    "commonUnits": [
+      "whole",
+      "cups cubed"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Butternut squash",
+        "context": "general",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-20T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a06952b"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "napa cabbage",
+    "name": "Napa Cabbage",
+    "aliases": [
+      "Chinese cabbage",
+      "baechu"
+    ],
+    "category": "produce",
+    "commonUnits": [
+      "heads",
+      "cups shredded"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Savoy cabbage",
+        "context": "general",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-28T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a06952c"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "daikon",
+    "name": "Daikon",
+    "aliases": [
+      "white radish",
+      "mooli"
+    ],
+    "category": "produce",
+    "commonUnits": [
+      "whole",
+      "cups grated"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Jicama",
+        "context": "for crunch",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-15T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a06952d"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "green onion",
+    "name": "Green Onion",
+    "aliases": [
+      "scallion",
+      "spring onion",
+      "hanh la"
+    ],
+    "category": "produce",
+    "commonUnits": [
+      "stalks",
+      "cups sliced"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Chives",
+        "context": "as garnish",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-30T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a06952e"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "bean sprouts",
+    "name": "Bean Sprouts",
+    "aliases": [
+      "gia",
+      "moyashi"
+    ],
+    "category": "produce",
+    "commonUnits": [
+      "g",
+      "cups"
+    ],
+    "allergenFlags": [],
+    "substitutions": [],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-25T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a06952f"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "banana blossom",
+    "name": "Banana Blossom",
+    "aliases": [
+      "banana flower",
+      "bap chuoi"
+    ],
+    "category": "produce",
+    "commonUnits": [
+      "whole",
+      "cups shredded"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Shredded cabbage",
+        "context": "for texture",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-19T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069530"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "korean radish",
+    "name": "Korean Radish",
+    "aliases": [
+      "mu"
+    ],
+    "category": "produce",
+    "commonUnits": [
+      "whole",
+      "cups cubed"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Daikon",
+        "context": "general",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-04T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069531"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "chicken breast",
+    "name": "Chicken Breast",
+    "aliases": [],
+    "category": "protein",
+    "commonUnits": [
+      "g",
+      "pieces"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Chicken thigh",
+        "context": "for more flavor",
+        "ratio": 1
+      },
+      {
+        "alternative": "Tofu",
+        "context": "vegan",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-02T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069532"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "chicken thigh",
+    "name": "Chicken Thigh",
+    "aliases": [],
+    "category": "protein",
+    "commonUnits": [
+      "g",
+      "pieces"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Chicken breast",
+        "context": "for less fat",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-29T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069533"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "ground beef",
+    "name": "Ground Beef",
+    "aliases": [
+      "minced beef"
+    ],
+    "category": "protein",
+    "commonUnits": [
+      "g",
+      "lb"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Ground turkey",
+        "context": "for less fat",
+        "ratio": 1
+      },
+      {
+        "alternative": "Impossible meat",
+        "context": "plant-based",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-23T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069534"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "pork belly",
+    "name": "Pork Belly",
+    "aliases": [
+      "thit heo ba chi"
+    ],
+    "category": "protein",
+    "commonUnits": [
+      "g",
+      "slices"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Pork shoulder",
+        "context": "for braising",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-11T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069535"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "salmon",
+    "name": "Salmon",
+    "aliases": [
+      "salmon fillet"
+    ],
+    "category": "protein",
+    "commonUnits": [
+      "g",
+      "fillets"
+    ],
+    "allergenFlags": [
+      "fish"
+    ],
+    "substitutions": [
+      {
+        "alternative": "Trout",
+        "context": "similar flavor",
+        "ratio": 1
+      },
+      {
+        "alternative": "Arctic char",
+        "context": "premium swap",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-18T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069536"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "shrimp",
+    "name": "Shrimp",
+    "aliases": [
+      "prawns",
+      "tom"
+    ],
+    "category": "protein",
+    "commonUnits": [
+      "g",
+      "pieces"
+    ],
+    "allergenFlags": [
+      "shellfish"
+    ],
+    "substitutions": [
+      {
+        "alternative": "Scallops",
+        "context": "for similar texture",
+        "ratio": 0.75
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-29T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069537"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "tofu",
+    "name": "Tofu",
+    "aliases": [
+      "bean curd",
+      "dau hu"
+    ],
+    "category": "protein",
+    "commonUnits": [
+      "blocks",
+      "g"
+    ],
+    "allergenFlags": [
+      "soy"
+    ],
+    "substitutions": [
+      {
+        "alternative": "Tempeh",
+        "context": "for firmer texture",
+        "ratio": 1
+      },
+      {
+        "alternative": "Paneer",
+        "context": "non-vegan",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-22T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069538"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "eggs",
+    "name": "Eggs",
+    "aliases": [],
+    "category": "protein",
+    "commonUnits": [
+      "whole",
+      "large"
+    ],
+    "allergenFlags": [
+      "eggs"
+    ],
+    "substitutions": [
+      {
+        "alternative": "Flax egg (1 tbsp ground flax + 3 tbsp water)",
+        "context": "in baking",
+        "ratio": 1
+      },
+      {
+        "alternative": "Aquafaba (3 tbsp)",
+        "context": "for whipping",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-25T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069539"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "beef bones",
+    "name": "Beef Bones",
+    "aliases": [
+      "marrow bones",
+      "soup bones"
+    ],
+    "category": "protein",
+    "commonUnits": [
+      "kg",
+      "lb"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Pork bones",
+        "context": "for lighter broth",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-30T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a06953a"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "pork hock",
+    "name": "Pork Hock",
+    "aliases": [
+      "ham hock"
+    ],
+    "category": "protein",
+    "commonUnits": [
+      "whole",
+      "kg"
+    ],
+    "allergenFlags": [],
+    "substitutions": [],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-14T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a06953b"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "goat meat",
+    "name": "Goat Meat",
+    "aliases": [
+      "mutton",
+      "lamb"
+    ],
+    "category": "protein",
+    "commonUnits": [
+      "g",
+      "kg"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Lamb",
+        "context": "similar flavor profile",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-06T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a06953c"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "tempeh",
+    "name": "Tempeh",
+    "aliases": [],
+    "category": "protein",
+    "commonUnits": [
+      "blocks",
+      "g"
+    ],
+    "allergenFlags": [
+      "soy"
+    ],
+    "substitutions": [
+      {
+        "alternative": "Tofu",
+        "context": "softer texture",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-18T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a06953d"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "paneer",
+    "name": "Paneer",
+    "aliases": [],
+    "category": "protein",
+    "commonUnits": [
+      "g",
+      "cubes"
+    ],
+    "allergenFlags": [
+      "dairy"
+    ],
+    "substitutions": [
+      {
+        "alternative": "Tofu",
+        "context": "vegan",
+        "ratio": 1
+      },
+      {
+        "alternative": "Halloumi",
+        "context": "for grilling",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-29T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a06953e"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "butter",
+    "name": "Butter",
+    "aliases": [
+      "unsalted butter"
+    ],
+    "category": "dairy",
+    "commonUnits": [
+      "g",
+      "tbsp",
+      "cups"
+    ],
+    "allergenFlags": [
+      "dairy"
+    ],
+    "substitutions": [
+      {
+        "alternative": "Ghee",
+        "context": "for higher heat",
+        "ratio": 1
+      },
+      {
+        "alternative": "Coconut oil",
+        "context": "vegan baking",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-03T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a06953f"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "heavy cream",
+    "name": "Heavy Cream",
+    "aliases": [
+      "double cream",
+      "whipping cream"
+    ],
+    "category": "dairy",
+    "commonUnits": [
+      "ml",
+      "cups"
+    ],
+    "allergenFlags": [
+      "dairy"
+    ],
+    "substitutions": [
+      {
+        "alternative": "Coconut cream",
+        "context": "vegan",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-17T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069540"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "parmesan",
+    "name": "Parmesan",
+    "aliases": [
+      "parmigiano reggiano"
+    ],
+    "category": "dairy",
+    "commonUnits": [
+      "g",
+      "cups grated"
+    ],
+    "allergenFlags": [
+      "dairy"
+    ],
+    "substitutions": [
+      {
+        "alternative": "Pecorino Romano",
+        "context": "for sharper flavor",
+        "ratio": 1
+      },
+      {
+        "alternative": "Nutritional yeast",
+        "context": "vegan",
+        "ratio": 0.5
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-16T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069541"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "mozzarella",
+    "name": "Mozzarella",
+    "aliases": [
+      "fresh mozzarella"
+    ],
+    "category": "dairy",
+    "commonUnits": [
+      "g",
+      "balls"
+    ],
+    "allergenFlags": [
+      "dairy"
+    ],
+    "substitutions": [
+      {
+        "alternative": "Provolone",
+        "context": "for melting",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-17T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069542"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "greek yogurt",
+    "name": "Greek Yogurt",
+    "aliases": [
+      "strained yogurt"
+    ],
+    "category": "dairy",
+    "commonUnits": [
+      "g",
+      "cups"
+    ],
+    "allergenFlags": [
+      "dairy"
+    ],
+    "substitutions": [
+      {
+        "alternative": "Coconut yogurt",
+        "context": "vegan",
+        "ratio": 1
+      },
+      {
+        "alternative": "Sour cream",
+        "context": "general",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-19T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069543"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "coconut milk",
+    "name": "Coconut Milk",
+    "aliases": [
+      "nuoc cot dua"
+    ],
+    "category": "dairy",
+    "commonUnits": [
+      "ml",
+      "cans (400ml)"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Oat cream",
+        "context": "thinner consistency",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-06T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069544"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "ghee",
+    "name": "Ghee",
+    "aliases": [
+      "clarified butter"
+    ],
+    "category": "dairy",
+    "commonUnits": [
+      "ml",
+      "tbsp"
+    ],
+    "allergenFlags": [
+      "dairy"
+    ],
+    "substitutions": [
+      {
+        "alternative": "Coconut oil",
+        "context": "vegan",
+        "ratio": 1
+      },
+      {
+        "alternative": "Butter",
+        "context": "lower heat only",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-26T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069545"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "sour cream",
+    "name": "Sour Cream",
+    "aliases": [],
+    "category": "dairy",
+    "commonUnits": [
+      "g",
+      "tbsp"
+    ],
+    "allergenFlags": [
+      "dairy"
+    ],
+    "substitutions": [
+      {
+        "alternative": "Greek yogurt",
+        "context": "lighter",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-24T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069546"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "pecorino romano",
+    "name": "Pecorino Romano",
+    "aliases": [],
+    "category": "dairy",
+    "commonUnits": [
+      "g",
+      "cups grated"
+    ],
+    "allergenFlags": [
+      "dairy"
+    ],
+    "substitutions": [
+      {
+        "alternative": "Parmesan",
+        "context": "milder option",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069547"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "cream cheese",
+    "name": "Cream Cheese",
+    "aliases": [],
+    "category": "dairy",
+    "commonUnits": [
+      "g",
+      "oz"
+    ],
+    "allergenFlags": [
+      "dairy"
+    ],
+    "substitutions": [
+      {
+        "alternative": "Mascarpone",
+        "context": "richer",
+        "ratio": 1
+      },
+      {
+        "alternative": "Cashew cream cheese",
+        "context": "vegan",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-20T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069548"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "jasmine rice",
+    "name": "Jasmine Rice",
+    "aliases": [
+      "gao thom",
+      "Thai rice"
+    ],
+    "category": "grain",
+    "commonUnits": [
+      "cups",
+      "g",
+      "kg"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Basmati rice",
+        "context": "for Indian dishes",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-08T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069549"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "basmati rice",
+    "name": "Basmati Rice",
+    "aliases": [],
+    "category": "grain",
+    "commonUnits": [
+      "cups",
+      "g"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Jasmine rice",
+        "context": "general",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-12T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a06954a"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "spaghetti",
+    "name": "Spaghetti",
+    "aliases": [],
+    "category": "grain",
+    "commonUnits": [
+      "g",
+      "lb"
+    ],
+    "allergenFlags": [
+      "gluten"
+    ],
+    "substitutions": [
+      {
+        "alternative": "Bucatini",
+        "context": "thicker tube",
+        "ratio": 1
+      },
+      {
+        "alternative": "Gluten-free spaghetti",
+        "context": "gluten-free",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-23T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a06954b"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "rice noodles",
+    "name": "Rice Noodles",
+    "aliases": [
+      "pho noodles",
+      "banh pho"
+    ],
+    "category": "grain",
+    "commonUnits": [
+      "g"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Glass noodles",
+        "context": "for different texture",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-08T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a06954c"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "flour",
+    "name": "All-Purpose Flour",
+    "aliases": [
+      "plain flour",
+      "AP flour"
+    ],
+    "category": "grain",
+    "commonUnits": [
+      "g",
+      "cups",
+      "kg"
+    ],
+    "allergenFlags": [
+      "gluten"
+    ],
+    "substitutions": [
+      {
+        "alternative": "Gluten-free flour blend",
+        "context": "for gluten-free",
+        "ratio": 1
+      },
+      {
+        "alternative": "Almond flour",
+        "context": "low-carb",
+        "ratio": 0.75
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-04T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a06954d"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "panko",
+    "name": "Panko Breadcrumbs",
+    "aliases": [
+      "Japanese breadcrumbs"
+    ],
+    "category": "grain",
+    "commonUnits": [
+      "g",
+      "cups"
+    ],
+    "allergenFlags": [
+      "gluten"
+    ],
+    "substitutions": [
+      {
+        "alternative": "Regular breadcrumbs",
+        "context": "less crispy",
+        "ratio": 1
+      },
+      {
+        "alternative": "Crushed cornflakes",
+        "context": "gluten-free crunch",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-11T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a06954e"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "tipo 00 flour",
+    "name": "Tipo 00 Flour",
+    "aliases": [
+      "double zero flour",
+      "Italian flour"
+    ],
+    "category": "grain",
+    "commonUnits": [
+      "g",
+      "kg"
+    ],
+    "allergenFlags": [
+      "gluten"
+    ],
+    "substitutions": [
+      {
+        "alternative": "All-purpose flour",
+        "context": "decent substitute",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-21T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a06954f"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "ramen noodles",
+    "name": "Ramen Noodles",
+    "aliases": [
+      "chukamen"
+    ],
+    "category": "grain",
+    "commonUnits": [
+      "g",
+      "servings"
+    ],
+    "allergenFlags": [
+      "gluten",
+      "eggs"
+    ],
+    "substitutions": [
+      {
+        "alternative": "Udon noodles",
+        "context": "thicker option",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-20T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069550"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "quinoa",
+    "name": "Quinoa",
+    "aliases": [],
+    "category": "grain",
+    "commonUnits": [
+      "g",
+      "cups"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Couscous",
+        "context": "general",
+        "ratio": 1
+      },
+      {
+        "alternative": "Bulgur wheat",
+        "context": "for tabbouleh",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-05T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069551"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "sourdough starter",
+    "name": "Sourdough Starter",
+    "aliases": [
+      "levain",
+      "mother dough"
+    ],
+    "category": "grain",
+    "commonUnits": [
+      "g"
+    ],
+    "allergenFlags": [
+      "gluten"
+    ],
+    "substitutions": [],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-26T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069552"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "gyoza wrappers",
+    "name": "Gyoza Wrappers",
+    "aliases": [
+      "dumpling wrappers",
+      "jiaozi skins"
+    ],
+    "category": "grain",
+    "commonUnits": [
+      "pieces",
+      "packs"
+    ],
+    "allergenFlags": [
+      "gluten"
+    ],
+    "substitutions": [
+      {
+        "alternative": "Wonton wrappers",
+        "context": "thinner option",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-21T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069553"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "cumin",
+    "name": "Cumin",
+    "aliases": [
+      "jeera"
+    ],
+    "category": "spice",
+    "commonUnits": [
+      "tsp",
+      "g"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Caraway seeds",
+        "context": "similar flavor",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-27T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069554"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "turmeric",
+    "name": "Turmeric",
+    "aliases": [
+      "haldi"
+    ],
+    "category": "spice",
+    "commonUnits": [
+      "tsp",
+      "g"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Saffron + paprika",
+        "context": "for color",
+        "ratio": 0.5
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-28T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069555"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "garam masala",
+    "name": "Garam Masala",
+    "aliases": [],
+    "category": "spice",
+    "commonUnits": [
+      "tsp",
+      "tbsp",
+      "g"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Cumin + coriander + cardamom blend",
+        "context": "homemade mix",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-24T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069556"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "star anise",
+    "name": "Star Anise",
+    "aliases": [
+      "hoi",
+      "badian"
+    ],
+    "category": "spice",
+    "commonUnits": [
+      "whole",
+      "pieces"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Five spice powder (1/4 tsp per star)",
+        "context": "in broth",
+        "ratio": 0.25
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-20T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069557"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "cinnamon",
+    "name": "Cinnamon",
+    "aliases": [
+      "que"
+    ],
+    "category": "spice",
+    "commonUnits": [
+      "sticks",
+      "tsp ground"
+    ],
+    "allergenFlags": [],
+    "substitutions": [],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-19T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069558"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "black pepper",
+    "name": "Black Pepper",
+    "aliases": [
+      "tieu den"
+    ],
+    "category": "spice",
+    "commonUnits": [
+      "tsp",
+      "g"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "White pepper",
+        "context": "milder, for light sauces",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-08T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069559"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "gochugaru",
+    "name": "Gochugaru",
+    "aliases": [
+      "Korean chili flakes"
+    ],
+    "category": "spice",
+    "commonUnits": [
+      "g",
+      "tbsp"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Aleppo pepper + cayenne (3:1)",
+        "context": "closest match",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-19T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a06955a"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "paprika",
+    "name": "Paprika",
+    "aliases": [],
+    "category": "spice",
+    "commonUnits": [
+      "tsp",
+      "tbsp",
+      "g"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Ancho chili powder",
+        "context": "for smokiness",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-23T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a06955b"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "saffron",
+    "name": "Saffron",
+    "aliases": [
+      "kesar",
+      "zafran"
+    ],
+    "category": "spice",
+    "commonUnits": [
+      "g",
+      "pinches",
+      "threads"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Turmeric + paprika",
+        "context": "for color only",
+        "ratio": 0.5
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-08T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a06955c"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "kasuri methi",
+    "name": "Kasuri Methi",
+    "aliases": [
+      "dried fenugreek leaves"
+    ],
+    "category": "spice",
+    "commonUnits": [
+      "tsp",
+      "tbsp"
+    ],
+    "allergenFlags": [],
+    "substitutions": [],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a06955d"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "chili flakes",
+    "name": "Chili Flakes",
+    "aliases": [
+      "red pepper flakes"
+    ],
+    "category": "spice",
+    "commonUnits": [
+      "tsp",
+      "g"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Cayenne pepper",
+        "context": "hotter",
+        "ratio": 0.5
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-09T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a06955e"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "white pepper",
+    "name": "White Pepper",
+    "aliases": [
+      "tieu trang"
+    ],
+    "category": "spice",
+    "commonUnits": [
+      "tsp",
+      "g"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Black pepper",
+        "context": "more visible specks",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-07T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a06955f"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "soy sauce",
+    "name": "Soy Sauce",
+    "aliases": [
+      "nuoc tuong",
+      "shoyu",
+      "ganjang"
+    ],
+    "category": "condiment",
+    "commonUnits": [
+      "ml",
+      "tbsp"
+    ],
+    "allergenFlags": [
+      "soy",
+      "gluten"
+    ],
+    "substitutions": [
+      {
+        "alternative": "Tamari",
+        "context": "gluten-free",
+        "ratio": 1
+      },
+      {
+        "alternative": "Coconut aminos",
+        "context": "soy-free",
+        "ratio": 1.5
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-13T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069560"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "fish sauce",
+    "name": "Fish Sauce",
+    "aliases": [
+      "nuoc mam",
+      "nam pla",
+      "patis"
+    ],
+    "category": "condiment",
+    "commonUnits": [
+      "ml",
+      "tbsp"
+    ],
+    "allergenFlags": [
+      "fish"
+    ],
+    "substitutions": [
+      {
+        "alternative": "Soy sauce + pinch salt",
+        "context": "vegan approximation",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-01T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069561"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "oyster sauce",
+    "name": "Oyster Sauce",
+    "aliases": [
+      "dau hao"
+    ],
+    "category": "condiment",
+    "commonUnits": [
+      "ml",
+      "tbsp"
+    ],
+    "allergenFlags": [
+      "shellfish"
+    ],
+    "substitutions": [
+      {
+        "alternative": "Mushroom oyster sauce",
+        "context": "vegan",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-29T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069562"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "sesame oil",
+    "name": "Sesame Oil",
+    "aliases": [
+      "toasted sesame oil",
+      "dau me"
+    ],
+    "category": "condiment",
+    "commonUnits": [
+      "ml",
+      "tsp",
+      "tbsp"
+    ],
+    "allergenFlags": [
+      "sesame"
+    ],
+    "substitutions": [],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-03T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069563"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "rice vinegar",
+    "name": "Rice Vinegar",
+    "aliases": [
+      "rice wine vinegar"
+    ],
+    "category": "condiment",
+    "commonUnits": [
+      "ml",
+      "tbsp"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Apple cider vinegar",
+        "context": "close acidity",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-03T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069564"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "miso paste",
+    "name": "Miso Paste",
+    "aliases": [
+      "white miso",
+      "red miso"
+    ],
+    "category": "condiment",
+    "commonUnits": [
+      "g",
+      "tbsp"
+    ],
+    "allergenFlags": [
+      "soy"
+    ],
+    "substitutions": [
+      {
+        "alternative": "Tahini + soy sauce",
+        "context": "approximation",
+        "ratio": 0.75
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-30T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069565"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "gochujang",
+    "name": "Gochujang",
+    "aliases": [
+      "Korean chili paste"
+    ],
+    "category": "condiment",
+    "commonUnits": [
+      "g",
+      "tbsp"
+    ],
+    "allergenFlags": [
+      "soy",
+      "gluten"
+    ],
+    "substitutions": [
+      {
+        "alternative": "Sriracha + miso (2:1)",
+        "context": "rough approximation",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-17T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069566"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "doenjang",
+    "name": "Doenjang",
+    "aliases": [
+      "Korean soybean paste"
+    ],
+    "category": "condiment",
+    "commonUnits": [
+      "g",
+      "tbsp"
+    ],
+    "allergenFlags": [
+      "soy"
+    ],
+    "substitutions": [
+      {
+        "alternative": "Red miso",
+        "context": "similar fermented paste",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-24T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069567"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "tahini",
+    "name": "Tahini",
+    "aliases": [
+      "sesame paste"
+    ],
+    "category": "condiment",
+    "commonUnits": [
+      "g",
+      "tbsp"
+    ],
+    "allergenFlags": [
+      "sesame"
+    ],
+    "substitutions": [
+      {
+        "alternative": "Sunflower seed butter",
+        "context": "nut-free",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-16T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069568"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "olive oil",
+    "name": "Olive Oil",
+    "aliases": [
+      "EVOO",
+      "extra virgin olive oil"
+    ],
+    "category": "condiment",
+    "commonUnits": [
+      "ml",
+      "tbsp"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Avocado oil",
+        "context": "for high heat",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-19T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069569"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "hoisin sauce",
+    "name": "Hoisin Sauce",
+    "aliases": [
+      "tuong den"
+    ],
+    "category": "condiment",
+    "commonUnits": [
+      "ml",
+      "tbsp"
+    ],
+    "allergenFlags": [
+      "soy",
+      "gluten"
+    ],
+    "substitutions": [
+      {
+        "alternative": "BBQ sauce + soy sauce (2:1)",
+        "context": "quick swap",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-12-05T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a06956a"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "sriracha",
+    "name": "Sriracha",
+    "aliases": [
+      "rooster sauce"
+    ],
+    "category": "condiment",
+    "commonUnits": [
+      "ml",
+      "tsp"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Sambal oelek",
+        "context": "less sweet, more heat",
+        "ratio": 0.75
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-26T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a06956b"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "honey",
+    "name": "Honey",
+    "aliases": [],
+    "category": "condiment",
+    "commonUnits": [
+      "g",
+      "tbsp"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Maple syrup",
+        "context": "vegan",
+        "ratio": 1
+      },
+      {
+        "alternative": "Agave nectar",
+        "context": "vegan",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-15T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a06956c"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "annatto oil",
+    "name": "Annatto Oil",
+    "aliases": [
+      "dau dieu mau",
+      "achiote oil"
+    ],
+    "category": "condiment",
+    "commonUnits": [
+      "ml",
+      "tbsp"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Paprika in oil",
+        "context": "for color",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-16T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a06956d"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "shrimp paste",
+    "name": "Shrimp Paste",
+    "aliases": [
+      "mam ruoc",
+      "belacan",
+      "terasi"
+    ],
+    "category": "condiment",
+    "commonUnits": [
+      "tsp",
+      "tbsp"
+    ],
+    "allergenFlags": [
+      "shellfish"
+    ],
+    "substitutions": [
+      {
+        "alternative": "Miso paste + anchovy paste",
+        "context": "approximation",
+        "ratio": 0.5
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-30T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a06956e"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "coconut aminos",
+    "name": "Coconut Aminos",
+    "aliases": [],
+    "category": "condiment",
+    "commonUnits": [
+      "ml",
+      "tbsp"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Soy sauce (diluted)",
+        "context": "general",
+        "ratio": 0.75
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-27T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a06956f"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "baking powder",
+    "name": "Baking Powder",
+    "aliases": [],
+    "category": "baking",
+    "commonUnits": [
+      "tsp",
+      "tbsp"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Baking soda + cream of tartar (1:2)",
+        "context": "in pinch",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-09T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069570"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "baking soda",
+    "name": "Baking Soda",
+    "aliases": [
+      "bicarbonate of soda"
+    ],
+    "category": "baking",
+    "commonUnits": [
+      "tsp"
+    ],
+    "allergenFlags": [],
+    "substitutions": [],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-15T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069571"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "vanilla extract",
+    "name": "Vanilla Extract",
+    "aliases": [],
+    "category": "baking",
+    "commonUnits": [
+      "tsp",
+      "tbsp"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Vanilla bean paste",
+        "context": "more flavor",
+        "ratio": 0.75
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-14T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069572"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "cocoa powder",
+    "name": "Cocoa Powder",
+    "aliases": [
+      "unsweetened cocoa"
+    ],
+    "category": "baking",
+    "commonUnits": [
+      "g",
+      "tbsp"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Cacao powder",
+        "context": "less processed",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-15T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069573"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "cornstarch",
+    "name": "Cornstarch",
+    "aliases": [
+      "corn flour"
+    ],
+    "category": "baking",
+    "commonUnits": [
+      "tbsp",
+      "g"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Arrowroot powder",
+        "context": "for thickening",
+        "ratio": 1
+      },
+      {
+        "alternative": "Potato starch",
+        "context": "for frying",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-16T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069574"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "yeast",
+    "name": "Active Dry Yeast",
+    "aliases": [
+      "instant yeast"
+    ],
+    "category": "baking",
+    "commonUnits": [
+      "tsp",
+      "g",
+      "packets"
+    ],
+    "allergenFlags": [],
+    "substitutions": [],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-30T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069575"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "sugar",
+    "name": "Sugar",
+    "aliases": [
+      "granulated sugar",
+      "white sugar"
+    ],
+    "category": "baking",
+    "commonUnits": [
+      "g",
+      "cups",
+      "tbsp"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "Coconut sugar",
+        "context": "lower GI",
+        "ratio": 1
+      },
+      {
+        "alternative": "Monk fruit sweetener",
+        "context": "keto",
+        "ratio": 0.5
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-15T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069576"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "brown sugar",
+    "name": "Brown Sugar",
+    "aliases": [
+      "light brown sugar"
+    ],
+    "category": "baking",
+    "commonUnits": [
+      "g",
+      "cups packed"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "White sugar + molasses (1 cup + 1 tbsp)",
+        "context": "homemade",
+        "ratio": 1
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-14T10:01:53.801Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6b17d5953f00549c9a069577"
+    },
+    "_class": "com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient",
+    "canonicalName": "rock sugar",
+    "name": "Rock Sugar",
+    "aliases": [
+      "duong phen"
+    ],
+    "category": "baking",
+    "commonUnits": [
+      "g",
+      "pieces"
+    ],
+    "allergenFlags": [],
+    "substitutions": [
+      {
+        "alternative": "White sugar",
+        "context": "general",
+        "ratio": 0.8
+      }
+    ],
+    "isCommon": true,
+    "createdAt": {
+      "$date": "2026-09-09T10:01:53.801Z"
+    },
+    "updatedAt": {
+      "$date": "2026-11-12T10:01:53.801Z"
+    }
+  }
+]

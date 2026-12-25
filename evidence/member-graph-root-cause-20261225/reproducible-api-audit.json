@@ -1,0 +1,2024 @@
+{
+  "scope": "Read-only comparison with stored identities; requires an explicitly empty saved restriction profile. Not semantic adjudication or detector evaluation.",
+  "node_count": 142,
+  "queries": [
+    {
+      "query": "2% milk",
+      "expected_canonical": "milk",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "achiote oil",
+      "expected_canonical": "annatto oil",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "active dry yeast",
+      "expected_canonical": "yeast",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "aguacate",
+      "expected_canonical": "avocado",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "ail",
+      "expected_canonical": "garlic",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "ajo",
+      "expected_canonical": "garlic",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "all-purpose flour",
+      "expected_canonical": "flour",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "almond flour",
+      "expected_canonical": "almond flour",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "almond meal",
+      "expected_canonical": "almond meal",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "almond milk",
+      "expected_canonical": "almond milk",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "annatto oil",
+      "expected_canonical": "annatto oil",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "ap flour",
+      "expected_canonical": "flour",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "applesauce",
+      "expected_canonical": "applesauce",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "avocado",
+      "expected_canonical": "avocado",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "avocado oil",
+      "expected_canonical": "avocado oil",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "badian",
+      "expected_canonical": "star anise",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "baechu",
+      "expected_canonical": "napa cabbage",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "baking powder",
+      "expected_canonical": "baking powder",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "baking soda",
+      "expected_canonical": "baking soda",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "banana blossom",
+      "expected_canonical": "banana blossom",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "banana flower",
+      "expected_canonical": "banana blossom",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "banh pho",
+      "expected_canonical": "rice noodles",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "bap chuoi",
+      "expected_canonical": "banana blossom",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "basmati rice",
+      "expected_canonical": "basmati rice",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "bean curd",
+      "expected_canonical": "tofu",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "bean sprouts",
+      "expected_canonical": "bean sprouts",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "beef bones",
+      "expected_canonical": "beef bones",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "belacan",
+      "expected_canonical": "shrimp paste",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "bell pepper",
+      "expected_canonical": "bell pepper",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "bicarbonate of soda",
+      "expected_canonical": "baking soda",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "black pepper",
+      "expected_canonical": "black pepper",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "bread crumbs",
+      "expected_canonical": "breadcrumbs",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "breadcrumbs",
+      "expected_canonical": "breadcrumbs",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "brown onion",
+      "expected_canonical": "onion",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "brown rice",
+      "expected_canonical": "rice",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "brown sugar",
+      "expected_canonical": "brown sugar",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "butter",
+      "expected_canonical": "butter",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "buttermilk",
+      "expected_canonical": "buttermilk",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "button mushrooms",
+      "expected_canonical": "mushrooms",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "cane sugar",
+      "expected_canonical": "sugar",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "canned coconut milk",
+      "expected_canonical": "coconut milk",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "canned tomato",
+      "expected_canonical": "tomato",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "canned tomatoes",
+      "expected_canonical": "canned tomatoes",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "capsicum",
+      "expected_canonical": "bell pepper",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "cashew cream",
+      "expected_canonical": "cashew cream",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "cauliflower rice",
+      "expected_canonical": "cauliflower rice",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "champignon",
+      "expected_canonical": "mushrooms",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "chanh",
+      "expected_canonical": "lime",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "cherry tomato",
+      "expected_canonical": "tomato",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "chia eggs",
+      "expected_canonical": "chia eggs",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "chicken",
+      "expected_canonical": "chicken",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "chicken breast",
+      "expected_canonical": "chicken breast",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "chicken drumstick",
+      "expected_canonical": "chicken",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "chicken egg",
+      "expected_canonical": "eggs",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "chicken leg",
+      "expected_canonical": "chicken",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "chicken thigh",
+      "expected_canonical": "chicken thigh",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "chili flakes",
+      "expected_canonical": "chili flakes",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "chinese cabbage",
+      "expected_canonical": "napa cabbage",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "chinese parsley",
+      "expected_canonical": "cilantro",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "chukamen",
+      "expected_canonical": "ramen noodles",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "cilantro",
+      "expected_canonical": "cilantro",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "cinnamon",
+      "expected_canonical": "cinnamon",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "clarified butter",
+      "expected_canonical": "ghee",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "cocoa powder",
+      "expected_canonical": "cocoa powder",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "coconut aminos",
+      "expected_canonical": "coconut aminos",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "coconut cream",
+      "expected_canonical": "coconut cream",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "coconut flour",
+      "expected_canonical": "coconut flour",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "coconut milk",
+      "expected_canonical": "coconut milk",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "coconut oil",
+      "expected_canonical": "coconut oil",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "coconut sugar",
+      "expected_canonical": "coconut sugar",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "concentrated tomato",
+      "expected_canonical": "tomato paste",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "coriander",
+      "expected_canonical": "cilantro",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "coriander leaves",
+      "expected_canonical": "cilantro",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "corn flour",
+      "expected_canonical": "cornstarch",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "cornstarch",
+      "expected_canonical": "cornstarch",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "cow's milk",
+      "expected_canonical": "milk",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "cracked pepper",
+      "expected_canonical": "black pepper",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "cream cheese",
+      "expected_canonical": "cream cheese",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "crushed crackers",
+      "expected_canonical": "crushed crackers",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "cultured buttermilk",
+      "expected_canonical": "buttermilk",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "cumin",
+      "expected_canonical": "cumin",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "daikon",
+      "expected_canonical": "daikon",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "dark soy sauce",
+      "expected_canonical": "soy sauce",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "dau dieu mau",
+      "expected_canonical": "annatto oil",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "dau hao",
+      "expected_canonical": "oyster sauce",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "dau hu",
+      "expected_canonical": "tofu",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "dau me",
+      "expected_canonical": "sesame oil",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "diced tomato",
+      "expected_canonical": "tomato",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "doenjang",
+      "expected_canonical": "doenjang",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "double cream",
+      "expected_canonical": "heavy cream",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "double zero flour",
+      "expected_canonical": "tipo 00 flour",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "dried breadcrumbs",
+      "expected_canonical": "breadcrumbs",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "dried fenugreek leaves",
+      "expected_canonical": "kasuri methi",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "dumpling wrappers",
+      "expected_canonical": "gyoza wrappers",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "duong phen",
+      "expected_canonical": "rock sugar",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "echalote",
+      "expected_canonical": "shallot",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "egg",
+      "expected_canonical": "eggs",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "eggs",
+      "expected_canonical": "eggs",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "evoo",
+      "expected_canonical": "olive oil",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "extra virgin olive oil",
+      "expected_canonical": "olive oil",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "fettuccine",
+      "expected_canonical": "pasta",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "finishing salt",
+      "expected_canonical": "salt",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "fish sauce",
+      "expected_canonical": "fish sauce",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "flaky salt",
+      "expected_canonical": "salt",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "flax eggs",
+      "expected_canonical": "flax eggs",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "flour",
+      "expected_canonical": "flour",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "free-range egg",
+      "expected_canonical": "eggs",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "fresh breadcrumbs",
+      "expected_canonical": "breadcrumbs",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "fresh coriander",
+      "expected_canonical": "cilantro",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "fresh garlic",
+      "expected_canonical": "garlic",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "fresh ginger",
+      "expected_canonical": "ginger",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "fresh lemon",
+      "expected_canonical": "lemon",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "fresh mozzarella",
+      "expected_canonical": "mozzarella",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "full-fat coconut milk",
+      "expected_canonical": "coconut milk",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "fusilli",
+      "expected_canonical": "pasta",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "ganjang",
+      "expected_canonical": "soy sauce",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "gao thom",
+      "expected_canonical": "jasmine rice",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "garam masala",
+      "expected_canonical": "garam masala",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "garlic",
+      "expected_canonical": "garlic",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "garlic clove",
+      "expected_canonical": "garlic",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "garlic paste",
+      "expected_canonical": "garlic paste",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "garlic powder",
+      "expected_canonical": "garlic powder",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "ghee",
+      "expected_canonical": "ghee",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "gia",
+      "expected_canonical": "bean sprouts",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "ginger",
+      "expected_canonical": "ginger",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "ginger root",
+      "expected_canonical": "ginger",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "gluten-free flour blend",
+      "expected_canonical": "gluten-free flour blend",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "goat meat",
+      "expected_canonical": "goat meat",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "gochugaru",
+      "expected_canonical": "gochugaru",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "gochujang",
+      "expected_canonical": "gochujang",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "granulated sugar",
+      "expected_canonical": "sugar",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "grated parmesan",
+      "expected_canonical": "parmesan",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "greek yogurt",
+      "expected_canonical": "greek yogurt",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "green onion",
+      "expected_canonical": "green onion",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "ground beef",
+      "expected_canonical": "ground beef",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "ground ginger",
+      "expected_canonical": "ground ginger",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "ground pepper",
+      "expected_canonical": "black pepper",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "gung",
+      "expected_canonical": "ginger",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "gyoza wrappers",
+      "expected_canonical": "gyoza wrappers",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "gạo",
+      "expected_canonical": "rice",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "haldi",
+      "expected_canonical": "turmeric",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "ham hock",
+      "expected_canonical": "pork hock",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "hanh la",
+      "expected_canonical": "green onion",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "heavy cream",
+      "expected_canonical": "heavy cream",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "heavy whipping cream",
+      "expected_canonical": "heavy cream",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "hoi",
+      "expected_canonical": "star anise",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "hoisin sauce",
+      "expected_canonical": "hoisin sauce",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "honey",
+      "expected_canonical": "honey",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "horapa",
+      "expected_canonical": "thai basil",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "hung que",
+      "expected_canonical": "thai basil",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "instant yeast",
+      "expected_canonical": "yeast",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "italian flour",
+      "expected_canonical": "tipo 00 flour",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "japanese breadcrumbs",
+      "expected_canonical": "panko",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "jasmine rice",
+      "expected_canonical": "jasmine rice",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "jeera",
+      "expected_canonical": "cumin",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "jengibre",
+      "expected_canonical": "ginger",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "jiangyu",
+      "expected_canonical": "soy sauce",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "jiaozi skins",
+      "expected_canonical": "gyoza wrappers",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "kasuri methi",
+      "expected_canonical": "kasuri methi",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "kesar",
+      "expected_canonical": "saffron",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "ketchup",
+      "expected_canonical": "ketchup",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "korean chili flakes",
+      "expected_canonical": "gochugaru",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "korean chili paste",
+      "expected_canonical": "gochujang",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "korean radish",
+      "expected_canonical": "korean radish",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "korean soybean paste",
+      "expected_canonical": "doenjang",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "kosher salt",
+      "expected_canonical": "salt",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "lamb",
+      "expected_canonical": "goat meat",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "large egg",
+      "expected_canonical": "eggs",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "leeks",
+      "expected_canonical": "leeks",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "lemon",
+      "expected_canonical": "lemon",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "lemon juice",
+      "expected_canonical": "lemon",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "lemon zest",
+      "expected_canonical": "lemon",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "lemongrass",
+      "expected_canonical": "lemongrass",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "levain",
+      "expected_canonical": "sourdough starter",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "light brown sugar",
+      "expected_canonical": "brown sugar",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "light coconut milk",
+      "expected_canonical": "coconut milk",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "light olive oil",
+      "expected_canonical": "olive oil",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "light soy sauce",
+      "expected_canonical": "soy sauce",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "lime",
+      "expected_canonical": "lime",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "linguine",
+      "expected_canonical": "pasta",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "liquid aminos",
+      "expected_canonical": "liquid aminos",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "long grain rice",
+      "expected_canonical": "rice",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "macaroni",
+      "expected_canonical": "pasta",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "mam ruoc",
+      "expected_canonical": "shrimp paste",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "maple syrup",
+      "expected_canonical": "maple syrup",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "marrow bones",
+      "expected_canonical": "beef bones",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "milk",
+      "expected_canonical": "milk",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "milk + lemon juice",
+      "expected_canonical": "milk + lemon juice",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "milk + vinegar",
+      "expected_canonical": "milk + vinegar",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "minced beef",
+      "expected_canonical": "ground beef",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "minced garlic",
+      "expected_canonical": "garlic",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "minced ginger",
+      "expected_canonical": "ginger",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "miso paste",
+      "expected_canonical": "miso paste",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "mooli",
+      "expected_canonical": "daikon",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "mother dough",
+      "expected_canonical": "sourdough starter",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "moyashi",
+      "expected_canonical": "bean sprouts",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "mozzarella",
+      "expected_canonical": "mozzarella",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "mu",
+      "expected_canonical": "korean radish",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "mushroom",
+      "expected_canonical": "mushrooms",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "mushrooms",
+      "expected_canonical": "mushrooms",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "mutton",
+      "expected_canonical": "goat meat",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "nam pla",
+      "expected_canonical": "fish sauce",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "napa cabbage",
+      "expected_canonical": "napa cabbage",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "nuoc cot dua",
+      "expected_canonical": "coconut milk",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "nuoc mam",
+      "expected_canonical": "fish sauce",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "nuoc tuong",
+      "expected_canonical": "soy sauce",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "nutritional yeast",
+      "expected_canonical": "nutritional yeast",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "oat cream",
+      "expected_canonical": "oat cream",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "oat milk",
+      "expected_canonical": "oat milk",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "olive oil",
+      "expected_canonical": "olive oil",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "onion",
+      "expected_canonical": "onion",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "oyster sauce",
+      "expected_canonical": "oyster sauce",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "pak chee",
+      "expected_canonical": "cilantro",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "paneer",
+      "expected_canonical": "paneer",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "panko",
+      "expected_canonical": "panko",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "panko breadcrumbs",
+      "expected_canonical": "panko",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "paprika",
+      "expected_canonical": "paprika",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "parmesan",
+      "expected_canonical": "parmesan",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "parmesan cheese",
+      "expected_canonical": "parmesan",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "parmigiano reggiano",
+      "expected_canonical": "parmesan",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "parmigiano-reggiano",
+      "expected_canonical": "parmesan",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "parsley",
+      "expected_canonical": "parsley",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "pasta",
+      "expected_canonical": "pasta",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "patis",
+      "expected_canonical": "fish sauce",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "pecorino romano",
+      "expected_canonical": "pecorino romano",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "penne",
+      "expected_canonical": "pasta",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "pepper",
+      "expected_canonical": "black pepper",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "peppercorn",
+      "expected_canonical": "black pepper",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "pho noodles",
+      "expected_canonical": "rice noodles",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "plain flour",
+      "expected_canonical": "flour",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "plain yogurt",
+      "expected_canonical": "plain yogurt",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "plum tomato",
+      "expected_canonical": "tomato",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "pork belly",
+      "expected_canonical": "pork belly",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "pork hock",
+      "expected_canonical": "pork hock",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "prawns",
+      "expected_canonical": "shrimp",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "que",
+      "expected_canonical": "cinnamon",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "quinoa",
+      "expected_canonical": "quinoa",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "ramen noodles",
+      "expected_canonical": "ramen noodles",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "rau mui",
+      "expected_canonical": "cilantro",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "red miso",
+      "expected_canonical": "miso paste",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "red onion",
+      "expected_canonical": "onion",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "red pepper flakes",
+      "expected_canonical": "chili flakes",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "rice",
+      "expected_canonical": "rice",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "rice noodles",
+      "expected_canonical": "rice noodles",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "rice vinegar",
+      "expected_canonical": "rice vinegar",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "rice wine vinegar",
+      "expected_canonical": "rice vinegar",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "rigatoni",
+      "expected_canonical": "pasta",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "roasted red peppers",
+      "expected_canonical": "roasted red peppers",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "rock sugar",
+      "expected_canonical": "rock sugar",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "roma tomato",
+      "expected_canonical": "tomato",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "rooster sauce",
+      "expected_canonical": "sriracha",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "saffron",
+      "expected_canonical": "saffron",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "salmon",
+      "expected_canonical": "salmon",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "salmon fillet",
+      "expected_canonical": "salmon",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "salt",
+      "expected_canonical": "salt",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "salted butter",
+      "expected_canonical": "butter",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "scallion",
+      "expected_canonical": "green onion",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "sea salt",
+      "expected_canonical": "salt",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "serai",
+      "expected_canonical": "lemongrass",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "sesame oil",
+      "expected_canonical": "sesame oil",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "sesame paste",
+      "expected_canonical": "tahini",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "shallot",
+      "expected_canonical": "shallot",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "shallots",
+      "expected_canonical": "shallots",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "shoyu",
+      "expected_canonical": "soy sauce",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "shrimp",
+      "expected_canonical": "shrimp",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "shrimp paste",
+      "expected_canonical": "shrimp paste",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "skim milk",
+      "expected_canonical": "milk",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "soup bones",
+      "expected_canonical": "beef bones",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "sour cream",
+      "expected_canonical": "sour cream",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "sourdough starter",
+      "expected_canonical": "sourdough starter",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "soy sauce",
+      "expected_canonical": "soy sauce",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "soy sauce + lime",
+      "expected_canonical": "soy sauce + lime",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "spaghetti",
+      "expected_canonical": "spaghetti",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "spinach",
+      "expected_canonical": "spinach",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "spring onion",
+      "expected_canonical": "green onion",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "sriracha",
+      "expected_canonical": "sriracha",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "star anise",
+      "expected_canonical": "star anise",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "stevia",
+      "expected_canonical": "stevia",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "strained yogurt",
+      "expected_canonical": "greek yogurt",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "sugar",
+      "expected_canonical": "sugar",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "sun-dried tomatoes",
+      "expected_canonical": "sun-dried tomatoes",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "sushi rice",
+      "expected_canonical": "rice",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "sweet cream butter",
+      "expected_canonical": "butter",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "sweet onion",
+      "expected_canonical": "onion",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "sweet pepper",
+      "expected_canonical": "bell pepper",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "sweet potato",
+      "expected_canonical": "sweet potato",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "table salt",
+      "expected_canonical": "salt",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "table sugar",
+      "expected_canonical": "sugar",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "tahini",
+      "expected_canonical": "tahini",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "tamari",
+      "expected_canonical": "tamari",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "tempeh",
+      "expected_canonical": "tempeh",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "terasi",
+      "expected_canonical": "shrimp paste",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "thai basil",
+      "expected_canonical": "thai basil",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "thai rice",
+      "expected_canonical": "jasmine rice",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "thickened cream",
+      "expected_canonical": "heavy cream",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "thit heo ba chi",
+      "expected_canonical": "pork belly",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "thịt gà",
+      "expected_canonical": "chicken",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "tieu den",
+      "expected_canonical": "black pepper",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "tieu trang",
+      "expected_canonical": "white pepper",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "tipo 00 flour",
+      "expected_canonical": "tipo 00 flour",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "toasted sesame oil",
+      "expected_canonical": "sesame oil",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "tofu",
+      "expected_canonical": "tofu",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "toi",
+      "expected_canonical": "garlic",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "tom",
+      "expected_canonical": "shrimp",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "tomate",
+      "expected_canonical": "tomato",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "tomato",
+      "expected_canonical": "tomato",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "tomato paste",
+      "expected_canonical": "tomato paste",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "tomato puree (double concentrate)",
+      "expected_canonical": "tomato paste",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "tomato sauce (reduced)",
+      "expected_canonical": "tomato sauce (reduced)",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "tomatoes",
+      "expected_canonical": "tomato",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "tuong den",
+      "expected_canonical": "hoisin sauce",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "turkey",
+      "expected_canonical": "turkey",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "turmeric",
+      "expected_canonical": "turmeric",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "unsalted butter",
+      "expected_canonical": "butter",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "unsweetened cocoa",
+      "expected_canonical": "cocoa powder",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "vanilla extract",
+      "expected_canonical": "vanilla extract",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "vegetable oil",
+      "expected_canonical": "vegetable oil",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "virgin olive oil",
+      "expected_canonical": "olive oil",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "whipping cream",
+      "expected_canonical": "heavy cream",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "white flour",
+      "expected_canonical": "flour",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "white miso",
+      "expected_canonical": "miso paste",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "white onion",
+      "expected_canonical": "onion",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "white pepper",
+      "expected_canonical": "white pepper",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "white radish",
+      "expected_canonical": "daikon",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "white rice",
+      "expected_canonical": "rice",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "white sugar",
+      "expected_canonical": "sugar",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "white vinegar",
+      "expected_canonical": "white vinegar",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "whole chicken",
+      "expected_canonical": "chicken",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "whole milk",
+      "expected_canonical": "milk",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "worcestershire sauce",
+      "expected_canonical": "worcestershire sauce",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "xa",
+      "expected_canonical": "lemongrass",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "yam",
+      "expected_canonical": "sweet potato",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "yeast",
+      "expected_canonical": "yeast",
+      "passed": true,
+      "status": "no_graph_edges"
+    },
+    {
+      "query": "yellow onion",
+      "expected_canonical": "onion",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "zafran",
+      "expected_canonical": "saffron",
+      "passed": true,
+      "status": "recommendations"
+    },
+    {
+      "query": "zucchini noodles",
+      "expected_canonical": "zucchini noodles",
+      "passed": true,
+      "status": "no_graph_edges"
+    }
+  ],
+  "passed": 336,
+  "total": 336
+}

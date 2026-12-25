@@ -76,9 +76,11 @@ class MemberPhotoGraphProvisioner {
     }
 
     private Identity identity(String name) {
-        var matches = ingredients.searchByNameOrAlias("^" + Pattern.quote(name) + "$");
-        if (matches.isEmpty()) return Identity.ABSENT;
-        if (matches.size() == 1 && name.equalsIgnoreCase(matches.getFirst().getCanonicalName())) {
+        var match = new KnowledgeIngredientIdentityIndex(ingredients.findAll()).resolve(name);
+        if (match.ambiguous()) return Identity.CONFLICT;
+        if (match.ingredient() == null) return Identity.ABSENT;
+        if (KnowledgeIngredientIdentityIndex.normalize(name).equals(
+                KnowledgeIngredientIdentityIndex.normalize(match.ingredient().getCanonicalName()))) {
             return Identity.EXACT;
         }
         return Identity.CONFLICT;

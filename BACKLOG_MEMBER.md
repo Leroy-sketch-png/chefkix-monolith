@@ -1,5 +1,9 @@
 # Iron Chef — MEMBER backlog
 
+## M-02 — sửa ánh xạ ảnh, chờ LEAD triển khai (2026-12-25)
+
+Bản sửa trong nhánh này đã qua kiểm tra local. **Web chưa cập nhật.** Xem [hồ sơ bàn giao](evidence/member-graph-root-cause-20261225/README.md) và [báo cáo PDF](output/pdf/ChefKix_KhacPhucAnhXa_GaGao_Local_Web.pdf). Chưa đóng M-02. YOLO còn nhận sai ảnh gạo và một ảnh gà, đồ thị còn 16/30 nhãn thiếu nguồn và 64 cạnh chưa phân giải đích. Chưa nghiệm thu latency web, đánh giá độc lập đủ 30 lớp hoặc xác minh khảo sát. LEAD cần triển khai và kiểm tra lại trên DB web.
+
 ## USDA/FooDB integration fixes and local revalidation — 2026-12-23
 
 **LEAD reading order:** [important reports, current code/CI, evidence and remaining gates](evidence/LEAD-report-index-20261223.md).

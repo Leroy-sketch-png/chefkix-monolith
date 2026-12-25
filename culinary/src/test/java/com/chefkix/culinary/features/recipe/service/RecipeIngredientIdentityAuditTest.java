@@ -19,7 +19,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 /** Executes every maintained seed ingredient through the production resolver. */
 class RecipeIngredientIdentityAuditTest {
     private static final String SEED_SHA256 =
-            "2A6A14A00133CE3A0730EE9DC95EDBE76580B51AE89BB088364E581B95097F17";
+            "6E8EB0AF10B3A13BED4913F18D5246CD6BCF87A426E5D08AECAF8C23F75CDADD";
     private static final Pattern INGREDIENT_NAME = Pattern.compile(
             "\\{\\s*name:\\s*\"((?:\\\\.|[^\"\\\\])*)\"\\s*,\\s*quantity:");
 
@@ -28,7 +28,8 @@ class RecipeIngredientIdentityAuditTest {
         List<String> names = loadProjection();
         Path seed = findSeed();
         if (Files.isRegularFile(seed)) {
-            byte[] seedBytes = Files.readAllBytes(seed);
+            byte[] seedBytes = Files.readString(seed, StandardCharsets.UTF_8)
+                    .replace("\r\n", "\n").getBytes(StandardCharsets.UTF_8);
             assertThat(sha256(seedBytes)).as("maintained recipe seed hash").isEqualTo(SEED_SHA256);
             assertThat(extractNames(new String(seedBytes, StandardCharsets.UTF_8)))
                     .as("projection matches maintained recipe seed")

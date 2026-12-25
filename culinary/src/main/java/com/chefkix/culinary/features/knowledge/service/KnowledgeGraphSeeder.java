@@ -4,6 +4,7 @@ import com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient;
 import com.chefkix.culinary.features.knowledge.entity.KnowledgeTechnique;
 import com.chefkix.culinary.features.knowledge.repository.KnowledgeIngredientRepository;
 import com.chefkix.culinary.features.knowledge.repository.KnowledgeTechniqueRepository;
+import com.chefkix.culinary.features.knowledge.product.ChefKixIngredientIdentityCatalog;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -34,11 +35,7 @@ public class KnowledgeGraphSeeder {
     }
 
     private void seedIngredients() {
-        if (ingredientRepo.count() > 0) {
-            log.info("[KG] kg_ingredients already populated ({} docs), skipping seed", ingredientRepo.count());
-            return;
-        }
-        log.info("[KG] Seeding kg_ingredients...");
+        log.info("[KG] Reconciling kg_ingredients (add missing seeds and nonconflicting aliases)...");
 
         var ingredients = List.of(
                 KnowledgeIngredientSeedCatalog.butter(),
@@ -354,7 +351,7 @@ public class KnowledgeGraphSeeder {
                 KnowledgeIngredient.builder()
                         .canonicalName("tomato")
                         .name("Tomato")
-                        .aliases(List.of("tomatoes", "cherry tomato", "roma tomato", "plum tomato", "canned tomato", "diced tomato"))
+                        .aliases(List.of("tomatoes", "cherry tomato", "roma tomato", "plum tomato", "diced tomato"))
                         .category("produce")
                         .commonUnits(List.of("piece", "cup", "can", "g"))
                         .allergenFlags(List.of())
@@ -365,8 +362,24 @@ public class KnowledgeGraphSeeder {
                         .build()
         );
 
-        ingredientRepo.saveAll(ingredients);
-        log.info("[KG] Seeded {} ingredients into kg_ingredients", ingredients.size());
+        var reconciler = new KnowledgeIngredientSeedReconciler(ingredientRepo);
+        reconciler.retireMisplacedTomatoAliases();
+        reconciler.reconcile(ingredients);
+        // Reviewed canonical endpoints are identity-only references. Do not invent relations,
+        // culinary properties, source IDs or negative allergen evidence for missing targets.
+        var references = new java.util.ArrayList<>(ChefKixIngredientIdentityCatalog.identities().stream()
+                .filter(identity -> identity.endpointRole() != ChefKixIngredientIdentityCatalog.EndpointRole.SOURCE)
+                .map(identity -> KnowledgeIngredient.builder().canonicalName(identity.canonicalName())
+                        .name(identity.displayName())
+                        .aliases("canned tomatoes".equals(identity.canonicalName()) ? identity.graphAliases() : List.of())
+                        .category("reference")
+                        .commonUnits(List.of()).allergenFlags(null).substitutions(List.of()).isCommon(false).build())
+                .toList());
+        // Explicit singular/plural entry, not a stemmer or a mapping to a mushroom species.
+        references.add(KnowledgeIngredient.builder().canonicalName("mushrooms").name("Mushrooms")
+                .aliases(List.of("mushroom")).category("reference").commonUnits(List.of())
+                .allergenFlags(null).substitutions(List.of()).isCommon(false).build());
+        reconciler.reconcile(references);
     }
 
     private void seedTechniques() {

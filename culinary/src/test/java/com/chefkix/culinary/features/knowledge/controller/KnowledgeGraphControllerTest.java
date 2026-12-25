@@ -59,8 +59,8 @@ class KnowledgeGraphControllerTest {
                         KnowledgeIngredient.Substitution.builder().alternative("Coconut oil").build())).build();
         var ghee = KnowledgeIngredient.builder().name("Ghee").canonicalName("ghee")
                 .allergenFlags(List.of("milk")).build();
-        when(ingredients.searchByNameOrAlias("^\\QButter\\E$")).thenReturn(List.of(butter));
-        when(ingredients.searchByNameOrAlias("^\\QGhee\\E$")).thenReturn(List.of(ghee));
+        when(ingredients.findAll()).thenReturn(List.of(butter, ghee));
+
         var request = new PhotoSubstitutionRequest("Butter", "", List.of("Butter"), List.of(), List.of());
 
         when(profiles.findAllergenFlags("cook")).thenReturn(Optional.of(List.of()));

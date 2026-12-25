@@ -51,7 +51,6 @@ final class PhotoSubstitutionContextSources {
         }
         if (!"garlic".equals(source.getCanonicalName())
                 || !"Garlic".equals(source.getName()) || source.getSubstitutions() == null
-                || !List.of("ail", "ajo", "toi").equals(source.getAliases())
                 || !"produce".equals(source.getCategory())
                 || !List.of("cloves", "heads", "tsp minced").equals(source.getCommonUnits())
                 || !List.of().equals(source.getAllergenFlags()) || !Boolean.TRUE.equals(source.getIsCommon())
@@ -71,7 +70,7 @@ final class PhotoSubstitutionContextSources {
 
     private static boolean matchesTomato(KnowledgeIngredient source, KnowledgeIngredient.Substitution edge) {
         return "tomato".equals(source.getCanonicalName()) && "Tomato".equals(source.getName())
-                && List.of("tomate").equals(source.getAliases()) && "produce".equals(source.getCategory())
+                && "produce".equals(source.getCategory())
                 && List.of("whole", "cups diced", "can (400g)").equals(source.getCommonUnits())
                 && List.of().equals(source.getAllergenFlags()) && Boolean.TRUE.equals(source.getIsCommon())
                 && "Canned tomatoes".equals(edge.getAlternative()) && "in cooking".equals(edge.getContext())
@@ -80,7 +79,6 @@ final class PhotoSubstitutionContextSources {
 
     private static boolean matchesChicken(KnowledgeIngredient source, KnowledgeIngredient.Substitution edge) {
         return "chicken".equals(source.getCanonicalName()) && "Chicken".equals(source.getName())
-                && List.of("chicken breast", "chicken thigh", "chicken drumstick", "whole chicken", "chicken leg").equals(source.getAliases())
                 && "protein".equals(source.getCategory())
                 && List.of("piece", "lb", "g", "kg", "oz").equals(source.getCommonUnits())
                 && List.of().equals(source.getAllergenFlags()) && Objects.equals(1.0, edge.getRatio())
@@ -90,7 +88,7 @@ final class PhotoSubstitutionContextSources {
 
     private static boolean matchesLemon(KnowledgeIngredient source, KnowledgeIngredient.Substitution edge) {
         return "lemon".equals(source.getCanonicalName()) && "Lemon".equals(source.getName())
-                && List.of().equals(source.getAliases()) && "produce".equals(source.getCategory())
+                && "produce".equals(source.getCategory())
                 && List.of("whole", "tbsp juice", "tsp zest").equals(source.getCommonUnits())
                 && List.of().equals(source.getAllergenFlags()) && Boolean.TRUE.equals(source.getIsCommon())
                 && "Lime".equals(edge.getAlternative()) && "general".equals(edge.getContext())

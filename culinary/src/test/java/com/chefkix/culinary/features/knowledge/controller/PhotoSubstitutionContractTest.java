@@ -34,7 +34,7 @@ class PhotoSubstitutionContractTest {
                         KnowledgeIngredient.Substitution.builder().alternative("Coconut oil")
                                 .culinaryUses(List.of(KnowledgeIngredient.CulinaryUse.BAKING)).build(),
                         KnowledgeIngredient.Substitution.builder().alternative("Ghee").build())).build();
-        when(ingredients.searchByNameOrAlias("^\\QButter\\E$")).thenReturn(List.of(butter));
+        when(ingredients.findAll()).thenReturn(List.of(butter));
         when(profiles.findAllergenFlags("cook")).thenReturn(Optional.of(List.of()));
         var principal = Jwt.withTokenValue("fixture").header("alg", "RS256").subject("cook").build();
         var resolver = new HandlerMethodArgumentResolver() {
