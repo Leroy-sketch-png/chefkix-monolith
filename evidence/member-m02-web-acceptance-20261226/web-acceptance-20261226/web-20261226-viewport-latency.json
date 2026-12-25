@@ -1,0 +1,116 @@
+[
+  {
+    "run": 1,
+    "item": "chicken",
+    "mode": "standard",
+    "utc": "2026-12-25T23:31:16.566Z",
+    "status": "card_in_viewport",
+    "uploadToReviewMs": 6674,
+    "confirmationAutomationMs": 320,
+    "afterConfirmationToViewportMs": 513,
+    "activeObservedUpperBoundMs": 7187,
+    "totalMs": 7507,
+    "automaticScroll": false,
+    "viewportBounds": {
+      "bottom": 718.2083740234375,
+      "height": 720,
+      "top": 698.2083740234375,
+      "visible": true
+    }
+  },
+  {
+    "run": 1,
+    "item": "rice",
+    "mode": "single",
+    "utc": "2026-12-25T23:31:25.032Z",
+    "status": "card_in_viewport",
+    "uploadToReviewMs": 2013,
+    "confirmationAutomationMs": 310,
+    "afterConfirmationToViewportMs": 192,
+    "activeObservedUpperBoundMs": 2205,
+    "totalMs": 2515,
+    "automaticScroll": false,
+    "viewportBounds": {
+      "bottom": 675.3646240234375,
+      "height": 720,
+      "top": 655.3646240234375,
+      "visible": true
+    }
+  },
+  {
+    "run": 2,
+    "item": "chicken",
+    "mode": "standard",
+    "utc": "2026-12-25T23:31:28.485Z",
+    "status": "card_in_viewport",
+    "uploadToReviewMs": 4727,
+    "confirmationAutomationMs": 317,
+    "afterConfirmationToViewportMs": 533,
+    "activeObservedUpperBoundMs": 5260,
+    "totalMs": 5577,
+    "automaticScroll": false,
+    "viewportBounds": {
+      "bottom": 718.2083740234375,
+      "height": 720,
+      "top": 698.2083740234375,
+      "visible": true
+    }
+  },
+  {
+    "run": 2,
+    "item": "rice",
+    "mode": "single",
+    "utc": "2026-12-25T23:31:34.999Z",
+    "status": "card_in_viewport",
+    "uploadToReviewMs": 2042,
+    "confirmationAutomationMs": 293,
+    "afterConfirmationToViewportMs": 204,
+    "activeObservedUpperBoundMs": 2246,
+    "totalMs": 2539,
+    "automaticScroll": false,
+    "viewportBounds": {
+      "bottom": 675.3646240234375,
+      "height": 720,
+      "top": 655.3646240234375,
+      "visible": true
+    }
+  },
+  {
+    "run": 3,
+    "item": "chicken",
+    "mode": "standard",
+    "utc": "2026-12-25T23:31:38.480Z",
+    "status": "card_in_viewport",
+    "uploadToReviewMs": 5745,
+    "confirmationAutomationMs": 317,
+    "afterConfirmationToViewportMs": 548,
+    "activeObservedUpperBoundMs": 6293,
+    "totalMs": 6610,
+    "automaticScroll": false,
+    "viewportBounds": {
+      "bottom": 718.2083740234375,
+      "height": 720,
+      "top": 698.2083740234375,
+      "visible": true
+    }
+  },
+  {
+    "run": 3,
+    "item": "rice",
+    "mode": "single",
+    "utc": "2026-12-25T23:31:46.014Z",
+    "status": "card_in_viewport",
+    "uploadToReviewMs": 2146,
+    "confirmationAutomationMs": 299,
+    "afterConfirmationToViewportMs": 210,
+    "activeObservedUpperBoundMs": 2356,
+    "totalMs": 2655,
+    "automaticScroll": false,
+    "viewportBounds": {
+      "bottom": 675.3646240234375,
+      "height": 720,
+      "top": 655.3646240234375,
+      "visible": true
+    }
+  }
+]

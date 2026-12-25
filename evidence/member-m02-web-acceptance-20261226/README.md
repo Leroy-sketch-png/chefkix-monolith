@@ -1,8 +1,20 @@
 # M-02 member acceptance handoff, 26 December 2026
 
+## Latest deployed-browser check
+
+M-02 remains open. The authenticated deployed scan now produced visible graph cards for historical chicken and rice images. Unchecking rice removed its cards. A soy-profile test withheld an option, and the test profile was restored. A manual canned-tomato lookup showed no substitution link.
+
+The live UI still displayed Ghee after correcting a tofu detection to butter, with no exact FooDB mapping and no visible pair-specific source. Rice cards also did not display pair-specific sources in the observed runs. The UI did not establish YOLO lineage or the deployed revision. Do not treat these cards as fully accepted source-backed suggestions.
+
+Three viewport-checked runs per image gave median observed times of 6,293 ms for chicken and 2,246 ms for rice after subtracting the entire automated confirmation action. The browser automation introduces overhead and may overlap application work. The measurement checks candidate-title intersection, not full source-card visibility. See the [detailed Vietnamese report](web-acceptance-20261226/README.md), screenshots and JSON receipts in the same directory.
+
+The FE PR includes an additional end-to-end regression for the corrected butter case. LEAD should verify deployed revisions, integrate the relevant changes and repeat the checks. A fresh independently reviewed cohort is still missing.
+
+## Earlier checks
+
 ## Status
 
-M-02 remains open. The deployed browser did not complete the photo flow in the latest check. The changes in this pull request have been tested locally and have not been deployed by MEMBER.
+M-02 remains open. In the earlier checks below, the deployed browser did not complete the photo flow. The changes in this pull request were tested locally and were not deployed by MEMBER.
 
 ## Deployed web
 

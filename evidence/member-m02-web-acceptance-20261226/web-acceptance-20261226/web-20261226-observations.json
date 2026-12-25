@@ -1,0 +1,65 @@
+{
+  "scope": "Authenticated deployed UI, historical images, browser automation only",
+  "site": "https://desktop-buiavs5.tail3c6ec8.ts.net/scan",
+  "dateLocal": "2026-12-26",
+  "deployedRevision": null,
+  "modelLineageVerifiedOnWeb": false,
+  "freshCohortImages": 0,
+  "independentReviews": 0,
+  "photoSha256": {
+    "chicken": "3e3f24ceca72845b2501684438fe402ef6f46283495085d0f4ec0499e3ec05a5",
+    "rice": "b4abba8be1e833a233ea9ee7e6340fdf5447510de2da477202a9090bbbfb323c",
+    "butter": "a767a86e55488d08a62c697a12c7deb74b66be4f46cbe989d897264d872792ac"
+  },
+  "viewportTiming": {
+    "chicken": {
+      "runs": 3,
+      "observedAfterSubtractingAutomationMs": [
+        7187,
+        5260,
+        6293
+      ],
+      "medianMs": 6293,
+      "below3000Ms": 0,
+      "confirmationAutomationMs": [
+        320,
+        317,
+        317
+      ]
+    },
+    "rice": {
+      "runs": 3,
+      "observedAfterSubtractingAutomationMs": [
+        2205,
+        2246,
+        2356
+      ],
+      "medianMs": 2246,
+      "below3000Ms": 3,
+      "confirmationAutomationMs": [
+        310,
+        293,
+        299
+      ]
+    }
+  },
+  "timingLimit": "Wall-clock observation includes browser automation. Subtracting the entire confirmation action can also remove overlapping application work. Candidate title intersection was checked, not full source-card visibility.",
+  "outcomes": {
+    "chicken": "Standard mode displayed model label and sourced recipe examples; single mode once withheld for confidence. Web YOLO lineage unverified.",
+    "rice": "Single mode displayed graph options and FooDB mapping; pair sources were not visible in the observed cards.",
+    "unconfirmation": "Unchecking rice removed the confirmed list and graph cards.",
+    "allergy": "Soy test profile withheld a graph option after photo confirmation; original setting restored and verified.",
+    "correctedButter": "Correcting tofu to butter showed Ghee without an exact FooDB mapping and without a visible pair source; Coconut oil also lacked a visible pair source.",
+    "cannedTomato": "Manual entry returned no substitution link; canonical backend mapping not attested."
+  },
+  "screenshots": {
+    "web-20261226-allergy-withheld.jpg": "4aaa6e21429b5ccf3e88ade58287de06d7aef1e0da7b66ec0444c7a90f70cad6",
+    "web-20261226-butter-corrected-unsupported.jpg": "5b605acd40d09b1013e770f637b67542d2de3342f3edf9745d79827255b8859a",
+    "web-20261226-butter-no-confidence.jpg": "12b1a078dc0f5a3c0be337e2c147a05e5e8190f4835fc61da7f7b29f500990cf",
+    "web-20261226-canned-tomato-no-link.jpg": "ead33560837f9d24d07ce074f32ccbb9d8c40ef375eefea75c3178341f580326",
+    "web-20261226-chicken-detection.jpg": "94060d880981075e4950ee43e23d211f6dcc0ab1aab6ac9af49d27a3807924ca",
+    "web-20261226-chicken-source.jpg": "0b1d301b95f0c00371d80ab34b8cdcbef06d1ba04ecb04a1f464b27c1d181d17",
+    "web-20261226-rice-mapping.jpg": "0305b12fed6723fbd258a859cfbcb69c5a6627f0e8d7abd8fa490227fbada790",
+    "web-20261226-rice-unconfirmed.jpg": "603ee8a6e173af980a5af3ea33f83834dd8cc12a9cb4d241d2e0fd25c2f80e7f"
+  }
+}

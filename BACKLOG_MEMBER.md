@@ -1,5 +1,13 @@
 # Iron Chef — MEMBER backlog
 
+## M-02 — kết quả web mới nhất ngày 26/12/2026
+
+- M-02 còn mở. Web đã hiển thị thẻ sau xác nhận ảnh gà và gạo. Bỏ xác nhận gạo đã xóa thẻ. Hồ sơ dị ứng thử đã giữ lại phương án và được khôi phục.
+- Khi sửa nhãn tofu thành butter, web vẫn hiện Ghee mà không thấy nguồn riêng cho cặp. Giao diện cũng chưa chứng minh nguồn nhận diện YOLO. Cần LEAD đối chiếu phiên bản triển khai và tích hợp các bản vá.
+- Ba lượt đo vùng nhìn cho mỗi ảnh có trung vị sau khi trừ thao tác xác nhận tự động là 6.293 ms với gà và 2.246 ms với gạo. Phép đo có chi phí điều khiển trình duyệt và chưa xác nhận thời gian đến thẻ có nguồn đầy đủ.
+- FE đã bổ sung kiểm thử hồi quy cho việc sửa nhãn bơ ở hai chế độ. 19 ca liên quan đạt tại local. Bộ ảnh mới và rà soát độc lập theo giao thức ngày 10/12 vẫn thiếu.
+- Xem [biên bản và ảnh chụp](evidence/member-m02-web-acceptance-20261226/web-acceptance-20261226/README.md). Các mục bên dưới lưu lịch sử các lần kiểm tra trước.
+
 ## M-02 — nghiệm thu bổ sung ngày 26/12/2026, còn mở
 
 - FE đã sửa lỗi hàng đợi khi nhiều yêu cầu đồng thời làm mới phiên. Kiểm thử tái hiện lỗi trước sửa và kiểm tra phiên đổi hoặc làm mới thất bại. Chưa xác định lỗi này là nguyên nhân trên web. Xem [biên bản](evidence/member-m02-web-acceptance-20261226/README.md).
