@@ -39,6 +39,8 @@ Trung vị sau phép trừ là 6.293 ms cho gà và 2.246 ms cho gạo. Có 0/3 
 
 Ảnh chụp vùng nội dung thực tế gồm [nhãn gà](web-20261226-chicken-detection.jpg), [nguồn gà](web-20261226-chicken-source.jpg), [ánh xạ gạo](web-20261226-rice-mapping.jpg), [bỏ xác nhận](web-20261226-rice-unconfirmed.jpg), [lọc dị ứng](web-20261226-allergy-withheld.jpg), [bơ không đủ tin cậy](web-20261226-butter-no-confidence.jpg), [bơ sau sửa nhãn](web-20261226-butter-corrected-unsupported.jpg) và [cà chua đóng hộp](web-20261226-canned-tomato-no-link.jpg). [Các lượt đo DOM bổ sung](web-20261226-repeated-latency.json) không kiểm tra vùng nhìn và được lưu riêng.
 
+Để đối chiếu với bố cục trang, xem ảnh toàn vùng trình duyệt có khung đánh dấu [nguồn gà](web-20261226-chicken-context.jpg) và [thẻ bơ sau sửa nhãn](web-20261226-butter-context.jpg). Ảnh gốc chưa đánh dấu được lưu riêng cho [gà](web-20261226-chicken-full.jpg) và [bơ](web-20261226-butter-full.jpg).
+
 FE [PR 104](https://github.com/Leroy-sketch-png/chefkix-fe/pull/104) đã có điều kiện giữ lại thẻ ảnh khi đích chưa phân giải hoặc thiếu nguồn hợp lệ cho cặp. Bổ sung kiểm thử qua toàn bộ màn hình sửa tofu thành butter cho cả hai chế độ. 19 ca kiểm thử liên quan đã đạt trong môi trường local. Nguồn thử trong kiểm thử là dữ liệu giả lập. Không suy ra bản sửa đã triển khai.
 
 LEAD cần đối chiếu phiên bản FE, backend và bộ nhận diện đang phục vụ, tích hợp các PR liên quan, rồi kiểm tra vì sao web còn hiện thẻ thiếu nguồn. Sau triển khai, MEMBER cần kiểm tra lại gà, gạo, sửa nhãn, dị ứng và thẻ không có nguồn. Đo bằng mốc thời gian trong ứng dụng đến thẻ có nguồn thực sự xuất hiện và ghi riêng thời gian xác nhận.

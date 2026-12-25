@@ -54,10 +54,14 @@
   },
   "screenshots": {
     "web-20261226-allergy-withheld.jpg": "4aaa6e21429b5ccf3e88ade58287de06d7aef1e0da7b66ec0444c7a90f70cad6",
+    "web-20261226-butter-context.jpg": "d0a06213ec903ac42fad575dab684ba40a104aa120fa189e66f7a0ec254ee70d",
     "web-20261226-butter-corrected-unsupported.jpg": "5b605acd40d09b1013e770f637b67542d2de3342f3edf9745d79827255b8859a",
+    "web-20261226-butter-full.jpg": "cb6f9e8a312580f1631064d503da3a5e21652ffa5c565268dd8515c40400484e",
     "web-20261226-butter-no-confidence.jpg": "12b1a078dc0f5a3c0be337e2c147a05e5e8190f4835fc61da7f7b29f500990cf",
     "web-20261226-canned-tomato-no-link.jpg": "ead33560837f9d24d07ce074f32ccbb9d8c40ef375eefea75c3178341f580326",
+    "web-20261226-chicken-context.jpg": "a04ad8e7114ea999c880a631e34b0a8a40959d8619f2a9bb6672a0500ce38265",
     "web-20261226-chicken-detection.jpg": "94060d880981075e4950ee43e23d211f6dcc0ab1aab6ac9af49d27a3807924ca",
+    "web-20261226-chicken-full.jpg": "1de83b4e9c160271f8563bcc92f1bf1d1716d8271f6903af79f4ce71758f1c1c",
     "web-20261226-chicken-source.jpg": "0b1d301b95f0c00371d80ab34b8cdcbef06d1ba04ecb04a1f464b27c1d181d17",
     "web-20261226-rice-mapping.jpg": "0305b12fed6723fbd258a859cfbcb69c5a6627f0e8d7abd8fa490227fbada790",
     "web-20261226-rice-unconfirmed.jpg": "603ee8a6e173af980a5af3ea33f83834dd8cc12a9cb4d241d2e0fd25c2f80e7f"
