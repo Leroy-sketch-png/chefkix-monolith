@@ -31,6 +31,10 @@ These are repeated measurements of two images on one local setup. They do not es
 
 The detector runs YOLO and a single-subject grain check. A separate direct check of the historical rice image returned the dry-grain evidence label. That label is not a YOLO bounding-box prediction. The browser timing receipts did not record the detection identifier for every run.
 
+The [sanitized outcome summary](ui-outcome-summary.json) accounts for 14 local attempts across the two browser runs. Twelve showed a substitute, two withheld candidates, and none recorded no suggestion, a request error or a timeout. Eleven of the twelve visible results were under 3,000 ms. This summary describes the recorded UI observations and does not score the frozen 30-class cohort.
+
+The summary tool accepts local browser audit receipts and preserves assertion failures separately. Run its unit tests with `python3 -m unittest discover -s tools -p 'test_m02_ui_acceptance_summary.py' -v`. The original browser receipts remain in the member handoff.
+
 ## Remaining work
 
 - LEAD should verify the running revisions and environment, run the infrastructure diagnostic, inspect server logs for the web error, and decide whether to deploy the changes. The version-controlled staging Compose file lacked the explicit detector URL. The November handoff in `MASTER_HANDOFF.md` section 6.2 reported that the URL was present on GPD at that time. A host environment file may already supply it, so this is not a confirmed production root cause.
