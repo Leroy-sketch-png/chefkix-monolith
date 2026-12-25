@@ -18,6 +18,10 @@ public interface KnowledgeIngredientRepository extends MongoRepository<Knowledge
     @Update(pipeline = "{ '$set': { 'aliases': { '$setUnion': [ { '$ifNull': [ '$aliases', [] ] }, { '$literal': ?1 } ] } } }")
     long addReviewedAliasesById(String id, List<String> aliases);
 
+    @Query("{ '_id': ?0, 'canonicalName': ?1 }")
+    @Update("{ '$pull': { 'aliases': { '$in': ?2 } } }")
+    long removeRetiredTomatoAliases(String id, String canonicalName, List<String> aliases);
+
     Optional<KnowledgeIngredient> findByCanonicalName(String canonicalName);
 
     List<KnowledgeIngredient> findByCanonicalNameIn(Collection<String> canonicalNames);

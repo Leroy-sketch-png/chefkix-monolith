@@ -64,9 +64,19 @@ public class KnowledgeGraphService {
                                     ? Collections.emptyList()
                                     : ingredient.getSubstitutions());
                     return KnowledgeIngredientTechniqueEvidenceOverlay
-                            .projectReviewedButterGheeExample(ingredient, relations);
+                            .projectReviewedButterGheeExample(ingredient, relations).stream()
+                            .filter(edge -> !isSelfSubstitution(ingredient, edge)).toList();
                 })
                 .orElse(Collections.emptyList());
+    }
+
+    // Keep authored records intact; a source's own labels are never replacements.
+    private static boolean isSelfSubstitution(KnowledgeIngredient source, KnowledgeIngredient.Substitution edge) {
+        String target = normalizeIdentity(edge.getAlternative());
+        return !target.isEmpty() && (target.equals(normalizeIdentity(source.getCanonicalName()))
+                || target.equals(normalizeIdentity(source.getName()))
+                || (source.getAliases() != null && source.getAliases().stream()
+                        .anyMatch(alias -> target.equals(normalizeIdentity(alias)))));
     }
 
     public PhotoSubstitutionResponse resolvePhotoSubstitutions(PhotoSubstitutionRequest request) {
@@ -117,7 +127,8 @@ public class KnowledgeGraphService {
         List<KnowledgeIngredient.Substitution> edges = KnowledgeIngredientSeedCatalog
                 .projectExactLegacyButter(source.ingredient())
                 .orElseGet(() -> source.ingredient().getSubstitutions() == null
-                        ? List.of() : source.ingredient().getSubstitutions());
+                        ? List.of() : source.ingredient().getSubstitutions()).stream()
+                .filter(edge -> !isSelfSubstitution(source.ingredient(), edge)).toList();
         if (edges.isEmpty()) {
             return photoSubstitutionResult("no_graph_edges", dishName,
                     source.ingredient().getCanonicalName(), allergens, List.of(), 0, 0);
@@ -237,7 +248,7 @@ public class KnowledgeGraphService {
             for (KnowledgeIngredient.Substitution substitution : ingredient.getSubstitutions()) {
                 if (substitution.getAlternative() == null) continue;
                 KnowledgeIngredient target = byIdentity.resolve(substitution.getAlternative());
-                if (target != null) {
+                if (target != null && !isSelfSubstitution(ingredient, substitution)) {
                     edges.add(new KnowledgeGraphResponse.Edge(
                             ingredient.getCanonicalName(), target.getCanonicalName(), "substitution",
                             null, substitution.getContext(), substitution.getRatio()));

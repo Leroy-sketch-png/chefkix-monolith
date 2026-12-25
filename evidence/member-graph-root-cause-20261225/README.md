@@ -1,5 +1,22 @@
 # Bàn giao LEAD — khắc phục ánh xạ ảnh nguyên liệu
 
+### Đính chính sau rà soát PR #65
+
+Giữ nguyên `reproducible-api-audit.json` để lưu kết quả trước sửa; không dùng hàng
+`canned tomato → tomato` hoặc kết quả tự thay thế làm tiêu chí nghiệm thu.
+Cả `canned tomato` và `canned tomatoes` phải về nút `canned tomatoes`, không có
+gợi ý thay chính nó. Nút `tomato` vẫn có cạnh tới `Canned tomatoes`. Khi khởi
+động, chỉ gỡ hai bí danh đóng hộp khỏi nút `tomato` duy nhất nếu có; không
+chuyển bí danh từ chủ khác. Không ghi đè cạnh đã biên soạn. Chặn cạnh trỏ về
+cùng định danh khi đọc, kể cả bí danh cũ `lamb` trên `goat meat`; việc này
+không xác nhận hai loại thịt là tương đương.
+
+Kiểm thử cục bộ trên bản phục hồi riêng của 92 nút: 142 nút sau đối soát,
+17 nút cũ chỉ thêm bí danh, lần chạy thứ hai không đổi. Đã kiểm tra 435 cách
+viết (336 khóa chuẩn hóa) qua dịch vụ Java. Đây không phải lượt nghiệm thu
+web hay kết quả mới của detector. Công cụ kiểm tra API hiện yêu cầu đúng
+chủ của cả hai tên đóng hộp và báo lỗi nếu gợi ý trùng nguồn.
+
 Ngày 25/12/2026. Bản sửa nằm trong nhánh này và đã được kiểm tra local. **Web chưa cập nhật bản sửa.** Chưa xác minh revision đang phục vụ trên web và chưa thay đổi cơ sở dữ liệu web. LEAD cần duyệt, triển khai và nghiệm thu lại.
 
 ## Tài liệu

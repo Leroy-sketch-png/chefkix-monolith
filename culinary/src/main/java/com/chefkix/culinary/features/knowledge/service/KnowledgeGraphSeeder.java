@@ -351,7 +351,7 @@ public class KnowledgeGraphSeeder {
                 KnowledgeIngredient.builder()
                         .canonicalName("tomato")
                         .name("Tomato")
-                        .aliases(List.of("tomatoes", "cherry tomato", "roma tomato", "plum tomato", "canned tomato", "diced tomato"))
+                        .aliases(List.of("tomatoes", "cherry tomato", "roma tomato", "plum tomato", "diced tomato"))
                         .category("produce")
                         .commonUnits(List.of("piece", "cup", "can", "g"))
                         .allergenFlags(List.of())
@@ -362,20 +362,24 @@ public class KnowledgeGraphSeeder {
                         .build()
         );
 
-        new KnowledgeIngredientSeedReconciler(ingredientRepo).reconcile(ingredients);
+        var reconciler = new KnowledgeIngredientSeedReconciler(ingredientRepo);
+        reconciler.retireMisplacedTomatoAliases();
+        reconciler.reconcile(ingredients);
         // Reviewed canonical endpoints are identity-only references. Do not invent relations,
         // culinary properties, source IDs or negative allergen evidence for missing targets.
         var references = new java.util.ArrayList<>(ChefKixIngredientIdentityCatalog.identities().stream()
                 .filter(identity -> identity.endpointRole() != ChefKixIngredientIdentityCatalog.EndpointRole.SOURCE)
                 .map(identity -> KnowledgeIngredient.builder().canonicalName(identity.canonicalName())
-                        .name(identity.displayName()).aliases(List.of()).category("reference")
+                        .name(identity.displayName())
+                        .aliases("canned tomatoes".equals(identity.canonicalName()) ? identity.graphAliases() : List.of())
+                        .category("reference")
                         .commonUnits(List.of()).allergenFlags(null).substitutions(List.of()).isCommon(false).build())
                 .toList());
         // Explicit singular/plural entry, not a stemmer or a mapping to a mushroom species.
         references.add(KnowledgeIngredient.builder().canonicalName("mushrooms").name("Mushrooms")
                 .aliases(List.of("mushroom")).category("reference").commonUnits(List.of())
                 .allergenFlags(null).substitutions(List.of()).isCommon(false).build());
-        new KnowledgeIngredientSeedReconciler(ingredientRepo).reconcile(references);
+        reconciler.reconcile(references);
     }
 
     private void seedTechniques() {
