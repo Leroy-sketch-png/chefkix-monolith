@@ -21,7 +21,7 @@ Each image had one measured run. Chicken exceeded the 3,000 ms target. Both prod
 
 The read-only runtime check passed locally. AI liveness returned 200, missing authentication returned 401, an authenticated empty image returned 400, and the backend graph read returned 200. Unauthenticated frontend detector and graph requests returned 401. This verifies routing and authentication boundaries only.
 
-Frontend targeted tests passed 125 cases and type checking and production build succeeded. Backend tests passed 1,066 cases with 19 skipped. AI tests passed 64 cases. Infrastructure configuration tests passed 4 cases and the runtime helper passed 3 cases.
+Frontend targeted tests passed 125 cases and type checking and production build succeeded. Backend tests passed 1,066 cases with 19 skipped. AI tests passed 64 cases. The staging configuration suite passed 5 cases, including 3 for M-02, and the runtime helper passed 3 cases.
 
 ## Repeated local timing
 
@@ -31,7 +31,7 @@ These are repeated measurements of two images on one local setup. They do not es
 
 ## Remaining work
 
-- LEAD should verify the running revisions and environment, run the infrastructure diagnostic, inspect server logs for the web error, and decide whether to deploy the changes. The version-controlled staging Compose file lacked the explicit detector URL. A host environment file may already supply it, so this is not a confirmed production root cause.
+- LEAD should verify the running revisions and environment, run the infrastructure diagnostic, inspect server logs for the web error, and decide whether to deploy the changes. The version-controlled staging Compose file lacked the explicit detector URL. The November handoff in `MASTER_HANDOFF.md` section 6.2 reported that the URL was present on GPD at that time. A host environment file may already supply it, so this is not a confirmed production root cause.
 - MEMBER should repeat the authenticated photo flow on the deployed site after deployment, including correction, unconfirmation, allergy profiles, missing evidence and self-substitution. Measure through the first visible card and exclude confirmation wait.
 - Collect and independently review a fresh, consented photo cohort under the approved 10 December protocol. Historical images and synthetic tool checks do not satisfy this gate. No fresh cohort or independent reviews were available for this run.
 - User survey results and physical-device timing are still unavailable. Record these gaps before closing M-02.
