@@ -2,6 +2,8 @@
 
 ## M-02 — nghiệm thu bổ sung ngày 26/12/2026, còn mở
 
+- Kiểm tra bổ sung vẫn lỗi ở gà, gạo và tra cứu gà nhập tay. Công cụ hạ tầng đã bổ sung kiểm tra ranh giới xác thực qua hai tuyến FE bằng thông tin xác thực cố ý không hợp lệ. Cả ba phép gọi xác thực trả 401 trong Docker local. Xem biên bản chi tiết.
+
 - Web vẫn báo lỗi kết nối trước bước xác nhận với ảnh gà và gạo. Tra cứu gà nhập tay cũng lỗi. Chưa xác định phiên bản đang phục vụ hoặc nguyên nhân phía máy chủ.
 - Trong Docker local, 12 lượt lặp trên hai ảnh lịch sử đều hiển thị thẻ có nguồn. Có 11/12 lượt dưới 3.000 ms sau khi trừ thời gian chờ xác nhận. Một lượt giữ lại phương án do dị ứng và một lượt do thiếu nguồn. Lượt gọi trực tiếp riêng với ảnh gạo dùng bằng chứng hạt khô, chưa chứng minh từng lượt gạo có hộp YOLO.
 - Bản sửa và biên bản nằm trong [PR backend](https://github.com/Leroy-sketch-png/chefkix-monolith/pull/66), [PR FE](https://github.com/Leroy-sketch-png/chefkix-fe/pull/104) và [PR hạ tầng](https://github.com/NotTisn/chefkix-infrastructure/pull/12). Xem [biên bản chi tiết](evidence/member-m02-web-acceptance-20261226/README.md). Các PR cần LEAD tích hợp và triển khai.

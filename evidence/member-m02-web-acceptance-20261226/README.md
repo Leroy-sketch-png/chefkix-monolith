@@ -43,3 +43,9 @@ The summary tool accepts local browser audit receipts and preserves assertion fa
 - User survey results and physical-device timing are still unavailable. Record these gaps before closing M-02.
 
 Full local receipts and marked screenshots are retained in the member handoff package. They are not included here.
+
+## Authentication diagnostic follow-up
+
+The latest signed-in browser recheck still stopped before confirmation for both historical images. A separate manual chicken graph lookup also failed. No deployed HTTP status, revision or server trace was captured. See `web-recheck-auth-probe-20261226.json`.
+
+The infrastructure PR now probes the backend authentication endpoint and both frontend routes using a deliberately invalid, non-user bearer value. In the isolated local runtime all three returned 401. This checks rejection and the authentication dependency. It does not validate a signed-in request or prove the deployed issue is fixed. See `container-runtime-auth-diagnostic.json`.

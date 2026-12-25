@@ -1,0 +1,45 @@
+{
+  "recorded_at_utc": "2026-12-25T22:28:48.651751+00:00",
+  "scope": "Signed-in in-app browser, historical images. Observations recorded after the run.",
+  "site": "https://desktop-buiavs5.tail3c6ec8.ts.net",
+  "scanner_page_loaded": true,
+  "cases": [
+    {
+      "input": "chicken_raw_broiler.jpg",
+      "sha256": "3e3f24ceca72845b2501684438fe402ef6f46283495085d0f4ec0499e3ec05a5",
+      "ui_error": "Unable to connect to the server. Please try again later.",
+      "confirmation_reached": false,
+      "suggestion_visible": false,
+      "visible_latency_ms": null
+    },
+    {
+      "input": "rice_uncooked.jpg",
+      "sha256": "b4abba8be1e833a233ea9ee7e6340fdf5447510de2da477202a9090bbbfb323c",
+      "ui_error": "Unable to connect to the server. Please try again later.",
+      "confirmation_reached": false,
+      "suggestion_visible": false,
+      "visible_latency_ms": null
+    }
+  ],
+  "manual_graph_lookup": {
+    "input": "chicken",
+    "result": "connection error"
+  },
+  "public_graph_browser_navigation": "net::ERR_FAILED",
+  "node_public_checks": {
+    "paths": [
+      "/",
+      "/scan",
+      "/api/v1/knowledge/ingredients",
+      "/api/ingredient-detection",
+      "/api/photo-intelligence/photo-substitutions"
+    ],
+    "result": "ECONNRESET before HTTP response"
+  },
+  "limitations": [
+    "No HTTP status, deployed revision or server trace captured.",
+    "Allergy, unconfirmation and missing-evidence cases were not reached on web.",
+    "Historical inputs do not qualify as fresh cohort images.",
+    "The Node network result also affects the site root and does not identify the server fault."
+  ]
+}
