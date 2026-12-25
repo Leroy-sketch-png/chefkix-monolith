@@ -370,6 +370,12 @@ throw e;
                 .baseXpAwarded(session.getBaseXpAwarded() != null ? session.getBaseXpAwarded().intValue() : null)
                 .pendingXp(session.getPendingXp() != null ? session.getPendingXp().intValue() : null)
                 .remainingXpAwarded(session.getRemainingXpAwarded() != null ? session.getRemainingXpAwarded().intValue() : null)
+                .recoveryRevision(session.getRecoveryRevision())
+                .recoveryDecision(session.getRecoveryDecision() != null
+                        && (session.getStatus() == com.chefkix.culinary.common.enums.SessionStatus.IN_PROGRESS
+                            || session.getStatus() == com.chefkix.culinary.common.enums.SessionStatus.PAUSED)
+                        && com.chefkix.culinary.features.session.entity.RecoveryRecipe.from(recipe).revision()
+                            .equals(session.getRecoveryDecision().getRecipeRevision()) ? session.getRecoveryDecision() : null)
                 .postId(session.getPostId())
                 .postDeadline(session.getPostDeadline())
                 .daysRemaining(daysRemaining)

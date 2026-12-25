@@ -29,6 +29,8 @@ import com.chefkix.culinary.features.room.model.RoomParticipant;
 import com.chefkix.culinary.features.session.dto.request.CompleteSessionRequest;
 import com.chefkix.culinary.features.session.dto.request.CompleteStepRequest;
 import com.chefkix.culinary.features.session.dto.request.SessionLinkingRequest;
+import com.chefkix.culinary.features.session.dto.request.RecoveryDecisionRequest;
+import com.chefkix.culinary.features.session.dto.request.RecoveryUndoRequest;
 import com.chefkix.culinary.features.session.dto.response.CompleteStepResponse;
 import com.chefkix.culinary.features.session.dto.response.SessionAbandonResponse;
 import com.chefkix.culinary.features.session.dto.response.SessionCompletionResponse;
@@ -1978,5 +1980,87 @@ class CookingSessionServiceTest {
         assertThat(card.getAvatarUrl()).isEqualTo("avatar.png");
         assertThat(card.getCookingTimeMinutes()).isEqualTo(45L);
         assertThat(card.getShareUrl()).isEqualTo("https://chefkix.app/recipes/" + recipeId);
+    }
+
+    private RecoveryDecisionRequest recoveryRequest(Recipe recipe) {
+        RecoveryDecisionRequest request = new RecoveryDecisionRequest();
+        request.setOperationId(java.util.UUID.randomUUID().toString());
+        request.setRecipeRevision(com.chefkix.culinary.features.session.entity.RecoveryRecipe.from(recipe).revision());
+        request.setCurrentStep(2);
+        request.setIntent("oversalted");
+        request.setSupplyIndexes(List.of(0));
+        request.setSupplyQualifiers(List.of("unseasoned"));
+        request.setExpectedDecisionRevision(0L);
+        return request;
+    }
+
+    private Recipe recoveryRecipe() {
+        Recipe recipe = buildRecipe("r", "Filling", 100);
+        recipe.setSteps(List.of(new Step(), new Step(), new Step()));
+        recipe.setFullIngredientList(List.of(new com.chefkix.culinary.features.recipe.entity.Ingredient("Cabbage", "1", "")));
+        when(recipeRepository.findById("r")).thenReturn(Optional.of(recipe));
+        return recipe;
+    }
+
+    @Test
+    void recoveryGuardsVersionsIncludingAfterUndo() {
+        CookingSession session = buildActiveSession("owner", "s", "r");
+        session.setCurrentStep(2);
+        when(sessionRepository.findById("s")).thenReturn(Optional.of(session));
+        Recipe recipe = recoveryRecipe();
+        var request = recoveryRequest(recipe);
+        assertThrows(AppException.class, () -> cookingSessionService.saveRecoveryDecision("other", "s", request));
+        request.setRecipeRevision("stale");
+        assertThrows(AppException.class, () -> cookingSessionService.saveRecoveryDecision("owner", "s", request));
+        var first = recoveryRequest(recipe);
+        var saved = cookingSessionService.saveRecoveryDecision("owner", "s", first);
+        assertThat(cookingSessionService.saveRecoveryDecision("owner", "s", first)).isSameAs(saved);
+        verify(sessionRepository, times(1)).save(session);
+        var undo = new RecoveryUndoRequest();
+        undo.setOperationId(java.util.UUID.randomUUID().toString());
+        undo.setExpectedDecisionRevision(1L);
+        assertThrows(AppException.class, () -> cookingSessionService.undoRecoveryDecision("other", "s", undo));
+        cookingSessionService.undoRecoveryDecision("owner", "s", undo);
+        cookingSessionService.undoRecoveryDecision("owner", "s", undo);
+        assertThrows(AppException.class, () -> cookingSessionService.saveRecoveryDecision("owner", "s", first));
+        var second = recoveryRequest(recipe);
+        second.setExpectedDecisionRevision(2L);
+        assertThat(cookingSessionService.saveRecoveryDecision("owner", "s", second).getDecisionRevision()).isEqualTo(3);
+        assertThrows(AppException.class, () -> cookingSessionService.undoRecoveryDecision("owner", "s", undo));
+        session.setStatus(SessionStatus.COMPLETED);
+        assertThrows(AppException.class, () -> cookingSessionService.saveRecoveryDecision("owner", "s", second));
+    }
+
+    @Test
+    @org.junit.jupiter.api.condition.EnabledIfSystemProperty(named = "recovery.mongo", matches = "true")
+    void recoveryMongoRoundTripThroughAuthenticatedController() {
+        try (var client = com.mongodb.client.MongoClients.create("mongodb://127.0.0.1:37266/?serverSelectionTimeoutMS=3000")) {
+            var mongo = new org.springframework.data.mongodb.core.MongoTemplate(client, "recovery_" + System.nanoTime());
+            var session = buildActiveSession("owner", "s", "r");
+            session.setCurrentStep(2);
+            mongo.insert(session);
+            when(sessionRepository.findById("s")).thenAnswer(i -> Optional.ofNullable(mongo.findById("s", CookingSession.class)));
+            when(sessionRepository.save(any(CookingSession.class))).thenAnswer(i -> mongo.save((CookingSession) i.getArgument(0)));
+            var recipe = recoveryRecipe();
+            when(helper.mapToCurrentSessionResponse(any(), any())).thenCallRealMethod();
+            var controller = new com.chefkix.culinary.features.session.controller.CookingSessionController(cookingSessionService);
+            setAuthenticatedUser("owner");
+            var request = recoveryRequest(recipe);
+            controller.saveRecoveryDecision("s", request);
+            assertThrows(org.springframework.dao.OptimisticLockingFailureException.class, () -> mongo.save(session));
+            var loaded = controller.getSessionBySessionId("s").getData();
+            assertThat(loaded.getRecoveryDecision().getSupplyQualifiers()).containsExactly("unseasoned");
+            assertThat(loaded.getRecoveryRevision()).isEqualTo(1);
+            setAuthenticatedUser("other");
+            assertThrows(AppException.class, () -> controller.getSessionBySessionId("s"));
+            setAuthenticatedUser("owner");
+            var undo = new RecoveryUndoRequest();
+            undo.setOperationId(java.util.UUID.randomUUID().toString());
+            undo.setExpectedDecisionRevision(1L);
+            controller.undoRecoveryDecision("s", undo);
+            var cleared = controller.getSessionBySessionId("s").getData();
+            assertThat(cleared.getRecoveryDecision()).isNull();
+            assertThat(cleared.getRecoveryRevision()).isEqualTo(2);
+        }
     }
 }

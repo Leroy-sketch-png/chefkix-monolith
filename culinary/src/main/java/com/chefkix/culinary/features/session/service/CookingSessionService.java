@@ -10,6 +10,7 @@ import com.chefkix.social.api.dto.PostLinkInfo;
 import com.chefkix.culinary.common.dto.query.SessionHistoryQuery;
 import com.chefkix.culinary.features.challenge.dto.response.ChallengeRewardResult;
 import com.chefkix.culinary.features.session.entity.CookingSession;
+import com.chefkix.culinary.features.session.entity.RecoveryRecipe;
 import com.chefkix.culinary.features.session.model.ActiveCookingPresence;
 import com.chefkix.culinary.features.recipe.entity.Recipe;
 import com.chefkix.culinary.common.enums.RecipeStatus;
@@ -65,6 +66,110 @@ public class CookingSessionService {
     private final ActiveCookingRedisRepository activeCookingRepository;
     private final com.chefkix.culinary.features.achievement.service.AchievementService achievementService;
     private final DuelService duelService;
+
+    private static final List<String> RECOVERY_INTENTS = List.of(
+            "liquid_thin", "liquid_thick", "oversalted", "dry_dough", "early_grainy_cream");
+    private static final List<String> RECOVERY_QUALIFIERS = List.of("unseasoned", "plain", "exact");
+
+    @Transactional
+    public CookingSession.RecoveryDecision saveRecoveryDecision(
+            String userId, String sessionId, RecoveryDecisionRequest request) {
+        CookingSession session = sessionRepository.findById(sessionId)
+                .orElseThrow(() -> new AppException(ErrorCode.SESSION_NOT_FOUND));
+        requireRecoveryOwner(session, userId);
+        validateRecoveryRequest(request);
+        Recipe recipe = recipeRepository.findById(session.getRecipeId())
+                .orElseThrow(() -> new AppException(ErrorCode.RECIPE_NOT_FOUND));
+        RecoveryRecipe source = RecoveryRecipe.from(recipe);
+        if (!source.revision().equals(request.getRecipeRevision()))
+            throw new AppException(ErrorCode.RECIPE_CONCURRENT_UPDATE);
+        if (request.getSupplyIndexes().stream().anyMatch(i -> i >= source.ingredients().size()
+                || source.ingredients().get(i).isBlank())) throw new AppException(ErrorCode.INVALID_INPUT);
+        CookingSession.RecoveryDecision existing = session.getRecoveryDecision();
+        long current = session.getRecoveryRevision();
+        if (existing != null && Objects.equals(existing.getOperationId(), request.getOperationId())
+                && sameRecovery(existing, request) && Objects.equals(request.getExpectedDecisionRevision(), current - 1))
+            return existing;
+        if (existing != null || !Objects.equals(request.getExpectedDecisionRevision(), current)
+                || !Objects.equals(session.getCurrentStep(), request.getCurrentStep())
+                || recipe.getSteps() == null || request.getCurrentStep() > recipe.getSteps().size()
+                || session.getCompletedSteps() != null && session.getCompletedSteps().contains(request.getCurrentStep()))
+            throw new AppException(ErrorCode.RECIPE_CONCURRENT_UPDATE);
+        CookingSession.RecoveryDecision next = CookingSession.RecoveryDecision.builder()
+                .operationId(request.getOperationId().trim())
+                .recipeRevision(request.getRecipeRevision().trim())
+                .currentStep(request.getCurrentStep())
+                .intent(request.getIntent().trim())
+                .supplyIndexes(List.copyOf(request.getSupplyIndexes()))
+                .supplyQualifiers(List.copyOf(request.getSupplyQualifiers()))
+                .decisionRevision(current + 1)
+                .build();
+        session.setRecoveryRevision(current + 1);
+        session.setLastUndoId(null);
+        session.setRecoveryDecision(next);
+        try {
+            sessionRepository.save(session);
+            return next;
+        } catch (OptimisticLockingFailureException e) {
+            throw new AppException(ErrorCode.RECIPE_CONCURRENT_UPDATE);
+        }
+    }
+
+    @Transactional
+    public CookingSession.RecoveryDecision undoRecoveryDecision(
+            String userId, String sessionId, RecoveryUndoRequest request) {
+        CookingSession session = sessionRepository.findById(sessionId)
+                .orElseThrow(() -> new AppException(ErrorCode.SESSION_NOT_FOUND));
+        requireRecoveryOwner(session, userId);
+        if (!validOperation(request.getOperationId()) || request.getExpectedDecisionRevision() == null)
+            throw new AppException(ErrorCode.INVALID_INPUT);
+        if (session.getRecoveryDecision() == null && request.getOperationId().equals(session.getLastUndoId())
+                && request.getExpectedDecisionRevision() == session.getRecoveryRevision() - 1) return null;
+        if (session.getRecoveryDecision() == null || request.getExpectedDecisionRevision() != session.getRecoveryRevision())
+            throw new AppException(ErrorCode.RECIPE_CONCURRENT_UPDATE);
+        session.setLastUndoId(request.getOperationId());
+        session.setRecoveryRevision(session.getRecoveryRevision() + 1);
+        session.setRecoveryDecision(null);
+        try {
+            sessionRepository.save(session);
+            return null;
+        } catch (OptimisticLockingFailureException e) {
+            throw new AppException(ErrorCode.RECIPE_CONCURRENT_UPDATE);
+        }
+    }
+
+    private void requireRecoveryOwner(CookingSession session, String userId) {
+        if (userId == null || userId.isBlank() || !userId.equals(session.getUserId()))
+            throw new AppException(ErrorCode.UNAUTHORIZED);
+        if (session.getStatus() != SessionStatus.IN_PROGRESS || session.isUserDeleted())
+            throw new AppException(ErrorCode.INVALID_ACTION);
+    }
+
+    private boolean validOperation(String id) {
+        return id != null && id.matches("[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}");
+    }
+
+    private void validateRecoveryRequest(RecoveryDecisionRequest request) {
+        var indexes = request.getSupplyIndexes();
+        var qualifiers = request.getSupplyQualifiers();
+        if (!validOperation(request.getOperationId()) || request.getCurrentStep() == null || request.getCurrentStep() < 1
+                || request.getIntent() == null || !RECOVERY_INTENTS.contains(request.getIntent())
+                || indexes == null || qualifiers == null || indexes.size() != qualifiers.size()
+                || indexes.size() > 10 || indexes.isEmpty() || new HashSet<>(indexes).size() != indexes.size()
+                || indexes.stream().anyMatch(i -> i == null || i < 0 || i > 100)
+                || qualifiers.stream().anyMatch(q -> q == null || !RECOVERY_QUALIFIERS.contains(q))
+                || (qualifiers.contains("unseasoned") && (!"oversalted".equals(request.getIntent())
+                    || qualifiers.stream().anyMatch(q -> !"unseasoned".equals(q)))))
+            throw new AppException(ErrorCode.INVALID_INPUT);
+    }
+
+    private boolean sameRecovery(CookingSession.RecoveryDecision existing, RecoveryDecisionRequest request) {
+        return Objects.equals(existing.getRecipeRevision(), request.getRecipeRevision())
+                && Objects.equals(existing.getCurrentStep(), request.getCurrentStep())
+                && Objects.equals(existing.getIntent(), request.getIntent())
+                && Objects.equals(existing.getSupplyIndexes(), request.getSupplyIndexes())
+                && Objects.equals(existing.getSupplyQualifiers(), request.getSupplyQualifiers());
+    }
 
     @Transactional
     public StartSessionResponse startSession(String userId, StartSessionRequest request) {
@@ -218,6 +323,7 @@ public class CookingSessionService {
 
         LocalDateTime now = utcNow();
         session.setStatus(SessionStatus.COMPLETED);
+        session.setRecoveryDecision(null);
         session.setCompletionClaimedAt(null);
         session.setCompletionChallengeCompleted(challengeCompleted);
         session.setCompletionRewardV2(true);
@@ -777,6 +883,7 @@ public class CookingSessionService {
 
         LocalDateTime now = utcNow();
         session.setStatus(SessionStatus.ABANDONED);
+        session.setRecoveryDecision(null);
         session.setAbandonedAt(now);
         sessionRepository.save(session);
         removeActiveCookingPresence(userId);
