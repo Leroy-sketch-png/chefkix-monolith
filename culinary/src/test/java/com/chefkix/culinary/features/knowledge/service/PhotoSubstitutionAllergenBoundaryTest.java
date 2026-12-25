@@ -24,9 +24,9 @@ class PhotoSubstitutionAllergenBoundaryTest {
         var second = KnowledgeIngredient.Substitution.builder().alternative("Fixture B").build();
         var source = KnowledgeIngredient.builder().canonicalName("fixture source").name("Fixture Source")
                 .substitutions(includeUnknown ? List.of(first, second) : List.of(first)).build();
-        when(repo.searchByNameOrAlias("^\\QFixture Source\\E$")).thenReturn(List.of(source));
-        when(repo.searchByNameOrAlias("^\\QFixture A\\E$")).thenReturn(List.of(known));
-        when(repo.searchByNameOrAlias("^\\QFixture B\\E$")).thenReturn(List.of(unknown));
+        when(repo.findAll()).thenReturn(List.of(source, known, unknown));
+
+
         return new KnowledgeGraphService(repo, mock(KnowledgeTechniqueRepository.class));
     }
 

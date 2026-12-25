@@ -1,0 +1,25 @@
+{
+  "scope": "Current isolated source, real local services and browser; three repeated interaction cases, not a new detector cohort",
+  "cases": [
+    {
+      "image": "chicken_raw_slices.jpg",
+      "path": "YOLO chicken -> confirm -> Tofu/Turkey visible",
+      "detectorPass": true
+    },
+    {
+      "image": "rice_bowl_raw.jpg",
+      "path": "YOLO lemon/kiwi -> correct one label to rice -> cauliflower rice/quinoa",
+      "detectorPass": false
+    },
+    {
+      "image": "rice_uncooked.jpg",
+      "path": "YOLO no labels -> manual gạo -> cauliflower rice/quinoa",
+      "detectorPass": false
+    }
+  ],
+  "completedUploads": 3,
+  "earlierWorkingTreeUploads": 3,
+  "totalLocalUiUploadsAcrossPhases": 6,
+  "latencyAcceptance": false,
+  "webDeployed": false
+}

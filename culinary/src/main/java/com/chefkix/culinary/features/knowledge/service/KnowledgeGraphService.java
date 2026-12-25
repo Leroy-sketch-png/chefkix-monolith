@@ -89,14 +89,16 @@ public class KnowledgeGraphService {
         List<String> dietaryConstraints = request.dietaryConstraints() == null
                 ? List.of() : request.dietaryConstraints();
 
-        IngredientResolution source = resolveIdentityExact(sourceText);
+        // One consistent snapshot per request, including legacy Unicode and alias collisions.
+        var identities = new KnowledgeIngredientIdentityIndex(ingredientRepo.findAll());
+        var source = identities.resolve(sourceText);
         if (source.ambiguous()) {
             return photoSubstitutionResult("ambiguous_source", dishName, sourceText, allergens,
                     List.of(), 0, 0);
         }
 
         boolean sourceAppearsInDish = request.dishIngredients().stream().anyMatch(detectedName -> {
-            IngredientResolution detected = resolveIdentityExact(detectedName);
+            var detected = identities.resolve(detectedName);
             if (source.ingredient() != null && detected.ingredient() != null) {
                 return normalizeIdentity(source.ingredient().getCanonicalName())
                         .equals(normalizeIdentity(detected.ingredient().getCanonicalName()));
@@ -125,7 +127,7 @@ public class KnowledgeGraphService {
             List<PhotoSubstitutionResponse.Candidate> candidates = edges.stream()
                     .filter(edge -> edge.getAlternative() != null && !edge.getAlternative().isBlank())
                     .map(edge -> {
-                        IngredientResolution target = resolveIdentityExact(edge.getAlternative());
+                        var target = identities.resolve(edge.getAlternative());
                         return new PhotoSubstitutionResponse.Candidate(
                                 edge.getAlternative(), edge.getContext(), edge.getRatio(),
                                 target.ingredient() != null,
@@ -147,7 +149,7 @@ public class KnowledgeGraphService {
         for (KnowledgeIngredient.Substitution edge : edges) {
             if (edge.getAlternative() == null || edge.getAlternative().isBlank()) continue;
             edgeCount++;
-            IngredientResolution target = resolveIdentityExact(edge.getAlternative());
+            var target = identities.resolve(edge.getAlternative());
             if (target.ingredient() != null && hasMatchingAllergenFlag(target.ingredient(), requestedGroups)) {
                 blockedCount++;
             }
@@ -174,22 +176,6 @@ public class KnowledgeGraphService {
                 candidates, withheldCount, blockedCount, "ingredient_level");
     }
 
-    private IngredientResolution resolveIdentityExact(String identity) {
-        if (identity == null || identity.isBlank()) return new IngredientResolution(null, false);
-        String normalized = normalizeIdentity(identity);
-        String pattern = "^" + Pattern.quote(identity.trim()) + "$";
-        Map<String, KnowledgeIngredient> matches = new LinkedHashMap<>();
-        for (KnowledgeIngredient ingredient : ingredientRepo.searchByNameOrAlias(pattern)) {
-            boolean exact = normalizeIdentity(ingredient.getCanonicalName()).equals(normalized)
-                    || normalizeIdentity(ingredient.getName()).equals(normalized)
-                    || (ingredient.getAliases() != null && ingredient.getAliases().stream()
-                    .anyMatch(alias -> normalizeIdentity(alias).equals(normalized)));
-            if (exact) matches.put(ingredient.getCanonicalName(), ingredient);
-        }
-        if (matches.size() > 1) return new IngredientResolution(null, true);
-        return new IngredientResolution(matches.values().stream().findFirst().orElse(null), false);
-    }
-
     private static boolean hasMatchingAllergenFlag(KnowledgeIngredient ingredient, Set<String> requestedGroups) {
         if (ingredient.getAllergenFlags() == null) return false;
         return ingredient.getAllergenFlags().stream()
@@ -213,8 +199,6 @@ public class KnowledgeGraphService {
             default -> value;
         };
     }
-
-    private record IngredientResolution(KnowledgeIngredient ingredient, boolean ambiguous) {}
 
     public List<KnowledgeIngredient> getAllIngredients() {
         return ingredientRepo.findAll();
@@ -345,7 +329,7 @@ public class KnowledgeGraphService {
     }
 
     private static String normalizeIdentity(String identity) {
-        return identity == null ? "" : identity.trim().toLowerCase(Locale.ROOT);
+        return KnowledgeIngredientIdentityIndex.normalize(identity);
     }
 
 

@@ -1,0 +1,6 @@
+{
+  "failure": "Expected maintained recipe pin was stale; Windows checkout also used CRLF",
+  "verification": "Published Git blob SHA-256 is 6E8EB0AF10B3A13BED4913F18D5246CD6BCF87A426E5D08AECAF8C23F75CDADD; all 264 extracted names equal the retained projection, in order",
+  "resolution": "Carry the existing uncommitted source-pin correction into the isolated current checkout; compare canonical LF bytes and update projection provenance header. Identity rules, name projection and count assertions unchanged.",
+  "infrastructure_revision": "e0eb23b425c37513bc1cf910a546acd85230ba43"
+}

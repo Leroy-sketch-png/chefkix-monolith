@@ -1,0 +1,178 @@
+{
+  "scope": "Separate real Gemini calls using authorized local env; no target label/file-name hint, not YOLO, no automatic graph confirmation",
+  "cases": [
+    {
+      "case": "RICE-01",
+      "context": "",
+      "file_sha256": "22e95fa3a53c13ed92fe3aed64336e00cd27ae9ab371abd1482ea4df5565e36c",
+      "http": 200,
+      "payload": {
+        "success": true,
+        "data": {
+          "status": "identified",
+          "dishName": "uncooked rice",
+          "possibleDishes": [],
+          "ingredients": [
+            {
+              "name": "rice",
+              "basis": "visible",
+              "evidence": "Yellowish-white individual grains filling the blue bowl in the center of the image.",
+              "evidence_source": "image",
+              "needs_review": false,
+              "region": [
+                0.07,
+                0.0,
+                0.72,
+                0.98
+              ]
+            }
+          ],
+          "uncertainIngredients": [],
+          "source": "backend",
+          "model": "gemini-3.5-flash-lite",
+          "scanMetadata": {
+            "pipelineVersion": "dish-evidence-v1",
+            "reviewStatus": "not_needed",
+            "width": 1280,
+            "height": 960,
+            "lowResolution": false,
+            "elapsedMs": 4021
+          }
+        }
+      }
+    },
+    {
+      "case": "CHICKEN-02",
+      "context": "",
+      "file_sha256": "c33452414a88aa5f3ffaea8bacda5c810238f19dc76d9b5f4867f34f18da21b4",
+      "http": 200,
+      "payload": {
+        "success": true,
+        "data": {
+          "status": "identified",
+          "dishName": "Raw Chicken Meat",
+          "possibleDishes": [],
+          "ingredients": [
+            {
+              "name": "chicken breast",
+              "basis": "visible",
+              "evidence": "Large raw split chicken breasts on the left side of the display.",
+              "evidence_source": "image",
+              "needs_review": false,
+              "region": [
+                0.0,
+                0.0,
+                0.38,
+                1.0
+              ]
+            },
+            {
+              "name": "chicken wing",
+              "basis": "visible",
+              "evidence": "Raw chicken wings piled up in the center and right side of the display.",
+              "evidence_source": "image",
+              "needs_review": false,
+              "region": [
+                0.38,
+                0.0,
+                0.62,
+                1.0
+              ]
+            }
+          ],
+          "uncertainIngredients": [],
+          "source": "backend",
+          "model": "gemini-3.5-flash-lite",
+          "scanMetadata": {
+            "pipelineVersion": "dish-evidence-v1",
+            "reviewStatus": "not_needed",
+            "width": 1280,
+            "height": 720,
+            "lowResolution": false,
+            "elapsedMs": 2247
+          }
+        }
+      }
+    },
+    {
+      "case": "RICE-02",
+      "context": "",
+      "file_sha256": "b4abba8be1e833a233ea9ee7e6340fdf5447510de2da477202a9090bbbfb323c",
+      "http": 200,
+      "payload": {
+        "success": true,
+        "data": {
+          "status": "identified",
+          "dishName": "uncooked rice",
+          "possibleDishes": [],
+          "ingredients": [
+            {
+              "name": "rice",
+              "basis": "visible",
+              "evidence": "long grains of uncooked rice filling the blue bowl in the center of the image",
+              "evidence_source": "image",
+              "needs_review": false,
+              "region": [
+                0.103,
+                0.274,
+                0.697,
+                0.512
+              ]
+            }
+          ],
+          "uncertainIngredients": [],
+          "source": "backend",
+          "model": "gemini-3.5-flash-lite",
+          "scanMetadata": {
+            "pipelineVersion": "dish-evidence-v1",
+            "reviewStatus": "not_needed",
+            "width": 1200,
+            "height": 1600,
+            "lowResolution": false,
+            "elapsedMs": 2963
+          }
+        }
+      }
+    },
+    {
+      "case": "RICE-03",
+      "context": "",
+      "file_sha256": "0d579b32abcb12257aa7df8ce1a7b076b76dc71a4d9fa821c883dc392f93a5c6",
+      "http": 200,
+      "payload": {
+        "success": true,
+        "data": {
+          "status": "identified",
+          "dishName": "rice",
+          "possibleDishes": [],
+          "ingredients": [
+            {
+              "name": "rice",
+              "basis": "visible",
+              "evidence": "Numerous small, white, oval-shaped grains spread across the entire image.",
+              "evidence_source": "image",
+              "needs_review": false,
+              "region": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ]
+            }
+          ],
+          "uncertainIngredients": [],
+          "source": "backend",
+          "model": "gemini-3.5-flash-lite",
+          "scanMetadata": {
+            "pipelineVersion": "dish-evidence-v1",
+            "reviewStatus": "not_needed",
+            "width": 1280,
+            "height": 963,
+            "lowResolution": false,
+            "elapsedMs": 1838
+          }
+        }
+      }
+    }
+  ]
+}

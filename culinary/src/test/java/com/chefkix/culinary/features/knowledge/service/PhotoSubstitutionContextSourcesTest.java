@@ -50,7 +50,7 @@ class PhotoSubstitutionContextSourcesTest {
     void exposesSeparatelyAttributedSourcesOnTheExactGraphCandidate() throws Exception {
         var repo = mock(KnowledgeIngredientRepository.class);
         var garlic = garlic();
-        when(repo.searchByNameOrAlias("^\\QGarlic\\E$")).thenReturn(List.of(garlic));
+        when(repo.findAll()).thenReturn(List.of(garlic));
         var service = new KnowledgeGraphService(repo, mock(KnowledgeTechniqueRepository.class));
         var response = service.resolvePhotoSubstitutions(new PhotoSubstitutionRequest(
                 "Garlic", "", List.of("Garlic"), List.of(), List.of()));
@@ -83,7 +83,7 @@ class PhotoSubstitutionContextSourcesTest {
     @Test
     void constraintsStillWithholdCandidatesAndTheirSources() {
         var repo = mock(KnowledgeIngredientRepository.class);
-        when(repo.searchByNameOrAlias("^\\QGarlic\\E$")).thenReturn(List.of(garlic()));
+        when(repo.findAll()).thenReturn(List.of(garlic()));
         var service = new KnowledgeGraphService(repo, mock(KnowledgeTechniqueRepository.class));
         var response = service.resolvePhotoSubstitutions(new PhotoSubstitutionRequest(
                 "Garlic", "", List.of("Garlic"), List.of("peanuts"), List.of()));
