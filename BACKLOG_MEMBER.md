@@ -2,6 +2,8 @@
 
 ## M-02 — nghiệm thu bổ sung ngày 26/12/2026, còn mở
 
+- Hai lượt local mới ghi rõ nguồn nhãn. Gà có hộp YOLO, gạo dùng bước kiểm tra hạt. Cả hai hiện thẻ có nguồn và xóa thẻ khi bỏ xác nhận. Chưa xác minh luồng tương ứng trên web.
+
 - Kiểm tra bổ sung vẫn lỗi ở gà, gạo và tra cứu gà nhập tay. Công cụ hạ tầng đã bổ sung kiểm tra ranh giới xác thực qua hai tuyến FE bằng thông tin xác thực cố ý không hợp lệ. Cả ba phép gọi xác thực trả 401 trong Docker local. Xem biên bản chi tiết.
 
 - Web vẫn báo lỗi kết nối trước bước xác nhận với ảnh gà và gạo. Tra cứu gà nhập tay cũng lỗi. Chưa xác định phiên bản đang phục vụ hoặc nguyên nhân phía máy chủ.

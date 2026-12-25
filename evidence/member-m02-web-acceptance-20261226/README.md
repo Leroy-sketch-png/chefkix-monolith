@@ -49,3 +49,7 @@ Full local receipts and marked screenshots are retained in the member handoff pa
 The latest signed-in browser recheck still stopped before confirmation for both historical images. A separate manual chicken graph lookup also failed. No deployed HTTP status, revision or server trace was captured. See `web-recheck-auth-probe-20261226.json`.
 
 The infrastructure PR now probes the backend authentication endpoint and both frontend routes using a deliberately invalid, non-user bearer value. In the isolated local runtime all three returned 401. This checks rejection and the authentication dependency. It does not validate a signed-in request or prove the deployed issue is fixed. See `container-runtime-auth-diagnostic.json`.
+
+## Detection source recorded per run
+
+Two further isolated browser runs recorded the selected detection identifier and bounding box. Chicken was a YOLO box and displayed a sourced tofu suggestion. Rice used the semantic grain check and displayed a sourced cauliflower rice suggestion. Both cleared after unconfirmation. The application measured 2,826 ms and 1,189 ms to the first visible card after excluding 61 ms and 67 ms of confirmation wait, respectively. Independent browser timings were 2,936 ms and 1,282 ms after excluding 66 ms and 73 ms. These are single runs on historical images, not deployed measurements. See `container-browser-lineage.json`.
