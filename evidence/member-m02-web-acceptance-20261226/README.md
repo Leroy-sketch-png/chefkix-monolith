@@ -23,6 +23,12 @@ The read-only runtime check passed locally. AI liveness returned 200, missing au
 
 Frontend targeted tests passed 125 cases and type checking and production build succeeded. Backend tests passed 1,066 cases with 19 skipped. AI tests passed 64 cases. Infrastructure configuration tests passed 4 cases and the runtime helper passed 3 cases.
 
+## Repeated local timing
+
+A second isolated run repeated the same historical chicken and rice images five times each, alternating order. Together with the first run, the active times were 3,041, 2,861, 1,264, 1,212, 1,130 and 1,127 ms for chicken, and 1,110, 1,064, 1,037, 971, 960 and 963 ms for rice. Five of six chicken runs and six of six rice runs were below 3,000 ms. All twelve runs displayed source-backed cards. The median was 1,238 ms for chicken and 1,004 ms for rice.
+
+These are repeated measurements of two images on one local setup. They do not establish performance on the deployed site or on a fresh cohort. Automated scrolling is included and confirmation wait is excluded.
+
 ## Remaining work
 
 - LEAD should verify the running revisions and environment, run the infrastructure diagnostic, inspect server logs for the web error, and decide whether to deploy the changes. The version-controlled staging Compose file lacked the explicit detector URL. A host environment file may already supply it, so this is not a confirmed production root cause.
