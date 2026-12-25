@@ -1,5 +1,13 @@
 # Iron Chef — MEMBER backlog
 
+## M-02 — nghiệm thu bổ sung ngày 26/12/2026, còn mở
+
+- Web vẫn báo lỗi kết nối trước bước xác nhận với ảnh gà và gạo. Tra cứu gà nhập tay cũng lỗi. Chưa xác định phiên bản đang phục vụ hoặc nguyên nhân phía máy chủ.
+- Trong Docker local, 12 lượt lặp trên hai ảnh lịch sử đều hiển thị thẻ có nguồn. Có 11/12 lượt dưới 3.000 ms sau khi trừ thời gian chờ xác nhận. Một lượt giữ lại phương án do dị ứng và một lượt do thiếu nguồn. Lượt gọi trực tiếp riêng với ảnh gạo dùng bằng chứng hạt khô, chưa chứng minh từng lượt gạo có hộp YOLO.
+- Bản sửa và biên bản nằm trong [PR backend](https://github.com/Leroy-sketch-png/chefkix-monolith/pull/66), [PR FE](https://github.com/Leroy-sketch-png/chefkix-fe/pull/104) và [PR hạ tầng](https://github.com/NotTisn/chefkix-infrastructure/pull/12). Xem [biên bản chi tiết](evidence/member-m02-web-acceptance-20261226/README.md). Các PR cần LEAD tích hợp và triển khai.
+- Sau triển khai, MEMBER cần kiểm tra lại trên web đến thẻ thực sự hiển thị, gồm dị ứng, sửa và bỏ xác nhận, thiếu nguồn và tự thay thế. Cần ghi tất cả kết quả, thời gian chờ và phiên bản đang chạy.
+- Bộ ảnh mới và rà soát nhãn độc lập chưa có. Chưa thể đánh giá đủ 30 lớp và nhóm ngoài phạm vi theo giao thức ngày 10/12. Chưa có bằng chứng thời gian trên thiết bị thật hoặc kết quả khảo sát người dùng. Chưa đóng M-02.
+
 ## M-02 — sửa ánh xạ ảnh, chờ LEAD triển khai (2026-12-25)
 
 Bản sửa trong nhánh này đã qua kiểm tra local. **Web chưa cập nhật.** Xem [hồ sơ bàn giao](evidence/member-graph-root-cause-20261225/README.md) và [báo cáo PDF](output/pdf/ChefKix_KhacPhucAnhXa_GaGao_Local_Web.pdf). Chưa đóng M-02. YOLO còn nhận sai ảnh gạo và một ảnh gà, đồ thị còn 16/30 nhãn thiếu nguồn và 64 cạnh chưa phân giải đích. Chưa nghiệm thu latency web, đánh giá độc lập đủ 30 lớp hoặc xác minh khảo sát. LEAD cần triển khai và kiểm tra lại trên DB web.
