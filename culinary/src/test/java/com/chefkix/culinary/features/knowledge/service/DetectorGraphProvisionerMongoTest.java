@@ -68,8 +68,18 @@ class DetectorGraphProvisionerMongoTest {
                 var index = new KnowledgeIngredientIdentityIndex(first);
                 assertThat(index.ambiguousKeys()).isEmpty();
                 if ("legacy".equals(scenario)) {
-                    assertThat(DetectorGraphCatalog.REFERENCES).hasSize(64).allSatisfy(ref ->
+                    assertThat(DetectorGraphCatalog.REFERENCES).hasSize(65).allSatisfy(ref ->
                             assertThat(index.resolve(ref.label()).ingredient()).as(ref.label()).isNotNull());
+                    assertThat(index.resolve("lamb").ingredient().getCanonicalName()).isEqualTo("lamb");
+                    assertThat(index.resolve("lamb").ingredient().getAllergenFlags()).isNull();
+                    assertThat(index.resolve("mutton").ingredient()).isNull();
+                    var goat = new PhotoSubstitutionRequest("goat meat", "", List.of("goat meat"), List.of(), List.of());
+                    assertThat(new KnowledgeGraphService(repo, techniques).resolvePhotoSubstitutions(goat).candidates())
+                            .singleElement().satisfies(candidate -> {
+                                assertThat(candidate.alternative()).isEqualTo("Lamb");
+                                assertThat(candidate.targetResolved()).isTrue();
+                                assertThat(candidate.contextSources()).isEmpty();
+                            });
                 }
                 var service = new KnowledgeGraphService(repo, techniques);
                 for (String label : LABELS) {

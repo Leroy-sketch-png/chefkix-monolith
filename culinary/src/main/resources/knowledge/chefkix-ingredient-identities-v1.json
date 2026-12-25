@@ -1,6 +1,6 @@
 {
   "catalogId": "chefkix-seed-ingredient-identities",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "authoredAt": "2026-12-09",
   "scope": "The 79 distinct endpoint identities in the 59 directed substitution pairs authored by KnowledgeGraphSeeder and KnowledgeIngredientSeedCatalog. This is a new bounded catalog, not a reconstruction of the historical 92-row Mongo observation or a full product catalog.",
   "graphAliasPolicy": "Graph lookup only. Aliases do not inherit FooDB or other source identities.",
@@ -11,7 +11,7 @@
     "seedSources": [
       {
         "path": "culinary/src/main/java/com/chefkix/culinary/features/knowledge/service/KnowledgeGraphSeeder.java",
-        "sha256": "4D451E1AC69EF9004F1E47C643B6FDF886F48D226A3E989192C757B32B686A40"
+        "sha256": "D3FCE9A02464DD2350B2970D4DF82EC83C5936843D36FF512EE764B2C188FF17"
       },
       {
         "path": "culinary/src/main/java/com/chefkix/culinary/features/knowledge/service/KnowledgeIngredientSeedCatalog.java",
@@ -61,7 +61,7 @@
     {"id":"CKI-0036","canonicalName":"honey","displayName":"honey","endpointRole":"CANDIDATE","graphAliases":[],"forms":[],"foodb":{"foodId":"643","officialName":"Honey","publicId":"FOOD00626"}},
     {"id":"CKI-0037","canonicalName":"ketchup","displayName":"ketchup","endpointRole":"CANDIDATE","graphAliases":[],"forms":[],"foodb":{"foodId":"781","officialName":"Ketchup","publicId":"FOOD00756"}},
     {"id":"CKI-0038","canonicalName":"leeks","displayName":"leeks","endpointRole":"CANDIDATE","graphAliases":[],"forms":[],"foodb":null},
-    {"id":"CKI-0039","canonicalName":"lemon","displayName":"Lemon","endpointRole":"SOURCE","graphAliases":["lemon zest","fresh lemon"],"forms":[],"foodb":{"foodId":"54","officialName":"Lemon","publicId":"FOOD00054"}},
+    {"id":"CKI-0039","canonicalName":"lemon","displayName":"Lemon","endpointRole":"SOURCE","graphAliases":["fresh lemon"],"forms":[],"foodb":{"foodId":"54","officialName":"Lemon","publicId":"FOOD00054"}},
     {"id":"CKI-0040","canonicalName":"lime","displayName":"lime","endpointRole":"CANDIDATE","graphAliases":[],"forms":[],"foodb":{"foodId":"53","officialName":"Lime","publicId":"FOOD00053"}},
     {"id":"CKI-0041","canonicalName":"liquid aminos","displayName":"liquid aminos","endpointRole":"CANDIDATE","graphAliases":[],"forms":[],"foodb":null},
     {"id":"CKI-0042","canonicalName":"maple syrup","displayName":"maple syrup","endpointRole":"CANDIDATE","graphAliases":[],"forms":[],"foodb":null},
@@ -108,7 +108,15 @@
       "id": "CKF-0001",
       "name": "lemon juice",
       "parentIngredientId": "CKI-0039",
-      "relationship": "LEGACY_GRAPH_ALIAS_ONLY",
+      "relationship": "RETIRED_LEGACY_GRAPH_ALIAS",
+      "sourcePath": "culinary/src/main/java/com/chefkix/culinary/features/knowledge/service/KnowledgeGraphSeeder.java",
+      "foodbMappingAllowed": false
+    },
+    {
+      "id": "CKF-0002",
+      "name": "lemon zest",
+      "parentIngredientId": "CKI-0039",
+      "relationship": "FORM_VARIANT_NOT_GRAPH_ALIAS",
       "sourcePath": "culinary/src/main/java/com/chefkix/culinary/features/knowledge/service/KnowledgeGraphSeeder.java",
       "foodbMappingAllowed": false
     }

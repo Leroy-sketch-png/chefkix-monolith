@@ -7,7 +7,7 @@ import org.springframework.dao.DuplicateKeyException;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Additive migration except for the explicitly retired fresh/canned alias collision. */
+/** Additive reconciliation with narrowly scoped retirement of incorrect aliases. */
 @Slf4j
 final class KnowledgeIngredientSeedReconciler {
     private final KnowledgeIngredientRepository repository;
@@ -27,7 +27,40 @@ final class KnowledgeIngredientSeedReconciler {
                         .contains(KnowledgeIngredientIdentityIndex.normalize(a)))
                 .toList();
         if (!retired.isEmpty()) {
-            repository.removeRetiredTomatoAliases(node.getId(), node.getCanonicalName(), retired);
+            repository.removeRetiredAliases(node.getId(), node.getCanonicalName(), retired);
+        }
+    }
+
+    // Lamb is sheep meat, and unqualified mutton is regionally ambiguous.
+    // Neither is a reliable exact identity for goat meat. Keep authored edges intact.
+    void retireMisplacedGoatAliases() {
+        var owners = repository.findAll().stream()
+                .filter(n -> "goat meat".equals(KnowledgeIngredientIdentityIndex.normalize(n.getCanonicalName())))
+                .toList();
+        if (owners.size() != 1) return;
+        var node = owners.getFirst();
+        if (node.getAliases() == null) return;
+        var retired = node.getAliases().stream()
+                .filter(a -> List.of("lamb", "mutton").contains(KnowledgeIngredientIdentityIndex.normalize(a)))
+                .toList();
+        if (!retired.isEmpty()) {
+            repository.removeRetiredAliases(node.getId(), node.getCanonicalName(), retired);
+        }
+    }
+
+    // Juice and zest have different culinary forms from whole lemon.
+    void retireMisplacedLemonAliases() {
+        var owners = repository.findAll().stream()
+                .filter(n -> "lemon".equals(KnowledgeIngredientIdentityIndex.normalize(n.getCanonicalName())))
+                .toList();
+        if (owners.size() != 1) return;
+        var node = owners.getFirst();
+        if (node.getAliases() == null) return;
+        var retired = node.getAliases().stream()
+                .filter(a -> List.of("lemon juice", "lemon zest").contains(KnowledgeIngredientIdentityIndex.normalize(a)))
+                .toList();
+        if (!retired.isEmpty()) {
+            repository.removeRetiredAliases(node.getId(), node.getCanonicalName(), retired);
         }
     }
 

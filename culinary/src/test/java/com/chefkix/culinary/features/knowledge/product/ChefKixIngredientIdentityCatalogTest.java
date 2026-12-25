@@ -11,7 +11,7 @@ class ChefKixIngredientIdentityCatalogTest {
 
         assertThat(ChefKixIngredientIdentityCatalog.CATALOG_ID)
                 .isEqualTo("chefkix-seed-ingredient-identities");
-        assertThat(ChefKixIngredientIdentityCatalog.VERSION).isEqualTo("1.0.0");
+        assertThat(ChefKixIngredientIdentityCatalog.VERSION).isEqualTo("1.0.1");
         assertThat(ChefKixIngredientIdentityCatalog.identifierPolicy()).contains("never recycle retired IDs");
         assertThat(identities).hasSize(79);
         assertThat(identities).extracting(ChefKixIngredientIdentityCatalog.Identity::id)
@@ -46,6 +46,10 @@ class ChefKixIngredientIdentityCatalogTest {
         assertThat(lemonJuice.form().parentIngredientId()).isEqualTo("CKI-0039");
         assertThat(lemonJuice.form().foodbMappingAllowed()).isFalse();
         assertThat(FoodbIngredientIdentityCatalog.resolve("lemon juice")).isEmpty();
+        var lemonZest = ChefKixIngredientIdentityCatalog.resolveGraphName("lemon zest");
+        assertThat(lemonZest.kind()).isEqualTo(ChefKixIngredientIdentityCatalog.ResolutionKind.FORM_VARIANT);
+        assertThat(lemonZest.form().id()).isEqualTo("CKF-0002");
+        assertThat(lemonZest.form().foodbMappingAllowed()).isFalse();
     }
 
     @Test
@@ -75,7 +79,7 @@ class ChefKixIngredientIdentityCatalogTest {
         assertThat(provenance.seedSources()).hasSize(2);
         assertThat(provenance.seedSources()).extracting(ChefKixIngredientIdentityCatalog.SeedSource::sha256)
                 .containsExactly(
-                        "4D451E1AC69EF9004F1E47C643B6FDF886F48D226A3E989192C757B32B686A40",
+                        "D3FCE9A02464DD2350B2970D4DF82EC83C5936843D36FF512EE764B2C188FF17",
                         "635C2E6728680646FF8B8A84CED7BA13ECCAC5487DFA26FF62F36197EDD3FEDF");
         assertThat(provenance.foodbRelease()).isEqualTo(FoodbIngredientIdentityCatalog.RELEASE);
         assertThat(provenance.foodJsonSha256()).isEqualTo(FoodbIngredientIdentityCatalog.FOOD_JSON_SHA256);

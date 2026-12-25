@@ -287,7 +287,7 @@ public class KnowledgeGraphSeeder {
                 KnowledgeIngredient.builder()
                         .canonicalName("lemon")
                         .name("Lemon")
-                        .aliases(List.of("lemon juice", "lemon zest", "fresh lemon"))
+                        .aliases(List.of("fresh lemon"))
                         .category("produce")
                         .commonUnits(List.of("piece", "tbsp", "tsp", "ml"))
                         .allergenFlags(List.of())
@@ -364,6 +364,8 @@ public class KnowledgeGraphSeeder {
 
         var reconciler = new KnowledgeIngredientSeedReconciler(ingredientRepo);
         reconciler.retireMisplacedTomatoAliases();
+        reconciler.retireMisplacedGoatAliases();
+        reconciler.retireMisplacedLemonAliases();
         reconciler.reconcile(ingredients);
         // Reviewed canonical endpoints are identity-only references. Do not invent relations,
         // culinary properties, source IDs or negative allergen evidence for missing targets.

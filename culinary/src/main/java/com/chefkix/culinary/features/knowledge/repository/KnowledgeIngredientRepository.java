@@ -24,7 +24,7 @@ public interface KnowledgeIngredientRepository extends MongoRepository<Knowledge
 
     @Query("{ '_id': ?0, 'canonicalName': ?1 }")
     @Update("{ '$pull': { 'aliases': { '$in': ?2 } } }")
-    long removeRetiredTomatoAliases(String id, String canonicalName, List<String> aliases);
+    long removeRetiredAliases(String id, String canonicalName, List<String> aliases);
 
     Optional<KnowledgeIngredient> findByCanonicalName(String canonicalName);
 

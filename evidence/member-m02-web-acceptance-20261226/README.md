@@ -1,0 +1,33 @@
+# M-02 member acceptance handoff, 26 December 2026
+
+## Status
+
+M-02 remains open. The deployed browser did not complete the photo flow in the latest check. The changes in this pull request have been tested locally and have not been deployed by MEMBER.
+
+## Deployed web
+
+Historical chicken and rice images each produced “Unable to connect to the server. Please try again later.” before confirmation. A manual chicken graph lookup also displayed a connection error. This separates the observed graph error from photo detection, but does not identify the server-side cause. No HTTP status, server trace or deployed revision was available. No visible suggestion latency, allergy outcome or unconfirmation outcome could be measured in this run.
+
+## Isolated local acceptance
+
+A production frontend container ran with the actual local detector, backend and MongoDB on an isolated Docker network. Test authentication and historical images were used. The browser measured the first card in the viewport, including automated scrolling. Confirmation wait is reported separately.
+
+| Image | Scan to visible | Confirmation wait | Active time |
+| --- | ---: | ---: | ---: |
+| Chicken | 3,089 ms | 48 ms | 3,041 ms |
+| Rice | 1,158 ms | 48 ms | 1,110 ms |
+
+Each image had one measured run. Chicken exceeded the 3,000 ms target. Both produced source-backed cards locally. Unconfirmation cleared the cards. A saved soy-allergy profile withheld candidates. When the butter label was corrected, the backend returned three candidates without usable sources and the frontend rendered zero cards. These checks do not establish clinical safety or production latency.
+
+The read-only runtime check passed locally. AI liveness returned 200, missing authentication returned 401, an authenticated empty image returned 400, and the backend graph read returned 200. Unauthenticated frontend detector and graph requests returned 401. This verifies routing and authentication boundaries only.
+
+Frontend targeted tests passed 125 cases and type checking and production build succeeded. Backend tests passed 1,066 cases with 19 skipped. AI tests passed 64 cases. Infrastructure configuration tests passed 4 cases and the runtime helper passed 3 cases.
+
+## Remaining work
+
+- LEAD should verify the running revisions and environment, run the infrastructure diagnostic, inspect server logs for the web error, and decide whether to deploy the changes. The version-controlled staging Compose file lacked the explicit detector URL. A host environment file may already supply it, so this is not a confirmed production root cause.
+- MEMBER should repeat the authenticated photo flow on the deployed site after deployment, including correction, unconfirmation, allergy profiles, missing evidence and self-substitution. Measure through the first visible card and exclude confirmation wait.
+- Collect and independently review a fresh, consented photo cohort under the approved 10 December protocol. Historical images and synthetic tool checks do not satisfy this gate. No fresh cohort or independent reviews were available for this run.
+- User survey results and physical-device timing are still unavailable. Record these gaps before closing M-02.
+
+Full local receipts and marked screenshots are retained in the member handoff package. They are not included here.
