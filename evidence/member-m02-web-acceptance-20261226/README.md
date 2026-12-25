@@ -53,3 +53,17 @@ The infrastructure PR now probes the backend authentication endpoint and both fr
 ## Detection source recorded per run
 
 Two further isolated browser runs recorded the selected detection identifier and bounding box. Chicken was a YOLO box and displayed a sourced tofu suggestion. Rice used the semantic grain check and displayed a sourced cauliflower rice suggestion. Both cleared after unconfirmation. The application measured 2,826 ms and 1,189 ms to the first visible card after excluding 61 ms and 67 ms of confirmation wait, respectively. Independent browser timings were 2,936 ms and 1,282 ms after excluding 66 ms and 73 ms. These are single runs on historical images, not deployed measurements. See `container-browser-lineage.json`.
+
+## Concurrent session refresh regression
+
+Another signed-in web check still stopped before confirmation for both historical chicken and rice images with the generic connection message. No deployed HTTP status, trace or revision was captured. No card latency or post-confirmation gate was measured in that check.
+
+A separate local regression reproduced a frontend defect. The refresh cooldown was checked before the in-flight queue, so a concurrent caller could fail before the first refresh completed. The frontend change joins the in-flight refresh first and retains the cooldown for new attempts. It also distinguishes refresh failures from a changed session in the user message. The tests cover concurrent scans, network failure without logout, an explicitly rejected refresh and a session change before image submission. This is a verified local defect. Its role in the deployed failure remains unverified.
+
+Frontend commit `ac39bd15` passed the full local Jest run with 2,278 tests passed, 21 skipped and no failures. Type checking and the production build also passed. An initial run disabled event tracking and failed four event-tracking tests. The successful rerun enabled tracking in the test environment. See `fe-auth-recheck.json`.
+
+FE PR CI run [631](https://github.com/Leroy-sketch-png/chefkix-fe/actions/runs/51860732722) completed successfully for this commit. The staging-image publication job was skipped. See `fe-ci-refresh-20261226.json`.
+
+The production container built from that commit passed four isolated browser cases. Chicken and rice displayed sourced cards and cleared them after unconfirmation. Application active times were 2,643 ms and 1,163 ms, excluding confirmation waits of 58 ms and 45 ms. Independent viewport timings were 2,737 ms and 1,256 ms. The soy-allergy profile withheld all cards. Correcting the butter label produced three candidates without usable sources and rendered no cards. These are single runs on historical local images. See `container-browser-refresh.json`, `container-refresh-build-receipt.json` and `container-runtime-refresh-diagnostic.json`.
+
+LEAD should integrate the frontend PR, check the deployed revision and inspect the authenticated request and server logs if the site still fails. MEMBER must then repeat the visible-card, allergy, unconfirmation and missing-evidence checks on the deployed site. M-02 remains open.

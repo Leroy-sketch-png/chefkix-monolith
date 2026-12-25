@@ -2,6 +2,8 @@
 
 ## M-02 — nghiệm thu bổ sung ngày 26/12/2026, còn mở
 
+- FE đã sửa lỗi hàng đợi khi nhiều yêu cầu đồng thời làm mới phiên. Kiểm thử tái hiện lỗi trước sửa và kiểm tra phiên đổi hoặc làm mới thất bại. Chưa xác định lỗi này là nguyên nhân trên web. Xem [biên bản](evidence/member-m02-web-acceptance-20261226/README.md).
+
 - Hai lượt local mới ghi rõ nguồn nhãn. Gà có hộp YOLO, gạo dùng bước kiểm tra hạt. Cả hai hiện thẻ có nguồn và xóa thẻ khi bỏ xác nhận. Chưa xác minh luồng tương ứng trên web.
 
 - Kiểm tra bổ sung vẫn lỗi ở gà, gạo và tra cứu gà nhập tay. Công cụ hạ tầng đã bổ sung kiểm tra ranh giới xác thực qua hai tuyến FE bằng thông tin xác thực cố ý không hợp lệ. Cả ba phép gọi xác thực trả 401 trong Docker local. Xem biên bản chi tiết.
