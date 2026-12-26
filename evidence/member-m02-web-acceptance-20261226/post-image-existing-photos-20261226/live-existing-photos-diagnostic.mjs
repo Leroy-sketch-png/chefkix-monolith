@@ -20,7 +20,7 @@ const { identity, matchingBox, usableSource } = await import(pathToFileURL(path.
 const items = JSON.parse(await readFile(manifestFile, 'utf8'))
 const report = {
   recordedUtc: new Date().toISOString(), origin: origin.origin,
-  scope: 'Existing licensed Wikimedia thumbnails. Exploratory live UI diagnostic, not fresh or independently adjudicated.',
+  scope: 'Existing photos with supplied provenance. Exploratory live UI diagnostic, not fresh or independently adjudicated.',
   cases: [],
 }
 const write = () => writeFile(outputFile, JSON.stringify(report, null, 2) + '\n')

@@ -1,5 +1,9 @@
 # M-02 member acceptance handoff, 26 December 2026
 
+## Additional rice and dataset diagnostic
+
+[Four existing rice images](roboflow-existing-20261226/README.md) were checked on the deployed web. Three returned rice and one had a matching YOLO box. All three displayed graph panels cleared on unconfirmation. The three title timings were approximately 8 seconds after subtracting confirmation wait. The local, selected Roboflow sample covers 14 classes with unreviewed labels and unknown checkpoint overlap. It cannot establish generalization or satisfy the fresh cohort protocol.
+
 ## Latest web recheck with existing photos
 
 **M-02 remains open.** The [new receipt](post-image-existing-photos-20261226/README.md) records 16 licensed existing photos across six classes. Thirteen had a matching YOLO box, all 16 cleared on unconfirmation, and nine showed both the title and source link in the viewport. Median time to the card title was 6,579 ms after subtracting confirmation wait. None met 3,000 ms. The historical rice image still lacked a matching YOLO box in all three runs.

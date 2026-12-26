@@ -1,5 +1,11 @@
 # Iron Chef — MEMBER backlog
 
+## M-02 — kiểm tra thêm ảnh gạo có sẵn ngày 26/12/2026
+
+- **Còn mở.** [Bốn ảnh gạo trên web](evidence/member-m02-web-acceptance-20261226/roboflow-existing-20261226/README.md) có 3/4 lượt trả nhãn, 1/4 có hộp YOLO khớp. Ba lượt có thẻ đều xóa khi bỏ xác nhận. Thời gian đến tiêu đề khoảng 8 giây sau khi trừ chờ xác nhận.
+- Chẩn đoán cục bộ 35 ảnh có nhãn thuộc 14 lớp cho 23 hộp cùng nhãn và 18 lượt đạt IoU từ 0,50. Chưa biết mức trùng với dữ liệu huấn luyện, và nhãn chưa được rà soát độc lập.
+- Bộ ảnh lưu trữ chưa đáp ứng giao thức 10/12. Cần thống nhất giao thức thay thế nếu không thu ảnh gốc mới. Độ trễ, hộp gạo và tích hợp các đề xuất vẫn cần xử lý.
+
 ## M-02 — nghiệm thu bổ sung bằng ảnh có sẵn ngày 26/12/2026
 
 - **Còn mở.** [Biên bản web](evidence/member-m02-web-acceptance-20261226/post-image-existing-photos-20261226/README.md) ghi 16 ảnh có sẵn thuộc 6 nhóm. 13/16 lượt có hộp YOLO khớp, 16/16 xóa bảng khi bỏ xác nhận. Có 9/16 lượt thấy đồng thời tiêu đề và nguồn trong vùng nhìn.
