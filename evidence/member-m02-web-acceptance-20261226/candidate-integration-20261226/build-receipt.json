@@ -1,0 +1,13 @@
+{
+  "revisions": {
+    "ai": "6208d148f732419b2f6bde0d24bbe1c94b2f5498",
+    "backend": "9d536ab1e9f5c1414e175f7c883a0dd26b57a5f4",
+    "frontend": "6fcc70f8458586495807949bbae6f6ef9bcbf878"
+  },
+  "aiBaseImage": "sha256:bb25262f978618298abd44754a1f985ab7342115efd5216c22ac6949e75fa711",
+  "aiImage": "sha256:fb222760769b1a7cd8de0e737897500570c76418e7dc2520a16b9d2c2d7fe070",
+  "frontendImage": "sha256:517a37d12cc7b55773d8c100c69d9c0305bf3a87f94f269961382920fedd3fef",
+  "backendJarSha256": "d51e2103b86f5aba9a2f70186f5a12a46d9eada26091a7aa21a83757108a7094",
+  "verifiedAiSourceFiles": 97,
+  "scope": "Local candidate builds only. Backend Maven tests use disposable Mongo; no deployment."
+}

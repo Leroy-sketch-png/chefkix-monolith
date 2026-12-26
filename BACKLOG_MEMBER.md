@@ -1,5 +1,13 @@
 # Iron Chef — MEMBER backlog
 
+## M-02 — kiểm tra tổ hợp bản sửa ngày 26/12/2026
+
+- **Còn mở.** Ba bản dựng ứng viên AI #45, backend #70 và FE #105 đã chạy cùng nhau trong môi trường Docker cô lập. Với dữ liệu khởi tạo đạt 5/9 tình huống. Khi bổ sung 11 nguồn và 19 đích khớp bản ghi web, đạt 7/9, gồm 5/7 luồng ảnh và 2/2 tình huống chặn.
+- Năm luồng ảnh đạt đều có hộp YOLO khớp, nguồn hiển thị và xóa kết quả khi bỏ xác nhận. Thời gian máy trung vị 704 ms, chờ xác nhận trung vị 44 ms. Phép thử tắt bộ xác minh thị giác riêng. Chưa có bằng chứng đạt 3 giây trên web sau triển khai.
+- Gạo thiếu hộp YOLO khớp. Ảnh tỏi chưa hiện nút xác nhận trực tiếp trong thời hạn. Khi bật bộ xác minh nhưng thiếu bộ tham chiếu, AI giữ lại kết quả theo thiết kế. Chưa kiểm tra mô hình thị giác riêng đang chạy.
+- [Biên bản, mã kiểm tra và giới hạn](evidence/member-m02-web-acceptance-20261226/candidate-integration-20261226/README.md). [Đối chiếu web](evidence/member-m02-web-acceptance-20261226/candidate-integration-20261226/live-graph-check.json) xác nhận các bản ghi được chọn, chưa xác nhận SHA triển khai hoặc toàn bộ đồ thị.
+- LEAD cần tích hợp các PR và xác minh phiên bản triển khai. Sau đó MEMBER nghiệm thu lại trên web. Bộ ảnh mới có rà soát độc lập theo giao thức 10/12 vẫn chưa có.
+
 ## M-02 — thử tối ưu embedding ngày 26/12/2026
 
 - **Còn mở.** Trên 116 ảnh có sẵn, xử lý các góc nhìn theo lô có trung vị 527,71 ms so với 523,85 ms khi chạy lần lượt. Có 5/460 quyết định khác nhau với bộ tham chiếu giả lập. Chưa áp dụng cách này.

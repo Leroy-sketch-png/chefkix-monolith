@@ -1,5 +1,9 @@
 # M-02 member acceptance handoff, 26 December 2026
 
+## Combined candidate integration
+
+M-02 remains open. The [combined local test](candidate-integration-20261226/README.md) ran the AI, backend and frontend PR candidates together. Five of seven photo flows passed with observed source and target records, and two withholding controls passed. Rice lacked a matching YOLO box and garlic did not offer direct confirmation within the test timeout. Private vision was disabled for browser testing. The separate missing-reference probe withheld the result as expected. These results do not attest the deployed web revision or production latency.
+
 ## Expanded existing-photo evaluation
 
 M-02 remains open. The [expanded test and live receipt](full-test-split-20261226/README.md) cover 116 filtered test-split images and 16 browser uploads across 13 classes. Nine uploads returned a matching YOLO box, seven also showed a source and cleared on unconfirmation. The nine visible results had a median machine time of 8,561 ms, with none under 3,000 ms. Existing annotations were not independently reviewed and training overlap is unknown. No fresh cohort was collected.
