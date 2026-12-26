@@ -1,0 +1,100 @@
+{
+  "recordedUtc": "2026-12-26T01:34:20.052Z",
+  "scope": "Historical fixtures on deployed UI. Browser-event timing, no server traces or revision attestation.",
+  "cases": [
+    {
+      "trial": 1,
+      "id": "CHICKEN-01",
+      "sha256": "eb8dd6b8ce398ae6a2659f3dd6ee2bdff330e63897d30bb8a5f7352053d0bc59",
+      "requests": [
+        {
+          "path": "/api/ingredient-detection",
+          "startMs": 21,
+          "headersMs": 6586,
+          "http": 200,
+          "endMs": 6589
+        },
+        {
+          "path": "/api/photo-intelligence/photo-substitutions",
+          "startMs": 6685,
+          "headersMs": 6901,
+          "http": 200,
+          "endMs": 7007
+        }
+      ],
+      "detectionHeadersMs": 6587,
+      "detectionHttp": 200,
+      "detectionMeta": {
+        "model": "yolov8_food_ingredients+local-vision-guard",
+        "speed": {
+          "preprocess_ms": 1.92,
+          "inference_ms": 340.51,
+          "postprocess_ms": 0.64,
+          "total_ms": 5216.41
+        }
+      },
+      "labels": [
+        {
+          "name": "chicken",
+          "confidence": 0.8678,
+          "method": null
+        }
+      ],
+      "readyMs": 6621,
+      "confirmMs": 6621,
+      "graphHeadersMs": 6901,
+      "graphHttp": 200,
+      "visibleMs": 7040,
+      "activeMs": 7040,
+      "confirmationWaitMs": 0,
+      "outcome": "visible"
+    },
+    {
+      "trial": 2,
+      "id": "RICE-01",
+      "sha256": "22e95fa3a53c13ed92fe3aed64336e00cd27ae9ab371abd1482ea4df5565e36c",
+      "requests": [
+        {
+          "path": "/api/ingredient-detection",
+          "startMs": 47,
+          "headersMs": 6115,
+          "http": 200,
+          "endMs": 6116
+        },
+        {
+          "path": "/api/photo-intelligence/photo-substitutions",
+          "startMs": 6209,
+          "headersMs": 6507,
+          "http": 200,
+          "endMs": 6510
+        }
+      ],
+      "detectionHeadersMs": 6116,
+      "detectionHttp": 200,
+      "detectionMeta": {
+        "model": "yolov8_food_ingredients+local-vision-guard",
+        "speed": {
+          "preprocess_ms": 1.18,
+          "inference_ms": 359.63,
+          "postprocess_ms": 0.65,
+          "total_ms": 5427.02
+        }
+      },
+      "labels": [
+        {
+          "name": "rice",
+          "confidence": 0,
+          "method": null
+        }
+      ],
+      "readyMs": 6147,
+      "confirmMs": 6148,
+      "graphHeadersMs": 6507,
+      "graphHttp": 200,
+      "visibleMs": 6547,
+      "activeMs": 6546,
+      "confirmationWaitMs": 1,
+      "outcome": "visible"
+    }
+  ]
+}

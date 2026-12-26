@@ -1,5 +1,11 @@
 # Iron Chef — MEMBER backlog
 
+## M-02 — phân tích độ trễ theo giai đoạn ngày 26/12/2026
+
+- M-02 còn mở. Sáu lượt web cho trung vị 6.038,5 ms ở yêu cầu nhận diện và 230 ms ở yêu cầu đồ thị. Hai lượt có số đo máy chủ báo tổng xử lý trên 5 giây, trong khi suy luận YOLO khoảng 0,35 giây.
+- [AI #43](https://github.com/Leroy-sketch-png/chefkix-ai-service/pull/43) bổ sung thời lượng từng bước kiểm tra ảnh để phân biệt thời gian đề xuất tên, đối chiếu bằng chứng và xác nhận. 69 kiểm thử liên quan đạt tại Docker local. Bản sửa chưa được nghiệm thu trên web.
+- Xem [biên bản và phép đo theo giai đoạn](evidence/member-m02-web-acceptance-20261226/stage-timing-20261226/README.md). Sau triển khai, cần đo lại đến thẻ thực sự hiển thị và xử lý giai đoạn chậm nhất.
+
 ## M-02 — kiểm tra lại trên web ngày 26/12/2026
 
 - **Còn mở.** Trong sáu ảnh lịch sử gà và gạo, năm lượt hiện gợi ý sau xác nhận và xóa kết quả khi bỏ xác nhận. Một ảnh gà không được đề xuất đúng nhãn. Cả ba lượt gạo đều hiển thị cặp chưa có nguồn riêng.
