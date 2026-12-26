@@ -45,6 +45,8 @@ FE [PR 104](https://github.com/Leroy-sketch-png/chefkix-fe/pull/104) đã có đ
 
 Phép đo trước chỉ bao phủ chế độ quét một nguyên liệu. Bản FE mới theo dõi cả chế độ chuẩn, ghi riêng thời gian chờ xác nhận, chờ mở đồ thị và từ lúc mở đến khi tên gợi ý xuất hiện trong vùng nhìn. Chỉ ghi lần hiển thị đầu tiên của mỗi lượt quét. 23 ca Jest, kiểm tra kiểu, lint và build production đã đạt tại local. Bốn ca Playwright trên kích thước desktop và mobile đã đạt với dữ liệu giả lập. Xem [biên nhận kiểm thử](fe-timing-verification-20261226.json). Các số này không chứng minh độ trễ trên web đã triển khai.
 
+Năm trường hợp bổ sung đã chạy trên Docker local với dịch vụ AI và backend. Xem [kết quả và số đo local](../local-timing-20261226/README.md). Ba lượt có gợi ý chỉ dùng hai ảnh lịch sử.
+
 LEAD cần đối chiếu phiên bản FE, backend và bộ nhận diện đang phục vụ, tích hợp các PR liên quan, rồi kiểm tra vì sao web còn hiện thẻ thiếu nguồn. Sau triển khai, MEMBER cần kiểm tra lại gà, gạo, sửa nhãn, dị ứng và thẻ không có nguồn. Đo bằng mốc thời gian trong ứng dụng đến thẻ có nguồn thực sự xuất hiện và ghi riêng thời gian xác nhận.
 
 Trạm thu thập tại máy chưa có tệp ảnh mới hoặc lượt rà soát độc lập. Lần mở camera không có khung hình dùng được. Cần ảnh gốc có quyền sử dụng và người rà soát độc lập theo giao thức ngày 10/12. Không dùng ảnh lịch sử hoặc ảnh tổng hợp thay thế. Chưa có kết quả khảo sát người dùng hay phép đo trên thiết bị thật.
