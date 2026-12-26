@@ -30,9 +30,17 @@ Chọn trước ảnh theo mã băm từ các ảnh có một lớp nhãn đã �
 
 Chưa áp dụng phương án cắt ảnh vì chi phí và số dự đoán thêm tăng đáng kể. [Kết quả so sánh](tiles-run-01/comparison.json) cùng [toàn ảnh](tiles-run-01/full.json) và [kết hợp vùng cắt](tiles-run-01/combined.json) lưu số liệu để kiểm tra. Chạy `python compare-m02-tiles.py --reference-run . --tiles-run tiles-run-01` để tính lại.
 
+## Thử nghiệm chọn trực tiếp theo điểm YOLO
+
+Để kiểm tra khả năng giảm thời gian bằng cách bỏ bước xác minh thị giác, đã thử chọn lớp có điểm cao nhất với chênh lệch tối thiểu 0,12 so với lớp kế tiếp. Ở ngưỡng 0,55, có 42 ảnh mà lớp chọn nằm trong bảng ánh xạ, 15 ảnh khớp nhãn và 10 ảnh khớp hộp ở IoU 0,50. Ở ngưỡng 0,80, các số tương ứng là 19, 9 và 6. Lớp đứng đầu không có trong bảng ánh xạ được ghi riêng. Kết quả chưa đủ để cho phép bỏ bước xác minh. Nhãn có thể thiếu và chưa được rà soát độc lập. Phép thử chưa so sánh trực tiếp với bộ xác minh hoặc đo thời gian giao diện.
+
+[Số liệu](yolo-fastpath-comparison.json) có thể tính lại bằng `python score-m02-yolo-fastpath.py .`.
+
 ## Cần LEAD phối hợp
 
 Kiểm tra các thay đổi về độ trễ ở [AI #45](https://github.com/Leroy-sketch-png/chefkix-ai-service/pull/45), nguồn theo ngữ cảnh ở [#70](https://github.com/Leroy-sketch-png/chefkix-monolith/pull/70) và bố cục liên kết nguồn ở [FE #105](https://github.com/Leroy-sketch-png/chefkix-fe/pull/105). Sau khi tích hợp và xác nhận phiên bản đang chạy, MEMBER sẽ đo lại luồng trên web. Chưa có bằng chứng các thay đổi này đã được triển khai.
+
+Các commit của #68 và #69 đã nằm trong #70. LEAD nên rà soát PR tổng hợp và cách hợp nhất để tránh áp dụng trùng thay đổi.
 
 Nếu tiếp tục dùng ảnh lưu trữ, LEAD cần xác nhận một giao thức nghiệm thu thay thế với phạm vi lớp, tiêu chí nhãn, cách kiểm tra trùng huấn luyện và người rà soát. Giao thức 10/12 vẫn chưa hoàn tất. Không suy ra an toàn dị ứng tổng quát từ các lượt kiểm tra ứng dụng.
 
