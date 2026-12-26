@@ -19,6 +19,10 @@ Trong năm lượt hiện gợi ý, một lượt dưới 3 giây. Đây là nă
 
 Xem [biên nhận từng ảnh](deployed-final-audit-20261226.json), [màn hình xác nhận gà](final-web-CHICKEN-01-confirm-marked.jpg), [màn hình gợi ý gà](final-web-CHICKEN-01-suggestion-marked.jpg), [màn hình xác nhận gạo](final-web-RICE-01-confirm-marked.jpg) và [màn hình gợi ý gạo](final-web-RICE-01-suggestion-marked.jpg). Ảnh chụp giữ toàn màn hình, khung đỏ đánh dấu phần kiểm tra.
 
+### Lặp lại hai ảnh để kiểm tra độ trễ
+
+Ba lượt trên cùng ảnh gà 1 lần lượt đạt 2.037, 7.279 và 6.569 ms. Ba lượt trên cùng ảnh gạo 1 đạt 6.338, 6.895 và 7.021 ms. Trung vị tương ứng là 6.569 và 6.895 ms. Cả sáu lượt đều không gửi yêu cầu đồ thị trước xác nhận và xóa kết quả khi bỏ xác nhận. Một trong sáu lượt dưới 3 giây. Các số đo vẫn gồm chi phí điều khiển trình duyệt và chỉ áp dụng cho hai ảnh này. Xem [biên nhận lặp](deployed-repeat-audit-20261226.json).
+
 ## Nguồn nhãn và kiểm tra thiếu bằng chứng
 
 - API web trả tên mô hình tổng hợp nhưng không trả phương pháp riêng cho từng nhãn trong các lượt này. Nhãn gà 2 và các nhãn gạo có điểm 0. Không thể tính chúng là bằng chứng hộp YOLO trên web.
@@ -39,4 +43,4 @@ Kiểm tra [dấu hiệu bản dựng](public-deployment-markers-20261226.json) 
 
 Các tệp chạy trong thư mục này dùng tài khoản thử do người vận hành cấp qua biến môi trường `M02_TEST_USER` và `M02_TEST_PASSWORD`. Không lưu thông tin đăng nhập trong biên bản. Bộ chạy trình duyệt cần Node, Playwright, Sharp và Chrome. Có thể đặt `M02_PLAYWRIGHT_PACKAGE_JSON` thành đường dẫn tuyệt đối tới package.json của thư mục đã cài các thư viện, và `M02_CHROME_PATH` thành đường dẫn Chrome. Ảnh lấy từ [bộ lịch sử](../../m02-baseline-20261214/README.md) và được đối chiếu mã kiểm tra với [danh mục](historical-cases.json).
 
-Chạy `node deployed-final-audit.mjs` để kiểm tra ảnh, hoặc `node deployed-constraints-audit.mjs --synthetic-correction` để kiểm tra thao tác sửa tên có chủ đích. Bỏ tùy chọn cuối để kiểm tra ảnh bơ và luồng nhập thủ công khi không có nhãn. Các lệnh ghi đè biên nhận cùng tên trong thư mục chạy, vì vậy hãy sao lưu biên nhận cũ trước khi chạy lại. Bộ chẩn đoán YOLO chạy trong Docker tách mạng với tệp CSV và thư mục ảnh đặt tại các đường dẫn trong script. Xem [biên bản local](../provenance-20261226/README.md) về bản dựng mô hình.
+Chạy `node deployed-final-audit.mjs` để kiểm tra ảnh, `node deployed-repeat-audit.mjs` để lặp hai ảnh, hoặc `node deployed-constraints-audit.mjs --synthetic-correction` để kiểm tra thao tác sửa tên có chủ đích. Bỏ tùy chọn cuối để kiểm tra ảnh bơ và luồng nhập thủ công khi không có nhãn. Các lệnh ghi đè biên nhận cùng tên trong thư mục chạy, vì vậy hãy sao lưu biên nhận cũ trước khi chạy lại. Bộ chẩn đoán YOLO chạy trong Docker tách mạng với tệp CSV và thư mục ảnh đặt tại các đường dẫn trong script. Xem [biên bản local](../provenance-20261226/README.md) về bản dựng mô hình.

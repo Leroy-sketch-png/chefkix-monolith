@@ -4,6 +4,7 @@
 
 - **Còn mở.** Trong sáu ảnh lịch sử gà và gạo, năm lượt hiện gợi ý sau xác nhận và xóa kết quả khi bỏ xác nhận. Một ảnh gà không được đề xuất đúng nhãn. Cả ba lượt gạo đều hiển thị cặp chưa có nguồn riêng.
 - Thời gian đến tên gợi ý trong vùng nhìn, sau khi trừ chờ xác nhận, là 2.252–7.322 ms ở năm lượt có kết quả. Chỉ một lượt dưới 3 giây. Phản hồi web chưa ghi nguồn từng nhãn nên chưa chứng minh được YOLO trên web.
+- Lặp ba lượt trên mỗi ảnh gà 1 và gạo 1 cho trung vị lần lượt 6.569 và 6.895 ms. Cả sáu lượt không gửi yêu cầu đồ thị trước xác nhận và xóa kết quả khi bỏ xác nhận. Chỉ một lượt dưới 3 giây.
 - Kiểm tra sửa tên có chủ đích vẫn hiện hai thẻ thiếu nguồn. API với ràng buộc đậu nành giữ lại các phương án của gà và gạo. Lượt này không thay đổi hồ sơ dị ứng của tài khoản.
 - YOLO local trên ảnh lịch sử không có hộp gạo trong cả ba ảnh. Cần LEAD tích hợp các PR đang mở, đối chiếu bản triển khai và nghiệm thu lại. Bộ ảnh mới có rà soát độc lập vẫn chưa có.
 - Xem [biên bản web, ảnh toàn màn hình và đối chiếu YOLO](evidence/member-m02-web-acceptance-20261226/deployed-recheck-20261226/README.md). Các mục dưới đây là kết quả trước lượt kiểm tra này.
