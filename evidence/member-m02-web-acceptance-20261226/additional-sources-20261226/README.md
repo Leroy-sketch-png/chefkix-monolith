@@ -19,4 +19,6 @@ Các nguồn chưa xác nhận tỉ lệ của đồ thị hoặc độ phù h�
 
 Ảnh chụp [trường công khai](../../../culinary/src/test/resources/m02/observed-ingredients-extended-20261226.json) được dùng trong kiểm thử. Chạy `python capture.py <đường-dẫn-mới>` để lấy bản chụp khác. Bản chụp không xác nhận phiên bản đang triển khai.
 
+Chạy `python verify.py` để kiểm tra commit hiện tại bằng Maven trong container không có mạng. [Biên nhận](maven-test-receipt.json) ghi 20 ca đạt, gồm kiểm tra ràng buộc nguồn, thay đổi dữ liệu và giữ lại gợi ý khi có ràng buộc dị ứng hoặc chế độ ăn.
+
 Nếu dữ liệu và điều kiện hiển thị giữ nguyên, các đề xuất #68, #69 và thay đổi này dự kiến đưa số ứng viên có nguồn từ 33/41 lên 39/41 trong mẫu đã quan sát. Đây là phép tính trên bản chụp, chưa phải kết quả web sau triển khai. M-02 vẫn cần kiểm tra luồng ảnh, nguồn thực sự hiển thị, dị ứng, bỏ xác nhận, độ trễ và bộ ảnh mới được rà soát độc lập.
