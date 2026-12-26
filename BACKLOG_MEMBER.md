@@ -1,5 +1,11 @@
 # Iron Chef — MEMBER backlog
 
+## M-02 — nghiệm thu cùng phiên trên web lúc 07:00 UTC ngày 26/12/2026
+
+- **Còn mở.** Gà có hộp YOLO khớp và thẻ đậu phụ có nguồn trong vùng nhìn. Gạo có thẻ gạo súp lơ nhưng thiếu hộp YOLO khớp, liên kết nguồn nằm ngoài vùng nhìn khi đo. Chanh có hộp YOLO nhưng chưa có nguồn cho hai đích trả về.
+- Thời gian đến tiêu đề thẻ sau khi trừ chờ xác nhận là 5.979 ms với gà và 7.404 ms với gạo. Cả ba lượt xác nhận đều xóa bảng khi bỏ xác nhận. Ảnh bơ không có nhãn bơ. Đây là ảnh lịch sử và chưa xác minh SHA bản dựng trên web.
+- [Biên bản cùng phiên, kết quả từng lượt và đối soát đồ thị](evidence/member-m02-web-acceptance-20261226/same-session-20261226/README.md). Cần nghiệm thu lại sau tích hợp, xử lý nguồn và độ trễ, kiểm tra hộp gạo, thu thập bộ ảnh mới có rà soát độc lập theo giao thức 10/12.
+
 ## M-02 — kiểm tra bổ sung lúc 03:57–04:03 UTC ngày 26/12/2026
 
 - **Còn mở.** Lượt web đầy đủ có 8/9 ảnh mục tiêu hiện thẻ, 4/9 có hộp YOLO khớp, 1/9 đồng thời có nguồn cho thẻ đầu tiên. Cả 8 lượt xóa thẻ khi bỏ xác nhận. Không có yêu cầu đồ thị trước xác nhận.
