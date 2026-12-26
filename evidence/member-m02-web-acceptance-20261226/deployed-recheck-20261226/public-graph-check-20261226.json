@@ -1,0 +1,72 @@
+{
+  "scope": "Unauthenticated read-only graph requests. No image inference or UI acceptance.",
+  "recordedUtc": "2026-12-26T01:04:12.6597536Z",
+  "checks": [
+    {
+      "path": "/api/v1/knowledge/ingredients?q=chicken",
+      "names": [
+        "Chicken Breast",
+        "Chicken Thigh",
+        "Eggs",
+        "Chicken"
+      ],
+      "count": 4,
+      "success": true,
+      "http": 200
+    },
+    {
+      "path": "/api/v1/knowledge/ingredients?q=rice",
+      "names": [
+        "Jasmine Rice",
+        "Basmati Rice",
+        "Rice Noodles",
+        "Rice Vinegar",
+        "Rice",
+        "cauliflower rice"
+      ],
+      "count": 6,
+      "success": true,
+      "http": 200
+    },
+    {
+      "path": "/api/v1/knowledge/ingredients/chicken/substitutions",
+      "names": [],
+      "count": 2,
+      "success": true,
+      "http": 200
+    },
+    {
+      "path": "/api/v1/knowledge/ingredients/rice/substitutions",
+      "names": [],
+      "count": 2,
+      "success": true,
+      "http": 200
+    },
+    {
+      "fields": [
+        "nodes",
+        "edges",
+        "totalNodeCount",
+        "hasMore"
+      ],
+      "nodesCount": 3,
+      "path": "/api/v1/knowledge/graph?root=chicken&depth=1&limit=50",
+      "http": 200,
+      "success": true,
+      "edgesCount": 2
+    },
+    {
+      "fields": [
+        "nodes",
+        "edges",
+        "totalNodeCount",
+        "hasMore"
+      ],
+      "nodesCount": 3,
+      "path": "/api/v1/knowledge/graph?root=rice&depth=1&limit=50",
+      "http": 200,
+      "success": true,
+      "edgesCount": 2
+    }
+  ]
+}

@@ -1,5 +1,72 @@
 # Iron Chef — MEMBER backlog
 
+## M-02 — đối chiếu nhánh và nghiệm thu cục bộ mới nhất ngày 26/12/2026
+
+- **Còn mở.** Đã giữ các thay đổi ánh xạ mới nhất của LEAD trên `master` tại `7f303559`. Bản đề xuất bổ sung nguồn giới hạn cho hai cạnh gạo và bỏ nguồn chanh nguyên quả chưa đủ phạm vi.
+- Hai lượt Docker đạt bốn tình huống gà, gạo, hồ sơ thử có đậu nành và sửa tên bơ thiếu nguồn. Gà có hộp YOLO, gạo dùng bằng chứng hạt riêng. Bộ kiểm tra thị giác riêng tư bị tắt trong môi trường thử.
+- Thời gian ứng dụng đã trừ chờ xác nhận là 2.688 / 2.413 ms với gà và 1.208 / 1.051 ms với gạo. Thời gian trình duyệt gồm chờ xác nhận có 3/4 lượt dưới 3 giây. Đây là hai ảnh lịch sử chạy lặp.
+- [Biên bản mới và giới hạn](evidence/member-m02-web-acceptance-20261226/reconciled-integration-20261226/README.md) ghi phiên bản, kiểm thử và kết quả. [Đối chiếu phạm vi nguồn](evidence/member-m02-web-acceptance-20261226/deployed-recheck-20261226/source-scope-review-20261226.md) làm rõ 5/8 nguồn đúng cấu trúc trên web chưa tương đương 5/8 cặp được xác minh.
+- LEAD cần tích hợp các PR FE, AI, backend và hạ tầng rồi xác minh bản dựng. MEMBER cần nghiệm thu lại trên web đến thẻ hiển thị, gồm dị ứng, bỏ xác nhận, thiếu nguồn và đo thời gian. Bộ ảnh gốc mới và rà soát độc lập theo giao thức 10/12 vẫn chưa có.
+
+Các mục dưới đây lưu lịch sử kiểm tra trước bản đối chiếu mới nhất.
+
+## M-02 — kiểm tra tích hợp bản sửa ngày 26/12/2026
+
+- Hai lần chạy Docker riêng đạt bốn tình huống gà, gạo, hồ sơ dị ứng đậu nành và sửa nhãn bơ thiếu nguồn. Gà có hộp YOLO, gạo dùng bằng chứng hạt riêng. Bộ kiểm tra thị giác riêng tư bị tắt trong phép thử này.
+- CI của bốn PR đã thành công trước khi bổ sung biên bản. [Biên bản tích hợp cục bộ](evidence/member-m02-web-acceptance-20261226/local-integration-20261226/README.md) lưu số đo và giới hạn. M-02 còn mở cho đến khi xác minh bản triển khai, luồng web, độ trễ và bộ ảnh mới có rà soát độc lập.
+
+## M-02 — kiểm tra mở rộng và nguồn hộp YOLO ngày 26/12/2026
+
+- Còn mở. Trong 9 ảnh mục tiêu lịch sử, 8 ảnh hiện thẻ, 5 thẻ đầu có nguồn riêng đúng cấu trúc. Ba lượt gạo thiếu nguồn; một ảnh gà không được đề xuất đúng. Một ảnh gà đã nấu được đề xuất với điểm 0.
+- 8/8 lượt hiện thẻ xóa kết quả khi bỏ xác nhận. Độ trễ 5.937–9.489 ms sau khi trừ chờ xác nhận, trung vị 6.920 ms. Không lượt nào dưới 3 giây.
+- Web chưa cung cấp nguồn nhận diện từng nhãn. AI và FE bổ sung bằng chứng hộp YOLO riêng, phân biệt trường hợp chỉ có kiểm tra ảnh, và chuyển tiếp số đo từng bước. Kiểm thử local đạt 73 ca AI, 45 ca FE, kiểm tra kiểu và lint đạt. Chưa triển khai bản sửa.
+- [Biên bản mở rộng](evidence/member-m02-web-acceptance-20261226/deployed-recheck-20261226/expanded-audit-20261226.md) lưu kết quả web, chẩn đoán YOLO local và việc còn thiếu. Bộ ảnh mới có rà soát độc lập chưa có.
+
+## M-02 — phân tích độ trễ theo giai đoạn ngày 26/12/2026
+
+- M-02 còn mở. Sáu lượt web cho trung vị 6.038,5 ms ở yêu cầu nhận diện và 230 ms ở yêu cầu đồ thị. Hai lượt có số đo máy chủ báo tổng xử lý trên 5 giây, trong khi suy luận YOLO khoảng 0,35 giây.
+- [AI #43](https://github.com/Leroy-sketch-png/chefkix-ai-service/pull/43) bổ sung thời lượng từng bước kiểm tra ảnh để phân biệt thời gian đề xuất tên, đối chiếu bằng chứng và xác nhận. 69 kiểm thử liên quan đạt tại Docker local. Bản sửa chưa được nghiệm thu trên web.
+- Xem [biên bản và phép đo theo giai đoạn](evidence/member-m02-web-acceptance-20261226/stage-timing-20261226/README.md). Sau triển khai, cần đo lại đến thẻ thực sự hiển thị và xử lý giai đoạn chậm nhất.
+
+## M-02 — kiểm tra lại trên web ngày 26/12/2026
+
+- **Còn mở.** Trong sáu ảnh lịch sử gà và gạo, năm lượt hiện gợi ý sau xác nhận và xóa kết quả khi bỏ xác nhận. Một ảnh gà không được đề xuất đúng nhãn. Cả ba lượt gạo đều hiển thị cặp chưa có nguồn riêng.
+- Thời gian đến tên gợi ý trong vùng nhìn, sau khi trừ chờ xác nhận, là 2.252–7.322 ms ở năm lượt có kết quả. Chỉ một lượt dưới 3 giây. Phản hồi web chưa ghi nguồn từng nhãn nên chưa chứng minh được YOLO trên web.
+- Lặp ba lượt trên mỗi ảnh gà 1 và gạo 1 cho trung vị lần lượt 6.569 và 6.895 ms. Cả sáu lượt không gửi yêu cầu đồ thị trước xác nhận và xóa kết quả khi bỏ xác nhận. Chỉ một lượt dưới 3 giây.
+- Kiểm tra sửa tên có chủ đích vẫn hiện hai thẻ thiếu nguồn. API với ràng buộc đậu nành giữ lại các phương án của gà và gạo. Lượt này không thay đổi hồ sơ dị ứng của tài khoản.
+- YOLO local trên ảnh lịch sử không có hộp gạo trong cả ba ảnh. Cần LEAD tích hợp các PR đang mở, đối chiếu bản triển khai và nghiệm thu lại. Bộ ảnh mới có rà soát độc lập vẫn chưa có.
+- Xem [biên bản web, ảnh toàn màn hình và đối chiếu YOLO](evidence/member-m02-web-acceptance-20261226/deployed-recheck-20261226/README.md). Các mục dưới đây là kết quả trước lượt kiểm tra này.
+
+## M-02 — kiểm tra nguồn từng nhãn ngày 26/12/2026
+
+- M-02 còn mở. Bốn tình huống trên Docker local đã đạt kiểm tra hành vi. Gà có hộp YOLO, gạo dùng bộ kiểm tra hạt riêng. Bỏ xác nhận xóa thẻ, hồ sơ dị ứng giữ lại phương án và nhãn sửa thiếu nguồn không hiện thẻ.
+- Một lượt mỗi ảnh cho thời gian ứng dụng sau khi trừ chờ xác nhận là 2.650 ms với gà và 1.145 ms với gạo. Chưa phải kết quả web hoặc đánh giá đủ 30 lớp.
+- Cần LEAD tích hợp [FE #104](https://github.com/Leroy-sketch-png/chefkix-fe/pull/104), [AI #43](https://github.com/Leroy-sketch-png/chefkix-ai-service/pull/43), [backend #66](https://github.com/Leroy-sketch-png/chefkix-monolith/pull/66) và [hạ tầng #12](https://github.com/NotTisn/chefkix-infrastructure/pull/12). Chưa xác minh bản sửa mới trên web. Bộ ảnh mới và rà soát độc lập vẫn thiếu.
+- Xem [biên bản và ảnh đối chiếu](evidence/member-m02-web-acceptance-20261226/provenance-20261226/README.md).
+
+## M-02 — kết quả web trước bản sửa nguồn từng nhãn
+
+- FE mới bổ sung đo ở cả hai chế độ quét, tách thời gian xác nhận và chờ mở đồ thị. 23 ca Jest và 4 ca Playwright với dữ liệu giả lập đã đạt tại local. Cần bật đo khi build và nghiệm thu lại trên web sau triển khai.
+- M-02 còn mở. Web đã hiển thị thẻ sau xác nhận ảnh gà và gạo. Bỏ xác nhận gạo đã xóa thẻ. Hồ sơ dị ứng thử đã giữ lại phương án và được khôi phục.
+- Khi sửa nhãn tofu thành butter, web vẫn hiện Ghee mà không thấy nguồn riêng cho cặp. Giao diện cũng chưa chứng minh nguồn nhận diện YOLO. Cần LEAD đối chiếu phiên bản triển khai và tích hợp các bản vá.
+- Ba lượt đo vùng nhìn cho mỗi ảnh có trung vị sau khi trừ thao tác xác nhận tự động là 6.293 ms với gà và 2.246 ms với gạo. Phép đo có chi phí điều khiển trình duyệt và chưa xác nhận thời gian đến thẻ có nguồn đầy đủ.
+- FE đã bổ sung kiểm thử hồi quy cho việc sửa nhãn bơ ở hai chế độ. 19 ca liên quan đạt tại local. Bộ ảnh mới và rà soát độc lập theo giao thức ngày 10/12 vẫn thiếu.
+- Xem [biên bản và ảnh chụp](evidence/member-m02-web-acceptance-20261226/web-acceptance-20261226/README.md). Các mục bên dưới lưu lịch sử các lần kiểm tra trước.
+
+## M-02 — nghiệm thu bổ sung ngày 26/12/2026, còn mở
+
+- FE đã sửa lỗi hàng đợi khi nhiều yêu cầu đồng thời làm mới phiên. Kiểm thử tái hiện lỗi trước sửa và kiểm tra phiên đổi hoặc làm mới thất bại. Chưa xác định lỗi này là nguyên nhân trên web. Xem [biên bản](evidence/member-m02-web-acceptance-20261226/README.md).
+
+- Hai lượt local mới ghi rõ nguồn nhãn. Gà có hộp YOLO, gạo dùng bước kiểm tra hạt. Cả hai hiện thẻ có nguồn và xóa thẻ khi bỏ xác nhận. Chưa xác minh luồng tương ứng trên web.
+
+- Kiểm tra bổ sung vẫn lỗi ở gà, gạo và tra cứu gà nhập tay. Công cụ hạ tầng đã bổ sung kiểm tra ranh giới xác thực qua hai tuyến FE bằng thông tin xác thực cố ý không hợp lệ. Cả ba phép gọi xác thực trả 401 trong Docker local. Xem biên bản chi tiết.
+
+- Web vẫn báo lỗi kết nối trước bước xác nhận với ảnh gà và gạo. Tra cứu gà nhập tay cũng lỗi. Chưa xác định phiên bản đang phục vụ hoặc nguyên nhân phía máy chủ.
+- Trong Docker local, 12 lượt lặp trên hai ảnh lịch sử đều hiển thị thẻ có nguồn. Có 11/12 lượt dưới 3.000 ms sau khi trừ thời gian chờ xác nhận. Một lượt giữ lại phương án do dị ứng và một lượt do thiếu nguồn. Lượt gọi trực tiếp riêng với ảnh gạo dùng bằng chứng hạt khô, chưa chứng minh từng lượt gạo có hộp YOLO.
+- Bản sửa và biên bản nằm trong [PR backend](https://github.com/Leroy-sketch-png/chefkix-monolith/pull/66), [PR FE](https://github.com/Leroy-sketch-png/chefkix-fe/pull/104) và [PR hạ tầng](https://github.com/NotTisn/chefkix-infrastructure/pull/12). Xem [biên bản chi tiết](evidence/member-m02-web-acceptance-20261226/README.md). Các PR cần LEAD tích hợp và triển khai.
+- Sau triển khai, MEMBER cần kiểm tra lại trên web đến thẻ thực sự hiển thị, gồm dị ứng, sửa và bỏ xác nhận, thiếu nguồn và tự thay thế. Cần ghi tất cả kết quả, thời gian chờ và phiên bản đang chạy.
+- Bộ ảnh mới và rà soát nhãn độc lập chưa có. Chưa thể đánh giá đủ 30 lớp và nhóm ngoài phạm vi theo giao thức ngày 10/12. Chưa có bằng chứng thời gian trên thiết bị thật hoặc kết quả khảo sát người dùng. Chưa đóng M-02.
+
 ## M-02 — sửa ánh xạ ảnh, chờ LEAD triển khai (2026-12-25)
 
 Bản sửa trong nhánh này đã qua kiểm tra local. **Web chưa cập nhật.** Xem [hồ sơ bàn giao](evidence/member-graph-root-cause-20261225/README.md) và [báo cáo PDF](output/pdf/ChefKix_KhacPhucAnhXa_GaGao_Local_Web.pdf). Chưa đóng M-02. YOLO còn nhận sai ảnh gạo và một ảnh gà, đồ thị còn 16/30 nhãn thiếu nguồn và 64 cạnh chưa phân giải đích. Chưa nghiệm thu latency web, đánh giá độc lập đủ 30 lớp hoặc xác minh khảo sát. LEAD cần triển khai và kiểm tra lại trên DB web.

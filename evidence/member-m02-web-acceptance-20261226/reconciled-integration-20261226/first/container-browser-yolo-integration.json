@@ -1,0 +1,274 @@
+{
+  "recordedUtc": "2026-12-26T02:55:48.895Z",
+  "scope": "Local production FE container, private Docker network, real AI and Mongo-backed API, test issuer, historical photos, private vision guard disabled",
+  "images": {
+    "frontend": "sha256:664a9c9f00c34e436fa02f760e8674248676d0c0d16358e70a232aca6b28d223",
+    "ai": "sha256:e3cf1f73a2879060cc93e66fd5c7f1b6862384978a16f31e4dde1a1b1969dd24",
+    "backend": "sha256:0c9d285b83bd627d9da2e8c35642499a9a305adcea693b705d858a670dbed8c6",
+    "backendJarSha256": "b03cb337d7e4b4e66c0d350a61bee24b8726ac7bf3424836da8e87cddd68b2ac"
+  },
+  "detectorEndpoint": "http://ai-service:8000/api/v1/ingredient-detection",
+  "timingMethod": "Application User Timing measures are recorded alongside independent browser event and viewport measurements. Active time subtracts confirmation wait from scan to visible. Automation scroll time included.",
+  "cases": [
+    {
+      "name": "chicken-1",
+      "imageSha256": "3e3f24ceca72845b2501684438fe402ef6f46283495085d0f4ec0499e3ec05a5",
+      "detection": {
+        "http": 200,
+        "model": "yolov8_food_ingredients+siglip2-grain-v2",
+        "labels": [
+          {
+            "id": "detection-1",
+            "name": "chicken",
+            "confidence": 0.7571,
+            "boundingBox": {
+              "x": 0.1894,
+              "y": 0.0021,
+              "width": 0.6988,
+              "height": 0.9796
+            },
+            "origin": "yolo"
+          }
+        ]
+      },
+      "validYoloBox": true,
+      "methodVisible": true,
+      "screenshots": [
+        "yolo-integration-chicken-1-detection.jpg",
+        "yolo-integration-chicken-1-suggestion.jpg"
+      ],
+      "confirmedDetection": {
+        "id": "detection-1",
+        "name": "chicken",
+        "confidence": 0.7571,
+        "boundingBox": {
+          "x": 0.1894,
+          "y": 0.0021,
+          "width": 0.6988,
+          "height": 0.9796
+        },
+        "origin": "yolo"
+      },
+      "graph": {
+        "http": 200,
+        "status": "recommendations",
+        "candidates": [
+          {
+            "alternative": "tofu",
+            "resolved": true,
+            "sourceCount": 1,
+            "usableSourceCount": 1
+          },
+          {
+            "alternative": "turkey",
+            "resolved": true,
+            "sourceCount": 1,
+            "usableSourceCount": 1
+          }
+        ]
+      },
+      "timingMs": {
+        "total": 3112,
+        "detectionToReady": 2392,
+        "confirmationWait": 347,
+        "active": 2765,
+        "afterConfirm": 372
+      },
+      "appTimingMs": {
+        "m02.scan_to_detection": 2398,
+        "m02.scan_to_visible": 3029,
+        "m02.confirmation_wait": 342,
+        "m02.confirm_to_visible": 290,
+        "m02.graph_open_wait": 10,
+        "m02.request_to_visible": 281,
+        "active": 2688
+      },
+      "firstVisibleCandidate": "tofu",
+      "unconfirmCleared": true,
+      "passed": true
+    },
+    {
+      "name": "rice-1",
+      "imageSha256": "b4abba8be1e833a233ea9ee7e6340fdf5447510de2da477202a9090bbbfb323c",
+      "detection": {
+        "http": 200,
+        "model": "yolov8_food_ingredients+siglip2-grain-v2",
+        "labels": [
+          {
+            "id": "dry-grain-evidence",
+            "name": "rice",
+            "confidence": 1,
+            "boundingBox": {
+              "x": 0,
+              "y": 0,
+              "width": 1,
+              "height": 1
+            },
+            "origin": "grain_evidence"
+          }
+        ]
+      },
+      "validYoloBox": false,
+      "methodVisible": true,
+      "screenshots": [
+        "yolo-integration-rice-1-detection.jpg",
+        "yolo-integration-rice-1-suggestion.jpg"
+      ],
+      "confirmedDetection": {
+        "id": "dry-grain-evidence",
+        "name": "rice",
+        "confidence": 1,
+        "boundingBox": {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        "origin": "grain_evidence"
+      },
+      "graph": {
+        "http": 200,
+        "status": "recommendations",
+        "candidates": [
+          {
+            "alternative": "cauliflower rice",
+            "resolved": true,
+            "sourceCount": 1,
+            "usableSourceCount": 1
+          },
+          {
+            "alternative": "quinoa",
+            "resolved": true,
+            "sourceCount": 1,
+            "usableSourceCount": 1
+          }
+        ]
+      },
+      "timingMs": {
+        "total": 1551,
+        "detectionToReady": 1060,
+        "confirmationWait": 266,
+        "active": 1285,
+        "afterConfirm": 225
+      },
+      "appTimingMs": {
+        "m02.scan_to_detection": 1065,
+        "m02.scan_to_visible": 1469,
+        "m02.confirmation_wait": 261,
+        "m02.confirm_to_visible": 144,
+        "m02.graph_open_wait": 9,
+        "m02.request_to_visible": 135,
+        "active": 1208
+      },
+      "firstVisibleCandidate": "cauliflower rice",
+      "unconfirmCleared": true,
+      "passed": true
+    },
+    {
+      "name": "soy-allergy-1",
+      "imageSha256": "3e3f24ceca72845b2501684438fe402ef6f46283495085d0f4ec0499e3ec05a5",
+      "detection": {
+        "http": 200,
+        "model": "yolov8_food_ingredients+siglip2-grain-v2",
+        "labels": [
+          {
+            "id": "detection-1",
+            "name": "chicken",
+            "confidence": 0.7571,
+            "boundingBox": {
+              "x": 0.1894,
+              "y": 0.0021,
+              "width": 0.6988,
+              "height": 0.9796
+            },
+            "origin": "yolo"
+          }
+        ]
+      },
+      "validYoloBox": true,
+      "methodVisible": true,
+      "confirmedDetection": {
+        "id": "detection-1",
+        "name": "chicken",
+        "confidence": 0.7571,
+        "boundingBox": {
+          "x": 0.1894,
+          "y": 0.0021,
+          "width": 0.6988,
+          "height": 0.9796
+        },
+        "origin": "yolo"
+      },
+      "graph": {
+        "http": 200,
+        "status": "constraint_evidence_incomplete",
+        "candidates": []
+      },
+      "withheld": true,
+      "unconfirmCleared": true,
+      "passed": true
+    },
+    {
+      "name": "corrected-butter-1",
+      "imageSha256": "a767a86e55488d08a62c697a12c7deb74b66be4f46cbe989d897264d872792ac",
+      "detection": {
+        "http": 200,
+        "model": "yolov8_food_ingredients+siglip2-grain-v2",
+        "labels": [
+          {
+            "id": "detection-1",
+            "name": "tofu",
+            "confidence": 0.8066,
+            "boundingBox": {
+              "x": 0.1363,
+              "y": 0.3187,
+              "width": 0.4614,
+              "height": 0.5686
+            },
+            "origin": "yolo"
+          },
+          {
+            "id": "detection-2",
+            "name": "tofu",
+            "confidence": 0.2128,
+            "boundingBox": {
+              "x": 0.1362,
+              "y": 0.192,
+              "width": 0.6982,
+              "height": 0.7066
+            },
+            "origin": "yolo"
+          }
+        ]
+      },
+      "graph": {
+        "http": 200,
+        "status": "recommendations",
+        "candidates": [
+          {
+            "alternative": "olive oil",
+            "resolved": true,
+            "sourceCount": 0,
+            "usableSourceCount": 0
+          },
+          {
+            "alternative": "coconut oil",
+            "resolved": true,
+            "sourceCount": 0,
+            "usableSourceCount": 0
+          },
+          {
+            "alternative": "ghee",
+            "resolved": true,
+            "sourceCount": 0,
+            "usableSourceCount": 0
+          }
+        ]
+      },
+      "renderedCardCount": 0,
+      "correctionHandled": true,
+      "unconfirmCleared": true,
+      "passed": true
+    }
+  ]
+}

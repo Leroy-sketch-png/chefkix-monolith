@@ -1,0 +1,138 @@
+{
+  "recordedUtc": "2026-12-26T00:39:46.811Z",
+  "scope": "Local production FE container, private Docker network, real AI and Mongo-backed API, test issuer, historical photos",
+  "images": {
+    "frontend": "sha256:c81f1b4d6b03e404f80d3d0dba5c71964d7ace04ed1d2fef4e671b890677d8bf",
+    "ai": "sha256:bb25262f978618298abd44754a1f985ab7342115efd5216c22ac6949e75fa711",
+    "backend": "sha256:0c9d285b83bd627d9da2e8c35642499a9a305adcea693b705d858a670dbed8c6",
+    "backendJarSha256": "eb4ddbfaf2506f0bfb52badc196aad8da2258ab94addd78db3281ab7a7d8b660"
+  },
+  "detectorEndpoint": "http://ai-service:8000/api/v1/ingredient-detection",
+  "timingMethod": "Application User Timing measures are recorded alongside independent browser event and viewport measurements. Active time subtracts confirmation wait from scan to visible. Automation scroll time included.",
+  "cases": [
+    {
+      "name": "chicken-1",
+      "imageSha256": "3e3f24ceca72845b2501684438fe402ef6f46283495085d0f4ec0499e3ec05a5",
+      "detection": {
+        "http": 200,
+        "model": "yolov8_food_ingredients+siglip2-grain-v2",
+        "labels": [
+          {
+            "id": "detection-1",
+            "name": "chicken",
+            "confidence": 0.7571,
+            "boundingBox": {
+              "x": 0.1894,
+              "y": 0.0021,
+              "width": 0.6988,
+              "height": 0.9796
+            },
+            "origin": "yolo"
+          }
+        ]
+      },
+      "methodVisible": true,
+      "confirmedDetection": {
+        "id": "detection-1",
+        "name": "chicken",
+        "confidence": 0.7571,
+        "boundingBox": {
+          "x": 0.1894,
+          "y": 0.0021,
+          "width": 0.6988,
+          "height": 0.9796
+        },
+        "origin": "yolo"
+      },
+      "graph": {
+        "http": 200,
+        "status": "recommendations",
+        "candidates": [
+          {
+            "alternative": "tofu",
+            "resolved": true,
+            "sourceCount": 1,
+            "usableSourceCount": 1
+          },
+          {
+            "alternative": "turkey",
+            "resolved": true,
+            "sourceCount": 1,
+            "usableSourceCount": 1
+          }
+        ]
+      },
+      "timingMs": {
+        "total": 3191,
+        "detectionToReady": 2670,
+        "confirmationWait": 99,
+        "active": 3092,
+        "afterConfirm": 422
+      },
+      "passed": false,
+      "error": "TimeoutError: page.waitForFunction: Timeout 15000ms exceeded."
+    },
+    {
+      "name": "rice-1",
+      "imageSha256": "b4abba8be1e833a233ea9ee7e6340fdf5447510de2da477202a9090bbbfb323c",
+      "detection": {
+        "http": 200,
+        "model": "yolov8_food_ingredients+siglip2-grain-v2",
+        "labels": [
+          {
+            "id": "dry-grain-evidence",
+            "name": "rice",
+            "confidence": 1,
+            "boundingBox": {
+              "x": 0,
+              "y": 0,
+              "width": 1,
+              "height": 1
+            },
+            "origin": "grain_evidence"
+          }
+        ]
+      },
+      "methodVisible": true,
+      "confirmedDetection": {
+        "id": "dry-grain-evidence",
+        "name": "rice",
+        "confidence": 1,
+        "boundingBox": {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        "origin": "grain_evidence"
+      },
+      "graph": {
+        "http": 200,
+        "status": "recommendations",
+        "candidates": [
+          {
+            "alternative": "cauliflower rice",
+            "resolved": true,
+            "sourceCount": 1,
+            "usableSourceCount": 1
+          },
+          {
+            "alternative": "quinoa",
+            "resolved": true,
+            "sourceCount": 1,
+            "usableSourceCount": 1
+          }
+        ]
+      },
+      "timingMs": {
+        "total": 1470,
+        "detectionToReady": 1096,
+        "confirmationWait": 87,
+        "active": 1383,
+        "afterConfirm": 287
+      },
+      "passed": false,
+      "error": "TimeoutError: page.waitForFunction: Timeout 15000ms exceeded."
+    }
+  ]
+}

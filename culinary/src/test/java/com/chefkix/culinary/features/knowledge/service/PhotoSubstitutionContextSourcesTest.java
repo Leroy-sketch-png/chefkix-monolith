@@ -107,16 +107,35 @@ class PhotoSubstitutionContextSourcesTest {
     }
 
     @Test
-    void lemonExampleIsLimitedToTheSourceRecipeAndRejectsChangedRecords() {
+    void juiceAndZestRecipeDoesNotEstablishWholeLemonSubstitution() {
         var lemon = KnowledgeIngredient.builder().canonicalName("lemon").name("Lemon")
                 .aliases(List.of()).category("produce").commonUnits(List.of("whole", "tbsp juice", "tsp zest"))
                 .allergenFlags(List.of()).substitutions(List.of(KnowledgeIngredient.Substitution.builder()
                         .alternative("Lime").context("general").ratio(1.0).build())).build();
         var edge = lemon.getSubstitutions().getFirst();
-        assertThat(PhotoSubstitutionContextSources.forRelation(lemon, edge))
-                .extracting(source -> source.url())
-                .containsExactly("https://extension.usu.edu/utah/files/recipes-cooking-canning/FruitSaucesSyrups.pdf");
+        assertThat(PhotoSubstitutionContextSources.forRelation(lemon, edge)).isEmpty();
         edge.setRatio(0.5);
         assertThat(PhotoSubstitutionContextSources.forRelation(lemon, edge)).isEmpty();
+    }
+
+    @Test
+    void riceExamplesRequireExactRelationsAndDiscloseTheirLimitedUse() {
+        var rice = KnowledgeIngredient.builder().canonicalName("rice").name("Rice")
+                .category("grain").commonUnits(List.of("cup", "g", "oz")).allergenFlags(List.of())
+                .substitutions(List.of(
+                        KnowledgeIngredient.Substitution.builder().alternative("cauliflower rice")
+                                .context("low-carb alternative").ratio(1.0).build(),
+                        KnowledgeIngredient.Substitution.builder().alternative("quinoa")
+                                .context("higher protein, similar cooking method").ratio(1.0).build())).build();
+        var cauliflower = rice.getSubstitutions().get(0);
+        var quinoa = rice.getSubstitutions().get(1);
+        assertThat(PhotoSubstitutionContextSources.forRelation(rice, cauliflower)).extracting(source -> source.url())
+                .containsExactly("https://extension.oregonstate.edu/imported-publication/sauteed-cauliflower-rice");
+        assertThat(PhotoSubstitutionContextSources.forRelation(rice, quinoa)).extracting(source -> source.url())
+                .containsExactly("https://nutritionsource.hsph.harvard.edu/food-features/quinoa/");
+        cauliflower.setContext("raw grain");
+        quinoa.setRatio(2.0);
+        assertThat(PhotoSubstitutionContextSources.forRelation(rice, cauliflower)).isEmpty();
+        assertThat(PhotoSubstitutionContextSources.forRelation(rice, quinoa)).isEmpty();
     }
 }

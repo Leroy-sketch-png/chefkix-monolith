@@ -87,8 +87,8 @@ class PhotoSubstitutionMongoTest {
                 assertThat(tomatoResult.candidates().getFirst().contextSources()).hasSize(1);
                 var lemonResult = service.resolvePhotoSubstitutions(new PhotoSubstitutionRequest(
                         "Lemon", "", List.of("Lemon"), List.of(), List.of()));
-                assertThat(lemonResult.candidates().getFirst().contextSources()).hasSize(1);
-                assertThat(lemonResult.candidates().get(1).contextSources()).isEmpty();
+                assertThat(lemonResult.candidates()).allSatisfy(candidate ->
+                        assertThat(candidate.contextSources()).isEmpty());
                 var chickenResult = service.resolvePhotoSubstitutions(new PhotoSubstitutionRequest(
                         "Chicken", "", List.of("Chicken"), List.of(), List.of()));
                 assertThat(chickenResult.candidates()).extracting(candidate -> candidate.alternative())
@@ -111,8 +111,7 @@ class PhotoSubstitutionMongoTest {
                 try {
                     for (var example : List.of(
                             List.of("Garlic", "Garlic powder", "https://www.ndsu.edu/agriculture/extension/publications/ingredient-substitutions"),
-                            List.of("Tomato", "Canned tomatoes", "https://extension.colostate.edu/resource/how-to-use-tomatoes/"),
-                            List.of("Lemon", "Lime", "https://extension.usu.edu/utah/files/recipes-cooking-canning/FruitSaucesSyrups.pdf"))) {
+                            List.of("Tomato", "Canned tomatoes", "https://extension.colostate.edu/resource/how-to-use-tomatoes/"))) {
                         String body = """
                                 {"ingredientToReplace":"%s","dishName":"","dishIngredients":["%s"],
                                  "allergenConstraints":[],"dietaryConstraints":[]}
