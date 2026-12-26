@@ -1,0 +1,11 @@
+{
+  "recordedUtc": "2026-12-26T04:39:40.989531+00:00",
+  "scope": "Targeted Maven tests, isolated network, cached dependencies.",
+  "base": "3e6f41e1f8c40225c727ab987a35bd69374c2e55",
+  "filesSha256": {
+    "PhotoSubstitutionContextSources.java": "c981bc6c73fff1b0b1a5af3faaf0f358936aea0ba93ba4ffb53ebd6fd56f94bf",
+    "PhotoSubstitutionContextSourcesTest.java": "15b25da2daed8bab564ce206d3e2533a640aef55c53dc7b315c443a6008233cf"
+  },
+  "logSha256": "4ec97a6cef07837a83d566ab75009a99cb9e79fabdc42554e87869260cd6369b",
+  "exitCode": 0
+}
