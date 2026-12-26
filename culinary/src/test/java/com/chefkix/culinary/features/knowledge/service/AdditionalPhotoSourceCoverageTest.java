@@ -76,4 +76,23 @@ class AdditionalPhotoSourceCoverageTest {
         var request = new PhotoSubstitutionRequest("Tofu", "", List.of("Tofu"), List.of(), List.of("vegan"));
         assertThat(service.resolvePhotoSubstitutions(request, List.of("milk")).candidates()).isEmpty();
     }
+
+    @Test
+    void lemonJuiceEvidenceDoesNotCertifyWholeLemonOrZest() throws Exception {
+        var lemon = captured().stream().filter(i -> "lemon".equals(i.getCanonicalName())).findFirst().orElseThrow();
+        var repo = mock(KnowledgeIngredientRepository.class);
+        when(repo.findAll()).thenReturn(List.of(lemon));
+        var service = new KnowledgeGraphService(repo, mock(KnowledgeTechniqueRepository.class));
+        for (String requested : List.of("lemon", "lemon zest", " Lemon  Juice ")) {
+            var request = new PhotoSubstitutionRequest(requested, "", List.of(requested), List.of(), List.of());
+            var candidate = service.resolvePhotoSubstitutions(request, List.of()).candidates().stream()
+                    .filter(c -> "Rice vinegar".equals(c.alternative())).findFirst().orElseThrow();
+            if (requested.trim().equalsIgnoreCase("Lemon  Juice")) {
+                assertThat(candidate.contextSources()).singleElement().satisfies(source ->
+                        assertThat(source.url()).contains("wholeheartedeats.com"));
+            } else {
+                assertThat(candidate.contextSources()).isEmpty();
+            }
+        }
+    }
 }

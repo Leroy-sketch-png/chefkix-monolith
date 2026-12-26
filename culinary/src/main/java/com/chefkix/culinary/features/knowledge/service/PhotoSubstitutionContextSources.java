@@ -10,6 +10,18 @@ import java.util.Objects;
 final class PhotoSubstitutionContextSources {
     private PhotoSubstitutionContextSources() {}
 
+    /** A juice substitution does not establish a whole-fruit substitution. */
+    static List<ContextSource> forRequest(KnowledgeIngredient source, KnowledgeIngredient.Substitution edge,
+                                          String requestedIngredient) {
+        if (source != null && edge != null && "lemon".equals(source.getCanonicalName())
+                && "rice vinegar".equalsIgnoreCase(edge.getAlternative())
+                && (requestedIngredient == null
+                    || !"lemon juice".equalsIgnoreCase(requestedIngredient.trim().replaceAll("\\s+", " ")))) {
+            return List.of();
+        }
+        return forRelation(source, edge);
+    }
+
     static List<ContextSource> forRelation(KnowledgeIngredient source, KnowledgeIngredient.Substitution edge) {
         if (source == null || edge == null || source.getSubstitutions() == null
                 || edge.getAlternative() == null
