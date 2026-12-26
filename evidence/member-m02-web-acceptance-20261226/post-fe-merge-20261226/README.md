@@ -1,6 +1,6 @@
 # M-02 · Kiểm tra web sau khi FE #104 được merge
 
-[FE #104](https://github.com/Leroy-sketch-png/chefkix-fe/pull/104) được merge vào `main` tại `1d1c71f4` lúc 07:18 UTC ngày 26/12/2026. [CI trên main](https://github.com/Leroy-sketch-png/chefkix-fe/actions/runs/51914526502) đã qua bước kiểm tra tại thời điểm đối chiếu. Việc merge và xuất ảnh không xác nhận máy chủ web đã chạy ảnh đó.
+[FE #104](https://github.com/Leroy-sketch-png/chefkix-fe/pull/104) được merge vào `main` tại `1d1c71f4` lúc 07:18 UTC ngày 26/12/2026. [CI trên main](https://github.com/Leroy-sketch-png/chefkix-fe/actions/runs/51914526502) đã hoàn tất cả kiểm tra và xuất ảnh staging. [Biên nhận registry](fe-image-receipt-20261226.json) xác minh tag của commit và digest của image index có bản `linux/amd64`. Việc merge và xuất ảnh không xác nhận máy chủ web đã chạy ảnh đó.
 
 ## Kết quả trên web
 
@@ -12,4 +12,4 @@
 
 ## Việc còn thiếu
 
-LEAD cần xác nhận bản ảnh FE đang phục vụ và triển khai bản đã merge khi sẵn sàng. [Nguồn #70](https://github.com/Leroy-sketch-png/chefkix-monolith/pull/70) và [AI #45](https://github.com/Leroy-sketch-png/chefkix-ai-service/pull/45) vẫn đang chờ tích hợp tại thời điểm kiểm tra. MEMBER sẽ chạy lại trên web sau triển khai. Cần giải quyết hộp YOLO cho gạo, nguồn cho các cặp còn thiếu, độ trễ và bộ ảnh mới có rà soát độc lập. M-02 còn mở.
+LEAD cần xác nhận bản ảnh FE đang phục vụ và triển khai bản đã merge khi sẵn sàng. Ảnh có thể tham chiếu bằng `ghcr.io/leroy-sketch-png/chefkix-fe@sha256:37ce7c16c2aef857d8361ee7baee4f11c29d0d7173c574033c05f7d66c042c00`. [Nguồn #70](https://github.com/Leroy-sketch-png/chefkix-monolith/pull/70) và [AI #45](https://github.com/Leroy-sketch-png/chefkix-ai-service/pull/45) vẫn đang chờ tích hợp tại thời điểm kiểm tra. MEMBER sẽ chạy lại trên web sau triển khai. Cần giải quyết hộp YOLO cho gạo, nguồn cho các cặp còn thiếu, độ trễ và bộ ảnh mới có rà soát độc lập. M-02 còn mở.

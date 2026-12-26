@@ -5,6 +5,7 @@
 - **Còn mở.** FE #104 đã merge tại `1d1c71f4` lúc 07:18 UTC. Web kiểm tra sau đó vẫn hiện hai thẻ chanh thiếu nguồn riêng và chưa xác nhận được SHA đang phục vụ.
 - Gà có hộp YOLO và nguồn trong vùng nhìn, mất 6.225 ms. Gạo thiếu hộp YOLO khớp, mất 5.977 ms và liên kết nguồn nằm ngoài vùng nhìn. Cả ba lượt bỏ xác nhận đều xóa bảng.
 - [Biên bản sau merge](evidence/member-m02-web-acceptance-20261226/post-fe-merge-20261226/README.md). LEAD xác nhận triển khai và tích hợp các PR còn mở. Bộ ảnh gốc mới cùng rà soát độc lập vẫn thiếu.
+- CI `main` đã xuất ảnh FE thành công. [Biên nhận digest](evidence/member-m02-web-acceptance-20261226/post-fe-merge-20261226/fe-image-receipt-20261226.json) dùng để đối chiếu bản triển khai.
 
 ## M-02 — nghiệm thu cùng phiên trên web lúc 07:00 UTC ngày 26/12/2026
 
