@@ -12,7 +12,7 @@ Ba bản dựng lấy từ [AI #45](https://github.com/Leroy-sketch-png/chefkix-
 | Bổ sung 11 bản ghi nguồn đã quan sát | 6/9 | 4/7 | 687 ms |
 | Bổ sung 11 nguồn và 19 đích đã quan sát | 7/9 | 5/7 | 704 ms |
 
-Hai tình huống còn lại trong mẫu gồm hồ sơ có ràng buộc đậu nành và tên sửa thiếu bằng chứng. Cả hai đều không hiển thị thẻ không đủ điều kiện. Năm luồng ảnh đạt ở dòng cuối có hộp YOLO khớp, gợi ý có nguồn trong vùng nhìn và xóa kết quả khi bỏ xác nhận. Không có yêu cầu đồ thị trước xác nhận. Cả 5/5 lượt này dưới 3.000 ms, thời gian chờ xác nhận trung vị 44 ms được ghi riêng. Đây là các lượt đạt đã chọn theo điều kiện, không phải tỷ lệ đạt độ trễ trên mọi lượt hay trên web.
+Hai tình huống còn lại trong mẫu gồm hồ sơ có ràng buộc đậu nành và tên sửa thiếu bằng chứng. Cả hai đều không hiển thị thẻ không đủ điều kiện. Năm luồng ảnh đạt ở dòng cuối có hộp YOLO khớp, gợi ý có nguồn trong vùng nhìn và xóa kết quả khi bỏ xác nhận. Không có yêu cầu đồ thị trước xác nhận. Cả 5/5 lượt này dưới 3.000 ms, thời gian chờ xác nhận trung vị 44 ms được ghi riêng. Thời gian dừng khi tiêu đề thẻ hiện trong vùng nhìn. Nguồn được kiểm tra riêng, chưa đo thời điểm bắt đầu hiển thị nguồn. Đây là các lượt đạt đã chọn theo điều kiện, không phải tỷ lệ đạt độ trễ trên mọi lượt hay trên web.
 
 Ảnh gạo trả phương pháp kiểm tra hạt nhưng không có hộp YOLO khớp. Ảnh tỏi trả nhiều nhãn YOLO và phép thử không tìm thấy nút xác nhận trực tiếp trong thời hạn. Giao diện có đường nhập thủ công khi nhận diện chưa chắc chắn, nhưng đường đó không được tính là luồng ảnh đạt. Chưa xác định được ngưỡng hoặc mức chênh điểm cụ thể của ảnh tỏi từ biên bản này.
 

@@ -1,5 +1,9 @@
 # M-02 member acceptance handoff, 26 December 2026
 
+## Latest deployed web recheck
+
+M-02 remains open. The [latest authenticated browser run](live-recheck-20261226/README.md) used seven existing photos. Three had a visible sourced result, two also had a matching YOLO box, and none met 3,000 ms. The title timing excludes confirmation wait; source visibility was checked separately. Four read-only graph controls passed with explicit constraints. The deployed revision was not attested.
+
 ## Combined candidate integration
 
 M-02 remains open. The [combined local test](candidate-integration-20261226/README.md) ran the AI, backend and frontend PR candidates together. Five of seven photo flows passed with observed source and target records, and two withholding controls passed. Rice lacked a matching YOLO box and garlic did not offer direct confirmation within the test timeout. Private vision was disabled for browser testing. The separate missing-reference probe withheld the result as expected. These results do not attest the deployed web revision or production latency.

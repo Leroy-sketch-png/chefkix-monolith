@@ -1,5 +1,12 @@
 # Iron Chef — MEMBER backlog
 
+## M-02 — nghiệm thu lại web ngày 26/12/2026
+
+- **Còn mở.** Lượt trình duyệt có đăng nhập với 7 ảnh lưu trữ cho 3 thẻ có nguồn trong vùng nhìn. Gạo thiếu hộp YOLO khớp. Tỏi và khoai tây có hộp, nguồn và xóa kết quả khi bỏ xác nhận. Cả hai mất lần lượt 8.075 ms và 7.895 ms sau khi trừ thời gian chờ xác nhận, vượt mốc 3.000 ms.
+- Gà không trả nhãn đích trong lượt này. Chanh, ớt chuông và trứng không có ứng viên được giải quyết kèm nguồn phù hợp trong phản hồi. 6/6 lượt đã xác nhận xóa bảng khi bỏ chọn. Chưa xác minh SHA đang chạy trên web.
+- API có đăng nhập đạt 4/4 kiểm tra ràng buộc đậu nành, tên ngoài đồ thị và tên không thuộc danh sách nguyên liệu. Không thay đổi hồ sơ tài khoản. Đây chưa phải kiểm tra an toàn dị ứng tổng quát.
+- [Biên bản web và kết quả từng lượt](evidence/member-m02-web-acceptance-20261226/live-recheck-20261226/README.md). Thời gian đo đến tiêu đề thẻ trong vùng nhìn, nguồn được kiểm tra riêng sau đó. [Kết quả tổ hợp cục bộ](evidence/member-m02-web-acceptance-20261226/candidate-integration-20261226/README.md) chưa được triển khai. LEAD cần tích hợp và xác minh phiên bản rồi MEMBER nghiệm thu lại. Bộ ảnh mới có rà soát độc lập theo giao thức 10/12 vẫn thiếu.
+
 ## M-02 — kiểm tra tổ hợp bản sửa ngày 26/12/2026
 
 - **Còn mở.** Ba bản dựng ứng viên AI #45, backend #70 và FE #105 đã chạy cùng nhau trong môi trường Docker cô lập. Với dữ liệu khởi tạo đạt 5/9 tình huống. Khi bổ sung 11 nguồn và 19 đích khớp bản ghi web, đạt 7/9, gồm 5/7 luồng ảnh và 2/2 tình huống chặn.
