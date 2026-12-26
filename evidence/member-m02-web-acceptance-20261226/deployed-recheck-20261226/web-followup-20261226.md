@@ -26,6 +26,8 @@ Lượt lúc 04:02 UTC dùng ba ảnh gà, gạo và chanh. Gà 01 có hộp YOL
 
 LEAD cần tích hợp và triển khai các bản sửa giao diện, hạ tầng và hiệu năng. MEMBER cần nghiệm thu lại sau triển khai. Bộ ảnh gốc mới với nhãn được rà soát độc lập theo giao thức 10/12 vẫn chưa có. Trạm thu thập hiện có 0 ảnh.
 
+[Trạm thu thập cục bộ](capture-workstation/README.md) có bảng tiến độ theo lớp và kiểm tra nhãn độc lập trước khi xuất. Kiểm thử trạm dùng camera giả lập trong thư mục tạm. Dữ liệu này không được tính vào bộ ảnh thật. Người chụp cần xác nhận quyền sử dụng và người khác cần rà soát nhãn.
+
 ## Chẩn đoán cục bộ với vùng giữa ảnh
 
 Trên 14 ảnh lịch sử, thử YOLO với ảnh đầy đủ và vùng giữa chiếm 60% mỗi chiều. Hai cách lần lượt nhận đúng nhãn mục tiêu ở 5/9 và 6/9 ảnh. Hợp kết quả đạt 7/9, thêm gà 02 và gạo 03. Đây là đối chiếu nhãn ở mức ảnh, chưa có hộp chuẩn để chấm vị trí.
