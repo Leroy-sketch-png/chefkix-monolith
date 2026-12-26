@@ -1,6 +1,9 @@
 package com.chefkix.culinary.features.knowledge.service;
 
+import com.chefkix.culinary.features.knowledge.dto.PhotoSubstitutionRequest;
 import com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient;
+import com.chefkix.culinary.features.knowledge.repository.KnowledgeIngredientRepository;
+import com.chefkix.culinary.features.knowledge.repository.KnowledgeTechniqueRepository;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 
@@ -11,6 +14,8 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 class ObservedPhotoSourceCoverageTest {
     private static KnowledgeIngredient.Substitution edge(String alternative, String context, double ratio) {
@@ -139,5 +144,23 @@ class ObservedPhotoSourceCoverageTest {
                         .isEqualTo(expected.get(ingredient.getCanonicalName()));
             }
         }
+    }
+
+    @Test
+    void aSourceNoteCannotOverrideSavedAllergenConstraints() {
+        var tofu = tofu();
+        var tempeh = KnowledgeIngredient.builder().canonicalName("tempeh").name("Tempeh")
+                .aliases(List.of()).allergenFlags(List.of("soy")).substitutions(List.of()).build();
+        var repo = mock(KnowledgeIngredientRepository.class);
+        when(repo.findAll()).thenReturn(List.of(tofu, tempeh));
+        var service = new KnowledgeGraphService(repo, mock(KnowledgeTechniqueRepository.class));
+        var request = new PhotoSubstitutionRequest("Tofu", "", List.of("Tofu"), List.of(), List.of());
+        var ordinary = service.resolvePhotoSubstitutions(request);
+        assertThat(ordinary.candidates()).hasSize(1);
+        assertThat(ordinary.candidates().getFirst().contextSources()).hasSize(1);
+        var restricted = service.resolvePhotoSubstitutions(request, List.of("soy"));
+        assertThat(restricted.status()).isEqualTo("no_candidates_after_filter");
+        assertThat(restricted.blockedCount()).isEqualTo(1);
+        assertThat(restricted.candidates()).isEmpty();
     }
 }
