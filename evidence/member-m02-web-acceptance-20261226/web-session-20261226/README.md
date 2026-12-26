@@ -8,7 +8,7 @@ M-02 còn mở. Ba ảnh lịch sử được chọn trong trang quét đã đă
 | Gạo | 6.543–7.078 ms | 6.844 ms | Gạo súp lơ | Có | Không |
 | Chanh | 9.144–10.051 ms | 9.397 ms | Chanh xanh | Không thấy | Có |
 
-Mỗi ảnh có ba lượt đo giao diện. [Số liệu từng lượt](ui-observations-20261226.json) đo từ lúc gửi tệp qua hộp chọn đến khi nút xác nhận hiện, sau đó từ lúc gửi thao tác xác nhận đến khi thẻ đầu hiển thị, nằm trong vùng nhìn và không bị che. Thao tác xác nhận được thực hiện ngay, thời gian chờ đo được làm tròn về 0 ms. Số đo gồm chi phí công cụ điều khiển trình duyệt và thời gian chờ bộ định vị. Thời điểm kiểm tra không bảo đảm là khung hình đầu tiên. Chỉ một trong chín lượt dưới 3 giây.
+Mỗi ảnh có ba lượt đo giao diện. [Số liệu từng lượt](ui-observations-20261226.json) đo từ lúc gửi tệp qua hộp chọn đến khi nút xác nhận hiện, sau đó từ lúc gửi thao tác xác nhận đến khi tiêu đề thẻ đầu nằm trong vùng nhìn và không bị che. Thông tin nguồn được kiểm tra trong nội dung thẻ đã kết xuất, chưa kiểm tra toàn bộ phần nguồn nằm trong vùng nhìn. Thao tác xác nhận được thực hiện ngay, thời gian chờ đo được làm tròn về 0 ms. Số đo gồm chi phí công cụ điều khiển trình duyệt và thời gian chờ bộ định vị. Thời điểm kiểm tra không bảo đảm là khung hình đầu tiên. Chỉ một trong chín lượt dưới 3 giây.
 
 Tám lượt đã kiểm tra bỏ xác nhận đều mất thẻ. Với ảnh bơ ngoài phạm vi, giao diện không chọn được một nguyên liệu đủ tin cậy và cho phép nhập tay. Tra cứu thủ công bơ vẫn liệt kê ghee, đồng thời ghi rõ không có bản ghi FooDB khớp chính xác và không hiển thị nguồn riêng cho cặp. Đây là liên kết đồ thị chưa được xác minh đầy đủ.
 

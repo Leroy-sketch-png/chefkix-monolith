@@ -1,17 +1,107 @@
 {
   "date": "2026-12-26",
   "site": "https://desktop-buiavs5.tail3c6ec8.ts.net/scan",
-  "method": "Transcribed browser-tool observations. Each time ends after a visible card and an unobscured viewport check. Immediate confirmation wait rounded to zero. Includes tool overhead.",
+  "method": "Transcribed browser-tool observations. Each time ends after an unobscured viewport check of the first card title. Source presence was checked in the rendered card, not for viewport visibility. Immediate confirmation wait rounded to zero. Includes tool overhead.",
   "revisionAttested": false,
   "cases": [
-    {"round": 1, "image": "chicken_raw_slices.jpg", "title": "tofu", "uploadToReadyMs": 1978, "confirmationWaitMs": 0, "confirmToCardMs": 406, "activeMs": 2384, "sourceVisible": true, "unconfirmed": true},
-    {"round": 1, "image": "rice_bowl_raw.jpg", "title": "cauliflower rice", "uploadToReadyMs": 6150, "confirmationWaitMs": 0, "confirmToCardMs": 393, "activeMs": 6543, "sourceVisible": true, "unconfirmed": true},
-    {"round": 1, "image": "lemon_cut_marble.jpg", "title": "Lime", "uploadToReadyMs": 8641, "confirmationWaitMs": 0, "confirmToCardMs": 503, "activeMs": 9144, "sourceVisible": false, "unconfirmed": null},
-    {"round": 2, "image": "chicken_raw_slices.jpg", "title": "tofu", "uploadToReadyMs": 5691, "confirmationWaitMs": 0, "confirmToCardMs": 396, "activeMs": 6087, "sourceVisible": true, "unconfirmed": true},
-    {"round": 2, "image": "rice_bowl_raw.jpg", "title": "cauliflower rice", "uploadToReadyMs": 6389, "confirmationWaitMs": 0, "confirmToCardMs": 455, "activeMs": 6844, "sourceVisible": true, "unconfirmed": true},
-    {"round": 2, "image": "lemon_cut_marble.jpg", "title": "Lime", "uploadToReadyMs": 8771, "confirmationWaitMs": 0, "confirmToCardMs": 626, "activeMs": 9397, "sourceVisible": false, "unconfirmed": true},
-    {"round": 3, "image": "chicken_raw_slices.jpg", "title": "tofu", "uploadToReadyMs": 6649, "confirmationWaitMs": 0, "confirmToCardMs": 351, "activeMs": 7000, "sourceVisible": true, "unconfirmed": true},
-    {"round": 3, "image": "rice_bowl_raw.jpg", "title": "cauliflower rice", "uploadToReadyMs": 6568, "confirmationWaitMs": 0, "confirmToCardMs": 510, "activeMs": 7078, "sourceVisible": true, "unconfirmed": true},
-    {"round": 3, "image": "lemon_cut_marble.jpg", "title": "Lime", "uploadToReadyMs": 9695, "confirmationWaitMs": 0, "confirmToCardMs": 356, "activeMs": 10051, "sourceVisible": false, "unconfirmed": true}
+    {
+      "round": 1,
+      "image": "chicken_raw_slices.jpg",
+      "title": "tofu",
+      "uploadToReadyMs": 1978,
+      "confirmationWaitMs": 0,
+      "confirmToCardMs": 406,
+      "activeMs": 2384,
+      "unconfirmed": true,
+      "sourceInRenderedCard": true
+    },
+    {
+      "round": 1,
+      "image": "rice_bowl_raw.jpg",
+      "title": "cauliflower rice",
+      "uploadToReadyMs": 6150,
+      "confirmationWaitMs": 0,
+      "confirmToCardMs": 393,
+      "activeMs": 6543,
+      "unconfirmed": true,
+      "sourceInRenderedCard": true
+    },
+    {
+      "round": 1,
+      "image": "lemon_cut_marble.jpg",
+      "title": "Lime",
+      "uploadToReadyMs": 8641,
+      "confirmationWaitMs": 0,
+      "confirmToCardMs": 503,
+      "activeMs": 9144,
+      "unconfirmed": null,
+      "sourceInRenderedCard": false
+    },
+    {
+      "round": 2,
+      "image": "chicken_raw_slices.jpg",
+      "title": "tofu",
+      "uploadToReadyMs": 5691,
+      "confirmationWaitMs": 0,
+      "confirmToCardMs": 396,
+      "activeMs": 6087,
+      "unconfirmed": true,
+      "sourceInRenderedCard": true
+    },
+    {
+      "round": 2,
+      "image": "rice_bowl_raw.jpg",
+      "title": "cauliflower rice",
+      "uploadToReadyMs": 6389,
+      "confirmationWaitMs": 0,
+      "confirmToCardMs": 455,
+      "activeMs": 6844,
+      "unconfirmed": true,
+      "sourceInRenderedCard": true
+    },
+    {
+      "round": 2,
+      "image": "lemon_cut_marble.jpg",
+      "title": "Lime",
+      "uploadToReadyMs": 8771,
+      "confirmationWaitMs": 0,
+      "confirmToCardMs": 626,
+      "activeMs": 9397,
+      "unconfirmed": true,
+      "sourceInRenderedCard": false
+    },
+    {
+      "round": 3,
+      "image": "chicken_raw_slices.jpg",
+      "title": "tofu",
+      "uploadToReadyMs": 6649,
+      "confirmationWaitMs": 0,
+      "confirmToCardMs": 351,
+      "activeMs": 7000,
+      "unconfirmed": true,
+      "sourceInRenderedCard": true
+    },
+    {
+      "round": 3,
+      "image": "rice_bowl_raw.jpg",
+      "title": "cauliflower rice",
+      "uploadToReadyMs": 6568,
+      "confirmationWaitMs": 0,
+      "confirmToCardMs": 510,
+      "activeMs": 7078,
+      "unconfirmed": true,
+      "sourceInRenderedCard": true
+    },
+    {
+      "round": 3,
+      "image": "lemon_cut_marble.jpg",
+      "title": "Lime",
+      "uploadToReadyMs": 9695,
+      "confirmationWaitMs": 0,
+      "confirmToCardMs": 356,
+      "activeMs": 10051,
+      "unconfirmed": true,
+      "sourceInRenderedCard": false
+    }
   ]
 }
