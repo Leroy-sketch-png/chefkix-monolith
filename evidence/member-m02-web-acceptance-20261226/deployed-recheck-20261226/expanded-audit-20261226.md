@@ -11,6 +11,8 @@
 | Đối chứng | Không xác nhận 5 ảnh đối chứng. Ảnh gà đã nấu vẫn được đề xuất là chicken với điểm 0, nên không tính đây là nhận diện đúng dạng hoặc YOLO. |
 | Độ trễ | 8 lượt có thẻ mất 5.937–9.489 ms, trung vị 6.920 ms, đã trừ chờ xác nhận tự động. 0/8 lượt dưới 3.000 ms. Lượt không có thẻ vẫn được giữ trong mẫu số 9 ảnh mục tiêu. |
 
+**Đối chiếu ngữ nghĩa ngày 26/12.** Trong 5/8 thẻ đầu có nguồn đúng cấu trúc, 3 thẻ chanh → chanh xanh trỏ tới công thức chỉ thay nước cốt và vỏ. Nguồn này chưa chứng minh thay thế nguyên quả. Hai thẻ gà có ví dụ sử dụng cặp nguyên liệu trong công thức riêng, chưa xác minh món trong ảnh hoặc tỉ lệ. Ba thẻ gạo chưa có nguồn riêng trên web đã kiểm tra. Bản sửa chờ tích hợp bổ sung nguồn giới hạn cho hai cặp gạo và bỏ nguồn chanh không đủ phạm vi. Xem [đối chiếu phạm vi nguồn](source-scope-review-20261226.md).
+
 Số đo gồm chi phí điều khiển trình duyệt. [Biên nhận đầy đủ](deployed-expanded-audit-20261226.json) và [lượt kiểm tra bộ ghi nguồn](deployed-expanded-provenance-smoke-20261226.json) lưu từng trường hợp. Lượt kiểm tra bộ ghi nguồn dùng ba ảnh lịch sử và vẫn chưa thấy hộp YOLO được cung cấp trên web.
 
 ## Đối chiếu YOLO cục bộ
