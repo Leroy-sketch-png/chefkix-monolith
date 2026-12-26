@@ -1,5 +1,10 @@
 # Iron Chef — MEMBER backlog
 
+## M-02 — kiểm tra tích hợp bản sửa ngày 26/12/2026
+
+- Hai lần chạy Docker riêng đạt bốn tình huống gà, gạo, hồ sơ dị ứng đậu nành và sửa nhãn bơ thiếu nguồn. Gà có hộp YOLO, gạo dùng bằng chứng hạt riêng. Bộ kiểm tra thị giác riêng tư bị tắt trong phép thử này.
+- CI của bốn PR đã thành công trước khi bổ sung biên bản. [Biên bản tích hợp cục bộ](evidence/member-m02-web-acceptance-20261226/local-integration-20261226/README.md) lưu số đo và giới hạn. M-02 còn mở cho đến khi xác minh bản triển khai, luồng web, độ trễ và bộ ảnh mới có rà soát độc lập.
+
 ## M-02 — kiểm tra mở rộng và nguồn hộp YOLO ngày 26/12/2026
 
 - Còn mở. Trong 9 ảnh mục tiêu lịch sử, 8 ảnh hiện thẻ, 5 thẻ đầu có nguồn riêng đúng cấu trúc. Ba lượt gạo thiếu nguồn; một ảnh gà không được đề xuất đúng. Một ảnh gà đã nấu được đề xuất với điểm 0.
