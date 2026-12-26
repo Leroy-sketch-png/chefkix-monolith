@@ -168,8 +168,8 @@ class PhotoSubstitutionContextSourcesTest {
                 .containsExactly("SUBSTITUTION_GUIDE");
         var vinegarCandidate = response.candidates().get(1);
         assertThat(vinegarCandidate.targetResolved()).isFalse();
-        assertThat(vinegarCandidate.contextSources()).extracting(source -> source.url())
-                .containsExactly("https://www.wholeheartedeats.com/lemon-juice-substitutes/");
+        // The source describes lemon juice and cannot certify whole lemon.
+        assertThat(vinegarCandidate.contextSources()).isEmpty();
         var constrained = service.resolvePhotoSubstitutions(new PhotoSubstitutionRequest(
                 "Lemon", "", List.of("Lemon"), List.of("peanuts"), List.of()));
         assertThat(constrained.status()).isEqualTo("constraint_evidence_incomplete");
