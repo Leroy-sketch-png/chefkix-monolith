@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "maxMachineMs": 3000,
+      "expect": "suggestion",
+      "sha256": "96db18d709412be732c6b8d815ccddc5feb554ece27a4b9aa7f4e47c2809a751",
+      "id": "LEMON-01",
+      "label": "lemon",
+      "file": "../../m02-baseline-20261214/images/lemon_white_studio.jpg"
+    },
+    {
+      "maxMachineMs": 3000,
+      "expect": "suggestion",
+      "sha256": "eb8dd6b8ce398ae6a2659f3dd6ee2bdff330e63897d30bb8a5f7352053d0bc59",
+      "id": "CHICKEN-01",
+      "label": "chicken",
+      "file": "../../m02-baseline-20261214/images/chicken_raw_slices.jpg"
+    },
+    {
+      "maxMachineMs": 3000,
+      "expect": "suggestion",
+      "sha256": "22e95fa3a53c13ed92fe3aed64336e00cd27ae9ab371abd1482ea4df5565e36c",
+      "id": "RICE-01",
+      "label": "rice",
+      "file": "../../m02-baseline-20261214/images/rice_bowl_raw.jpg"
+    },
+    {
+      "maxMachineMs": 3000,
+      "expect": "not-detected",
+      "sha256": "a767a86e55488d08a62c697a12c7deb74b66be4f46cbe989d897264d872792ac",
+      "id": "OOS-BUTTER-01",
+      "label": "butter",
+      "file": "../../m02-baseline-20261214/images/oos_butter.jpg"
+    }
+  ]
+}

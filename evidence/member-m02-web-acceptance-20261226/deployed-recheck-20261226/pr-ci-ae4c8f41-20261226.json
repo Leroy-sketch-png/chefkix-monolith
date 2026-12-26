@@ -1,0 +1,134 @@
+{
+  "recordedUtc": "2026-12-26T03:04:53.687130+00:00",
+  "pullRequests": [
+    {
+      "url": "https://github.com/Leroy-sketch-png/chefkix-fe/pull/104",
+      "head": "7827afd383013b2e6c6b5f16ee57564053bf43f5",
+      "state": "open",
+      "merged": false,
+      "checks": [
+        {
+          "name": "CI",
+          "url": "https://github.com/Leroy-sketch-png/chefkix-fe/actions/runs/51883253437",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "name": "Lint, Test & Build",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build & Publish Staging Image",
+              "status": "completed",
+              "conclusion": "skipped"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/Leroy-sketch-png/chefkix-monolith/pull/66",
+      "head": "ae4c8f41d613bc832bdfaf759a2f21aa9c0d3d12",
+      "state": "open",
+      "merged": false,
+      "checks": [
+        {
+          "name": "CI",
+          "url": "https://github.com/Leroy-sketch-png/chefkix-monolith/actions/runs/51887302276",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "name": "Verify Maven reactor",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build production image",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/Leroy-sketch-png/chefkix-ai-service/pull/43",
+      "head": "5ab52021a52dfbe60e703edf7d9777260386d92b",
+      "state": "open",
+      "merged": false,
+      "checks": [
+        {
+          "name": "AI Service CI",
+          "url": "https://github.com/Leroy-sketch-png/chefkix-ai-service/actions/runs/51883245423",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "name": "Format, lint, and type check",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Source security and dependency audit",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Confirm staging release prerequisites",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Confirm first-publish bootstrap scope",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Unit and contract tests",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Production image",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "Publish private immutable production image",
+              "status": "completed",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Bootstrap approved private image package",
+              "status": "completed",
+              "conclusion": "skipped"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/NotTisn/chefkix-infrastructure/pull/12",
+      "head": "968fd7d39fb860ec4d990d258aea39b3f3bcfd37",
+      "state": "open",
+      "merged": false,
+      "checks": [
+        {
+          "name": "Verify M-02 runtime checks",
+          "url": "https://github.com/NotTisn/chefkix-infrastructure/actions/runs/51857418051",
+          "status": "completed",
+          "conclusion": "success",
+          "jobs": [
+            {
+              "name": "verify",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

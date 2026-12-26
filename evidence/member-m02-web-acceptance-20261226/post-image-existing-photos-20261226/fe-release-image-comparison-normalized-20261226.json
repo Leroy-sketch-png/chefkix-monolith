@@ -1,0 +1,99 @@
+{
+  "recordedUtc": "2026-12-26T07:35:27.102Z",
+  "origin": "https://desktop-buiavs5.tail3c6ec8.ts.net",
+  "scope": "Unmocked UI and loaded public assets. Marker absence does not establish a Git revision.",
+  "cases": [
+    {
+      "id": "LEMON-01",
+      "assets": [
+        {
+          "path": "/_next/static/chunks/5077-24ac1a0c30ca994c.js",
+          "sha256": "3e83cb70d7da97b896e221ba7777a300281a219f657ffe936b4cc9697705d347",
+          "markers": [
+            "scanYoloBoxEvidence",
+            "scanNoYoloBoxEvidence",
+            "scanSubstitutionSourceUnavailable",
+            "A matching YOLO box is available",
+            "No matching YOLO box was provided"
+          ]
+        },
+        {
+          "path": "/_next/static/chunks/app/(main)/scan/page-00079a0a718a9bed.js",
+          "sha256": "7a96717642da8542b41fcdd504d6b42786348d6d89d39237f19b92f254b7c232",
+          "markers": [
+            "scanYoloBoxEvidence",
+            "scanNoYoloBoxEvidence",
+            "scanSubstitutionSourceUnavailable",
+            "m02.scan_to_visible"
+          ]
+        }
+      ],
+      "imageSha256": "96db18d709412be732c6b8d815ccddc5feb554ece27a4b9aa7f4e47c2809a751",
+      "htmlMarkers": [
+        "scanYoloBoxEvidence",
+        "scanNoYoloBoxEvidence",
+        "scanSubstitutionSourceUnavailable",
+        "A matching YOLO box is available",
+        "No matching YOLO box was provided"
+      ],
+      "detectionHttp": 200,
+      "responseMethods": [
+        {
+          "name": "lemon",
+          "method": "local_vision_guard",
+          "matchingBox": true
+        }
+      ],
+      "matchingBoxLabelVisible": true,
+      "noBoxLabelVisible": false,
+      "graphStatus": "recommendations",
+      "candidates": [
+        {
+          "name": "Lime",
+          "resolved": true,
+          "sourceCount": 0
+        },
+        {
+          "name": "Rice vinegar",
+          "resolved": true,
+          "sourceCount": 0
+        }
+      ],
+      "displayedCards": 0,
+      "statusTexts": [
+        "No source specific to this ingredient pair is available. Suitability for a particular dish remains unverified."
+      ],
+      "assetReadCount": 48,
+      "assetReadFailures": 0,
+      "imageComparison": {
+        "image": "ghcr.io/leroy-sketch-png/chefkix-fe@sha256:37ce7c16c2aef857d8361ee7baee4f11c29d0d7173c574033c05f7d66c042c00",
+        "matching": 48,
+        "mismatched": [],
+        "absentFromImage": [],
+        "matchingMarkerAssets": [
+          {
+            "path": "/_next/static/chunks/5077-24ac1a0c30ca994c.js",
+            "sha256": "3e83cb70d7da97b896e221ba7777a300281a219f657ffe936b4cc9697705d347",
+            "markers": [
+              "scanYoloBoxEvidence",
+              "scanNoYoloBoxEvidence",
+              "scanSubstitutionSourceUnavailable",
+              "A matching YOLO box is available",
+              "No matching YOLO box was provided"
+            ]
+          },
+          {
+            "path": "/_next/static/chunks/app/(main)/scan/page-00079a0a718a9bed.js",
+            "sha256": "7a96717642da8542b41fcdd504d6b42786348d6d89d39237f19b92f254b7c232",
+            "markers": [
+              "scanYoloBoxEvidence",
+              "scanNoYoloBoxEvidence",
+              "scanSubstitutionSourceUnavailable",
+              "m02.scan_to_visible"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

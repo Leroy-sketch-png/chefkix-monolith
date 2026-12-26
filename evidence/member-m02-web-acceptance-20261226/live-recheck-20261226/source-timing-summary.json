@@ -1,0 +1,35 @@
+{
+  "cases": 7,
+  "visibleSourcedResults": 3,
+  "strictYoloSourcedUnconfirmed": 2,
+  "strictUnder3000ms": 0,
+  "visibleSourceMachineMedianMs": 8125,
+  "strictSourceMachineMedianMs": 8956.5,
+  "visibleCases": {
+    "historical-rice": {
+      "scanToReady": 6210,
+      "confirmationWait": 44,
+      "confirmToVisible": 219,
+      "machineTotal": 6429,
+      "confirmToVisibleSource": 220,
+      "machineToVisibleSource": 6430
+    },
+    "existing-garlic": {
+      "scanToReady": 8228,
+      "confirmationWait": 38,
+      "confirmToVisible": 1559,
+      "machineTotal": 9787,
+      "confirmToVisibleSource": 1560,
+      "machineToVisibleSource": 9788
+    },
+    "existing-potato": {
+      "scanToReady": 7881,
+      "confirmationWait": 35,
+      "confirmToVisible": 244,
+      "machineTotal": 8124,
+      "confirmToVisibleSource": 244,
+      "machineToVisibleSource": 8125
+    }
+  },
+  "scope": "One additional deployed UI run on existing photos. Source and card were hit-tested in the same frame."
+}

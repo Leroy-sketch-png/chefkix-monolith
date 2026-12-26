@@ -1,0 +1,80 @@
+{
+  "seed": {
+    "cases": 9,
+    "functionalPass": 5,
+    "photoCases": 7,
+    "acceptedPhotoCasesWithTiming": 3,
+    "acceptedPhotoUnder3000ms": 3,
+    "acceptedPhotoMachineMedianMs": 756,
+    "confirmationWaitMedianMs": 48,
+    "acceptedPhotoTimesMs": {
+      "historical-chicken": 2578,
+      "existing-bell-pepper": 696,
+      "existing-potato": 756
+    },
+    "failedCases": {
+      "historical-rice": [
+        "No matching YOLO box"
+      ],
+      "historical-lemon": [
+        "No rendered suggestion"
+      ],
+      "existing-egg": [
+        "No rendered suggestion"
+      ],
+      "existing-garlic": [
+        "Failed at confirm (TimeoutError)"
+      ]
+    }
+  },
+  "snapshot": {
+    "cases": 9,
+    "functionalPass": 6,
+    "photoCases": 7,
+    "acceptedPhotoCasesWithTiming": 4,
+    "acceptedPhotoUnder3000ms": 4,
+    "acceptedPhotoMachineMedianMs": 687.0,
+    "confirmationWaitMedianMs": 44.5,
+    "acceptedPhotoTimesMs": {
+      "historical-chicken": 2511,
+      "historical-lemon": 692,
+      "existing-bell-pepper": 682,
+      "existing-potato": 665
+    },
+    "failedCases": {
+      "historical-rice": [
+        "No matching YOLO box"
+      ],
+      "existing-egg": [
+        "No rendered suggestion"
+      ],
+      "existing-garlic": [
+        "Failed at confirm (TimeoutError)"
+      ]
+    }
+  },
+  "snapshot-targets": {
+    "cases": 9,
+    "functionalPass": 7,
+    "photoCases": 7,
+    "acceptedPhotoCasesWithTiming": 5,
+    "acceptedPhotoUnder3000ms": 5,
+    "acceptedPhotoMachineMedianMs": 704,
+    "confirmationWaitMedianMs": 44,
+    "acceptedPhotoTimesMs": {
+      "historical-chicken": 2709,
+      "historical-lemon": 687,
+      "existing-bell-pepper": 704,
+      "existing-egg": 685,
+      "existing-potato": 707
+    },
+    "failedCases": {
+      "historical-rice": [
+        "No matching YOLO box"
+      ],
+      "existing-garlic": [
+        "Failed at confirm (TimeoutError)"
+      ]
+    }
+  }
+}

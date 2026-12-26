@@ -1,0 +1,169 @@
+{
+  "recordedUtc": "2026-12-26T10:04:51.306998+00:00",
+  "source": "https://desktop-buiavs5.tail3c6ec8.ts.net/api/v1/knowledge/ingredients",
+  "graphNodes": 229,
+  "graphEdges": 145,
+  "sources": {
+    "records": 11,
+    "equal": 11,
+    "details": [
+      {
+        "canonicalName": "bell pepper",
+        "liveMatches": 1,
+        "differingFields": []
+      },
+      {
+        "canonicalName": "eggs",
+        "liveMatches": 1,
+        "differingFields": []
+      },
+      {
+        "canonicalName": "garlic",
+        "liveMatches": 1,
+        "differingFields": []
+      },
+      {
+        "canonicalName": "ginger",
+        "liveMatches": 1,
+        "differingFields": []
+      },
+      {
+        "canonicalName": "lemon",
+        "liveMatches": 1,
+        "differingFields": []
+      },
+      {
+        "canonicalName": "mushrooms",
+        "liveMatches": 1,
+        "differingFields": []
+      },
+      {
+        "canonicalName": "onion",
+        "liveMatches": 1,
+        "differingFields": []
+      },
+      {
+        "canonicalName": "salmon",
+        "liveMatches": 1,
+        "differingFields": []
+      },
+      {
+        "canonicalName": "shrimp",
+        "liveMatches": 1,
+        "differingFields": []
+      },
+      {
+        "canonicalName": "spinach",
+        "liveMatches": 1,
+        "differingFields": []
+      },
+      {
+        "canonicalName": "tofu",
+        "liveMatches": 1,
+        "differingFields": []
+      }
+    ]
+  },
+  "targets": {
+    "records": 19,
+    "equal": 19,
+    "details": [
+      {
+        "canonicalName": "aquafaba (3 tbsp)",
+        "liveMatches": 1,
+        "differingFields": []
+      },
+      {
+        "canonicalName": "arctic char",
+        "liveMatches": 1,
+        "differingFields": []
+      },
+      {
+        "canonicalName": "eggplant",
+        "liveMatches": 1,
+        "differingFields": []
+      },
+      {
+        "canonicalName": "flax egg (1 tbsp ground flax + 3 tbsp water)",
+        "liveMatches": 1,
+        "differingFields": []
+      },
+      {
+        "canonicalName": "galangal",
+        "liveMatches": 1,
+        "differingFields": []
+      },
+      {
+        "canonicalName": "garlic powder",
+        "liveMatches": 1,
+        "differingFields": []
+      },
+      {
+        "canonicalName": "ground ginger",
+        "liveMatches": 1,
+        "differingFields": []
+      },
+      {
+        "canonicalName": "kale",
+        "liveMatches": 1,
+        "differingFields": []
+      },
+      {
+        "canonicalName": "leek",
+        "liveMatches": 1,
+        "differingFields": []
+      },
+      {
+        "canonicalName": "lime",
+        "liveMatches": 1,
+        "differingFields": []
+      },
+      {
+        "canonicalName": "paneer",
+        "liveMatches": 1,
+        "differingFields": []
+      },
+      {
+        "canonicalName": "poblano pepper",
+        "liveMatches": 1,
+        "differingFields": []
+      },
+      {
+        "canonicalName": "rice vinegar",
+        "liveMatches": 1,
+        "differingFields": []
+      },
+      {
+        "canonicalName": "scallops",
+        "liveMatches": 1,
+        "differingFields": []
+      },
+      {
+        "canonicalName": "shallot",
+        "liveMatches": 1,
+        "differingFields": []
+      },
+      {
+        "canonicalName": "shiitake mushrooms",
+        "liveMatches": 1,
+        "differingFields": []
+      },
+      {
+        "canonicalName": "swiss chard",
+        "liveMatches": 1,
+        "differingFields": []
+      },
+      {
+        "canonicalName": "tempeh",
+        "liveMatches": 1,
+        "differingFields": []
+      },
+      {
+        "canonicalName": "trout",
+        "liveMatches": 1,
+        "differingFields": []
+      }
+    ]
+  },
+  "scope": "Selected public metadata only. No deployed revision or full graph integrity attestation."
+}

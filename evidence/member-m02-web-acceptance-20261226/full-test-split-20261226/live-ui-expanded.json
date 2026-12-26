@@ -1,0 +1,501 @@
+{
+  "recordedUtc": "2026-12-26T09:12:14.646Z",
+  "origin": "https://desktop-buiavs5.tail3c6ec8.ts.net",
+  "scope": "Unmocked browser session. Images are supplied by the operator. No server revision attestation.",
+  "cases": [
+    {
+      "id": "RFTEST-0002",
+      "label": "potato",
+      "expectation": "suggestion",
+      "failures": [
+        "Latency target exceeded"
+      ],
+      "imageSha256": "0cbe23b393ed26417f65ee4ae0e587d7dcb2a4f278d833ff9642f5376bddd621",
+      "detectionHttp": 200,
+      "detectorSource": "real",
+      "matchingYoloBox": true,
+      "graphRequestsBeforeConfirmation": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "graphCandidates": [
+        {
+          "alternative": "sweet potato",
+          "resolved": true,
+          "sourceCount": 1
+        }
+      ],
+      "firstCandidate": "sweet potato",
+      "source": {
+        "kind": "RECIPE_EXAMPLE",
+        "title": "Virginia Cooperative Extension — Sweet Potatoes",
+        "url": "https://ext.vt.edu/content/pubs_ext_vt_edu/en/HNFE/HNFE-320/HNFE-320-6/HNFE-320-6.html"
+      },
+      "sourceInViewport": true,
+      "timingMs": {
+        "scanToReady": 9450,
+        "confirmationWait": 45,
+        "confirmToVisible": 372,
+        "machineTotal": 9822
+      },
+      "unconfirmClearedGraph": true,
+      "passed": false
+    },
+    {
+      "id": "RFTEST-0003",
+      "label": "cabbage",
+      "expectation": "suggestion",
+      "failures": [
+        "Latency target exceeded"
+      ],
+      "imageSha256": "13817378557afd7a7d9746d9e35082f2040eda5dcae1c7317e6bff98c2696759",
+      "detectionHttp": 200,
+      "detectorSource": "real",
+      "matchingYoloBox": true,
+      "graphRequestsBeforeConfirmation": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "graphCandidates": [
+        {
+          "alternative": "broccoli slaw",
+          "resolved": true,
+          "sourceCount": 1
+        }
+      ],
+      "firstCandidate": "broccoli slaw",
+      "source": {
+        "kind": "RECIPE_EXAMPLE",
+        "title": "Go Dairy Free: honey mustard slaw",
+        "url": "https://godairyfree.org/recipes/classic-coleslaw-broccoli-slaw"
+      },
+      "sourceInViewport": true,
+      "timingMs": {
+        "scanToReady": 8900,
+        "confirmationWait": 57,
+        "confirmToVisible": 274,
+        "machineTotal": 9174
+      },
+      "unconfirmClearedGraph": true,
+      "passed": false
+    },
+    {
+      "id": "RFTEST-0011",
+      "label": "mushroom",
+      "expectation": "suggestion",
+      "failures": [
+        "Expected label was not returned for this image",
+        "No matching YOLO box in the same response",
+        "Execution failed at confirmation (TimeoutError)"
+      ],
+      "imageSha256": "282ecd80788dbca0f73faf5e35b51e68e4ce4b9d983a1c374f0ec06de98a7cfe",
+      "detectionHttp": 200,
+      "detectorSource": "real",
+      "matchingYoloBox": false,
+      "graphRequestsBeforeConfirmation": 0,
+      "errorCategory": "timeout",
+      "passed": false
+    },
+    {
+      "id": "RFTEST-0016",
+      "label": "tomato",
+      "expectation": "suggestion",
+      "failures": [
+        "Expected label was not returned for this image",
+        "No matching YOLO box in the same response",
+        "Execution failed at confirmation (TimeoutError)"
+      ],
+      "imageSha256": "321e9574e7f7efce05f482ead6a44ef1a9ae851f285e4177d0216f4e20ab4386",
+      "detectionHttp": 200,
+      "detectorSource": "real",
+      "matchingYoloBox": false,
+      "graphRequestsBeforeConfirmation": 0,
+      "errorCategory": "timeout",
+      "passed": false
+    },
+    {
+      "id": "RFTEST-0018",
+      "label": "banana",
+      "expectation": "suggestion",
+      "failures": [
+        "Latency target exceeded"
+      ],
+      "imageSha256": "389a12f4aaae764eba2bc3965401dd07fcd787d4df8e3ba3c7fa92f1d84dd56b",
+      "detectionHttp": 200,
+      "detectorSource": "real",
+      "matchingYoloBox": true,
+      "graphRequestsBeforeConfirmation": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "graphCandidates": [
+        {
+          "alternative": "apple",
+          "resolved": true,
+          "sourceCount": 1
+        }
+      ],
+      "firstCandidate": "apple",
+      "source": {
+        "kind": "RECIPE_EXAMPLE",
+        "title": "University of Minnesota — Banana Pancakes",
+        "url": "https://reallifegoodfood.umn.edu/print/pdf/node/1246#page=2"
+      },
+      "sourceInViewport": true,
+      "timingMs": {
+        "scanToReady": 11733,
+        "confirmationWait": 47,
+        "confirmToVisible": 257,
+        "machineTotal": 11990
+      },
+      "unconfirmClearedGraph": true,
+      "passed": false
+    },
+    {
+      "id": "RFTEST-0026",
+      "label": "onion",
+      "expectation": "suggestion",
+      "failures": [
+        "Expected label was not returned for this image",
+        "No matching YOLO box in the same response",
+        "Execution failed at confirmation (TimeoutError)"
+      ],
+      "imageSha256": "47b14422e3ee37b546f12019ee1ba0cc1aad3d0756a21cfae7fd281e3c9887d8",
+      "detectionHttp": 200,
+      "detectorSource": "real",
+      "matchingYoloBox": false,
+      "graphRequestsBeforeConfirmation": 0,
+      "errorCategory": "timeout",
+      "passed": false
+    },
+    {
+      "id": "RFTEST-0029",
+      "label": "rice",
+      "expectation": "suggestion",
+      "failures": [
+        "Latency target exceeded"
+      ],
+      "imageSha256": "4e409973c2c04d41db63586a30557d8d497ddda5c9884055a7a2822eb4a09ecd",
+      "detectionHttp": 200,
+      "detectorSource": "real",
+      "matchingYoloBox": true,
+      "graphRequestsBeforeConfirmation": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "graphCandidates": [
+        {
+          "alternative": "cauliflower rice",
+          "resolved": true,
+          "sourceCount": 1
+        },
+        {
+          "alternative": "quinoa",
+          "resolved": true,
+          "sourceCount": 1
+        }
+      ],
+      "firstCandidate": "cauliflower rice",
+      "source": {
+        "kind": "RECIPE_EXAMPLE",
+        "title": "Oregon State University Extension — Sautéed Cauliflower Rice",
+        "url": "https://extension.oregonstate.edu/imported-publication/sauteed-cauliflower-rice"
+      },
+      "sourceInViewport": true,
+      "timingMs": {
+        "scanToReady": 9749,
+        "confirmationWait": 53,
+        "confirmToVisible": 241,
+        "machineTotal": 9990
+      },
+      "unconfirmClearedGraph": true,
+      "passed": false
+    },
+    {
+      "id": "RFTEST-0032",
+      "label": "pork",
+      "expectation": "suggestion",
+      "failures": [
+        "Expected label was not returned for this image",
+        "No matching YOLO box in the same response",
+        "Execution failed at confirmation (TimeoutError)"
+      ],
+      "imageSha256": "50235a08f4dfa07d411372efd4f5160e69f45904acd451ae6955a526b33a8d9a",
+      "detectionHttp": 200,
+      "detectorSource": "real",
+      "matchingYoloBox": false,
+      "graphRequestsBeforeConfirmation": 0,
+      "errorCategory": "timeout",
+      "passed": false
+    },
+    {
+      "id": "RFTEST-0043",
+      "label": "carrot",
+      "expectation": "suggestion",
+      "failures": [
+        "Latency target exceeded"
+      ],
+      "imageSha256": "7487288cb4ed424604889f1337c2766ac9fa0e28ed36c25b812bbac982064ccb",
+      "detectionHttp": 200,
+      "detectorSource": "real",
+      "matchingYoloBox": true,
+      "graphRequestsBeforeConfirmation": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "graphCandidates": [
+        {
+          "alternative": "zucchini",
+          "resolved": true,
+          "sourceCount": 1
+        }
+      ],
+      "firstCandidate": "zucchini",
+      "source": {
+        "kind": "RECIPE_EXAMPLE",
+        "title": "University of Kentucky Cooperative Extension — Carrot or Zucchini Cake",
+        "url": "https://allen.ca.uky.edu/sites/allen.ca.uky.edu/files/2025%20Fair%20Showcase%20book%20FINAL.pdf#page=67"
+      },
+      "sourceInViewport": true,
+      "timingMs": {
+        "scanToReady": 7475,
+        "confirmationWait": 43,
+        "confirmToVisible": 258,
+        "machineTotal": 7733
+      },
+      "unconfirmClearedGraph": true,
+      "passed": false
+    },
+    {
+      "id": "RFTEST-0046",
+      "label": "rice",
+      "expectation": "suggestion",
+      "failures": [
+        "Expected label was not returned for this image",
+        "No matching YOLO box in the same response",
+        "Execution failed at confirmation (TimeoutError)"
+      ],
+      "imageSha256": "7ca38791b3c572b6381a0c3147fe0614971a602ac8d14d5bf11b0adf1497fa42",
+      "detectionHttp": 200,
+      "detectorSource": "real",
+      "matchingYoloBox": false,
+      "graphRequestsBeforeConfirmation": 0,
+      "errorCategory": "timeout",
+      "passed": false
+    },
+    {
+      "id": "RFTEST-0047",
+      "label": "eggplant",
+      "expectation": "suggestion",
+      "failures": [
+        "Latency target exceeded"
+      ],
+      "imageSha256": "81d34e6eea48e89bde2a25b759df625c921b98f5d08941d6c332a45baaf0c2aa",
+      "detectionHttp": 200,
+      "detectorSource": "real",
+      "matchingYoloBox": true,
+      "graphRequestsBeforeConfirmation": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "graphCandidates": [
+        {
+          "alternative": "zucchini",
+          "resolved": true,
+          "sourceCount": 1
+        }
+      ],
+      "firstCandidate": "zucchini",
+      "source": {
+        "kind": "RECIPE_EXAMPLE",
+        "title": "Peaches to Apples: zucchini Parmesan",
+        "url": "https://peachestoapples.com/2017/08/08/zucchini-parmesan/"
+      },
+      "sourceInViewport": true,
+      "timingMs": {
+        "scanToReady": 7566,
+        "confirmationWait": 41,
+        "confirmToVisible": 255,
+        "machineTotal": 7821
+      },
+      "unconfirmClearedGraph": true,
+      "passed": false
+    },
+    {
+      "id": "RFTEST-0048",
+      "label": "garlic",
+      "expectation": "suggestion",
+      "failures": [
+        "Latency target exceeded"
+      ],
+      "imageSha256": "820a326444ecd67ef205ff2644dbc75d085c0ff6f6f478d6d7a896657179c43c",
+      "detectionHttp": 200,
+      "detectorSource": "real",
+      "matchingYoloBox": true,
+      "graphRequestsBeforeConfirmation": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "graphCandidates": [
+        {
+          "alternative": "Garlic powder",
+          "resolved": true,
+          "sourceCount": 2
+        },
+        {
+          "alternative": "Shallot",
+          "resolved": true,
+          "sourceCount": 0
+        }
+      ],
+      "firstCandidate": "Garlic powder",
+      "source": {
+        "kind": "SUBSTITUTION_GUIDE",
+        "title": "NDSU Extension — Ingredient Substitutions",
+        "url": "https://www.ndsu.edu/agriculture/extension/publications/ingredient-substitutions"
+      },
+      "sourceInViewport": true,
+      "timingMs": {
+        "scanToReady": 7433,
+        "confirmationWait": 55,
+        "confirmToVisible": 239,
+        "machineTotal": 7671
+      },
+      "unconfirmClearedGraph": true,
+      "passed": false
+    },
+    {
+      "id": "RFTEST-0087",
+      "label": "bell pepper",
+      "expectation": "suggestion",
+      "failures": [
+        "Graph returned no resolved candidate with a usable source"
+      ],
+      "imageSha256": "c92b6ac18b7b6b569edd9de71d9bd896627c1d627faca45953fca459a441de35",
+      "detectionHttp": 200,
+      "detectorSource": "real",
+      "matchingYoloBox": true,
+      "graphRequestsBeforeConfirmation": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "graphCandidates": [
+        {
+          "alternative": "Poblano pepper",
+          "resolved": true,
+          "sourceCount": 0
+        }
+      ],
+      "unconfirmClearedGraph": true,
+      "passed": false
+    },
+    {
+      "id": "RFTEST-0091",
+      "label": "rice",
+      "expectation": "suggestion",
+      "failures": [
+        "No matching YOLO box in the same response",
+        "Latency target exceeded"
+      ],
+      "imageSha256": "d122f3c33c7f56f4c856141a8bd2163c3e1ba940891f2c352c674a3ad6eb950e",
+      "detectionHttp": 200,
+      "detectorSource": "real",
+      "matchingYoloBox": false,
+      "graphRequestsBeforeConfirmation": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "graphCandidates": [
+        {
+          "alternative": "cauliflower rice",
+          "resolved": true,
+          "sourceCount": 1
+        },
+        {
+          "alternative": "quinoa",
+          "resolved": true,
+          "sourceCount": 1
+        }
+      ],
+      "firstCandidate": "cauliflower rice",
+      "source": {
+        "kind": "RECIPE_EXAMPLE",
+        "title": "Oregon State University Extension — Sautéed Cauliflower Rice",
+        "url": "https://extension.oregonstate.edu/imported-publication/sauteed-cauliflower-rice"
+      },
+      "sourceInViewport": true,
+      "timingMs": {
+        "scanToReady": 7614,
+        "confirmationWait": 47,
+        "confirmToVisible": 241,
+        "machineTotal": 7855
+      },
+      "unconfirmClearedGraph": true,
+      "passed": false
+    },
+    {
+      "id": "RFTEST-0092",
+      "label": "rice",
+      "expectation": "suggestion",
+      "failures": [
+        "No matching YOLO box in the same response",
+        "Latency target exceeded"
+      ],
+      "imageSha256": "d299994490cabd6a3d9661eb269a1eb5f27cfc31ecba0ba05282138f51c53250",
+      "detectionHttp": 200,
+      "detectorSource": "real",
+      "matchingYoloBox": false,
+      "graphRequestsBeforeConfirmation": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "graphCandidates": [
+        {
+          "alternative": "cauliflower rice",
+          "resolved": true,
+          "sourceCount": 1
+        },
+        {
+          "alternative": "quinoa",
+          "resolved": true,
+          "sourceCount": 1
+        }
+      ],
+      "firstCandidate": "cauliflower rice",
+      "source": {
+        "kind": "RECIPE_EXAMPLE",
+        "title": "Oregon State University Extension — Sautéed Cauliflower Rice",
+        "url": "https://extension.oregonstate.edu/imported-publication/sauteed-cauliflower-rice"
+      },
+      "sourceInViewport": true,
+      "timingMs": {
+        "scanToReady": 8319,
+        "confirmationWait": 43,
+        "confirmToVisible": 243,
+        "machineTotal": 8561
+      },
+      "unconfirmClearedGraph": true,
+      "passed": false
+    },
+    {
+      "id": "RFTEST-0095",
+      "label": "egg",
+      "expectation": "suggestion",
+      "failures": [
+        "Graph returned no resolved candidate with a usable source"
+      ],
+      "imageSha256": "d8b320fce416d490db6b156fd319a312a24db63acd95719b2664aa0fb2fc915c",
+      "detectionHttp": 200,
+      "detectorSource": "real",
+      "matchingYoloBox": true,
+      "graphRequestsBeforeConfirmation": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "graphCandidates": [
+        {
+          "alternative": "Flax egg (1 tbsp ground flax + 3 tbsp water)",
+          "resolved": true,
+          "sourceCount": 0
+        },
+        {
+          "alternative": "Aquafaba (3 tbsp)",
+          "resolved": true,
+          "sourceCount": 0
+        }
+      ],
+      "unconfirmClearedGraph": true,
+      "passed": false
+    }
+  ],
+  "passed": false
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="m02-token" content="__M02_TOKEN__">
+  <title>Thu thập ảnh M-02</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Thu thập ảnh M-02</h1>
+    <p>Ảnh và nhãn chỉ lưu trên máy này. Không có suy luận mô hình trong trạm thu thập.</p>
+    <section>
+      <h2>Tiến độ bộ ảnh</h2>
+      <p>Số đếm tạm tính từ ảnh đã chọn và rà soát độc lập. Nhóm hoặc mã ảnh trùng chưa được tính. Bộ kiểm định CSV vẫn quyết định khả năng xuất.</p>
+      <p id="coverage-summary" role="status"></p>
+      <details>
+        <summary>Độ phủ theo lớp</summary>
+        <table>
+          <thead><tr><th scope="col">Lớp</th><th scope="col">Có (tối thiểu 50)</th><th scope="col">Vắng mặt (tối thiểu 50)</th></tr></thead>
+          <tbody id="coverage-classes"></tbody>
+        </table>
+      </details>
+      <p>Ảnh đối chứng ngoài phạm vi cần ít nhất 60 ảnh. Số dự đoán dương và các chỉ số mô hình chỉ có sau khi khóa nhãn và chạy suy luận.</p>
+    </section>
+    <section>
+      <h2>1. Chụp ảnh gốc</h2>
+      <p>Chỉ chụp nguyên liệu được phép sử dụng. Không để khuôn mặt, địa chỉ hoặc thông tin cá nhân trong khung hình.</p>
+      <video id="preview" autoplay muted playsinline></video>
+      <div class="actions">
+        <button id="start" type="button">Mở camera</button>
+        <button id="stop" type="button" disabled>Tắt camera</button>
+        <button id="capture" type="button" disabled>Chụp và lưu ảnh</button>
+      </div>
+      <label>Tham chiếu quyền sử dụng <input id="basis" maxlength="160" placeholder="Mã biên bản hoặc nguồn đồng ý"></label>
+      <label>Nguồn chụp <input id="origin" maxlength="160" placeholder="Ví dụ camera tại bếp thử nghiệm"></label>
+      <label>Nhóm vật thể hoặc phiên chụp <input id="group" maxlength="160"></label>
+      <button id="new-group" type="button">Tạo nhóm cho vật thể mới</button>
+      <p>Giữ cùng nhóm cho các ảnh chụp liên tiếp của cùng vật thể. Chỉ tạo nhóm mới khi chuyển sang vật thể hoặc phiên độc lập.</p>
+      <label class="check"><input id="permission" type="checkbox"> Tôi xác nhận đã có quyền sử dụng ảnh theo tham chiếu trên.</label>
+      <label class="check"><input id="food-only" type="checkbox"> Khung hình không chứa thông tin riêng tư.</label>
+    </section>
+    <section>
+      <h2>2. Gán nhãn và rà soát</h2>
+      <p>Không xem dự đoán mô hình khi gán nhãn. Dùng mã giả danh riêng cho từng người.</p>
+      <label>Ảnh cần xử lý <select id="record"><option value="">Chưa có ảnh</option></select></label>
+      <img id="selected-image" alt="Ảnh gốc đang được rà soát" hidden>
+      <p id="record-status"></p>
+      <div id="label-panel" hidden>
+        <label>Giải thích <span>Chọn có, vắng mặt hoặc chưa rõ cho từng lớp nhìn thấy được.</span></label>
+        <div id="class-labels" class="grid"></div>
+        <label>Dạng ảnh
+          <select id="scope">
+            <option value="unknown">Chưa rõ</option>
+            <option value="supported_raw">Nguyên liệu trong phạm vi</option>
+            <option value="mixed">Có cả thành phần ngoài phạm vi</option>
+            <option value="oos_only">Chỉ ngoài phạm vi</option>
+          </select>
+        </label>
+        <label>Mô tả thành phần ngoài phạm vi <input id="oos" maxlength="300"></label>
+        <label class="check"><input id="oos-verified" type="checkbox"> Đã xác minh thành phần ngoài phạm vi.</label>
+        <label>Mã người gán nhãn hoặc rà soát <input id="person" maxlength="80"></label>
+        <label id="blind-row" class="check"><input id="blind" type="checkbox"> Tôi gán nhãn khi chưa xem dự đoán.</label>
+        <label id="independent-row" class="check" hidden><input id="independent" type="checkbox"> Tôi là người rà soát độc lập và đã kiểm tra nhãn trên ảnh.</label>
+        <label id="duplicates-row" class="check" hidden><input id="duplicates" type="checkbox"> Tôi đã rà ảnh gần trùng và nhóm vật thể.</label>
+        <label id="selected-row" class="check" hidden><input id="selected" type="checkbox"> Chọn ảnh đại diện duy nhất của nhóm để xuất.</label>
+        <button id="save-label" type="button">Khóa nhãn ban đầu</button>
+        <button id="save-review" type="button" hidden>Lưu rà soát độc lập</button>
+      </div>
+    </section>
+    <section>
+      <h2>3. Xuất danh mục</h2>
+      <p>Chỉ xuất ảnh đã được người khác rà soát và chọn làm đại diện. Danh mục được kiểm tra bằng bộ kiểm định giao thức trước khi lưu.</p>
+      <button id="export" type="button">Kiểm tra và xuất CSV</button>
+      <pre id="summary"></pre>
+    </section>
+    <p id="message" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>
