@@ -1,5 +1,12 @@
 # Iron Chef — MEMBER backlog
 
+## M-02 — kết quả web lúc 03:21 UTC ngày 26/12/2026
+
+- **Còn mở.** 8/9 ảnh mục tiêu hiện thẻ, 8/8 lượt xóa thẻ khi bỏ xác nhận. Một ảnh gà không được đề xuất đúng nhãn. 4/9 ảnh có hộp YOLO khớp, chỉ 1/9 đồng thời có thẻ đầu tiên mang nguồn cho cặp.
+- Trung vị 7.832 ms cho 8 lượt hiện thẻ sau khi trừ thời gian xác nhận. 1/8 dưới 3 giây nhưng thẻ thiếu nguồn. 0/5 lượt có thẻ đầu tiên mang nguồn dưới 3 giây.
+- Backend #66 và AI #43 đã merge. FE #104 và hạ tầng #12 còn mở tại thời điểm kiểm tra. Cần xác minh phiên bản triển khai và nghiệm thu lại sau tích hợp. Bộ ảnh mới và đánh giá độc lập theo giao thức 10/12 vẫn thiếu.
+- Xem [biên bản web mới nhất](evidence/member-m02-web-acceptance-20261226/deployed-recheck-20261226/web-current-0321-20261226.md). Các mục sau lưu lịch sử các lượt trước.
+
 ## M-02 — web sau khi merge backend và AI ngày 26/12/2026
 
 - **Còn mở.** Backend #66 và AI #43 đã merge. FE #104 và hạ tầng #12 còn mở tại thời điểm kiểm tra. Chưa xác minh SHA máy chủ đang phục vụ.
