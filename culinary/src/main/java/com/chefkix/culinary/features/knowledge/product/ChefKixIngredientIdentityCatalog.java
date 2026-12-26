@@ -16,7 +16,7 @@ import java.util.Set;
 /** Versioned ChefKix ingredient identities for the currently authored substitution-seed scope. */
 public final class ChefKixIngredientIdentityCatalog {
     public static final String CATALOG_ID = "chefkix-seed-ingredient-identities";
-    public static final String VERSION = "1.0.1";
+    public static final String VERSION = "1.0.0";
     public static final int IDENTITY_COUNT = 79;
     private static final String GRAPH_ALIAS_POLICY =
             "Graph lookup only. Aliases do not inherit FooDB or other source identities.";
@@ -26,7 +26,7 @@ public final class ChefKixIngredientIdentityCatalog {
             "IDs are explicit values, not generated from labels; retain assigned IDs across label changes and never recycle retired IDs.";
     private static final List<SeedSource> EXPECTED_SEED_SOURCES = List.of(
             new SeedSource("culinary/src/main/java/com/chefkix/culinary/features/knowledge/service/KnowledgeGraphSeeder.java",
-                    "D3FCE9A02464DD2350B2970D4DF82EC83C5936843D36FF512EE764B2C188FF17"),
+                    "4D451E1AC69EF9004F1E47C643B6FDF886F48D226A3E989192C757B32B686A40"),
             new SeedSource("culinary/src/main/java/com/chefkix/culinary/features/knowledge/service/KnowledgeIngredientSeedCatalog.java",
                     "635C2E6728680646FF8B8A84CED7BA13ECCAC5487DFA26FF62F36197EDD3FEDF"));
     private static final String EXPECTED_ENDPOINT_INVENTORY =

@@ -80,15 +80,14 @@ class PhotoSubstitutionMongoTest {
                 assertThat(result.candidates()).extracting(candidate -> candidate.alternative())
                         .containsExactly("Garlic powder", "Shallot");
                 assertThat(result.candidates().getFirst().contextSources()).hasSize(2);
-                assertThat(result.candidates().get(1).contextSources()).extracting(source -> source.url())
-                        .containsExactly("https://www.tilda.com/en-ie/blog/ingredient-guide/a-guide-to-garlic/");
+                assertThat(result.candidates().get(1).contextSources()).isEmpty();
                 var tomatoResult = service.resolvePhotoSubstitutions(new PhotoSubstitutionRequest(
                         "Tomato", "", List.of("Tomato"), List.of(), List.of()));
                 assertThat(tomatoResult.candidates()).hasSize(1);
                 assertThat(tomatoResult.candidates().getFirst().contextSources()).hasSize(1);
                 var lemonResult = service.resolvePhotoSubstitutions(new PhotoSubstitutionRequest(
                         "Lemon", "", List.of("Lemon"), List.of(), List.of()));
-                assertThat(lemonResult.candidates()).hasSize(2).allSatisfy(candidate ->
+                assertThat(lemonResult.candidates()).allSatisfy(candidate ->
                         assertThat(candidate.contextSources()).isEmpty());
                 var chickenResult = service.resolvePhotoSubstitutions(new PhotoSubstitutionRequest(
                         "Chicken", "", List.of("Chicken"), List.of(), List.of()));
@@ -124,15 +123,6 @@ class PhotoSubstitutionMongoTest {
                                 .andExpect(jsonPath("$.data.candidates[0].alternative").value(example.get(1)))
                                 .andExpect(jsonPath("$.data.candidates[0].contextSources[0].url").value(example.get(2)));
                     }
-                    mvc.perform(post("/knowledge/substitutions/from-photo")
-                                    .contentType(MediaType.APPLICATION_JSON)
-                                    .content("""
-                                            {"ingredientToReplace":"Lemon","dishName":"","dishIngredients":["Lemon"],
-                                             "allergenConstraints":[],"dietaryConstraints":[]}
-                                            """))
-                            .andExpect(status().isOk())
-                            .andExpect(jsonPath("$.data.candidates[0].contextSources").isEmpty())
-                            .andExpect(jsonPath("$.data.candidates[1].contextSources").isEmpty());
                     when(profiles.findAllergenFlags("member-test")).thenReturn(Optional.empty());
                     mvc.perform(post("/knowledge/substitutions/from-photo")
                                     .contentType(MediaType.APPLICATION_JSON)

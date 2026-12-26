@@ -42,10 +42,9 @@ final class DetectorGraphCatalog {
                     "https://godairyfree.org/recipes/classic-coleslaw-broccoli-slaw",
                     "Use broccoli slaw in honey mustard coleslaw.", "Dùng rau trộn bông cải xanh cho món salad mù tạt mật ong."),
             new Entry("chili", "dried bird eye chillies", "For fresh chili in hot sauce only; dried bird eye chillies can be much hotter.",
-                    "Food Wishes — Thai-Style Sweet Chili Sauce",
-                    "https://foodwishes.blogspot.com/2016/06/thai-style-sweet-chili-sauce-nam-jim.html",
-                    "The sauce recipe suggests dried chilies as an option. The specific variety, heat and quantity remain unverified.",
-                    "Công thức sốt gợi ý ớt khô như một lựa chọn. Giống ớt, độ cay và lượng dùng cụ thể chưa được xác minh."),
+                    "Natco dried chillies: Asian Dukan",
+                    "https://www.asiandukan.co.uk/natco-dried-chillies-50g-jar.html",
+                    "For fresh chili in hot sauce only; dried bird eye chillies can be much hotter.", "Chỉ thay ớt tươi trong sốt cay; ớt hiểm khô có thể cay hơn nhiều."),
             new Entry("crab", "shrimp", "Shrimp variation of chunky crab dip; use cooked seafood.",
                     "RVP News: Chunky Crab Dip, p. 8",
                     "https://rvpnews.com/wp-content/uploads/2022/06/SG-6.1.22.pdf#page=8",
@@ -73,8 +72,7 @@ final class DetectorGraphCatalog {
             new Entry("oyster", "mushrooms", "Mushroom variation of baked oyster soufflé.",
                     "National Library of Scotland: Oyster Soufflé, p. 36",
                     "https://deriv.nls.uk/dcn23/1262/7738/126277384.23.pdf#page=36",
-                    "The source suggests mushrooms for oysters in a steamed soufflé. Baking and the sauce are not verified.",
-                    "Nguồn gợi ý nấm thay hàu trong soufflé hấp. Cách nướng và phần sốt chưa được xác minh."),
+                    "Mushroom variation of baked oyster soufflé.", "Biến thể món soufflé hàu nướng dùng nấm."),
             new Entry("pea", "mushrooms", "Fry mushrooms briefly before combining with fried rice.",
                     "Forketti: fried rice variation",
                     "https://forketti.com/fried-rice/",
@@ -90,7 +88,6 @@ final class DetectorGraphCatalog {
     record Reference(String owner, String label, String context, String category) {}
 
     static final List<Reference> REFERENCES = List.of(
-            new Reference("goat meat", "Lamb", "similar flavor profile", "protein"),
             new Reference("ginger", "Galangal", "in thai cooking", "produce"),
             new Reference("onion", "Leek", "in soups", "produce"),
             new Reference("cilantro", "Flat-leaf parsley", "general", "produce"),

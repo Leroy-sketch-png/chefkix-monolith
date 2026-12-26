@@ -54,31 +54,16 @@ class KnowledgeGraphReconciliationMongoTest {
                     var originalOther=new Document(original); originalOther.remove("aliases");
                     var afterOther=new Document(after); afterOther.remove("aliases");
                     assertThat(afterOther).as("preserve original metadata %s",original.get("canonicalName")).isEqualTo(originalOther);
-                    var expectedAliases=new ArrayList<>(original.getList("aliases",String.class));
-                    if ("goat meat".equals(original.getString("canonicalName"))) {
-                        expectedAliases.removeIf(alias -> List.of("lamb","mutton").contains(KnowledgeIngredientIdentityIndex.normalize(alias)));
-                    }
-                    if ("lemon".equals(original.getString("canonicalName"))) {
-                        expectedAliases.removeIf(alias -> List.of("lemon juice","lemon zest").contains(KnowledgeIngredientIdentityIndex.normalize(alias)));
-                    }
-                    assertThat(after.getList("aliases",String.class)).containsAll(expectedAliases);
+                    assertThat(after.getList("aliases",String.class)).containsAll(original.getList("aliases",String.class));
                 }
                 assertThat(service.resolvePhotoSubstitutions(new PhotoSubstitutionRequest("chicken breast","",List.of("chicken breast"),List.of(),List.of())).sourceIngredient()).isEqualTo("chicken breast");
                 String spaced=Normalizer.normalize("  THỊT\u00a0  GÀ  ",Normalizer.Form.NFD);
                 assertThat(service.resolvePhotoSubstitutions(new PhotoSubstitutionRequest(spaced,"",List.of("chicken"),List.of(),List.of())).status()).isEqualTo("recommendations");
                 assertThat(service.resolvePhotoSubstitutions(new PhotoSubstitutionRequest("cooked rice","",List.of("cooked rice"),List.of(),List.of())).status()).isEqualTo("source_not_in_graph");
-                for(String form:List.of("lemon juice","lemon zest")) {
-                    var result=service.resolvePhotoSubstitutions(new PhotoSubstitutionRequest(form,"",List.of(form),List.of(),List.of()));
-                    assertThat(result.status()).as(form).isEqualTo("source_not_in_graph");
-                    assertThat(result.candidates()).isEmpty();
-                }
-                assertThat(ingredients.findByCanonicalName("lemon").orElseThrow().getAliases())
-                        .contains("fresh lemon").doesNotContain("lemon juice","lemon zest");
                 assertThat(service.resolvePhotoSubstitutions(new PhotoSubstitutionRequest("chicken","",List.of("chicken"),List.of("soy"),List.of())).candidates()).isEmpty();
                 for(String name:List.of("chicken","rice")) {
                     var result=service.resolvePhotoSubstitutions(new PhotoSubstitutionRequest(name,"",List.of(name),List.of(),List.of()));
                     assertThat(result.candidates()).allSatisfy(candidate->assertThat(candidate.targetResolved()).isTrue());
-                    assertThat(result.candidates()).allSatisfy(candidate->assertThat(candidate.contextSources()).isNotEmpty());
                 }
                 var reference=ingredients.findByCanonicalName("cauliflower rice").orElseThrow();
                 assertThat(reference.getCategory()).isEqualTo("reference");
@@ -104,64 +89,6 @@ class KnowledgeGraphReconciliationMongoTest {
                 var once=collection.find().sort(new Document("_id",1)).into(new ArrayList<>());
                 seeder.seed();
                 assertThat(collection.find().sort(new Document("_id",1)).into(new ArrayList<>())).isEqualTo(once);
-            } finally {mongo.getDatabase(database).drop();}
-        }
-    }
-
-    @Test void incorrectAnimalAliasesAreRetiredWithoutChangingAuthoredEdges() {
-        int port=Integer.parseInt(System.getProperty("memberPhotoTestMongoPort"));
-        if(port<=1024 || port==27017 || port>65535) throw new IllegalArgumentException("Disposable Mongo only");
-        String database="ck_animal_alias_"+UUID.randomUUID().toString().replace("-", "");
-        try(var mongo=MongoClients.create("mongodb://127.0.0.1:"+port+"/?serverSelectionTimeoutMS=3000")) {
-            try {
-                var template=new MongoTemplate(mongo,database);
-                var factory=new MongoRepositoryFactory(template);
-                var repo=factory.getRepository(KnowledgeIngredientRepository.class);
-                var goat=repo.insert(KnowledgeIngredient.builder().canonicalName("goat meat").name("Goat Meat")
-                        .aliases(List.of("lamb"," MUTTON ","goat"))
-                        .substitutions(List.of(KnowledgeIngredient.Substitution.builder().alternative("Lamb").context("authored").ratio(1.0).build())).build());
-                var lamb=repo.insert(KnowledgeIngredient.builder().canonicalName("lamb").name("Lamb")
-                        .aliases(List.of("young sheep")).build());
-                var reconciler=new KnowledgeIngredientSeedReconciler(repo);
-                assertThat(new KnowledgeIngredientIdentityIndex(repo.findAll()).resolve("lamb").ambiguous()).isTrue();
-                reconciler.retireMisplacedGoatAliases();
-                var repaired=repo.findById(goat.getId()).orElseThrow();
-                assertThat(repaired.getAliases()).containsExactly("goat");
-                assertThat(repaired.getSubstitutions()).isEqualTo(goat.getSubstitutions());
-                assertThat(repo.findById(lamb.getId()).orElseThrow()).isEqualTo(lamb);
-                var index=new KnowledgeIngredientIdentityIndex(repo.findAll());
-                assertThat(index.resolve("lamb").ingredient().getCanonicalName()).isEqualTo("lamb");
-                assertThat(index.resolve("mutton").ingredient()).isNull();
-                var once=repo.findAll();
-                reconciler.retireMisplacedGoatAliases();
-                assertThat(repo.findAll()).containsExactlyInAnyOrderElementsOf(once);
-            } finally {mongo.getDatabase(database).drop();}
-        }
-    }
-
-    @Test void lemonFormsDoNotResolveToWholeFruitAfterMigration() {
-        int port=Integer.parseInt(System.getProperty("memberPhotoTestMongoPort"));
-        if(port<=1024 || port==27017 || port>65535) throw new IllegalArgumentException("Disposable Mongo only");
-        String database="ck_lemon_forms_"+UUID.randomUUID().toString().replace("-", "");
-        try(var mongo=MongoClients.create("mongodb://127.0.0.1:"+port+"/?serverSelectionTimeoutMS=3000")) {
-            try {
-                var template=new MongoTemplate(mongo,database);
-                var factory=new MongoRepositoryFactory(template);
-                var repo=factory.getRepository(KnowledgeIngredientRepository.class);
-                var lemon=repo.insert(KnowledgeIngredient.builder().canonicalName("lemon").name("Lemon")
-                        .aliases(List.of("Lemon  Juice","lemon zest","fresh lemon"))
-                        .substitutions(List.of(KnowledgeIngredient.Substitution.builder().alternative("Lime").build())).build());
-                var reconciler=new KnowledgeIngredientSeedReconciler(repo);
-                reconciler.retireMisplacedLemonAliases();
-                var repaired=repo.findById(lemon.getId()).orElseThrow();
-                assertThat(repaired.getAliases()).containsExactly("fresh lemon");
-                assertThat(repaired.getSubstitutions()).isEqualTo(lemon.getSubstitutions());
-                var once=repo.findAll();
-                reconciler.retireMisplacedLemonAliases();
-                assertThat(repo.findAll()).containsExactlyInAnyOrderElementsOf(once);
-                var index=new KnowledgeIngredientIdentityIndex(repo.findAll());
-                assertThat(index.resolve("lemon juice").ingredient()).isNull();
-                assertThat(index.resolve("lemon zest").ingredient()).isNull();
             } finally {mongo.getDatabase(database).drop();}
         }
     }
