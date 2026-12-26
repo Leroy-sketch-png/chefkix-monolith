@@ -1,6 +1,6 @@
 {
-  "recordedUtc": "2026-12-26T06:08:03.313795+00:00",
-  "testedCommit": "e5430d3e69d02a89f3407627d3c2e160cea57bf2",
+  "recordedUtc": "2026-12-26T07:43:55.584340+00:00",
+  "testedCommit": "8c9fc832e6e5744ed8e099ca1d66026ba74736c3",
   "exitCode": 0,
   "scope": "Targeted Maven tests in a network-isolated container with cached dependencies.",
   "classes": [
@@ -13,7 +13,7 @@
     },
     {
       "name": "com.chefkix.culinary.features.knowledge.service.AdditionalPhotoSourceCoverageTest",
-      "tests": 2,
+      "tests": 3,
       "failures": 0,
       "errors": 0,
       "skipped": 0
@@ -40,5 +40,5 @@
       "skipped": 0
     }
   ],
-  "logSha256": "e6c45a7cf8adf37dba7afa1641a1961932cf19869f18c8905950cd64ee8cb1ec"
+  "logSha256": "3e04b86869a580712b87058cbae2efe87de8af093e9079dc822d4e2ecbd3f253"
 }
