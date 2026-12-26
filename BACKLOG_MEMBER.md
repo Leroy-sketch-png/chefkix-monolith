@@ -6,6 +6,7 @@
 - Hai lượt Docker đạt bốn tình huống gà, gạo, hồ sơ thử có đậu nành và sửa tên bơ thiếu nguồn. Gà có hộp YOLO, gạo dùng bằng chứng hạt riêng. Bộ kiểm tra thị giác riêng tư bị tắt trong môi trường thử.
 - Thời gian ứng dụng đã trừ chờ xác nhận là 2.688 / 2.413 ms với gà và 1.208 / 1.051 ms với gạo. Thời gian trình duyệt gồm chờ xác nhận có 3/4 lượt dưới 3 giây. Đây là hai ảnh lịch sử chạy lặp.
 - [Biên bản mới và giới hạn](evidence/member-m02-web-acceptance-20261226/reconciled-integration-20261226/README.md) ghi phiên bản, kiểm thử và kết quả. [Đối chiếu phạm vi nguồn](evidence/member-m02-web-acceptance-20261226/deployed-recheck-20261226/source-scope-review-20261226.md) làm rõ 5/8 nguồn đúng cấu trúc trên web chưa tương đương 5/8 cặp được xác minh.
+- Lượt [kiểm tra web lúc 03:01 UTC](evidence/member-m02-web-acceptance-20261226/deployed-recheck-20261226/web-repeat-0301-20261226.md) vẫn có 0/8 lượt dưới 3 giây, 8/8 lượt xóa thẻ khi bỏ xác nhận và 1/9 ảnh mục tiêu không có thẻ. Sửa tên bơ trên web còn hiện hai thẻ thiếu nguồn.
 - LEAD cần tích hợp các PR FE, AI, backend và hạ tầng rồi xác minh bản dựng. MEMBER cần nghiệm thu lại trên web đến thẻ hiển thị, gồm dị ứng, bỏ xác nhận, thiếu nguồn và đo thời gian. Bộ ảnh gốc mới và rà soát độc lập theo giao thức 10/12 vẫn chưa có.
 
 Các mục dưới đây lưu lịch sử kiểm tra trước bản đối chiếu mới nhất.
