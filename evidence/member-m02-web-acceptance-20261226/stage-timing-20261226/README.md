@@ -15,6 +15,12 @@ Thời gian đến tên gợi ý trong vùng nhìn được ghi riêng từng l�
 
 Đã chạy 69 kiểm thử AI liên quan trong Docker, gồm kiểm tra ghi thời gian khi thành công và lỗi, cùng kiểm tra trường thời gian qua API. Xem [kết quả kiểm thử](vision-timing-tests-20261226.txt). Đây là kiểm thử cục bộ, chưa đo hiệu năng bản sửa trên web.
 
+## Đo thành phần cục bộ
+
+Trên cùng hai ảnh lịch sử, chạy ba lượt mỗi ảnh trong container không có mạng. Hai góc nhìn mỗi lượt mất khoảng 484–541 ms để tạo biểu diễn ảnh sau lượt khởi động đầu tiên. Lượt đầu của gà mất 1.137 ms do bao gồm nạp mô hình. Đây là phép đo riêng của mô hình SigLIP, chưa gồm YOLO, đối chiếu bộ tham chiếu, dịch vụ đề xuất và xác nhận riêng tư, mạng hoặc giao diện. Luồng thực tế có thể dùng thêm góc nhìn thứ ba.
+
+Xem [số đo từng lượt](local-vision-embeddings-20261226.json) và [chương trình đo](profile-local-vision-embeddings.py). Phép đo này không đủ để xác định phần chậm trên web. Cần số đo theo giai đoạn từ bản triển khai có đầy đủ dịch vụ.
+
 LEAD cần triển khai AI cùng FE, backend và hạ tầng liên quan, xác minh phiên bản đang chạy rồi đo lại đến thẻ hiển thị. Dùng các trường thời gian mới để xác định bước cần tối ưu, đồng thời giữ phép kiểm tra nhận diện và an toàn. Mục tiêu dưới 3 giây chưa đạt trong các lượt trên.
 
 Để chạy lại phép đo trình duyệt, cần Playwright, Chrome và tài khoản thử qua biến môi trường như [hướng dẫn](../deployed-recheck-20261226/README.md). Chạy `node deployed-stage-timing.mjs`, hoặc đặt `M02_STAGE_SHORT=1` để chạy một lượt mỗi ảnh. Sao lưu kết quả trước khi chạy vì tên tệp đầu ra cố định.
