@@ -1,6 +1,13 @@
 # Iron Chef — MEMBER backlog
 
-## M-02 — kết quả web mới nhất ngày 26/12/2026
+## M-02 — kiểm tra nguồn từng nhãn ngày 26/12/2026
+
+- M-02 còn mở. Bốn tình huống trên Docker local đã đạt kiểm tra hành vi. Gà có hộp YOLO, gạo dùng bộ kiểm tra hạt riêng. Bỏ xác nhận xóa thẻ, hồ sơ dị ứng giữ lại phương án và nhãn sửa thiếu nguồn không hiện thẻ.
+- Một lượt mỗi ảnh cho thời gian ứng dụng sau khi trừ chờ xác nhận là 2.650 ms với gà và 1.145 ms với gạo. Chưa phải kết quả web hoặc đánh giá đủ 30 lớp.
+- Cần LEAD tích hợp [FE #104](https://github.com/Leroy-sketch-png/chefkix-fe/pull/104), [AI #43](https://github.com/Leroy-sketch-png/chefkix-ai-service/pull/43), [backend #66](https://github.com/Leroy-sketch-png/chefkix-monolith/pull/66) và [hạ tầng #12](https://github.com/NotTisn/chefkix-infrastructure/pull/12). Chưa xác minh bản sửa mới trên web. Bộ ảnh mới và rà soát độc lập vẫn thiếu.
+- Xem [biên bản và ảnh đối chiếu](evidence/member-m02-web-acceptance-20261226/provenance-20261226/README.md).
+
+## M-02 — kết quả web trước bản sửa nguồn từng nhãn
 
 - FE mới bổ sung đo ở cả hai chế độ quét, tách thời gian xác nhận và chờ mở đồ thị. 23 ca Jest và 4 ca Playwright với dữ liệu giả lập đã đạt tại local. Cần bật đo khi build và nghiệm thu lại trên web sau triển khai.
 - M-02 còn mở. Web đã hiển thị thẻ sau xác nhận ảnh gà và gạo. Bỏ xác nhận gạo đã xóa thẻ. Hồ sơ dị ứng thử đã giữ lại phương án và được khôi phục.
