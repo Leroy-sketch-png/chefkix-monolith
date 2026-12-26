@@ -1,5 +1,12 @@
 # Iron Chef — MEMBER backlog
 
+## M-02 — nghiệm thu mở rộng ảnh lưu trữ ngày 26/12/2026
+
+- **Còn mở.** Trên web, 9/16 ảnh có hộp YOLO khớp; 7/16 lượt đồng thời có hộp khớp, nguồn trong vùng nhìn và xóa bảng khi bỏ xác nhận. Chín lượt hiển thị có trung vị 8.561 ms, cả chín vượt 3 giây.
+- Tập test đã lọc còn 116 ảnh, có nhãn dương cho 14/19 lớp ánh xạ. Với gạo, mức hộp có 2 đúng, 14 dự đoán thêm và 7 bỏ sót so với nhãn sẵn có. Chưa xác minh độc lập nhãn hoặc nguồn gốc huấn luyện.
+- [Biên bản và cách tính](evidence/member-m02-web-acceptance-20261226/full-test-split-20261226/README.md). LEAD cần xem xét [AI #45](https://github.com/Leroy-sketch-png/chefkix-ai-service/pull/45), [#70](https://github.com/Leroy-sketch-png/chefkix-monolith/pull/70), [FE #105](https://github.com/Leroy-sketch-png/chefkix-fe/pull/105) và xác nhận bản triển khai để nghiệm thu lại.
+- Chưa có bộ ảnh mới và rà soát độc lập theo giao thức 10/12. Nếu dùng ảnh lưu trữ để thay thế, cần LEAD xác nhận giao thức và giới hạn đánh giá.
+
 ## M-02 — rà soát web và bố cục nguồn ngày 26/12/2026
 
 - **Còn mở.** Gà và gạo đều hiện thẻ ở 3/3 lượt mỗi ảnh. Trung vị thời gian máy lần lượt 5.958 và 6.636 ms, chưa đạt 3 giây. Gạo thiếu hộp YOLO khớp ở cả ba lượt. Đo lại theo từng dòng cho thấy nguồn trong vùng nhìn ở 3/3 lượt mỗi ảnh.

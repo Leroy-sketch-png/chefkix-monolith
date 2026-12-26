@@ -1,5 +1,9 @@
 # M-02 member acceptance handoff, 26 December 2026
 
+## Expanded existing-photo evaluation
+
+M-02 remains open. The [expanded test and live receipt](full-test-split-20261226/README.md) cover 116 filtered test-split images and 16 browser uploads across 13 classes. Nine uploads returned a matching YOLO box, seven also showed a source and cleared on unconfirmation. The nine visible results had a median machine time of 8,561 ms, with none under 3,000 ms. Existing annotations were not independently reviewed and training overlap is unknown. No fresh cohort was collected.
+
 ## Latest web check and source layout
 
 M-02 remains open. The [latest browser receipt](live-profile-refresh-20261226/README.md) records visible titles for all three chicken and rice runs. None met 3 seconds. Rice still lacked a matching YOLO box in all three responses. Corrected link-fragment hit testing found the sources visible in all six runs. The earlier bounding-box test could misclassify wrapped links. The saved-allergy test withheld suggestions and restored the test profile.

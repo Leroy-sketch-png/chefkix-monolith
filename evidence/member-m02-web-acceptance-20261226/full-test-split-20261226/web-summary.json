@@ -1,0 +1,23 @@
+{
+  "cases": 16,
+  "classes": 13,
+  "realDetectionResponses": 16,
+  "matchingYoloBox": 9,
+  "noGraphBeforeConfirmation": 16,
+  "sourceAndTitleInViewport": 9,
+  "unconfirmClearedGraph": 11,
+  "matchingBoxSourceAndUnconfirm": 7,
+  "timedVisibleResults": 9,
+  "machineTotalMsMedian": 8561,
+  "confirmationWaitMsMedian": 47,
+  "under3000Ms": 0,
+  "allAssertionsPassed": 0,
+  "failureReasons": {
+    "Execution failed at confirmation (TimeoutError)": 5,
+    "Expected label was not returned for this image": 5,
+    "Graph returned no resolved candidate with a usable source": 2,
+    "Latency target exceeded": 9,
+    "No matching YOLO box in the same response": 7
+  },
+  "scope": "Existing, annotation-selected photos. Timings include only rendered results; failures are not assigned a latency. No deployment revision attestation."
+}
