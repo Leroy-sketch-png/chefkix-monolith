@@ -1,5 +1,13 @@
 # M-02 member acceptance handoff, 26 December 2026
 
+## Additional source and latency proposals
+
+[Backend PR 70](https://github.com/Leroy-sketch-png/chefkix-monolith/pull/70) adds eight narrowly bound source notes on top of #68 and #69. Against the observed snapshot, the combined changes project 41/41 resolved candidates with a source eligible for the proposed frontend gate. The deployed diagnostic found 22/41. The projection does not establish source display, recipe fit or ratio accuracy. In particular, the ginger–galangal example applies to one Thai-style curry and may change flavor.
+
+[AI PR 45](https://github.com/Leroy-sketch-png/chefkix-ai-service/pull/45) overlaps the private proposal with YOLO, on top of #44. Its [local benchmark](https://github.com/Leroy-sketch-png/chefkix-ai-service/tree/member/m02-overlap-detector-proposal-20261226/docs/m02-detector-prefetch-20261226) used real local YOLO and pinned image embeddings, a synthetic reference bank and a simulated two-second proposal. Three paired runs per historical image preserved identity and boxes in all nine pairs. Median times were 4,266 → 3,060 ms for chicken, 4,124 → 3,442 ms for rice and 4,416 → 3,189 ms for lemon. These are local scheduling results. The private model, production latency and three-second target remain unverified.
+
+The current browser session opened the deployed scan page but required sign-in to scan ingredients. No new authenticated photo-flow result or revision attestation was obtained in that session. The collection workstation still had no images to review. LEAD must review and deploy the proposed changes before MEMBER can recheck the deployed flow. M-02 remains open.
+
 ## Latest deployed-browser check
 
 M-02 remains open. The authenticated deployed scan now produced visible graph cards for historical chicken and rice images. Unchecking rice removed its cards. A soy-profile test withheld an option, and the test profile was restored. A manual canned-tomato lookup showed no substitution link.
