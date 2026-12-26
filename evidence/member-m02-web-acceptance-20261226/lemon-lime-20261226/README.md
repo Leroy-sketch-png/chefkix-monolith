@@ -25,6 +25,16 @@ The rice card does not establish YOLO detection. The lemon card does not
 establish a sourced substitution. These selected historical cases do not
 estimate population accuracy or prove performance on a fresh cohort.
 
+A second replay recorded [confirmation](lemon-confirm.png) and the
+[visible card](lemon-visible-card.png) with a marked region. The old deployed
+card shows an identity mapping and no pair-specific substitution guide.
+The [control replay](deployed-controls-20261226.json) recorded zero graph requests
+before confirmation. The hard-negative lemon image produced no label. The
+prepared-chicken image produced a chicken label from the local vision guard
+without a matching YOLO box. The frozen manifest marks that form out of scope.
+The controls were not confirmed, so this replay does not test their graph output
+after a deliberate confirmation.
+
 ## Proposed change
 
 The existing lemon to lime relation receives a guide only when the observed
