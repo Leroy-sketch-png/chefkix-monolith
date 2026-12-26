@@ -1,6 +1,6 @@
 {
-  "recordedUtc": "2026-12-26T06:00:29.171124+00:00",
-  "testedCommit": "558d750e85d0ea2c22f6fbbae105eb35e19afa1a",
+  "recordedUtc": "2026-12-26T06:08:03.313795+00:00",
+  "testedCommit": "e5430d3e69d02a89f3407627d3c2e160cea57bf2",
   "exitCode": 0,
   "scope": "Targeted Maven tests in a network-isolated container with cached dependencies.",
   "classes": [
@@ -40,5 +40,5 @@
       "skipped": 0
     }
   ],
-  "logSha256": "d9d5573e8becf86242f58d866cc961c2d02b673c6e6cd62c9c29b613a7125344"
+  "logSha256": "e6c45a7cf8adf37dba7afa1641a1961932cf19869f18c8905950cd64ee8cb1ec"
 }
