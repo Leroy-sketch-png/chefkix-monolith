@@ -1,0 +1,105 @@
+diff --git a/src/services/ingredient_vision.py b/src/services/ingredient_vision.py
+index d507762..02594d8 100644
+--- a/src/services/ingredient_vision.py
++++ b/src/services/ingredient_vision.py
+@@ -202,16 +202,9 @@ def _prepare_embeddings(image, detections, deadline=None, stop=None):
+                     )
+                 )
+             )
+-    embeddings = []
+-    for view in views:
+-        if (stop is not None and stop.is_set()) or (
+-            deadline is not None and time.monotonic() >= deadline
+-        ):
+-            return None
+-        z = rs.embed(view)
+-        if z is None or not np.isfinite(z).all():
+-            return None
+-        embeddings.append(z)
++    embeddings = rs.embed_views(views, deadline, stop)
++    if embeddings is None or any(not np.isfinite(z).all() for z in embeddings):
++        return None
+     return y, embeddings
+
+
+diff --git a/src/services/rice_semantics.py b/src/services/rice_semantics.py
+index 4fcd175..ae581b8 100644
+--- a/src/services/rice_semantics.py
++++ b/src/services/rice_semantics.py
+@@ -1,6 +1,8 @@
+ """Single-subject SigLIP2 classifier. No inference network, training or custom ops."""
+
+ import hashlib
++import time
++from concurrent.futures import ThreadPoolExecutor
+ from functools import lru_cache
+ from pathlib import Path
+ from threading import Lock
+@@ -84,16 +86,60 @@ def food_bank():
+     return np.frombuffer(raw, dtype="<f4").reshape(8, 94, 768)
+
+
+-def embed(image):
++def _pixel_values(image):
+     import numpy as np
+     from PIL import Image
+
++    frame = image.resize((224, 224), Image.Resampling.BILINEAR)
++    return np.asarray(frame, dtype=np.float32).transpose(2, 0, 1)[None] / 127.5 - 1
++
++
++def _embedding(session, pixels):
++    import numpy as np
++
++    embedding = session.run(["pooler_output"], {"pixel_values": pixels})[0][0]
++    norm = np.linalg.norm(embedding)
++    if not np.isfinite(norm) or norm <= 0:
++        return None
++    return embedding / norm
++
++
++def embed(image):
+     with _LOCK:
+         session, _ = _load()
+-        frame = image.resize((224, 224), Image.Resampling.BILINEAR)
+-        x = np.asarray(frame, dtype=np.float32).transpose(2, 0, 1)[None] / 127.5 - 1
+-        embedding = session.run(["pooler_output"], {"pixel_values": x})[0][0]
+-        norm = np.linalg.norm(embedding)
+-        if not np.isfinite(norm) or norm <= 0:
++        return _embedding(session, _pixel_values(image))
++
++
++def embed_views(images, deadline=None, stop=None):
++    """Embed independent views with bounded workers, retaining single-image inference."""
++    def cancelled():
++        return (stop is not None and stop.is_set()) or (
++            deadline is not None and time.monotonic() >= deadline
++        )
++
++    if not images or cancelled():
++        return None
++    pixels = []
++    for image in images:
++        if cancelled():
++            return None
++        pixels.append(_pixel_values(image))
++    with _LOCK:
++        if cancelled():
+             return None
+-        return embedding / norm
++        session, _ = _load()
++
++        def infer(frame):
++            if cancelled():
++                return None
++            result = _embedding(session, frame)
++            return None if cancelled() else result
++
++        if len(pixels) == 1:
++            results = [infer(pixels[0])]
++        else:
++            # Separate single-image calls preserve quantization behavior. A
++            # batched tensor can change the quantized activations.
++            with ThreadPoolExecutor(max_workers=2, thread_name_prefix="food-view") as pool:
++                results = list(pool.map(infer, pixels))
++        return None if cancelled() or any(z is None for z in results) else results

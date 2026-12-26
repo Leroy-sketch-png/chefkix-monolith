@@ -1,5 +1,11 @@
 # M-02 member acceptance handoff, 26 December 2026
 
+## Latest web check and source layout
+
+M-02 remains open. The [latest browser receipt](live-profile-refresh-20261226/README.md) records visible titles for all three chicken and rice runs. None met 3 seconds. Rice still lacked a matching YOLO box in all three responses. Corrected link-fragment hit testing found the sources visible in all six runs. The earlier bounding-box test could misclassify wrapped links. The saved-allergy test withheld suggestions and restored the test profile.
+
+The [FE source placement fix](https://github.com/Leroy-sketch-png/chefkix-fe/pull/105) passed 23 related tests and TypeScript checking. It has not been deployed. The receipt also separates live detection-stage timings from local experiments.
+
 ## Additional rice and dataset diagnostic
 
 [Four existing rice images](roboflow-existing-20261226/README.md) were checked on the deployed web. Three returned rice and one had a matching YOLO box. All three displayed graph panels cleared on unconfirmation. The three title timings were approximately 8 seconds after subtracting confirmation wait. The local, selected Roboflow sample covers 14 classes with unreviewed labels and unknown checkpoint overlap. It cannot establish generalization or satisfy the fresh cohort protocol.

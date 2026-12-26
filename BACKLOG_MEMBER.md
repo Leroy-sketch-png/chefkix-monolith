@@ -1,5 +1,12 @@
 # Iron Chef — MEMBER backlog
 
+## M-02 — rà soát web và bố cục nguồn ngày 26/12/2026
+
+- **Còn mở.** Gà và gạo đều hiện thẻ ở 3/3 lượt mỗi ảnh. Trung vị thời gian máy lần lượt 5.958 và 6.636 ms, chưa đạt 3 giây. Gạo thiếu hộp YOLO khớp ở cả ba lượt. Đo lại theo từng dòng cho thấy nguồn trong vùng nhìn ở 3/3 lượt mỗi ảnh.
+- Đã kiểm tra bỏ xác nhận, trường hợp thiếu nguồn và dị ứng đậu nành trên tài khoản thử. Hồ sơ thử đã khôi phục. Chưa có bằng chứng an toàn dị ứng tổng quát.
+- [Biên bản và số liệu](evidence/member-m02-web-acceptance-20261226/live-profile-refresh-20261226/README.md) phân tách thời gian YOLO và đề xuất thị giác. [FE #105](https://github.com/Leroy-sketch-png/chefkix-fe/pull/105) đưa liên kết nguồn lên trước mô tả và sửa phép đo liên kết xuống dòng, đã kiểm thử cục bộ, chưa triển khai.
+- LEAD cần xem xét các PR liên quan và xác nhận bản triển khai. MEMBER sẽ kiểm tra lại trên web sau tích hợp. Bộ ảnh mới và rà soát độc lập theo giao thức 10/12 chưa có.
+
 ## M-02 — kiểm tra thêm ảnh gạo có sẵn ngày 26/12/2026
 
 - **Còn mở.** [Bốn ảnh gạo trên web](evidence/member-m02-web-acceptance-20261226/roboflow-existing-20261226/README.md) có 3/4 lượt trả nhãn, 1/4 có hộp YOLO khớp. Ba lượt có thẻ đều xóa khi bỏ xác nhận. Thời gian đến tiêu đề khoảng 8 giây sau khi trừ chờ xác nhận.
