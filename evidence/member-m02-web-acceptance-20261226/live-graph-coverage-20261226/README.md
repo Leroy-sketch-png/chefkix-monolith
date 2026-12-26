@@ -22,3 +22,13 @@ Nhờ LEAD rà soát chủ sở hữu bí danh và quyết định cách tách �
 ## Tái lập
 
 [Bản chụp kết quả](live-graph-coverage-20261226.json) gồm danh sách nút và từng quan hệ. Chạy `python audit-live-graph-coverage-20261226.py` để đọc lại web. Kết quả mới có thể khác nếu dữ liệu thay đổi. Bộ kiểm tra so khớp tên chính xác sau chuẩn hóa khoảng trắng, chữ hoa và Unicode. Nó đối chiếu riêng quy tắc ưu tiên tên chính của đồ thị và quy tắc định danh duy nhất của luồng ảnh. Hai lần GET không tạo một giao dịch cơ sở dữ liệu nguyên tử.
+
+## Đối chiếu hợp đồng gợi ý ảnh theo 30 lớp
+
+Ngày 26/12, API đã triển khai trả trạng thái `recommendations` và ít nhất một đích phân giải được cho cả 30 tên lớp. Có 41 ứng viên phân giải được, trong đó 22 ứng viên thuộc 20 lớp có nguồn HTTPS hợp lệ theo bộ lọc FE của PR #104. Mười lớp chưa có ứng viên đạt bộ lọc nguồn gồm ớt chuông, trứng, gừng, chanh, nấm, hành tây, cá hồi, tôm, cải bó xôi và đậu phụ.
+
+Đây là lượt tra cứu API có xác thực, mỗi yêu cầu dùng một tên nguyên liệu, không gửi ảnh và không khai báo thêm ràng buộc dị ứng. Hồ sơ đã lưu của tài khoản kiểm thử vẫn có thể ảnh hưởng kết quả. Bộ lọc nguồn là quy tắc của PR #104 đang chờ triển khai. Số liệu không chứng minh YOLO nhận đúng, thẻ đã hiển thị, món phù hợp hay an toàn dị ứng.
+
+[Kết quả từng lớp và ứng viên](photo-contract-20261226.json) được tạo bằng [công cụ đối chiếu](audit-photo-contract-20261226.py). Để chạy lại, đặt `M02_TEST_USER` và `M02_TEST_PASSWORD` trong môi trường rồi chạy `python audit-photo-contract-20261226.py`. Công cụ không lưu thông tin đăng nhập. Dữ liệu hiện tại có thể thay đổi.
+
+[PR #68](https://github.com/Leroy-sketch-png/chefkix-monolith/pull/68) đề xuất nguồn cho chanh và chanh xanh. [PR #69](https://github.com/Leroy-sketch-png/chefkix-monolith/pull/69) đề xuất nguồn cho các quan hệ còn thiếu, gồm nấm và nấm hương, với điều kiện định danh và ngữ cảnh chính xác. Hai đề xuất này chưa được xác nhận trên web. Theo bản chụp, nếu dữ liệu không đổi, dự kiến 30/30 lớp và 33/41 ứng viên có nguồn phù hợp bộ lọc. Kết quả này cần được kiểm chứng sau triển khai.
