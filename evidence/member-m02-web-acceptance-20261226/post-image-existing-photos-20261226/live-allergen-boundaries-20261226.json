@@ -1,0 +1,327 @@
+{
+  "recordedUtc": "2026-12-26T07:48:55.802047+00:00",
+  "origin": "https://desktop-buiavs5.tail3c6ec8.ts.net",
+  "scope": "Read-only explicit graph requests. No profile was changed. Does not establish allergy safety.",
+  "cases": [
+    {
+      "ingredient": "chicken",
+      "constraint": null,
+      "http": 200,
+      "status": "recommendations",
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "candidateCount": 2,
+      "constraintWithheld": null
+    },
+    {
+      "ingredient": "chicken",
+      "constraint": "soy",
+      "http": 200,
+      "status": "constraint_evidence_incomplete",
+      "withheldCount": 1,
+      "blockedCount": 1,
+      "candidateCount": 0,
+      "constraintWithheld": true
+    },
+    {
+      "ingredient": "chicken",
+      "constraint": "peanut",
+      "http": 200,
+      "status": "constraint_evidence_incomplete",
+      "withheldCount": 2,
+      "blockedCount": 0,
+      "candidateCount": 0,
+      "constraintWithheld": true
+    },
+    {
+      "ingredient": "chicken",
+      "constraint": "milk",
+      "http": 200,
+      "status": "constraint_evidence_incomplete",
+      "withheldCount": 2,
+      "blockedCount": 0,
+      "candidateCount": 0,
+      "constraintWithheld": true
+    },
+    {
+      "ingredient": "rice",
+      "constraint": null,
+      "http": 200,
+      "status": "recommendations",
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "candidateCount": 2,
+      "constraintWithheld": null
+    },
+    {
+      "ingredient": "rice",
+      "constraint": "soy",
+      "http": 200,
+      "status": "constraint_evidence_incomplete",
+      "withheldCount": 2,
+      "blockedCount": 0,
+      "candidateCount": 0,
+      "constraintWithheld": true
+    },
+    {
+      "ingredient": "rice",
+      "constraint": "peanut",
+      "http": 200,
+      "status": "constraint_evidence_incomplete",
+      "withheldCount": 2,
+      "blockedCount": 0,
+      "candidateCount": 0,
+      "constraintWithheld": true
+    },
+    {
+      "ingredient": "rice",
+      "constraint": "milk",
+      "http": 200,
+      "status": "constraint_evidence_incomplete",
+      "withheldCount": 2,
+      "blockedCount": 0,
+      "candidateCount": 0,
+      "constraintWithheld": true
+    },
+    {
+      "ingredient": "tofu",
+      "constraint": null,
+      "http": 200,
+      "status": "recommendations",
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "candidateCount": 2,
+      "constraintWithheld": null
+    },
+    {
+      "ingredient": "tofu",
+      "constraint": "soy",
+      "http": 200,
+      "status": "constraint_evidence_incomplete",
+      "withheldCount": 1,
+      "blockedCount": 1,
+      "candidateCount": 0,
+      "constraintWithheld": true
+    },
+    {
+      "ingredient": "tofu",
+      "constraint": "peanut",
+      "http": 200,
+      "status": "constraint_evidence_incomplete",
+      "withheldCount": 2,
+      "blockedCount": 0,
+      "candidateCount": 0,
+      "constraintWithheld": true
+    },
+    {
+      "ingredient": "tofu",
+      "constraint": "milk",
+      "http": 200,
+      "status": "constraint_evidence_incomplete",
+      "withheldCount": 1,
+      "blockedCount": 1,
+      "candidateCount": 0,
+      "constraintWithheld": true
+    },
+    {
+      "ingredient": "garlic",
+      "constraint": null,
+      "http": 200,
+      "status": "recommendations",
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "candidateCount": 2,
+      "constraintWithheld": null
+    },
+    {
+      "ingredient": "garlic",
+      "constraint": "soy",
+      "http": 200,
+      "status": "constraint_evidence_incomplete",
+      "withheldCount": 2,
+      "blockedCount": 0,
+      "candidateCount": 0,
+      "constraintWithheld": true
+    },
+    {
+      "ingredient": "garlic",
+      "constraint": "peanut",
+      "http": 200,
+      "status": "constraint_evidence_incomplete",
+      "withheldCount": 2,
+      "blockedCount": 0,
+      "candidateCount": 0,
+      "constraintWithheld": true
+    },
+    {
+      "ingredient": "garlic",
+      "constraint": "milk",
+      "http": 200,
+      "status": "constraint_evidence_incomplete",
+      "withheldCount": 2,
+      "blockedCount": 0,
+      "candidateCount": 0,
+      "constraintWithheld": true
+    },
+    {
+      "ingredient": "banana",
+      "constraint": null,
+      "http": 200,
+      "status": "recommendations",
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "candidateCount": 1,
+      "constraintWithheld": null
+    },
+    {
+      "ingredient": "banana",
+      "constraint": "soy",
+      "http": 200,
+      "status": "constraint_evidence_incomplete",
+      "withheldCount": 1,
+      "blockedCount": 0,
+      "candidateCount": 0,
+      "constraintWithheld": true
+    },
+    {
+      "ingredient": "banana",
+      "constraint": "peanut",
+      "http": 200,
+      "status": "constraint_evidence_incomplete",
+      "withheldCount": 1,
+      "blockedCount": 0,
+      "candidateCount": 0,
+      "constraintWithheld": true
+    },
+    {
+      "ingredient": "banana",
+      "constraint": "milk",
+      "http": 200,
+      "status": "constraint_evidence_incomplete",
+      "withheldCount": 1,
+      "blockedCount": 0,
+      "candidateCount": 0,
+      "constraintWithheld": true
+    },
+    {
+      "ingredient": "tomato",
+      "constraint": null,
+      "http": 200,
+      "status": "recommendations",
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "candidateCount": 1,
+      "constraintWithheld": null
+    },
+    {
+      "ingredient": "tomato",
+      "constraint": "soy",
+      "http": 200,
+      "status": "constraint_evidence_incomplete",
+      "withheldCount": 1,
+      "blockedCount": 0,
+      "candidateCount": 0,
+      "constraintWithheld": true
+    },
+    {
+      "ingredient": "tomato",
+      "constraint": "peanut",
+      "http": 200,
+      "status": "constraint_evidence_incomplete",
+      "withheldCount": 1,
+      "blockedCount": 0,
+      "candidateCount": 0,
+      "constraintWithheld": true
+    },
+    {
+      "ingredient": "tomato",
+      "constraint": "milk",
+      "http": 200,
+      "status": "constraint_evidence_incomplete",
+      "withheldCount": 1,
+      "blockedCount": 0,
+      "candidateCount": 0,
+      "constraintWithheld": true
+    },
+    {
+      "ingredient": "lemon",
+      "constraint": null,
+      "http": 200,
+      "status": "recommendations",
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "candidateCount": 2,
+      "constraintWithheld": null
+    },
+    {
+      "ingredient": "lemon",
+      "constraint": "soy",
+      "http": 200,
+      "status": "constraint_evidence_incomplete",
+      "withheldCount": 2,
+      "blockedCount": 0,
+      "candidateCount": 0,
+      "constraintWithheld": true
+    },
+    {
+      "ingredient": "lemon",
+      "constraint": "peanut",
+      "http": 200,
+      "status": "constraint_evidence_incomplete",
+      "withheldCount": 2,
+      "blockedCount": 0,
+      "candidateCount": 0,
+      "constraintWithheld": true
+    },
+    {
+      "ingredient": "lemon",
+      "constraint": "milk",
+      "http": 200,
+      "status": "constraint_evidence_incomplete",
+      "withheldCount": 2,
+      "blockedCount": 0,
+      "candidateCount": 0,
+      "constraintWithheld": true
+    },
+    {
+      "ingredient": "butter",
+      "constraint": null,
+      "http": 200,
+      "status": "recommendations",
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "candidateCount": 2,
+      "constraintWithheld": null
+    },
+    {
+      "ingredient": "butter",
+      "constraint": "soy",
+      "http": 200,
+      "status": "constraint_evidence_incomplete",
+      "withheldCount": 2,
+      "blockedCount": 0,
+      "candidateCount": 0,
+      "constraintWithheld": true
+    },
+    {
+      "ingredient": "butter",
+      "constraint": "peanut",
+      "http": 200,
+      "status": "constraint_evidence_incomplete",
+      "withheldCount": 2,
+      "blockedCount": 0,
+      "candidateCount": 0,
+      "constraintWithheld": true
+    },
+    {
+      "ingredient": "butter",
+      "constraint": "milk",
+      "http": 200,
+      "status": "constraint_evidence_incomplete",
+      "withheldCount": 1,
+      "blockedCount": 1,
+      "candidateCount": 0,
+      "constraintWithheld": true
+    }
+  ]
+}

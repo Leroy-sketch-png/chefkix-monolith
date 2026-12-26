@@ -1,12 +1,18 @@
 # M-02 member acceptance handoff, 26 December 2026
 
+## Latest web recheck with existing photos
+
+**M-02 remains open.** The [new receipt](post-image-existing-photos-20261226/README.md) records 16 licensed existing photos across six classes. Thirteen had a matching YOLO box, all 16 cleared on unconfirmation, and nine showed both the title and source link in the viewport. Median time to the card title was 6,579 ms after subtracting confirmation wait. None met 3,000 ms. The historical rice image still lacked a matching YOLO box in all three runs.
+
+All 24 explicit allergen-constrained requests withheld candidates. The existing thumbnails do not meet the fresh, independently reviewed cohort protocol. The [backend source proposal](https://github.com/Leroy-sketch-png/chefkix-monolith/pull/70) now restricts the lemon-juice source to explicit lemon-juice requests. The proposed AI optimization still needs deployment and live measurement.
+
 ## Latest authenticated web recheck
 
 The [26 December UI and API receipt](web-session-20261226/README.md) records three runs each for historical chicken, rice and lemon photos on the deployed scan page. Chicken and rice displayed pair sources in all six runs. Lemon displayed graph links without pair sources. Separate authenticated API replays found matching YOLO boxes for chicken and lemon, but none for rice. Only chicken satisfied both observed conditions. Median UI times were 6,087 ms, 6,844 ms and 9,397 ms respectively, with 1/9 runs below 3 seconds. These browser-tool measurements lack deployed revision attestation or same-request API correlation. The soy test withheld one option and the saved test preference was restored and rechecked. A manual butter lookup still listed Ghee without an exact FooDB mapping or pair source. **M-02 remains open.**
 
 ## Additional source and latency proposals
 
-[Backend PR 70](https://github.com/Leroy-sketch-png/chefkix-monolith/pull/70) adds eight narrowly bound source notes on top of #68 and #69. Against the observed snapshot, the combined changes project 41/41 resolved candidates with a source eligible for the proposed frontend gate. The deployed diagnostic found 22/41. The projection does not establish source display, recipe fit or ratio accuracy. In particular, the ginger–galangal example applies to one Thai-style curry and may change flavor.
+[Backend PR 70](https://github.com/Leroy-sketch-png/chefkix-monolith/pull/70) adds eight narrowly bound source notes on top of #68 and #69. The earlier 41/41 projection counted source notes on a snapshot. It does not establish eligible recommendations. In particular, lemon-juice evidence is withheld for whole lemon, and the ginger–galangal example applies to one Thai-style curry. Recount after integration using actual requests and the frontend gate.
 
 [AI PR 45](https://github.com/Leroy-sketch-png/chefkix-ai-service/pull/45) overlaps the private proposal with YOLO, on top of #44. Its [local benchmark](https://github.com/Leroy-sketch-png/chefkix-ai-service/tree/member/m02-overlap-detector-proposal-20261226/docs/m02-detector-prefetch-20261226) used real local YOLO and pinned image embeddings, a synthetic reference bank and a simulated two-second proposal. Three paired runs per historical image preserved identity and boxes in all nine pairs. Median times were 4,266 → 3,060 ms for chicken, 4,124 → 3,442 ms for rice and 4,416 → 3,189 ms for lemon. These are local scheduling results. The private model, production latency and three-second target remain unverified.
 

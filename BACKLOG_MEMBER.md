@@ -1,5 +1,12 @@
 # Iron Chef — MEMBER backlog
 
+## M-02 — nghiệm thu bổ sung bằng ảnh có sẵn ngày 26/12/2026
+
+- **Còn mở.** [Biên bản web](evidence/member-m02-web-acceptance-20261226/post-image-existing-photos-20261226/README.md) ghi 16 ảnh có sẵn thuộc 6 nhóm. 13/16 lượt có hộp YOLO khớp, 16/16 xóa bảng khi bỏ xác nhận. Có 9/16 lượt thấy đồng thời tiêu đề và nguồn trong vùng nhìn.
+- Trung vị đến tiêu đề là 6.579 ms sau khi trừ chờ xác nhận. Không lượt nào dưới 3.000 ms. Ba lượt gạo lịch sử vẫn thiếu hộp YOLO khớp.
+- 24/24 yêu cầu có ràng buộc dị ứng giữ lại ứng viên. Bộ ảnh gốc mới và rà soát độc lập theo giao thức 10/12 vẫn chưa có.
+- [PR #70](https://github.com/Leroy-sketch-png/chefkix-monolith/pull/70) giới hạn nguồn nước chanh theo dạng nguyên liệu. [AI #45](https://github.com/Leroy-sketch-png/chefkix-ai-service/pull/45) là đề xuất giảm thời gian chờ, chưa xác nhận trên web. LEAD cần xem xét tích hợp và triển khai trước khi nghiệm thu lại.
+
 ## M-02 — sau khi FE #104 merge ngày 26/12/2026
 
 - **Còn mở.** FE #104 đã merge tại `1d1c71f4` lúc 07:18 UTC. Web kiểm tra sau đó vẫn hiện hai thẻ chanh thiếu nguồn riêng và chưa xác nhận được SHA đang phục vụ.

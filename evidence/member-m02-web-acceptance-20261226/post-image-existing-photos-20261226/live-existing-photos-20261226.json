@@ -1,0 +1,630 @@
+{
+  "recordedUtc": "2026-12-26T07:42:17.480Z",
+  "origin": "https://desktop-buiavs5.tail3c6ec8.ts.net",
+  "scope": "Existing licensed Wikimedia thumbnails. Exploratory live UI diagnostic, not fresh or independently adjudicated.",
+  "cases": [
+    {
+      "id": "garlic-01",
+      "label": "garlic",
+      "sha256": "45379b93860193b2ce6ce80dbbb2f48917b367bc01f0f252a080c56bcdeb4277",
+      "attribution": "",
+      "license": "CC BY 2.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Opened_garlic_bulb_with_garlic_clove.jpg",
+      "modification": "Wikimedia 1280px thumbnail",
+      "detectionHttp": 200,
+      "provider": "real",
+      "detectedNames": [
+        "garlic"
+      ],
+      "matchingLabel": true,
+      "matchingYoloBox": true,
+      "graphRequestsBeforeConfirmation": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "candidates": [
+        {
+          "alternative": "Garlic powder",
+          "resolved": true,
+          "sourceCount": 2
+        },
+        {
+          "alternative": "Shallot",
+          "resolved": true,
+          "sourceCount": 0
+        }
+      ],
+      "cardCount": 1,
+      "firstCandidate": "Garlic powder",
+      "resolvedSourceInResponse": true,
+      "matchingSourceRendered": true,
+      "timingMs": {
+        "scanToReady": 5588,
+        "confirmationWait": 55,
+        "confirmToVisibleTitle": 248,
+        "machineToVisibleTitle": 5836,
+        "machineToVisibleTitleAndSource": 5836
+      },
+      "unconfirmClearedGraph": true
+    },
+    {
+      "id": "garlic-02",
+      "label": "garlic",
+      "sha256": "9a879db4266d05920fab392e5afb1163339e1c0a392caa6f8e45e514ffa249c9",
+      "attribution": "",
+      "license": "CC BY-SA 4.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Garlic_Bulbs_and_Cloves.jpg",
+      "modification": "Wikimedia 1280px thumbnail",
+      "detectionHttp": 200,
+      "provider": "real",
+      "detectedNames": [
+        "garlic"
+      ],
+      "matchingLabel": true,
+      "matchingYoloBox": true,
+      "graphRequestsBeforeConfirmation": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "candidates": [
+        {
+          "alternative": "Garlic powder",
+          "resolved": true,
+          "sourceCount": 2
+        },
+        {
+          "alternative": "Shallot",
+          "resolved": true,
+          "sourceCount": 0
+        }
+      ],
+      "cardCount": 1,
+      "firstCandidate": "Garlic powder",
+      "resolvedSourceInResponse": true,
+      "matchingSourceRendered": true,
+      "timingMs": {
+        "scanToReady": 5994,
+        "confirmationWait": 49,
+        "confirmToVisibleTitle": 245,
+        "machineToVisibleTitle": 6239,
+        "machineToVisibleTitleAndSource": 6240
+      },
+      "unconfirmClearedGraph": true
+    },
+    {
+      "id": "garlic-03",
+      "label": "garlic",
+      "sha256": "8b998b9845d3e37b870c007c65a4edc1d995b158ca24f31a3b32a5dc7b6c0164",
+      "attribution": "",
+      "license": "CC0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Single_clove_garlic_(20240923).jpg",
+      "modification": "Wikimedia 1280px thumbnail",
+      "detectionHttp": 200,
+      "provider": "real",
+      "detectedNames": [
+        "garlic"
+      ],
+      "matchingLabel": true,
+      "matchingYoloBox": true,
+      "graphRequestsBeforeConfirmation": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "candidates": [
+        {
+          "alternative": "Garlic powder",
+          "resolved": true,
+          "sourceCount": 2
+        },
+        {
+          "alternative": "Shallot",
+          "resolved": true,
+          "sourceCount": 0
+        }
+      ],
+      "cardCount": 1,
+      "firstCandidate": "Garlic powder",
+      "resolvedSourceInResponse": true,
+      "matchingSourceRendered": true,
+      "timingMs": {
+        "scanToReady": 7905,
+        "confirmationWait": 48,
+        "confirmToVisibleTitle": 289,
+        "machineToVisibleTitle": 8194,
+        "machineToVisibleTitleAndSource": 8194
+      },
+      "unconfirmClearedGraph": true
+    },
+    {
+      "id": "carrot-01",
+      "label": "carrot",
+      "sha256": "da9cb6ac33fdaf903bb4d5686dbce8289c3e7f730ce32ad7197f4b3aa3c9cc1a",
+      "attribution": "",
+      "license": "CC0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Carrot_bunches.jpg",
+      "modification": "Wikimedia 1280px thumbnail",
+      "detectionHttp": 200,
+      "provider": "real",
+      "detectedNames": [
+        "carrot"
+      ],
+      "matchingLabel": true,
+      "matchingYoloBox": true,
+      "graphRequestsBeforeConfirmation": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "candidates": [
+        {
+          "alternative": "zucchini",
+          "resolved": true,
+          "sourceCount": 1
+        }
+      ],
+      "cardCount": 1,
+      "firstCandidate": "zucchini",
+      "resolvedSourceInResponse": true,
+      "matchingSourceRendered": true,
+      "timingMs": {
+        "scanToReady": 6121,
+        "confirmationWait": 63,
+        "confirmToVisibleTitle": 346,
+        "machineToVisibleTitle": 6467,
+        "machineToVisibleTitleAndSource": 6467
+      },
+      "unconfirmClearedGraph": true
+    },
+    {
+      "id": "carrot-02",
+      "label": "carrot",
+      "sha256": "7110c0ee189891139757e5cd69e071297a6c28ef69939c46f5ba0e5bab1dd285",
+      "attribution": "",
+      "license": "CC BY 2.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Bunches_of_carrots.jpg",
+      "modification": "Wikimedia 1280px thumbnail",
+      "detectionHttp": 200,
+      "provider": "real",
+      "detectedNames": [
+        "carrot"
+      ],
+      "matchingLabel": true,
+      "matchingYoloBox": true,
+      "graphRequestsBeforeConfirmation": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "candidates": [
+        {
+          "alternative": "zucchini",
+          "resolved": true,
+          "sourceCount": 1
+        }
+      ],
+      "cardCount": 1,
+      "firstCandidate": "zucchini",
+      "resolvedSourceInResponse": true,
+      "matchingSourceRendered": true,
+      "timingMs": {
+        "scanToReady": 5667,
+        "confirmationWait": 60,
+        "confirmToVisibleTitle": 236,
+        "machineToVisibleTitle": 5903,
+        "machineToVisibleTitleAndSource": 5904
+      },
+      "unconfirmClearedGraph": true
+    },
+    {
+      "id": "carrot-03",
+      "label": "carrot",
+      "sha256": "aae481f69aa4376100a5a4f6ca7e61d523fc49e9baa1fe824b58de2cee453596",
+      "attribution": "",
+      "license": "CC BY 2.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Carrot_harvest.jpg",
+      "modification": "Wikimedia 1280px thumbnail",
+      "detectionHttp": 200,
+      "provider": "real",
+      "detectedNames": [
+        "carrot"
+      ],
+      "matchingLabel": true,
+      "matchingYoloBox": true,
+      "graphRequestsBeforeConfirmation": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "candidates": [
+        {
+          "alternative": "zucchini",
+          "resolved": true,
+          "sourceCount": 1
+        }
+      ],
+      "cardCount": 1,
+      "firstCandidate": "zucchini",
+      "resolvedSourceInResponse": true,
+      "matchingSourceRendered": true,
+      "timingMs": {
+        "scanToReady": 8375,
+        "confirmationWait": 51,
+        "confirmToVisibleTitle": 425,
+        "machineToVisibleTitle": 8800,
+        "machineToVisibleTitleAndSource": 8800
+      },
+      "unconfirmClearedGraph": true
+    },
+    {
+      "id": "tomato-01",
+      "label": "tomato",
+      "sha256": "8b8ce134acb743239dc07b639875e044caae6810ddef7fd69eb77643fa622437",
+      "attribution": "",
+      "license": "CC BY-SA 4.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Fresh_Tomatoes.jpg",
+      "modification": "Wikimedia 1280px thumbnail",
+      "detectionHttp": 200,
+      "provider": "real",
+      "detectedNames": [
+        "tomato"
+      ],
+      "matchingLabel": true,
+      "matchingYoloBox": true,
+      "graphRequestsBeforeConfirmation": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "candidates": [
+        {
+          "alternative": "Canned tomatoes",
+          "resolved": true,
+          "sourceCount": 1
+        }
+      ],
+      "cardCount": 1,
+      "firstCandidate": "Canned tomatoes",
+      "resolvedSourceInResponse": true,
+      "matchingSourceRendered": true,
+      "timingMs": {
+        "scanToReady": 5566,
+        "confirmationWait": 67,
+        "confirmToVisibleTitle": 346,
+        "machineToVisibleTitle": 5913,
+        "machineToVisibleTitleAndSource": null
+      },
+      "unconfirmClearedGraph": true
+    },
+    {
+      "id": "tomato-02",
+      "label": "tomato",
+      "sha256": "b8daf2ea47f76c501e903ad6dfadb4df4a3c522ed3c903ecaea6d56d3a55fa51",
+      "attribution": "",
+      "license": "CC BY-SA 2.5",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Tomatoes.JPG",
+      "modification": "Wikimedia 1280px thumbnail",
+      "detectionHttp": 200,
+      "provider": "real",
+      "detectedNames": [
+        "tomato"
+      ],
+      "matchingLabel": true,
+      "matchingYoloBox": false,
+      "graphRequestsBeforeConfirmation": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "candidates": [
+        {
+          "alternative": "Canned tomatoes",
+          "resolved": true,
+          "sourceCount": 1
+        }
+      ],
+      "cardCount": 1,
+      "firstCandidate": "Canned tomatoes",
+      "resolvedSourceInResponse": true,
+      "matchingSourceRendered": true,
+      "timingMs": {
+        "scanToReady": 15319,
+        "confirmationWait": 46,
+        "confirmToVisibleTitle": 347,
+        "machineToVisibleTitle": 15666,
+        "machineToVisibleTitleAndSource": null
+      },
+      "unconfirmClearedGraph": true
+    },
+    {
+      "id": "tomato-03",
+      "label": "tomato",
+      "sha256": "d8a96e1311f647a88f8ce9ed6297cb413db69d629b21332b48ba56d233422bb1",
+      "attribution": "",
+      "license": "CC BY-SA 4.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Fresh_Tomato%27s.jpg",
+      "modification": "Wikimedia 1280px thumbnail",
+      "detectionHttp": 200,
+      "provider": "real",
+      "detectedNames": [
+        "tomato"
+      ],
+      "matchingLabel": true,
+      "matchingYoloBox": true,
+      "graphRequestsBeforeConfirmation": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "candidates": [
+        {
+          "alternative": "Canned tomatoes",
+          "resolved": true,
+          "sourceCount": 1
+        }
+      ],
+      "cardCount": 1,
+      "firstCandidate": "Canned tomatoes",
+      "resolvedSourceInResponse": true,
+      "matchingSourceRendered": true,
+      "timingMs": {
+        "scanToReady": 6612,
+        "confirmationWait": 45,
+        "confirmToVisibleTitle": 251,
+        "machineToVisibleTitle": 6864,
+        "machineToVisibleTitleAndSource": null
+      },
+      "unconfirmClearedGraph": true
+    },
+    {
+      "id": "potato-01",
+      "label": "potato",
+      "sha256": "254340ebec69ca435b0814f352e04c4caff959bb3dd099232f2a2e2de05126d6",
+      "attribution": "",
+      "license": "CC0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Potatoes_-_Massachusetts.jpg",
+      "modification": "Wikimedia 1280px thumbnail",
+      "detectionHttp": 200,
+      "provider": "real",
+      "detectedNames": [
+        "potato"
+      ],
+      "matchingLabel": true,
+      "matchingYoloBox": true,
+      "graphRequestsBeforeConfirmation": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "candidates": [
+        {
+          "alternative": "sweet potato",
+          "resolved": true,
+          "sourceCount": 1
+        }
+      ],
+      "cardCount": 1,
+      "firstCandidate": "sweet potato",
+      "resolvedSourceInResponse": true,
+      "matchingSourceRendered": true,
+      "timingMs": {
+        "scanToReady": 6647,
+        "confirmationWait": 52,
+        "confirmToVisibleTitle": 337,
+        "machineToVisibleTitle": 6983,
+        "machineToVisibleTitleAndSource": null
+      },
+      "unconfirmClearedGraph": true
+    },
+    {
+      "id": "potato-03",
+      "label": "potato",
+      "sha256": "0560495f3de0d9f70c13ada833833ebf13c20bae3521b09fffc6c0eeeb4fcfec",
+      "attribution": "",
+      "license": "CC BY 4.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Red_potatoes.jpg",
+      "modification": "Wikimedia 1280px thumbnail",
+      "detectionHttp": 200,
+      "provider": "real",
+      "detectedNames": [
+        "potato"
+      ],
+      "matchingLabel": true,
+      "matchingYoloBox": true,
+      "graphRequestsBeforeConfirmation": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "candidates": [
+        {
+          "alternative": "sweet potato",
+          "resolved": true,
+          "sourceCount": 1
+        }
+      ],
+      "cardCount": 1,
+      "firstCandidate": "sweet potato",
+      "resolvedSourceInResponse": true,
+      "matchingSourceRendered": true,
+      "timingMs": {
+        "scanToReady": 7056,
+        "confirmationWait": 64,
+        "confirmToVisibleTitle": 293,
+        "machineToVisibleTitle": 7349,
+        "machineToVisibleTitleAndSource": null
+      },
+      "unconfirmClearedGraph": true
+    },
+    {
+      "id": "banana-01",
+      "label": "banana",
+      "sha256": "27d45f346823d2e3c5294b8f7f09368a7eb4641b303f1902c76e67106b1b5253",
+      "attribution": "",
+      "license": "CC0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Ripe-bananas.jpg",
+      "modification": "Wikimedia 1280px thumbnail",
+      "detectionHttp": 200,
+      "provider": "real",
+      "detectedNames": [
+        "banana"
+      ],
+      "matchingLabel": true,
+      "matchingYoloBox": true,
+      "graphRequestsBeforeConfirmation": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "candidates": [
+        {
+          "alternative": "apple",
+          "resolved": true,
+          "sourceCount": 1
+        }
+      ],
+      "cardCount": 1,
+      "firstCandidate": "apple",
+      "resolvedSourceInResponse": true,
+      "matchingSourceRendered": true,
+      "timingMs": {
+        "scanToReady": 5887,
+        "confirmationWait": 68,
+        "confirmToVisibleTitle": 358,
+        "machineToVisibleTitle": 6245,
+        "machineToVisibleTitleAndSource": 6245
+      },
+      "unconfirmClearedGraph": true
+    },
+    {
+      "id": "banana-02",
+      "label": "banana",
+      "sha256": "1c6e58229d157f21641f3324877cdbf0f358ac52c7a31cca083ce0205ffdd081",
+      "attribution": "",
+      "license": "CC0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Banana-1206002_960_720.jpg",
+      "modification": "Wikimedia 1280px thumbnail",
+      "detectionHttp": 200,
+      "provider": "real",
+      "detectedNames": [
+        "banana"
+      ],
+      "matchingLabel": true,
+      "matchingYoloBox": false,
+      "graphRequestsBeforeConfirmation": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "candidates": [
+        {
+          "alternative": "apple",
+          "resolved": true,
+          "sourceCount": 1
+        }
+      ],
+      "cardCount": 1,
+      "firstCandidate": "apple",
+      "resolvedSourceInResponse": true,
+      "matchingSourceRendered": true,
+      "timingMs": {
+        "scanToReady": 5175,
+        "confirmationWait": 47,
+        "confirmToVisibleTitle": 245,
+        "machineToVisibleTitle": 5420,
+        "machineToVisibleTitleAndSource": 5420
+      },
+      "unconfirmClearedGraph": true
+    },
+    {
+      "id": "banana-03",
+      "label": "banana",
+      "sha256": "721e32672cb5de0bc3138243884c4e000a25f42942007b00c0452ae0754150e0",
+      "attribution": "",
+      "license": "CC BY-SA 4.0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Banana.jpg",
+      "modification": "Wikimedia 1280px thumbnail",
+      "detectionHttp": 200,
+      "provider": "real",
+      "detectedNames": [
+        "banana"
+      ],
+      "matchingLabel": true,
+      "matchingYoloBox": false,
+      "graphRequestsBeforeConfirmation": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "candidates": [
+        {
+          "alternative": "apple",
+          "resolved": true,
+          "sourceCount": 1
+        }
+      ],
+      "cardCount": 1,
+      "firstCandidate": "apple",
+      "resolvedSourceInResponse": true,
+      "matchingSourceRendered": true,
+      "timingMs": {
+        "scanToReady": 6343,
+        "confirmationWait": 58,
+        "confirmToVisibleTitle": 349,
+        "machineToVisibleTitle": 6691,
+        "machineToVisibleTitleAndSource": 6691
+      },
+      "unconfirmClearedGraph": true
+    },
+    {
+      "id": "apple-01",
+      "label": "apple",
+      "sha256": "54128d2068f20b53117c3e31e4d5303035a775708c4df9139886022106b58a5f",
+      "attribution": "",
+      "license": "CC0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Apple15112024.jpg",
+      "modification": "Wikimedia 1280px thumbnail",
+      "detectionHttp": 200,
+      "provider": "real",
+      "detectedNames": [
+        "apple"
+      ],
+      "matchingLabel": true,
+      "matchingYoloBox": true,
+      "graphRequestsBeforeConfirmation": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "candidates": [
+        {
+          "alternative": "pear",
+          "resolved": true,
+          "sourceCount": 1
+        }
+      ],
+      "cardCount": 1,
+      "firstCandidate": "pear",
+      "resolvedSourceInResponse": true,
+      "matchingSourceRendered": true,
+      "timingMs": {
+        "scanToReady": 7877,
+        "confirmationWait": 43,
+        "confirmToVisibleTitle": 337,
+        "machineToVisibleTitle": 8213,
+        "machineToVisibleTitleAndSource": null
+      },
+      "unconfirmClearedGraph": true
+    },
+    {
+      "id": "apple-03",
+      "label": "apple",
+      "sha256": "8e0135a276bbddbc878076466d7c8584b3e67ee5d71ca43b415fe91a54994eac",
+      "attribution": "",
+      "license": "CC0",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Apple-2924531_1920.jpg",
+      "modification": "Wikimedia 1280px thumbnail",
+      "detectionHttp": 200,
+      "provider": "real",
+      "detectedNames": [
+        "apple"
+      ],
+      "matchingLabel": true,
+      "matchingYoloBox": true,
+      "graphRequestsBeforeConfirmation": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "candidates": [
+        {
+          "alternative": "pear",
+          "resolved": true,
+          "sourceCount": 1
+        }
+      ],
+      "cardCount": 1,
+      "firstCandidate": "pear",
+      "resolvedSourceInResponse": true,
+      "matchingSourceRendered": true,
+      "timingMs": {
+        "scanToReady": 4528,
+        "confirmationWait": 61,
+        "confirmToVisibleTitle": 347,
+        "machineToVisibleTitle": 4875,
+        "machineToVisibleTitleAndSource": null
+      },
+      "unconfirmClearedGraph": true
+    }
+  ]
+}

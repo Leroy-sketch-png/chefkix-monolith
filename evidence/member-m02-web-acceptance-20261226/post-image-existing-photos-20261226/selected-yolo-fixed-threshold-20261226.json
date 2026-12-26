@@ -1,0 +1,208 @@
+{
+  "recordedUtc": "2026-12-26T07:55:08.044209+00:00",
+  "scope": "Selected existing images, raw local YOLO only. Not web or cohort acceptance.",
+  "imageId": "sha256:0c7e4370d290f119967c37b9432172d3cea0692a3b92463ef1cc39f9b307b79f",
+  "checkpointSha256": "06e0965c4ab1530a3e2e82914c204556f4e3f9ad653775874e1e46344272311f",
+  "cases": [
+    {
+      "id": "tomato-02",
+      "target": "tomato",
+      "sha256": "b8daf2ea47f76c501e903ad6dfadb4df4a3c522ed3c903ecaea6d56d3a55fa51",
+      "runs": [
+        {
+          "imageSize": 640,
+          "threshold": 0.2,
+          "elapsedMs": 3439,
+          "targetMaxConfidence": null,
+          "boxes": [
+            {
+              "label": "lemon",
+              "confidence": 0.4457
+            }
+          ]
+        },
+        {
+          "imageSize": 960,
+          "threshold": 0.2,
+          "elapsedMs": 1066,
+          "targetMaxConfidence": 0.4471,
+          "boxes": [
+            {
+              "label": "tomato",
+              "confidence": 0.4471
+            },
+            {
+              "label": "lemon",
+              "confidence": 0.4291
+            },
+            {
+              "label": "lemon",
+              "confidence": 0.3096
+            },
+            {
+              "label": "tomato",
+              "confidence": 0.2461
+            },
+            {
+              "label": "tomato",
+              "confidence": 0.2332
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "banana-02",
+      "target": "banana",
+      "sha256": "1c6e58229d157f21641f3324877cdbf0f358ac52c7a31cca083ce0205ffdd081",
+      "runs": [
+        {
+          "imageSize": 640,
+          "threshold": 0.2,
+          "elapsedMs": 461,
+          "targetMaxConfidence": null,
+          "boxes": []
+        },
+        {
+          "imageSize": 960,
+          "threshold": 0.2,
+          "elapsedMs": 793,
+          "targetMaxConfidence": null,
+          "boxes": []
+        }
+      ]
+    },
+    {
+      "id": "banana-03",
+      "target": "banana",
+      "sha256": "721e32672cb5de0bc3138243884c4e000a25f42942007b00c0452ae0754150e0",
+      "runs": [
+        {
+          "imageSize": 640,
+          "threshold": 0.2,
+          "elapsedMs": 397,
+          "targetMaxConfidence": null,
+          "boxes": [
+            {
+              "label": "mango",
+              "confidence": 0.6967
+            }
+          ]
+        },
+        {
+          "imageSize": 960,
+          "threshold": 0.2,
+          "elapsedMs": 880,
+          "targetMaxConfidence": 0.2384,
+          "boxes": [
+            {
+              "label": "banana",
+              "confidence": 0.2384
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "garlic-01",
+      "target": "garlic",
+      "sha256": "45379b93860193b2ce6ce80dbbb2f48917b367bc01f0f252a080c56bcdeb4277",
+      "runs": [
+        {
+          "imageSize": 640,
+          "threshold": 0.2,
+          "elapsedMs": 416,
+          "targetMaxConfidence": 0.9762,
+          "boxes": [
+            {
+              "label": "garlic",
+              "confidence": 0.9762
+            },
+            {
+              "label": "garlic",
+              "confidence": 0.8332
+            }
+          ]
+        },
+        {
+          "imageSize": 960,
+          "threshold": 0.2,
+          "elapsedMs": 855,
+          "targetMaxConfidence": 0.9692,
+          "boxes": [
+            {
+              "label": "garlic",
+              "confidence": 0.9692
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CHICKEN-01",
+      "target": "chicken",
+      "sha256": "eb8dd6b8ce398ae6a2659f3dd6ee2bdff330e63897d30bb8a5f7352053d0bc59",
+      "runs": [
+        {
+          "imageSize": 640,
+          "threshold": 0.2,
+          "elapsedMs": 346,
+          "targetMaxConfidence": 0.8678,
+          "boxes": [
+            {
+              "label": "chicken",
+              "confidence": 0.8678
+            }
+          ]
+        },
+        {
+          "imageSize": 960,
+          "threshold": 0.2,
+          "elapsedMs": 681,
+          "targetMaxConfidence": 0.678,
+          "boxes": [
+            {
+              "label": "chicken",
+              "confidence": 0.678
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RICE-01",
+      "target": "rice",
+      "sha256": "22e95fa3a53c13ed92fe3aed64336e00cd27ae9ab371abd1482ea4df5565e36c",
+      "runs": [
+        {
+          "imageSize": 640,
+          "threshold": 0.2,
+          "elapsedMs": 360,
+          "targetMaxConfidence": null,
+          "boxes": [
+            {
+              "label": "lemon",
+              "confidence": 0.7051
+            },
+            {
+              "label": "kiwi",
+              "confidence": 0.212
+            }
+          ]
+        },
+        {
+          "imageSize": 960,
+          "threshold": 0.2,
+          "elapsedMs": 792,
+          "targetMaxConfidence": null,
+          "boxes": [
+            {
+              "label": "lemon",
+              "confidence": 0.4454
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
