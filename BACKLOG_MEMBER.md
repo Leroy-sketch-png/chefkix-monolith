@@ -1,5 +1,12 @@
 # Iron Chef — MEMBER backlog
 
+## M-02 — kiểm tra bổ sung lúc 03:57–04:03 UTC ngày 26/12/2026
+
+- **Còn mở.** Lượt web đầy đủ có 8/9 ảnh mục tiêu hiện thẻ, 4/9 có hộp YOLO khớp, 1/9 đồng thời có nguồn cho thẻ đầu tiên. Cả 8 lượt xóa thẻ khi bỏ xác nhận. Không có yêu cầu đồ thị trước xác nhận.
+- Trung vị là 8.732 ms, 0/8 lượt dưới 3 giây. Lượt tập trung riêng có một lần gà đạt 2.453 ms với hộp và nguồn, sau đó cùng ảnh mất 8.663 ms. Chưa đạt mục tiêu ổn định.
+- Đã kiểm tra giao diện với ràng buộc đậu nành lưu trên tài khoản thử. Máy chủ giữ lại phương án do thiếu bằng chứng, giao diện không hiện thẻ. Hồ sơ đã được khôi phục và đọc lại.
+- [Biên bản, ảnh và dữ liệu mới nhất](evidence/member-m02-web-acceptance-20261226/deployed-recheck-20261226/web-followup-20261226.md). Bộ ảnh gốc mới và rà soát độc lập vẫn thiếu.
+
 ## M-02 — kết quả web lúc 03:21 UTC ngày 26/12/2026
 
 - **Còn mở.** 8/9 ảnh mục tiêu hiện thẻ, 8/8 lượt xóa thẻ khi bỏ xác nhận. Một ảnh gà không được đề xuất đúng nhãn. 4/9 ảnh có hộp YOLO khớp, chỉ 1/9 đồng thời có thẻ đầu tiên mang nguồn cho cặp.
