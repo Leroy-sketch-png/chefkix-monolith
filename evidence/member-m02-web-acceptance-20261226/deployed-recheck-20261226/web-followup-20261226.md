@@ -39,3 +39,5 @@ Thử nghiệm dùng cùng ảnh lịch sử, không tạo ảnh mới cho bộ 
 Trên cùng bộ ảnh lịch sử, lọc dự đoán sau bước loại hộp trùng của một lượt suy luận ở ngưỡng 0,05 cho thấy ảnh đầy đủ nhận đúng nhãn mục tiêu ở 5/9 ảnh với ngưỡng 0,20 và 7/9 ảnh với ngưỡng 0,10. Số cặp ảnh và nhãn được ghi là vắng mặt tăng từ 5 lên 9 ở ảnh mục tiêu và từ 3 lên 6 ở ảnh đối chứng. Hai ảnh gạo vẫn không có dự đoán gạo ở cả hai ngưỡng. Ảnh gạo 03 có điểm 0,114 với ảnh đầy đủ.
 
 Kết quả chỉ mô tả nhãn ở mức ảnh. Việc lọc sau bước loại hộp trùng có thể khác khi chạy riêng ở từng ngưỡng. Giao thức nghiệm thu vẫn cố định ngưỡng 0,20. Chưa có cơ sở độc lập để đổi ngưỡng hay công bố mức cải thiện trên web. [Kết quả](yolo-threshold-20261226.json) và [mã chẩn đoán](diagnose-yolo-threshold.py) dùng cùng mô hình và đầu vào 640.
+
+Ở ảnh gạo 01, YOLO nhận nhầm chanh với điểm 0,705 trên ảnh đầy đủ. Ở ảnh gạo 02, vùng giữa nhận nhầm đậu phụ với điểm 0,575. Cả hai ảnh không có dự đoán gạo từ 0,05 trở lên trong lượt này. Đây là dấu hiệu nhầm lớp của bộ dò trên hai ảnh đã biết. Chưa đủ bằng chứng xác định nguyên nhân trong dữ liệu huấn luyện hoặc suy rộng cho mọi ảnh gạo.
