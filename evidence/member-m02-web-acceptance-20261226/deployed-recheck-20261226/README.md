@@ -31,6 +31,14 @@ Ba lượt trên cùng ảnh gà 1 lần lượt đạt 2.037, 7.279 và 6.569 m
 - Gửi ràng buộc đậu nành tới API với gà và gạo đều nhận trạng thái thiếu bằng chứng ràng buộc và không có phương án. Lượt này không đổi hồ sơ dị ứng trên tài khoản, nên chưa chứng minh toàn bộ luồng đồng bộ hồ sơ qua giao diện. Không dùng kết quả này làm xác nhận an toàn thực phẩm.
 - [Kiểm tra đồ thị](public-graph-check-20261226.json) xác nhận API tìm kiếm và truy vấn gốc gà, gạo trả thành công. Đây là kiểm tra truy vấn nhỏ, chưa phải kiểm kê toàn bộ đồ thị.
 
+### Đối chiếu hợp đồng đang phục vụ
+
+[Kiểm tra API](deployed-contract-audit-20261226.json) cho thấy trường `method` thực sự vắng mặt ở cả hai nhãn đã kiểm tra. Trường `contextSources` có mặt trong phản hồi đồ thị, có một nguồn cho mỗi cặp của gà và danh sách rỗng cho mỗi cặp của gạo.
+
+[Bản ghi công khai](public-identities-20261226.json) cho thấy tên, nhóm, đơn vị và nội dung cạnh gạo khớp các điều kiện đối chiếu tĩnh trong bản vá. Mã tại commit triển khai được LEAD thông báo trước đó chưa có nhánh xử lý nguồn gạo. Kết quả phù hợp với khả năng bản vá chưa được triển khai. Chưa có thông tin phiên bản đang chạy để khẳng định commit hay nguyên nhân duy nhất.
+
+[Đối chiếu bốn tài liệu](source-verification-20261226.md) ghi rõ phạm vi sử dụng của từng nguồn, không xác nhận tỉ lệ hay độ phù hợp với mọi món.
+
 ## Bản triển khai và việc cần làm
 
 Kiểm tra [dấu hiệu bản dựng](public-deployment-markers-20261226.json) trên các tài nguyên JavaScript công khai chưa tìm thấy dấu hiệu đo thời gian và nguồn từng nhãn của bản FE đề xuất. Việc này không xác định chính xác commit đang chạy và không bao phủ mọi phần tải động.
