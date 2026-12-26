@@ -36,6 +36,8 @@ Chưa áp dụng phương án cắt ảnh vì chi phí và số dự đoán thê
 
 [Số liệu](yolo-fastpath-comparison.json) có thể tính lại bằng `python score-m02-yolo-fastpath.py .`.
 
+[Thử nghiệm embedding theo lô](batch-embedding/README.md) trên 116 ảnh không giảm thời gian trung vị và làm thay đổi 5/460 quyết định với bộ tham chiếu giả lập. Chưa áp dụng vào sản phẩm.
+
 ## Cần LEAD phối hợp
 
 Kiểm tra các thay đổi về độ trễ ở [AI #45](https://github.com/Leroy-sketch-png/chefkix-ai-service/pull/45), nguồn theo ngữ cảnh ở [#70](https://github.com/Leroy-sketch-png/chefkix-monolith/pull/70) và bố cục liên kết nguồn ở [FE #105](https://github.com/Leroy-sketch-png/chefkix-fe/pull/105). Sau khi tích hợp và xác nhận phiên bản đang chạy, MEMBER sẽ đo lại luồng trên web. Chưa có bằng chứng các thay đổi này đã được triển khai.

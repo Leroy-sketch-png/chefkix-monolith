@@ -1,5 +1,10 @@
 # Iron Chef — MEMBER backlog
 
+## M-02 — thử tối ưu embedding ngày 26/12/2026
+
+- **Còn mở.** Trên 116 ảnh có sẵn, xử lý các góc nhìn theo lô có trung vị 527,71 ms so với 523,85 ms khi chạy lần lượt. Có 5/460 quyết định khác nhau với bộ tham chiếu giả lập. Chưa áp dụng cách này.
+- [Biên bản thử nghiệm](evidence/member-m02-web-acceptance-20261226/full-test-split-20261226/batch-embedding/README.md) không đo độ trễ web và không xác nhận tương đương với bộ tham chiếu riêng. Các PR triển khai vẫn chờ LEAD.
+
 ## M-02 — nghiệm thu mở rộng ảnh lưu trữ ngày 26/12/2026
 
 - **Còn mở.** Trên web, 9/16 ảnh có hộp YOLO khớp; 7/16 lượt đồng thời có hộp khớp, nguồn trong vùng nhìn và xóa bảng khi bỏ xác nhận. Chín lượt hiển thị có trung vị 8.561 ms, cả chín vượt 3 giây.
