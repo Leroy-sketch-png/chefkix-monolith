@@ -2,7 +2,7 @@
 
 ## Latest authenticated web recheck
 
-The [26 December UI and API receipt](web-session-20261226/README.md) records three historical photos on the deployed scan page. Chicken and rice displayed pair sources. Lemon displayed graph links without pair sources. Separate authenticated API replays found matching YOLO boxes for chicken and lemon, but none for rice. Only chicken satisfied both observed conditions. The sampled UI times, excluding immediate confirmation, were 2,384 ms, 6,543 ms and 9,144 ms respectively. These are one-off browser-tool measurements, with no deployed revision attestation or same-request API correlation. The soy test withheld one option and the saved test preference was restored and rechecked. A manual butter lookup still listed Ghee without an exact FooDB mapping or pair source. **M-02 remains open.**
+The [26 December UI and API receipt](web-session-20261226/README.md) records three runs each for historical chicken, rice and lemon photos on the deployed scan page. Chicken and rice displayed pair sources in all six runs. Lemon displayed graph links without pair sources. Separate authenticated API replays found matching YOLO boxes for chicken and lemon, but none for rice. Only chicken satisfied both observed conditions. Median UI times were 6,087 ms, 6,844 ms and 9,397 ms respectively, with 1/9 runs below 3 seconds. These browser-tool measurements lack deployed revision attestation or same-request API correlation. The soy test withheld one option and the saved test preference was restored and rechecked. A manual butter lookup still listed Ghee without an exact FooDB mapping or pair source. **M-02 remains open.**
 
 ## Additional source and latency proposals
 
