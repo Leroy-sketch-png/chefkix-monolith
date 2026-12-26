@@ -1,12 +1,16 @@
 # M-02 member acceptance handoff, 26 December 2026
 
+## Latest authenticated web recheck
+
+The [26 December UI and API receipt](web-session-20261226/README.md) records three historical photos on the deployed scan page. Chicken and rice displayed pair sources. Lemon displayed graph links without pair sources. Separate authenticated API replays found matching YOLO boxes for chicken and lemon, but none for rice. Only chicken satisfied both observed conditions. The sampled UI times, excluding immediate confirmation, were 2,384 ms, 6,543 ms and 9,144 ms respectively. These are one-off browser-tool measurements, with no deployed revision attestation or same-request API correlation. The soy test withheld one option and the saved test preference was restored and rechecked. A manual butter lookup still listed Ghee without an exact FooDB mapping or pair source. **M-02 remains open.**
+
 ## Additional source and latency proposals
 
 [Backend PR 70](https://github.com/Leroy-sketch-png/chefkix-monolith/pull/70) adds eight narrowly bound source notes on top of #68 and #69. Against the observed snapshot, the combined changes project 41/41 resolved candidates with a source eligible for the proposed frontend gate. The deployed diagnostic found 22/41. The projection does not establish source display, recipe fit or ratio accuracy. In particular, the ginger–galangal example applies to one Thai-style curry and may change flavor.
 
 [AI PR 45](https://github.com/Leroy-sketch-png/chefkix-ai-service/pull/45) overlaps the private proposal with YOLO, on top of #44. Its [local benchmark](https://github.com/Leroy-sketch-png/chefkix-ai-service/tree/member/m02-overlap-detector-proposal-20261226/docs/m02-detector-prefetch-20261226) used real local YOLO and pinned image embeddings, a synthetic reference bank and a simulated two-second proposal. Three paired runs per historical image preserved identity and boxes in all nine pairs. Median times were 4,266 → 3,060 ms for chicken, 4,124 → 3,442 ms for rice and 4,416 → 3,189 ms for lemon. These are local scheduling results. The private model, production latency and three-second target remain unverified.
 
-The current browser session opened the deployed scan page but required sign-in to scan ingredients. No new authenticated photo-flow result or revision attestation was obtained in that session. The collection workstation still had no images to review. LEAD must review and deploy the proposed changes before MEMBER can recheck the deployed flow. M-02 remains open.
+The earlier browser session required sign-in. The later authenticated recheck above produced new observations. The collection workstation still had no images to review. LEAD must verify the deployed revision and review the remaining proposals before final acceptance. M-02 remains open.
 
 ## Latest deployed-browser check
 

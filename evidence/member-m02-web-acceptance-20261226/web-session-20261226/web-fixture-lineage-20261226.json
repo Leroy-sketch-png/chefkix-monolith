@@ -1,0 +1,82 @@
+{
+  "recordedUtc": "2026-12-26T06:31:35.628574+00:00",
+  "scope": "Authenticated API replay of the historical images used in the web UI. Request time is not UI latency. No deployed SHA attestation.",
+  "cases": [
+    {
+      "case": "chicken",
+      "imageSha256": "eb8dd6b8ce398ae6a2659f3dd6ee2bdff330e63897d30bb8a5f7352053d0bc59",
+      "http": 200,
+      "requestMs": 5951,
+      "model": "yolov8_food_ingredients+local-vision-guard",
+      "detections": [
+        {
+          "name": "chicken",
+          "confidence": 0.8678,
+          "method": "local_vision_guard",
+          "detectorEvidence": {
+            "method": "yolo",
+            "name": "chicken",
+            "confidence": 0.8678,
+            "boundingBox": {
+              "x": 0.1826,
+              "y": 0.1787,
+              "width": 0.6352,
+              "height": 0.7514
+            }
+          },
+          "hasMatchingYoloEvidence": true
+        }
+      ]
+    },
+    {
+      "case": "rice",
+      "imageSha256": "22e95fa3a53c13ed92fe3aed64336e00cd27ae9ab371abd1482ea4df5565e36c",
+      "http": 200,
+      "requestMs": 6821,
+      "model": "yolov8_food_ingredients+local-vision-guard",
+      "detections": [
+        {
+          "name": "rice",
+          "confidence": 0,
+          "method": "local_vision_guard",
+          "detectorEvidence": null,
+          "hasMatchingYoloEvidence": false
+        }
+      ]
+    },
+    {
+      "case": "lemon",
+      "imageSha256": "8c236871e7bd4d56bdb7b7e1327fa95f8a8b6c81772c5171c9411894766afd74",
+      "http": 200,
+      "requestMs": 9090,
+      "model": "yolov8_food_ingredients+local-vision-guard",
+      "detections": [
+        {
+          "name": "lemon",
+          "confidence": 0.9609,
+          "method": "local_vision_guard",
+          "detectorEvidence": {
+            "method": "yolo",
+            "name": "lemon",
+            "confidence": 0.9609,
+            "boundingBox": {
+              "x": 0.0069,
+              "y": 0,
+              "width": 0.9931,
+              "height": 0.9994
+            }
+          },
+          "hasMatchingYoloEvidence": true
+        }
+      ]
+    },
+    {
+      "case": "butter",
+      "imageSha256": "a767a86e55488d08a62c697a12c7deb74b66be4f46cbe989d897264d872792ac",
+      "http": 200,
+      "requestMs": 6365,
+      "model": "yolov8_food_ingredients+local-vision-guard",
+      "detections": []
+    }
+  ]
+}
