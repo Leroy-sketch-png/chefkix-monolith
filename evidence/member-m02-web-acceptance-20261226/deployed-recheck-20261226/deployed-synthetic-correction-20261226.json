@@ -1,0 +1,87 @@
+{
+  "recordedUtc": "2026-12-26T01:14:19.832Z",
+  "site": "https://desktop-buiavs5.tail3c6ec8.ts.net",
+  "scope": "Synthetic UI control: intentionally correct a chicken image to butter. Not recognition evidence.",
+  "graphChecks": [
+    {
+      "target": "chicken",
+      "allergens": [],
+      "http": 200,
+      "status": "recommendations",
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "candidates": [
+        "tofu",
+        "turkey"
+      ]
+    },
+    {
+      "target": "chicken",
+      "allergens": [
+        "soy"
+      ],
+      "http": 200,
+      "status": "constraint_evidence_incomplete",
+      "withheldCount": 1,
+      "blockedCount": 1,
+      "candidates": []
+    },
+    {
+      "target": "rice",
+      "allergens": [
+        "soy"
+      ],
+      "http": 200,
+      "status": "constraint_evidence_incomplete",
+      "withheldCount": 2,
+      "blockedCount": 0,
+      "candidates": []
+    }
+  ],
+  "imageSha256": "eb8dd6b8ce398ae6a2659f3dd6ee2bdff330e63897d30bb8a5f7352053d0bc59",
+  "loginHttp": 200,
+  "detection": {
+    "http": 200,
+    "labels": [
+      {
+        "name": "chicken",
+        "confidence": 0.8678
+      }
+    ]
+  },
+  "entryMode": "corrected_detection",
+  "requestsBeforeConfirmation": 0,
+  "additionalShowAction": true,
+  "graph": {
+    "http": 200,
+    "status": "recommendations",
+    "requests": [
+      {
+        "ingredientToReplace": "butter",
+        "dishName": "",
+        "dishIngredients": [
+          "butter"
+        ],
+        "allergenConstraints": [],
+        "dietaryConstraints": []
+      }
+    ],
+    "candidates": [
+      {
+        "name": "Ghee",
+        "targetResolved": true,
+        "sourceCount": 0
+      },
+      {
+        "name": "Coconut oil",
+        "targetResolved": true,
+        "sourceCount": 0
+      }
+    ]
+  },
+  "ui": {
+    "displayedCards": 2,
+    "text": "Graph-listed options for butter\n\nFilter by cooking use\nShow all graph links\nBaking\nSautéing\nRoasting\n\nThe filter uses authored cooking-use tags. Tags do not establish suitability for this recipe. Untagged links remain available under all graph links.\n\nGhee\n\nfor higher heat\n\nGraph ratio (units and suitability unverified): 1\n\nFooDB exact-name and ID mapping\n\nButter · foodb:1.0:food-id:667 → Ghee · no exact mapped record\n\nCrosswalk source\n\nFooDB compound co-presence\n\nExact FooDB IDs are not resolved for both foods; no compound comparison was made.\n\nCoconut oil\n\nvegan baking\n\nGraph ratio (units and suitability unverified): 1\n\nFooDB exact-name and ID mapping\n\nButter · foodb:1.0:food-id:667 → Coconut oil · foodb:1.0:food-id:973\n\nCrosswalk source\n\nFooDB compound co-presence\n\nCheck shared compound"
+  },
+  "unconfirmClearedGraph": true
+}

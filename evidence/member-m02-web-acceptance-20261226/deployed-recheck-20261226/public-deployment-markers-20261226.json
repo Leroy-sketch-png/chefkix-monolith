@@ -1,0 +1,293 @@
+{
+  "assets": [
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "903b70e1cce44be838721217cb95c50b5ae203a86b9cb79e4a5702b11352b47f",
+      "path": "/_next/static/chunks/webpack-243f3e9fbd42c866.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "c382df3dab1b557cc2e49df81b8e3328cb7d7c0287cace83a7ae6325e7535e84",
+      "path": "/_next/static/chunks/4bd1b696-cc729d47eba2cee4.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "7e6ca490b04b7c88b40435f1c3ca4277deb4fdd986d34b3be44a6a581937bc5f",
+      "path": "/_next/static/chunks/5881-e9f182c72204b37b.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "45d592bb62e3f90c39030ba33ea4c08fb28abb39415d98df0dffc0ef0099573b",
+      "path": "/_next/static/chunks/main-app-ce21e3e2a9c181aa.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "3b2eb946203578058d3f5dcc378fb98c8a9b0c4d72d56da4ad38eda18f0124eb",
+      "path": "/_next/static/chunks/7652-566942a07594d52b.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "3dc896e2ea5b81f58cedbeecefa6c4fcc925c6bc07327972629aceccd8b8df76",
+      "path": "/_next/static/chunks/4277-9f638e4633d45612.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "11193a3eae05bd04fee3a9401a85dc1cab51e0c0ebc3d42100b5c2b6290e43dc",
+      "path": "/_next/static/chunks/6671-aa58f70062ee21a2.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "5bc7702954a51bdc88d96b8f6a20d154078e3403bef56c813af1c9d339db9006",
+      "path": "/_next/static/chunks/9362-703b1d167c2039ac.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "15da39c99315673ddb84acc9a345a389acf3b1cbc97d349645ec56dd80867c01",
+      "path": "/_next/static/chunks/6874-414075bb21e16c80.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "648138a874e28b610d641c80a6e37acf4e078c94b845509b294f4cb48aebbd19",
+      "path": "/_next/static/chunks/7880-7674b7f5066fd89f.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "293465c1f8c32eaeb49d5bab0bba8bec739c2b69c81cf1e46bcbfa3ec0e34c80",
+      "path": "/_next/static/chunks/6766-ec0b7579a595c235.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "4e9cd2de0b21ae0323acade0c61a2df1d7b8486be163c385c16b2dad080bac30",
+      "path": "/_next/static/chunks/5528-cb21c6be48364474.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "49a49ffeec7aa5255e27ba2c1e8e9daf527f3812af14102861f0976bb7e953d6",
+      "path": "/_next/static/chunks/3211-b4289e644a6d2afe.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "0d696f6a93612f9c7e232d805f8b569a7d7726738deff4bfbe16c4499ce652bb",
+      "path": "/_next/static/chunks/9750-7d2fd785e3098d87.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "ace7a2d2bda7f530ed0cfea7212cdb33aba0f4621daf5029da2b1bdd8d77a392",
+      "path": "/_next/static/chunks/7665-9acaaf766892ec69.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "775a1733fb58ba2866de3af280d3418dabbd14eb897aed9417f5e2557ccb972d",
+      "path": "/_next/static/chunks/176-544e4e800bc3e0db.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "775d3ec09b45a1e1b2f6dd263dd549deecd055a188559dd06f24bedf93ff51a6",
+      "path": "/_next/static/chunks/4051-2da091ba2147dae8.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "754c66d07c35e12f6ba4b25d7eab4321035ca1d3cc287bde4270494aada404d5",
+      "path": "/_next/static/chunks/1268-7d90b43810df1910.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "f8b227e4fa1869950b5fffbd9b43e7c04ac521f5940be43e07e7e1b00713f21b",
+      "path": "/_next/static/chunks/5585-94dda2fd5ec16660.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "dee1b1bdedd0dc9b99864f194096362b9f4966a216f65d41d6008cc1fb8a116f",
+      "path": "/_next/static/chunks/8184-19776f19d6d8fa4e.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "0cb10fed0f62d0092b38202edfd1b73675b38eba8a38adc6a9c708f2da70d61e",
+      "path": "/_next/static/chunks/4589-c28be1ab5eea5bfe.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "de9482dc94fefb273622902ca8e9509fcd4119138ca8e8fa069aec6de05bcdb7",
+      "path": "/_next/static/chunks/8056-fcf3f701f79fd26f.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "a48e1114b62bacc7291bc312e2dee7bcd35aff5e88cb4b5ba27bf3868e7df620",
+      "path": "/_next/static/chunks/7129-063047bf67b3b024.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "5888048f0d2e1d70a874b620a06d2a7e8fb1057748727e30b1946b5047bb044b",
+      "path": "/_next/static/chunks/2507-a7bc30364cf6297a.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "bfae252daa7d2b69f2c0e5afb40f5a2798c2b4dc4d7a59fb710a82243816a98d",
+      "path": "/_next/static/chunks/4205-329550eb2ae199af.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "651777f82e4746ca021fdb8ed7ba7f6abb0cd0e7c7a642ce05c5c87ee2d01d3f",
+      "path": "/_next/static/chunks/5077-a13a942fa6ea78f7.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "a87fba275fd3c9996ffea7f3096441ab5de16e868db9d065427f777b88439273",
+      "path": "/_next/static/chunks/3294-293d9f58a7cc7b6a.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "d151d5d057fa298cfc75591b5f01e2580b4be798aaa88bb65acc122453a124e4",
+      "path": "/_next/static/chunks/5803-fbd46c538d2f9516.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "0bc34a8b1adbd65950c1d0a48caf5ee171a887f9eba49411cf5e05d8de6a6b8d",
+      "path": "/_next/static/chunks/6934-67af6fbcb5659a2c.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "03cd38a50d1dcf3980586e656d3dd73a4fe0db08b8e422bac978ebc569fd60da",
+      "path": "/_next/static/chunks/6822-021f413b5a540c39.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "06b0cfb096f8cd86cc95a529f098604368a25ff5a5e7568cc0231140dd72ad30",
+      "path": "/_next/static/chunks/4189-6afdc3b882dc2bee.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "b5ce189de4c0d324c475bd2454a02c7be36434b4c07a3be1e1d6474ccc4f28da",
+      "path": "/_next/static/chunks/3696-f6923014942aa04b.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "2ca63fc1225447a49e45dedc0f270d00c2fbeb77d4caf893bd1ce75135a910e9",
+      "path": "/_next/static/chunks/8820-376161d8bbba7b7e.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "b60e6225c2758c37f84550b71c64acc4ee0e1a07fbc4639ad1d8cef4819cef80",
+      "path": "/_next/static/chunks/5415-cc9a9e810b2059df.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "d8cca896743ef9198aeef4bcc8ad57a5aa07da4dcce424c3c53df2188c9e108d",
+      "path": "/_next/static/chunks/5411-0dd2abaf2ade0474.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "88b848b22d6d445c39c958d22fb34f8702cfea27ad19f3ba34280f788ee4fa35",
+      "path": "/_next/static/chunks/app/(main)/layout-6cda5ccd0ab8a883.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "e921745da81fa2be90194f3b969cdc02d681d407aabd8b6b75c9323fd0593a9b",
+      "path": "/_next/static/chunks/app/(main)/error-bc27cb806b41f5ac.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "ae37bc62448b9275478d096d7d3a4186ba83a60c0d20d5a8dabccc059aa17cab",
+      "path": "/_next/static/chunks/app/global-error-4ba7bfd49f20b02e.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "0ed11d8ea52350a197d84c78f9308dac42509f1130316d5638f0ca865483388d",
+      "path": "/_next/static/chunks/9519-960631a3bee5dbdf.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "3d3af5f6a1d767effcd86aac1b923a2b30d06088508f95343ee759e7e7f0e21e",
+      "path": "/_next/static/chunks/app/(main)/scan/page-993028fe08f13d7e.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "0145c7c0ff51875ebb30891cb491ccb9efbf62daedd4d27c7fa62114c57f10d4",
+      "path": "/_next/static/chunks/dc112a36-d0cf7ebc241f2eac.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "0e0b44040cf1a3467f0b187741c131c859e1471e17a057673d08172c714816a5",
+      "path": "/_next/static/chunks/3770-172ac360ace5363b.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "40861399e67fc8f7f33abdf07c3da43f39dd5c2ad81eccd09386baf598a29760",
+      "path": "/_next/static/chunks/891-214c98d693973185.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "c11d63a719e1ecd8573ac772b3a9e4429a1bb755cd2e709639c37a18ffd8663d",
+      "path": "/_next/static/chunks/app/layout-a06405ce7aba7057.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "29683dabb58ffe50645d3a07b8f56707c5c9f4bd3ba811a03812499deb692833",
+      "path": "/_next/static/chunks/app/error-07e98123fe19944f.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "127e35405e58d3c58a318dec379190588fef7dbe1ecd8f2f280f3f77b8fc67b5",
+      "path": "/_next/static/chunks/app/not-found-ddcdad43d4371238.js"
+    },
+    {
+      "http": 200,
+      "markers": [],
+      "textSha256": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683",
+      "path": "/_next/static/chunks/polyfills-42372ed130431b0a.js"
+    }
+  ],
+  "scan": {
+    "http": 200,
+    "markers": [],
+    "textSha256": "ab38417472b2d8767fbcf5cfb585b1c329ca516e04b2031d6cac62948afd9198"
+  },
+  "recordedUtc": "2026-12-26T01:02:29.0435767Z",
+  "scope": "Public HTML and same-origin script markers only. No authenticated flow or Git revision attested."
+}
