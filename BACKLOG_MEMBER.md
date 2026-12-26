@@ -2,6 +2,7 @@
 
 ## M-02 — kết quả web mới nhất ngày 26/12/2026
 
+- FE mới bổ sung đo ở cả hai chế độ quét, tách thời gian xác nhận và chờ mở đồ thị. 23 ca Jest và 4 ca Playwright với dữ liệu giả lập đã đạt tại local. Cần bật đo khi build và nghiệm thu lại trên web sau triển khai.
 - M-02 còn mở. Web đã hiển thị thẻ sau xác nhận ảnh gà và gạo. Bỏ xác nhận gạo đã xóa thẻ. Hồ sơ dị ứng thử đã giữ lại phương án và được khôi phục.
 - Khi sửa nhãn tofu thành butter, web vẫn hiện Ghee mà không thấy nguồn riêng cho cặp. Giao diện cũng chưa chứng minh nguồn nhận diện YOLO. Cần LEAD đối chiếu phiên bản triển khai và tích hợp các bản vá.
 - Ba lượt đo vùng nhìn cho mỗi ảnh có trung vị sau khi trừ thao tác xác nhận tự động là 6.293 ms với gà và 2.246 ms với gạo. Phép đo có chi phí điều khiển trình duyệt và chưa xác nhận thời gian đến thẻ có nguồn đầy đủ.

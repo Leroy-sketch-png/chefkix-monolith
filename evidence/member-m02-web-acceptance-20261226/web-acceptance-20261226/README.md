@@ -43,6 +43,8 @@ Trung vị sau phép trừ là 6.293 ms cho gà và 2.246 ms cho gạo. Có 0/3 
 
 FE [PR 104](https://github.com/Leroy-sketch-png/chefkix-fe/pull/104) đã có điều kiện giữ lại thẻ ảnh khi đích chưa phân giải hoặc thiếu nguồn hợp lệ cho cặp. Bổ sung kiểm thử qua toàn bộ màn hình sửa tofu thành butter cho cả hai chế độ. 19 ca kiểm thử liên quan đã đạt trong môi trường local. Nguồn thử trong kiểm thử là dữ liệu giả lập. Không suy ra bản sửa đã triển khai.
 
+Phép đo trước chỉ bao phủ chế độ quét một nguyên liệu. Bản FE mới theo dõi cả chế độ chuẩn, ghi riêng thời gian chờ xác nhận, chờ mở đồ thị và từ lúc mở đến khi tên gợi ý xuất hiện trong vùng nhìn. Chỉ ghi lần hiển thị đầu tiên của mỗi lượt quét. 23 ca Jest, kiểm tra kiểu, lint và build production đã đạt tại local. Bốn ca Playwright trên kích thước desktop và mobile đã đạt với dữ liệu giả lập. Xem [biên nhận kiểm thử](fe-timing-verification-20261226.json). Các số này không chứng minh độ trễ trên web đã triển khai.
+
 LEAD cần đối chiếu phiên bản FE, backend và bộ nhận diện đang phục vụ, tích hợp các PR liên quan, rồi kiểm tra vì sao web còn hiện thẻ thiếu nguồn. Sau triển khai, MEMBER cần kiểm tra lại gà, gạo, sửa nhãn, dị ứng và thẻ không có nguồn. Đo bằng mốc thời gian trong ứng dụng đến thẻ có nguồn thực sự xuất hiện và ghi riêng thời gian xác nhận.
 
 Trạm thu thập tại máy chưa có tệp ảnh mới hoặc lượt rà soát độc lập. Lần mở camera không có khung hình dùng được. Cần ảnh gốc có quyền sử dụng và người rà soát độc lập theo giao thức ngày 10/12. Không dùng ảnh lịch sử hoặc ảnh tổng hợp thay thế. Chưa có kết quả khảo sát người dùng hay phép đo trên thiết bị thật.
