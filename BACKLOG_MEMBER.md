@@ -6,6 +6,7 @@
 - Trung vị 7.832 ms cho 8 lượt hiện thẻ sau khi trừ thời gian xác nhận. 1/8 dưới 3 giây nhưng thẻ thiếu nguồn. 0/5 lượt có thẻ đầu tiên mang nguồn dưới 3 giây.
 - Backend #66 và AI #43 đã merge. FE #104 và hạ tầng #12 còn mở tại thời điểm kiểm tra. Cần xác minh phiên bản triển khai và nghiệm thu lại sau tích hợp. Bộ ảnh mới và đánh giá độc lập theo giao thức 10/12 vẫn thiếu.
 - Xem [biên bản web mới nhất](evidence/member-m02-web-acceptance-20261226/deployed-recheck-20261226/web-current-0321-20261226.md). Các mục sau lưu lịch sử các lượt trước.
+- [AI #44](https://github.com/Leroy-sketch-png/chefkix-ai-service/pull/44) thử xử lý song song. Thử nghiệm cục bộ với đề xuất giả lập giảm 0,58–0,80 giây. Tăng kích thước YOLO từ 640 lên 960 không cải thiện số nhãn mục tiêu đúng trên 9 ảnh lịch sử và làm chậm hơn.
 
 ## M-02 — web sau khi merge backend và AI ngày 26/12/2026
 
