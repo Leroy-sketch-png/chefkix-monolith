@@ -2,6 +2,7 @@
 
 ## M-02 — nghiệm thu lại web ngày 26/12/2026
 
+- Lượt bổ sung đo đến khi tiêu đề và nguồn cùng hiện trong vùng nhìn. Gạo 6.430 ms nhưng thiếu hộp YOLO khớp. Tỏi 9.788 ms và khoai tây 8.125 ms có hộp, nguồn và bỏ xác nhận đạt. Cả hai vượt mốc 3.000 ms. [Số liệu đo nguồn](evidence/member-m02-web-acceptance-20261226/live-recheck-20261226/source-timing-summary.json).
 - **Còn mở.** Lượt trình duyệt có đăng nhập với 7 ảnh lưu trữ cho 3 thẻ có nguồn trong vùng nhìn. Gạo thiếu hộp YOLO khớp. Tỏi và khoai tây có hộp, nguồn và xóa kết quả khi bỏ xác nhận. Cả hai mất lần lượt 8.075 ms và 7.895 ms sau khi trừ thời gian chờ xác nhận, vượt mốc 3.000 ms.
 - Gà không trả nhãn đích trong lượt này. Chanh, ớt chuông và trứng không có ứng viên được giải quyết kèm nguồn phù hợp trong phản hồi. 6/6 lượt đã xác nhận xóa bảng khi bỏ chọn. Chưa xác minh SHA đang chạy trên web.
 - API có đăng nhập đạt 4/4 kiểm tra ràng buộc đậu nành, tên ngoài đồ thị và tên không thuộc danh sách nguyên liệu. Không thay đổi hồ sơ tài khoản. Đây chưa phải kiểm tra an toàn dị ứng tổng quát.

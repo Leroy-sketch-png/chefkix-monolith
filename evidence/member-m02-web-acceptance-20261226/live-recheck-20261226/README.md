@@ -1,5 +1,13 @@
 # M-02 — nghiệm thu lại trên web ngày 26/12/2026
 
+## Đo trực tiếp đến nguồn hiển thị
+
+Lượt chạy bổ sung dùng cùng bảy ảnh và kiểm tra tiêu đề cùng liên kết nguồn trong vùng nhìn ở cùng khung hình. [Kết quả từng lượt](browser-live-source-timing.json) và [bảng tổng hợp](source-timing-summary.json) lưu thời gian chờ xác nhận riêng.
+
+Gạo, tỏi và khoai tây có nguồn hiển thị sau lần lượt 6.430, 9.788 và 8.125 ms thời gian máy. Gạo thiếu hộp YOLO khớp. Hai lượt tỏi và khoai tây có hộp, nguồn và xóa kết quả khi bỏ xác nhận. Cả 2/2 đều vượt 3.000 ms. Các số này thuộc lượt chạy bổ sung, có thể khác lượt trước do thời gian xử lý thay đổi.
+
+`live-acceptance-visible-source.mjs` ghi thời điểm đầu tiên tiêu đề và liên kết cùng xuất hiện, kiểm tra liên kết khớp nguồn trong phản hồi. `summarize-source-timing.py` tính bảng tổng hợp.
+
 **M-02 còn mở.** Lượt trình duyệt có đăng nhập dùng bảy ảnh lưu trữ. Thời gian đo đến lúc tiêu đề thẻ hiện trong vùng nhìn, tách thời gian chờ bấm xác nhận. Nguồn tương ứng được kiểm tra riêng trong vùng nhìn sau khi thẻ hiện. Chưa đo chính xác thời điểm nguồn bắt đầu hiển thị. Không xác minh được SHA đang phục vụ trên web.
 
 | Ảnh | Hộp YOLO khớp | Nguồn hiện trong vùng nhìn | Bỏ xác nhận xóa kết quả | Thời gian máy |
