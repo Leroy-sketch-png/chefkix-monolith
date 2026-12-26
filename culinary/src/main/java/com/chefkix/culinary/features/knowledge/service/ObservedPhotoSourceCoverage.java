@@ -125,7 +125,19 @@ final class ObservedPhotoSourceCoverage {
                     new ContextSource("RECIPE_EXAMPLE", "The Flexitarian — Matar Paneer with Tofu",
                             "https://theflexitarian.co.uk/recipe-items/matar-paneer-with-tofu/",
                             "The curry recipe offers paneer in place of tofu. Paneer contains milk. The graph ratio and scanned dish are unverified.",
-                            "Công thức cà ri cho phép dùng paneer thay đậu phụ. Paneer chứa sữa. Chưa xác minh tỉ lệ đồ thị và món trong ảnh."))
+                            "Công thức cà ri cho phép dùng paneer thay đậu phụ. Paneer chứa sữa. Chưa xác minh tỉ lệ đồ thị và món trong ảnh.")),
+            new Relation("mushrooms", "Mushrooms", "produce", List.of("button mushrooms", "champignon", "mushroom"),
+                    List.of("g", "cups sliced"), List.of(), "Eggplant", "for texture", 1.0,
+                    new ContextSource("RECIPE_EXAMPLE", "Nigel Slater — Spiced Mushrooms on Naan",
+                            "https://www.theguardian.com/lifeandstyle/2013/jan/19/nigel-slater-spiced-mushrooms-naan",
+                            "The recipe offers aubergine in place of mushrooms. The graph ratio and scanned dish are unverified.",
+                            "Công thức nấm cà ri ăn với naan cho phép dùng cà tím thay nấm. Chưa xác minh tỉ lệ đồ thị và món trong ảnh.")),
+            new Relation("ginger", "Ginger", "produce", List.of("fresh ginger", "ginger root", "gung", "jengibre", "minced ginger"),
+                    List.of("piece", "tbsp grated", "tsp ground"), List.of(), "Galangal", "in thai cooking", 1.0,
+                    new ContextSource("RECIPE_EXAMPLE", "Rainbow Plant Life — Butternut Squash Curry",
+                            "https://rainbowplantlife.com/thai-butternut-squash-chickpea-curry/",
+                            "The Thai-style curry note offers galangal in place of ginger. Flavor differs; the graph ratio and scanned dish are unverified.",
+                            "Ghi chú món cà ri kiểu Thái cho phép dùng riềng thay gừng. Hương vị khác nhau. Chưa xác minh tỉ lệ và món trong ảnh."))
     );
 
     static List<ContextSource> references(KnowledgeIngredient ingredient, KnowledgeIngredient.Substitution edge) {

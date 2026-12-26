@@ -33,7 +33,9 @@ class AdditionalPhotoSourceCoverageTest {
         record Key(String source, String target) {}
         var expected = Map.of(
                 new Key("garlic", "Shallot"), "sshomestead.org",
+                new Key("ginger", "Galangal"), "rainbowplantlife.com",
                 new Key("lemon", "Rice vinegar"), "wholeheartedeats.com",
+                new Key("mushrooms", "Eggplant"), "theguardian.com",
                 new Key("onion", "Leek"), "bbcgoodfood.com",
                 new Key("salmon", "Arctic char"), "tamu.edu",
                 new Key("spinach", "Swiss chard"), "thekitchn.com",

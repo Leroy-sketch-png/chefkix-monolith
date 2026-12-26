@@ -6,7 +6,7 @@ import sys
 import urllib.request
 
 URL = 'https://desktop-buiavs5.tail3c6ec8.ts.net/api/v1/knowledge/ingredients'
-NAMES = {'garlic', 'lemon', 'onion', 'salmon', 'spinach', 'tofu'}
+NAMES = {'garlic', 'ginger', 'lemon', 'mushrooms', 'onion', 'salmon', 'spinach', 'tofu'}
 FIELDS = ('canonicalName', 'name', 'category', 'aliases', 'commonUnits', 'allergenFlags', 'isCommon', 'substitutions')
 if len(sys.argv) != 2:
     raise SystemExit('Pass a new output path')

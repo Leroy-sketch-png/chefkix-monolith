@@ -1,5 +1,5 @@
 {
-  "capturedUtc": "2026-12-26T05:54:50.087572+00:00",
+  "capturedUtc": "2026-12-26T06:06:14.237807+00:00",
   "source": "https://desktop-buiavs5.tail3c6ec8.ts.net/api/v1/knowledge/ingredients",
   "scope": "Public metadata only. No image, profile, or deployment attestation.",
   "ingredients": [
@@ -35,6 +35,43 @@
           "alternative": "Shallot",
           "context": "in sauteing",
           "ratio": 1.5,
+          "culinaryUses": null,
+          "techniqueEvidence": null,
+          "memberCatalogVersion": null
+        }
+      ]
+    },
+    {
+      "canonicalName": "ginger",
+      "name": "Ginger",
+      "category": "produce",
+      "aliases": [
+        "fresh ginger",
+        "ginger root",
+        "gung",
+        "jengibre",
+        "minced ginger"
+      ],
+      "commonUnits": [
+        "piece",
+        "tbsp grated",
+        "tsp ground"
+      ],
+      "allergenFlags": [],
+      "isCommon": true,
+      "substitutions": [
+        {
+          "alternative": "Ground ginger",
+          "context": "in baking",
+          "ratio": 0.25,
+          "culinaryUses": null,
+          "techniqueEvidence": null,
+          "memberCatalogVersion": null
+        },
+        {
+          "alternative": "Galangal",
+          "context": "in thai cooking",
+          "ratio": 1.0,
           "culinaryUses": null,
           "techniqueEvidence": null,
           "memberCatalogVersion": null
@@ -106,6 +143,40 @@
           "alternative": "Rice vinegar",
           "context": "for acidity",
           "ratio": 0.5,
+          "culinaryUses": null,
+          "techniqueEvidence": null,
+          "memberCatalogVersion": null
+        }
+      ]
+    },
+    {
+      "canonicalName": "mushrooms",
+      "name": "Mushrooms",
+      "category": "produce",
+      "aliases": [
+        "button mushrooms",
+        "champignon",
+        "mushroom"
+      ],
+      "commonUnits": [
+        "g",
+        "cups sliced"
+      ],
+      "allergenFlags": [],
+      "isCommon": true,
+      "substitutions": [
+        {
+          "alternative": "Shiitake mushrooms",
+          "context": "for umami",
+          "ratio": 1.0,
+          "culinaryUses": null,
+          "techniqueEvidence": null,
+          "memberCatalogVersion": null
+        },
+        {
+          "alternative": "Eggplant",
+          "context": "for texture",
+          "ratio": 1.0,
           "culinaryUses": null,
           "techniqueEvidence": null,
           "memberCatalogVersion": null

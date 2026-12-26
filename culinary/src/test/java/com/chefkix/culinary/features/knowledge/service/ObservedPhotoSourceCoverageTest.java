@@ -127,8 +127,8 @@ class ObservedPhotoSourceCoverageTest {
         var expected = Map.ofEntries(
                 Map.entry("bell pepper", Set.of("Poblano pepper")),
                 Map.entry("eggs", Set.of("Flax egg (1 tbsp ground flax + 3 tbsp water)", "Aquafaba (3 tbsp)")),
-                Map.entry("ginger", Set.of("Ground ginger")), Map.entry("lemon", Set.of("Lime", "Rice vinegar")),
-                Map.entry("mushrooms", Set.of("Shiitake mushrooms")), Map.entry("onion", Set.of("Shallot", "Leek")),
+                Map.entry("ginger", Set.of("Ground ginger", "Galangal")), Map.entry("lemon", Set.of("Lime", "Rice vinegar")),
+                Map.entry("mushrooms", Set.of("Shiitake mushrooms", "Eggplant")), Map.entry("onion", Set.of("Shallot", "Leek")),
                 Map.entry("salmon", Set.of("Trout", "Arctic char")), Map.entry("shrimp", Set.of("Scallops")),
                 Map.entry("spinach", Set.of("Kale", "Swiss chard")), Map.entry("tofu", Set.of("Tempeh", "Paneer")));
         var mapper = new ObjectMapper();
