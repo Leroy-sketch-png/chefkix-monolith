@@ -1,5 +1,11 @@
 # Iron Chef — MEMBER backlog
 
+## M-02 — sau khi FE #104 merge ngày 26/12/2026
+
+- **Còn mở.** FE #104 đã merge tại `1d1c71f4` lúc 07:18 UTC. Web kiểm tra sau đó vẫn hiện hai thẻ chanh thiếu nguồn riêng và chưa xác nhận được SHA đang phục vụ.
+- Gà có hộp YOLO và nguồn trong vùng nhìn, mất 6.225 ms. Gạo thiếu hộp YOLO khớp, mất 5.977 ms và liên kết nguồn nằm ngoài vùng nhìn. Cả ba lượt bỏ xác nhận đều xóa bảng.
+- [Biên bản sau merge](evidence/member-m02-web-acceptance-20261226/post-fe-merge-20261226/README.md). LEAD xác nhận triển khai và tích hợp các PR còn mở. Bộ ảnh gốc mới cùng rà soát độc lập vẫn thiếu.
+
 ## M-02 — nghiệm thu cùng phiên trên web lúc 07:00 UTC ngày 26/12/2026
 
 - **Còn mở.** Gà có hộp YOLO khớp và thẻ đậu phụ có nguồn trong vùng nhìn. Gạo có thẻ gạo súp lơ nhưng thiếu hộp YOLO khớp, liên kết nguồn nằm ngoài vùng nhìn khi đo. Chanh có hộp YOLO nhưng chưa có nguồn cho hai đích trả về.
