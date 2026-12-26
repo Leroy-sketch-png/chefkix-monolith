@@ -1,5 +1,7 @@
 # M-02 — nghiệm thu web và đối chiếu YOLO ngày 26/12/2026
 
+Xem [lượt kiểm tra mở rộng 14 ảnh và bằng chứng hộp YOLO](expanded-audit-20261226.md) để đối chiếu kết quả mới hơn.
+
 **M-02 còn mở.** Đã chạy giao diện đã đăng nhập trên web GPD bằng ảnh lịch sử. Giao diện có thể hiện gợi ý sau xác nhận, nhưng chưa chứng minh đầy đủ nguồn nhận diện YOLO hoặc nguồn riêng của từng cặp thay thế. Chưa xác nhận phiên bản đang chạy trùng các PR mới.
 
 ## Kết quả trên web

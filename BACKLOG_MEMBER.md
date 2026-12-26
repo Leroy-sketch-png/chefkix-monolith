@@ -1,5 +1,12 @@
 # Iron Chef — MEMBER backlog
 
+## M-02 — kiểm tra mở rộng và nguồn hộp YOLO ngày 26/12/2026
+
+- Còn mở. Trong 9 ảnh mục tiêu lịch sử, 8 ảnh hiện thẻ, 5 thẻ đầu có nguồn riêng đúng cấu trúc. Ba lượt gạo thiếu nguồn; một ảnh gà không được đề xuất đúng. Một ảnh gà đã nấu được đề xuất với điểm 0.
+- 8/8 lượt hiện thẻ xóa kết quả khi bỏ xác nhận. Độ trễ 5.937–9.489 ms sau khi trừ chờ xác nhận, trung vị 6.920 ms. Không lượt nào dưới 3 giây.
+- Web chưa cung cấp nguồn nhận diện từng nhãn. AI và FE bổ sung bằng chứng hộp YOLO riêng, phân biệt trường hợp chỉ có kiểm tra ảnh, và chuyển tiếp số đo từng bước. Kiểm thử local đạt 73 ca AI, 45 ca FE, kiểm tra kiểu và lint đạt. Chưa triển khai bản sửa.
+- [Biên bản mở rộng](evidence/member-m02-web-acceptance-20261226/deployed-recheck-20261226/expanded-audit-20261226.md) lưu kết quả web, chẩn đoán YOLO local và việc còn thiếu. Bộ ảnh mới có rà soát độc lập chưa có.
+
 ## M-02 — phân tích độ trễ theo giai đoạn ngày 26/12/2026
 
 - M-02 còn mở. Sáu lượt web cho trung vị 6.038,5 ms ở yêu cầu nhận diện và 230 ms ở yêu cầu đồ thị. Hai lượt có số đo máy chủ báo tổng xử lý trên 5 giây, trong khi suy luận YOLO khoảng 0,35 giây.
