@@ -6,6 +6,12 @@
     "PhotoSubstitutionContextSources.java": "c981bc6c73fff1b0b1a5af3faaf0f358936aea0ba93ba4ffb53ebd6fd56f94bf",
     "PhotoSubstitutionContextSourcesTest.java": "15b25da2daed8bab564ce206d3e2533a640aef55c53dc7b315c443a6008233cf"
   },
+  "testedWorkingTreeLineEndings": "CRLF",
+  "gitBlobContentSha256": {
+    "PhotoSubstitutionContextSources.java": "8dc51c83a36276083112dd4babc6cbf137352c205e38f8ea8fe66b88f7e08f16",
+    "PhotoSubstitutionContextSourcesTest.java": "99b0a9c12e25289391e34b6f0e6010f90be45bdcff9aca1987449e8a0328e1f4"
+  },
+  "tests": {"run": 13, "failures": 0, "errors": 0, "skipped": 0},
   "logSha256": "4ec97a6cef07837a83d566ab75009a99cb9e79fabdc42554e87869260cd6369b",
   "exitCode": 0
 }
