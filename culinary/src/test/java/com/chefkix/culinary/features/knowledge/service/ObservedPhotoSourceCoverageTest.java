@@ -127,10 +127,10 @@ class ObservedPhotoSourceCoverageTest {
         var expected = Map.ofEntries(
                 Map.entry("bell pepper", Set.of("Poblano pepper")),
                 Map.entry("eggs", Set.of("Flax egg (1 tbsp ground flax + 3 tbsp water)", "Aquafaba (3 tbsp)")),
-                Map.entry("ginger", Set.of("Ground ginger")), Map.entry("lemon", Set.of("Lime")),
-                Map.entry("mushrooms", Set.of("Shiitake mushrooms")), Map.entry("onion", Set.of("Shallot")),
-                Map.entry("salmon", Set.of("Trout")), Map.entry("shrimp", Set.of("Scallops")),
-                Map.entry("spinach", Set.of("Kale")), Map.entry("tofu", Set.of("Tempeh")));
+                Map.entry("ginger", Set.of("Ground ginger")), Map.entry("lemon", Set.of("Lime", "Rice vinegar")),
+                Map.entry("mushrooms", Set.of("Shiitake mushrooms")), Map.entry("onion", Set.of("Shallot", "Leek")),
+                Map.entry("salmon", Set.of("Trout", "Arctic char")), Map.entry("shrimp", Set.of("Scallops")),
+                Map.entry("spinach", Set.of("Kale", "Swiss chard")), Map.entry("tofu", Set.of("Tempeh", "Paneer")));
         var mapper = new ObjectMapper();
         try (var stream = Objects.requireNonNull(getClass().getResourceAsStream("/m02/observed-ingredients-20261226.json"))) {
             var ingredients = mapper.readTree(stream).path("ingredients");

@@ -146,7 +146,7 @@ class PhotoSubstitutionContextSourcesTest {
     }
 
     @Test
-    void lemonLimeSourceReachesOnlyTheResolvedCandidateWithoutOverridingConstraints() {
+    void lemonSourcesDoNotResolveTargetsOrOverrideConstraints() {
         var lemon = KnowledgeIngredient.builder().canonicalName("lemon").name("Lemon")
                 .aliases(List.of("fresh lemon", "lemon juice", "lemon zest")).category("produce")
                 .commonUnits(List.of("whole", "tbsp juice", "tsp zest")).allergenFlags(List.of()).isCommon(true)
@@ -166,7 +166,10 @@ class PhotoSubstitutionContextSourcesTest {
         assertThat(limeCandidate.targetResolved()).isTrue();
         assertThat(limeCandidate.contextSources()).extracting(source -> source.kind())
                 .containsExactly("SUBSTITUTION_GUIDE");
-        assertThat(response.candidates().get(1).contextSources()).isEmpty();
+        var vinegarCandidate = response.candidates().get(1);
+        assertThat(vinegarCandidate.targetResolved()).isFalse();
+        assertThat(vinegarCandidate.contextSources()).extracting(source -> source.url())
+                .containsExactly("https://www.wholeheartedeats.com/lemon-juice-substitutes/");
         var constrained = service.resolvePhotoSubstitutions(new PhotoSubstitutionRequest(
                 "Lemon", "", List.of("Lemon"), List.of("peanuts"), List.of()));
         assertThat(constrained.status()).isEqualTo("constraint_evidence_incomplete");
