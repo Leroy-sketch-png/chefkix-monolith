@@ -138,18 +138,6 @@ public class RecipeHelper {
     }
 
     public void handleTimerStop(CookingSession session, int stepNumber) {
-        if (session.getActiveTimers() == null) {
-            session.setActiveTimers(new ArrayList<>());
-        }
-        if (session.getCompletedSteps() == null) {
-            session.setCompletedSteps(new ArrayList<>());
-        }
-
-        session.getActiveTimers().removeIf(t -> t.getStepNumber() == stepNumber);
-        if (!session.getCompletedSteps().contains(stepNumber)) {
-            session.getCompletedSteps().add(stepNumber);
-        }
-
         Recipe recipe = recipeRepository.findById(session.getRecipeId())
                 .orElseThrow(() -> new AppException(ErrorCode.RECIPE_NOT_FOUND));
 
@@ -160,6 +148,10 @@ public class RecipeHelper {
         // Timer completion is an observation, not navigation. The cook may be
         // reviewing a substitution or another step when the timer expires;
         // only the explicit step-navigation command may change currentStep.
+        if (session.getActiveTimers() == null) {
+            session.setActiveTimers(new ArrayList<>());
+        }
+        session.getActiveTimers().removeIf(t -> t.getStepNumber() == stepNumber);
     }
 
     public TimerEventType validateAndParseTimerEvent(String userId, CookingSession session, TimerEventRequest request) {

@@ -816,10 +816,16 @@ public class CookingSessionService {
         }
 
         boolean alreadyCompleted = session.getCompletedSteps().contains(stepNumber);
+        boolean timerStopped = session.getActiveTimers() != null
+                && session.getActiveTimers().removeIf(timer -> timer.getStepNumber() == stepNumber);
         
         if (!alreadyCompleted) {
             session.getCompletedSteps().add(stepNumber);
+        }
+        if (!alreadyCompleted || timerStopped) {
             sessionRepository.save(session);
+        }
+        if (!alreadyCompleted) {
             log.info("Step {} completed for session {} by user {}", stepNumber, sessionId, userId);
         }
 

@@ -1244,6 +1244,8 @@ class CookingSessionServiceTest {
         String sessionId = "session-step-1";
         CookingSession session = buildActiveSession(userId, sessionId, "recipe-multi-step");
         session.setCompletedSteps(new ArrayList<>());
+        session.setActiveTimers(new ArrayList<>(List.of(
+            CookingSession.ActiveTimer.builder().stepNumber(1).remainingSeconds(10).build())));
         Recipe recipe = buildRecipeWithSteps("recipe-multi-step", "Two Step Stew", 2);
 
         when(sessionRepository.findById(sessionId)).thenReturn(Optional.of(session));
@@ -1258,6 +1260,7 @@ class CookingSessionServiceTest {
         assertThat(resp1.getCompletedSteps()).containsExactly(1);
         assertThat(resp1.getTotalSteps()).isEqualTo(2);
         assertThat(resp1.isAllStepsComplete()).isFalse();
+        assertThat(session.getActiveTimers()).isEmpty();
         assertThat(resp1.isAlreadyCompleted()).isFalse();
         verify(sessionRepository, times(1)).save(session);
 
