@@ -1,0 +1,57 @@
+{
+  "cases": 7,
+  "fullAcceptanceUnder3000ms": 0,
+  "visibleSourcedResults": 3,
+  "matchingYoloAndVisibleSourceAndUnconfirm": 2,
+  "visibleSourcedMachineMedianMs": 7895,
+  "strictMachineMedianMs": 7985.0,
+  "unconfirmCleared": 6,
+  "casesWithNoGraphBeforeConfirmation": 7,
+  "visibleCases": {
+    "historical-rice": {
+      "scanToReady": 6226,
+      "confirmationWait": 54,
+      "confirmToVisible": 259,
+      "machineTotal": 6485
+    },
+    "existing-garlic": {
+      "scanToReady": 7818,
+      "confirmationWait": 43,
+      "confirmToVisible": 257,
+      "machineTotal": 8075
+    },
+    "existing-potato": {
+      "scanToReady": 7654,
+      "confirmationWait": 49,
+      "confirmToVisible": 241,
+      "machineTotal": 7895
+    }
+  },
+  "failures": {
+    "historical-chicken": [
+      "Expected label was not returned for this image",
+      "No matching YOLO box in the same response",
+      "Execution failed at confirmation (TimeoutError)"
+    ],
+    "historical-rice": [
+      "No matching YOLO box in the same response",
+      "Latency target exceeded"
+    ],
+    "historical-lemon": [
+      "Graph returned no resolved candidate with a usable source"
+    ],
+    "existing-bell-pepper": [
+      "Graph returned no resolved candidate with a usable source"
+    ],
+    "existing-egg": [
+      "Graph returned no resolved candidate with a usable source"
+    ],
+    "existing-garlic": [
+      "Latency target exceeded"
+    ],
+    "existing-potato": [
+      "Latency target exceeded"
+    ]
+  },
+  "scope": "One deployed UI run on existing images. No deployed revision attestation."
+}

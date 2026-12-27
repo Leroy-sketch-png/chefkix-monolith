@@ -1,0 +1,815 @@
+{
+  "recordedUtc": "2026-12-26T08:02:23.646626+00:00",
+  "checkpointSha256": "06e0965c4ab1530a3e2e82914c204556f4e3f9ad653775874e1e46344272311f",
+  "scope": "Existing annotated test-split sample. No verified independence or adjudication.",
+  "imageSize": 640,
+  "confidenceThreshold": 0.2,
+  "selection": "Up to 5 test images per mapped class, sorted by SHA-256. Exact and filename-group duplicates with train/valid excluded. Labels and source forms are not independently reviewed.",
+  "imageId": "sha256:0c7e4370d290f119967c37b9432172d3cea0692a3b92463ef1cc39f9b307b79f",
+  "mappingSha256": "3129a24aa12b7c9ba63c5016d50827397d9ff035fc911a4fb42693cf436ccef9",
+  "datasetConfigSha256": "6fe66bd53b718539b063d2f0e566aeee0c46fa32db4bc83967b571ae6bf9bc46",
+  "selectedManifestSha256": "08d2f1f01e319278e6187c1461b23d21ac319f3b2426c63c28e30c2cb0b5cc62",
+  "nonStandardOrientationCases": 0,
+  "summary": {
+    "apple": {
+      "selected": 0,
+      "withTargetBox": 0,
+      "withTargetIoU50": 0
+    },
+    "banana": {
+      "selected": 2,
+      "withTargetBox": 2,
+      "withTargetIoU50": 2
+    },
+    "beef": {
+      "selected": 1,
+      "withTargetBox": 1,
+      "withTargetIoU50": 1
+    },
+    "bell pepper": {
+      "selected": 2,
+      "withTargetBox": 2,
+      "withTargetIoU50": 2
+    },
+    "cabbage": {
+      "selected": 3,
+      "withTargetBox": 3,
+      "withTargetIoU50": 2
+    },
+    "carrot": {
+      "selected": 5,
+      "withTargetBox": 1,
+      "withTargetIoU50": 1
+    },
+    "chicken": {
+      "selected": 0,
+      "withTargetBox": 0,
+      "withTargetIoU50": 0
+    },
+    "egg": {
+      "selected": 3,
+      "withTargetBox": 3,
+      "withTargetIoU50": 1
+    },
+    "eggplant": {
+      "selected": 1,
+      "withTargetBox": 1,
+      "withTargetIoU50": 0
+    },
+    "garlic": {
+      "selected": 2,
+      "withTargetBox": 2,
+      "withTargetIoU50": 2
+    },
+    "ginger": {
+      "selected": 0,
+      "withTargetBox": 0,
+      "withTargetIoU50": 0
+    },
+    "lemon": {
+      "selected": 0,
+      "withTargetBox": 0,
+      "withTargetIoU50": 0
+    },
+    "mushroom": {
+      "selected": 2,
+      "withTargetBox": 2,
+      "withTargetIoU50": 2
+    },
+    "onion": {
+      "selected": 3,
+      "withTargetBox": 0,
+      "withTargetIoU50": 0
+    },
+    "pork": {
+      "selected": 1,
+      "withTargetBox": 0,
+      "withTargetIoU50": 0
+    },
+    "potato": {
+      "selected": 3,
+      "withTargetBox": 3,
+      "withTargetIoU50": 3
+    },
+    "rice": {
+      "selected": 4,
+      "withTargetBox": 2,
+      "withTargetIoU50": 1
+    },
+    "tofu": {
+      "selected": 0,
+      "withTargetBox": 0,
+      "withTargetIoU50": 0
+    },
+    "tomato": {
+      "selected": 3,
+      "withTargetBox": 1,
+      "withTargetIoU50": 1
+    }
+  },
+  "cases": [
+    {
+      "case": "CASE-0001",
+      "target": "banana",
+      "orientation": 1,
+      "matchingBoxes": [
+        {
+          "confidence": 0.8642,
+          "iou": 0.892383,
+          "meetsIoU50": true
+        }
+      ]
+    },
+    {
+      "case": "CASE-0002",
+      "target": "banana",
+      "orientation": 1,
+      "matchingBoxes": [
+        {
+          "confidence": 0.8901,
+          "iou": 0.821629,
+          "meetsIoU50": true
+        },
+        {
+          "confidence": 0.5705,
+          "iou": 0.716946,
+          "meetsIoU50": true
+        },
+        {
+          "confidence": 0.4766,
+          "iou": 0.658441,
+          "meetsIoU50": true
+        },
+        {
+          "confidence": 0.4466,
+          "iou": 0.874059,
+          "meetsIoU50": true
+        },
+        {
+          "confidence": 0.232,
+          "iou": 0.662997,
+          "meetsIoU50": true
+        }
+      ]
+    },
+    {
+      "case": "CASE-0003",
+      "target": "beef",
+      "orientation": 1,
+      "matchingBoxes": [
+        {
+          "confidence": 0.6539,
+          "iou": 0.782614,
+          "meetsIoU50": true
+        }
+      ]
+    },
+    {
+      "case": "CASE-0004",
+      "target": "bell pepper",
+      "orientation": 1,
+      "matchingBoxes": [
+        {
+          "confidence": 0.8158,
+          "iou": 0.544785,
+          "meetsIoU50": true
+        },
+        {
+          "confidence": 0.473,
+          "iou": 0.007844,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.3283,
+          "iou": 0.026126,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.3169,
+          "iou": 0.011404,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.2609,
+          "iou": 0.804923,
+          "meetsIoU50": true
+        }
+      ]
+    },
+    {
+      "case": "CASE-0005",
+      "target": "bell pepper",
+      "orientation": 1,
+      "matchingBoxes": [
+        {
+          "confidence": 0.8023,
+          "iou": 0.870602,
+          "meetsIoU50": true
+        }
+      ]
+    },
+    {
+      "case": "CASE-0006",
+      "target": "cabbage",
+      "orientation": 1,
+      "matchingBoxes": [
+        {
+          "confidence": 0.3388,
+          "iou": 0.081087,
+          "meetsIoU50": false
+        }
+      ]
+    },
+    {
+      "case": "CASE-0007",
+      "target": "cabbage",
+      "orientation": 1,
+      "matchingBoxes": [
+        {
+          "confidence": 0.2723,
+          "iou": 0.671247,
+          "meetsIoU50": true
+        }
+      ]
+    },
+    {
+      "case": "CASE-0008",
+      "target": "cabbage",
+      "orientation": 1,
+      "matchingBoxes": [
+        {
+          "confidence": 0.6807,
+          "iou": 0.811475,
+          "meetsIoU50": true
+        },
+        {
+          "confidence": 0.6049,
+          "iou": 0.077956,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.467,
+          "iou": 0.159349,
+          "meetsIoU50": false
+        }
+      ]
+    },
+    {
+      "case": "CASE-0009",
+      "target": "carrot",
+      "orientation": 1,
+      "matchingBoxes": []
+    },
+    {
+      "case": "CASE-0010",
+      "target": "carrot",
+      "orientation": 1,
+      "matchingBoxes": [
+        {
+          "confidence": 0.7925,
+          "iou": 0.241934,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.5004,
+          "iou": 0.297815,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.4758,
+          "iou": 0.279343,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.4306,
+          "iou": 0.611629,
+          "meetsIoU50": true
+        },
+        {
+          "confidence": 0.2852,
+          "iou": 0.182032,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.2102,
+          "iou": 0.540173,
+          "meetsIoU50": true
+        },
+        {
+          "confidence": 0.2005,
+          "iou": 0.756206,
+          "meetsIoU50": true
+        }
+      ]
+    },
+    {
+      "case": "CASE-0011",
+      "target": "carrot",
+      "orientation": 1,
+      "matchingBoxes": []
+    },
+    {
+      "case": "CASE-0012",
+      "target": "carrot",
+      "orientation": 1,
+      "matchingBoxes": []
+    },
+    {
+      "case": "CASE-0013",
+      "target": "carrot",
+      "orientation": 1,
+      "matchingBoxes": []
+    },
+    {
+      "case": "CASE-0014",
+      "target": "egg",
+      "orientation": 1,
+      "matchingBoxes": [
+        {
+          "confidence": 0.8353,
+          "iou": 0.273651,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.7033,
+          "iou": 0.266736,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.6534,
+          "iou": 0.28511,
+          "meetsIoU50": false
+        }
+      ]
+    },
+    {
+      "case": "CASE-0015",
+      "target": "egg",
+      "orientation": 1,
+      "matchingBoxes": [
+        {
+          "confidence": 0.7072,
+          "iou": 0.227226,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.6645,
+          "iou": 0.267304,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.4804,
+          "iou": 0.280082,
+          "meetsIoU50": false
+        }
+      ]
+    },
+    {
+      "case": "CASE-0016",
+      "target": "egg",
+      "orientation": 1,
+      "matchingBoxes": [
+        {
+          "confidence": 0.8425,
+          "iou": 0.809057,
+          "meetsIoU50": true
+        },
+        {
+          "confidence": 0.8419,
+          "iou": 0.765161,
+          "meetsIoU50": true
+        },
+        {
+          "confidence": 0.8355,
+          "iou": 0.60437,
+          "meetsIoU50": true
+        },
+        {
+          "confidence": 0.8339,
+          "iou": 0.745403,
+          "meetsIoU50": true
+        },
+        {
+          "confidence": 0.8258,
+          "iou": 0.762201,
+          "meetsIoU50": true
+        },
+        {
+          "confidence": 0.8049,
+          "iou": 0.122056,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.7749,
+          "iou": 0.126701,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.7403,
+          "iou": 0.075079,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.7242,
+          "iou": 0.752754,
+          "meetsIoU50": true
+        },
+        {
+          "confidence": 0.7234,
+          "iou": 0.151333,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.6923,
+          "iou": 0.058742,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.6749,
+          "iou": 0.87324,
+          "meetsIoU50": true
+        },
+        {
+          "confidence": 0.6532,
+          "iou": 0.200453,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.2841,
+          "iou": 0.077413,
+          "meetsIoU50": false
+        }
+      ]
+    },
+    {
+      "case": "CASE-0017",
+      "target": "eggplant",
+      "orientation": 1,
+      "matchingBoxes": [
+        {
+          "confidence": 0.2936,
+          "iou": 0.0,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.2561,
+          "iou": 0.042989,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.2459,
+          "iou": 0.034905,
+          "meetsIoU50": false
+        }
+      ]
+    },
+    {
+      "case": "CASE-0018",
+      "target": "garlic",
+      "orientation": 1,
+      "matchingBoxes": [
+        {
+          "confidence": 0.617,
+          "iou": 0.757328,
+          "meetsIoU50": true
+        },
+        {
+          "confidence": 0.2995,
+          "iou": 0.008885,
+          "meetsIoU50": false
+        }
+      ]
+    },
+    {
+      "case": "CASE-0019",
+      "target": "garlic",
+      "orientation": 1,
+      "matchingBoxes": [
+        {
+          "confidence": 0.677,
+          "iou": 0.711371,
+          "meetsIoU50": true
+        },
+        {
+          "confidence": 0.5168,
+          "iou": 0.76582,
+          "meetsIoU50": true
+        },
+        {
+          "confidence": 0.5124,
+          "iou": 0.492543,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.4522,
+          "iou": 0.591276,
+          "meetsIoU50": true
+        },
+        {
+          "confidence": 0.3105,
+          "iou": 0.185647,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.3058,
+          "iou": 0.472547,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.2425,
+          "iou": 0.128276,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.2184,
+          "iou": 0.821752,
+          "meetsIoU50": true
+        }
+      ]
+    },
+    {
+      "case": "CASE-0020",
+      "target": "mushroom",
+      "orientation": 1,
+      "matchingBoxes": [
+        {
+          "confidence": 0.8601,
+          "iou": 0.125904,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.8512,
+          "iou": 0.847441,
+          "meetsIoU50": true
+        },
+        {
+          "confidence": 0.7257,
+          "iou": 0.870325,
+          "meetsIoU50": true
+        },
+        {
+          "confidence": 0.6041,
+          "iou": 0.196407,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.3553,
+          "iou": 0.0,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.3089,
+          "iou": 0.0,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.273,
+          "iou": 0.0,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.2691,
+          "iou": 0.195557,
+          "meetsIoU50": false
+        }
+      ]
+    },
+    {
+      "case": "CASE-0021",
+      "target": "mushroom",
+      "orientation": 1,
+      "matchingBoxes": [
+        {
+          "confidence": 0.922,
+          "iou": 0.0,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.8993,
+          "iou": 0.923664,
+          "meetsIoU50": true
+        },
+        {
+          "confidence": 0.8951,
+          "iou": 0.053961,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.895,
+          "iou": 0.052876,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.8164,
+          "iou": 0.0,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.7737,
+          "iou": 0.21399,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.7674,
+          "iou": 0.0,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.6963,
+          "iou": 0.0,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.3873,
+          "iou": 0.0,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.3788,
+          "iou": 0.0,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.3736,
+          "iou": 0.0,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.3371,
+          "iou": 0.246404,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.2253,
+          "iou": 0.066885,
+          "meetsIoU50": false
+        }
+      ]
+    },
+    {
+      "case": "CASE-0022",
+      "target": "onion",
+      "orientation": 1,
+      "matchingBoxes": []
+    },
+    {
+      "case": "CASE-0023",
+      "target": "onion",
+      "orientation": 1,
+      "matchingBoxes": []
+    },
+    {
+      "case": "CASE-0024",
+      "target": "onion",
+      "orientation": 1,
+      "matchingBoxes": []
+    },
+    {
+      "case": "CASE-0025",
+      "target": "pork",
+      "orientation": 1,
+      "matchingBoxes": []
+    },
+    {
+      "case": "CASE-0026",
+      "target": "potato",
+      "orientation": 1,
+      "matchingBoxes": [
+        {
+          "confidence": 0.84,
+          "iou": 0.861147,
+          "meetsIoU50": true
+        },
+        {
+          "confidence": 0.6664,
+          "iou": 0.644412,
+          "meetsIoU50": true
+        }
+      ]
+    },
+    {
+      "case": "CASE-0027",
+      "target": "potato",
+      "orientation": 1,
+      "matchingBoxes": [
+        {
+          "confidence": 0.7093,
+          "iou": 0.876658,
+          "meetsIoU50": true
+        },
+        {
+          "confidence": 0.3821,
+          "iou": 0.800816,
+          "meetsIoU50": true
+        },
+        {
+          "confidence": 0.3723,
+          "iou": 0.493718,
+          "meetsIoU50": false
+        },
+        {
+          "confidence": 0.324,
+          "iou": 0.563126,
+          "meetsIoU50": true
+        }
+      ]
+    },
+    {
+      "case": "CASE-0028",
+      "target": "potato",
+      "orientation": 1,
+      "matchingBoxes": [
+        {
+          "confidence": 0.416,
+          "iou": 0.849905,
+          "meetsIoU50": true
+        },
+        {
+          "confidence": 0.3697,
+          "iou": 0.704522,
+          "meetsIoU50": true
+        }
+      ]
+    },
+    {
+      "case": "CASE-0029",
+      "target": "rice",
+      "orientation": 1,
+      "matchingBoxes": [
+        {
+          "confidence": 0.3966,
+          "iou": 0.502214,
+          "meetsIoU50": true
+        },
+        {
+          "confidence": 0.3828,
+          "iou": 0.901947,
+          "meetsIoU50": true
+        },
+        {
+          "confidence": 0.2427,
+          "iou": 0.857886,
+          "meetsIoU50": true
+        }
+      ]
+    },
+    {
+      "case": "CASE-0030",
+      "target": "rice",
+      "orientation": 1,
+      "matchingBoxes": [
+        {
+          "confidence": 0.8856,
+          "iou": 0.283095,
+          "meetsIoU50": false
+        }
+      ]
+    },
+    {
+      "case": "CASE-0031",
+      "target": "rice",
+      "orientation": 1,
+      "matchingBoxes": []
+    },
+    {
+      "case": "CASE-0032",
+      "target": "rice",
+      "orientation": 1,
+      "matchingBoxes": []
+    },
+    {
+      "case": "CASE-0033",
+      "target": "tomato",
+      "orientation": 1,
+      "matchingBoxes": []
+    },
+    {
+      "case": "CASE-0034",
+      "target": "tomato",
+      "orientation": 1,
+      "matchingBoxes": []
+    },
+    {
+      "case": "CASE-0035",
+      "target": "tomato",
+      "orientation": 1,
+      "matchingBoxes": [
+        {
+          "confidence": 0.339,
+          "iou": 0.561651,
+          "meetsIoU50": true
+        },
+        {
+          "confidence": 0.3381,
+          "iou": 0.763216,
+          "meetsIoU50": true
+        },
+        {
+          "confidence": 0.2092,
+          "iou": 0.584796,
+          "meetsIoU50": true
+        }
+      ]
+    }
+  ]
+}

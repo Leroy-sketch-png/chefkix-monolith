@@ -1,0 +1,29 @@
+{
+  "recordedUtc": "2026-12-26T10:07:51.150810+00:00",
+  "aiImage": "sha256:fb222760769b1a7cd8de0e737897500570c76418e7dc2520a16b9d2c2d7fe070",
+  "revision": "6208d148f732419b2f6bde0d24bbe1c94b2f5498",
+  "imageSha256": "3e3f24ceca72845b2501684438fe402ef6f46283495085d0f4ec0499e3ec05a5",
+  "network": "none",
+  "cpuThreadLimit": 1,
+  "referenceMountPresent": false,
+  "results": {
+    "false": {
+      "http": 200,
+      "success": true,
+      "source": "real",
+      "guardModel": false,
+      "methods": [
+        "yolo"
+      ]
+    },
+    "true": {
+      "http": 200,
+      "success": true,
+      "source": "real",
+      "guardModel": true,
+      "methods": []
+    }
+  },
+  "passed": true,
+  "scope": "Missing reference fail-closed probe only. No private vision inference was exercised."
+}

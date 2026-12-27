@@ -1,0 +1,44 @@
+{
+  "images": 116,
+  "invalidImages": 0,
+  "decisionComparisons": 460,
+  "decisionMismatches": [
+    {
+      "id": "RFTEST-0017",
+      "label": "rice",
+      "sequential": false,
+      "batch": true
+    },
+    {
+      "id": "RFTEST-0051",
+      "label": "potato",
+      "sequential": true,
+      "batch": null
+    },
+    {
+      "id": "RFTEST-0064",
+      "label": "carrot",
+      "sequential": false,
+      "batch": true
+    },
+    {
+      "id": "RFTEST-0102",
+      "label": "carrot",
+      "sequential": false,
+      "batch": true
+    },
+    {
+      "id": "RFTEST-0104",
+      "label": "potato",
+      "sequential": null,
+      "batch": true
+    }
+  ],
+  "maxEmbeddingAbsoluteDifference": 0.05219750851392746,
+  "minEmbeddingCosine": 0.9667990207672119,
+  "medianEmbeddingMs": {
+    "sequential": 523.85,
+    "batch": 527.705
+  },
+  "scope": "Real pinned ONNX embeddings, fixed image views, synthetic reference bank; no private proposal, UI, or production latency. Alternating order after warmup."
+}

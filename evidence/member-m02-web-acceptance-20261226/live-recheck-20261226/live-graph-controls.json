@@ -1,0 +1,48 @@
+{
+  "recordedUtc": "2026-12-26T10:27:06.488351+00:00",
+  "origin": "https://desktop-buiavs5.tail3c6ec8.ts.net",
+  "scope": "Authenticated read-only API controls with explicit constraints. No saved profile mutation or clinical safety claim.",
+  "cases": [
+    {
+      "id": "chicken-soy",
+      "http": 200,
+      "status": "constraint_evidence_incomplete",
+      "requestedConstraintReturned": true,
+      "candidateCount": 0,
+      "withheldCount": 1,
+      "blockedCount": 1,
+      "passed": true
+    },
+    {
+      "id": "rice-soy",
+      "http": 200,
+      "status": "constraint_evidence_incomplete",
+      "requestedConstraintReturned": true,
+      "candidateCount": 0,
+      "withheldCount": 2,
+      "blockedCount": 0,
+      "passed": true
+    },
+    {
+      "id": "unknown-source",
+      "http": 200,
+      "status": "source_not_in_graph",
+      "requestedConstraintReturned": true,
+      "candidateCount": 0,
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "passed": true
+    },
+    {
+      "id": "source-not-in-dish",
+      "http": 200,
+      "status": "ingredient_not_in_dish",
+      "requestedConstraintReturned": true,
+      "candidateCount": 0,
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

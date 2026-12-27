@@ -1,5 +1,7 @@
 # M-02 — kiểm tra tích hợp sau đối chiếu nhánh LEAD
 
+Biên bản này ghi phép thử cục bộ trước triển khai. [Lượt web sau khi merge backend và AI](../deployed-recheck-20261226/web-post-backend-20261226.md) có kết quả và điều kiện còn thiếu mới nhất.
+
 **Trạng thái còn mở.** Hai lượt Docker riêng dùng cùng ảnh lịch sử. FE production, AI, backend và Mongo chạy thật trong mạng thử riêng. Bộ kiểm tra thị giác riêng tư bị tắt trong phép thử này. Các số dưới đây chưa đại diện cho web đã triển khai hoặc thiết bị người dùng.
 
 | Trường hợp | Kết quả quan sát |

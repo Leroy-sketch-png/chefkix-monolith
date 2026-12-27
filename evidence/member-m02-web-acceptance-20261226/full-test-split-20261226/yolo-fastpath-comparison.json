@@ -1,0 +1,35 @@
+{
+  "images": 116,
+  "minimumClassMargin": 0.12,
+  "results": [
+    {
+      "threshold": 0.55,
+      "selectedMapped": 42,
+      "labelMatches": 15,
+      "boxMatchesAtIoU50": 10,
+      "unmappedTop": 28
+    },
+    {
+      "threshold": 0.7,
+      "selectedMapped": 31,
+      "labelMatches": 12,
+      "boxMatchesAtIoU50": 7,
+      "unmappedTop": 22
+    },
+    {
+      "threshold": 0.8,
+      "selectedMapped": 19,
+      "labelMatches": 9,
+      "boxMatchesAtIoU50": 6,
+      "unmappedTop": 16
+    },
+    {
+      "threshold": 0.9,
+      "selectedMapped": 4,
+      "labelMatches": 1,
+      "boxMatchesAtIoU50": 0,
+      "unmappedTop": 8
+    }
+  ],
+  "scope": "Exploratory annotation-relative top-class selection. Unmapped top classes are excluded from scoring. Missing annotations are not verified absence. No private-guard or UI comparison was made."
+}

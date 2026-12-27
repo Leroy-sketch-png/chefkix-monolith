@@ -1,0 +1,793 @@
+{
+  "scope": "Exploratory historical images only. Center crop is a model input transform, not a fresh capture. Image-level labels only, no box ground truth.",
+  "model": "yolov8_food_ingredients",
+  "confidence": 0.2,
+  "cropFractionPerAxis": 0.6,
+  "cases": [
+    {
+      "id": "LEMON-01",
+      "role": "positive",
+      "target": "lemon",
+      "views": {
+        "full": {
+          "wallMs": 7700.8,
+          "targetDetected": true,
+          "knownAbsentPredicted": [],
+          "boxes": [
+            {
+              "name": "lemon",
+              "confidence": 0.9701,
+              "originalXyxyn": [
+                0.013,
+                0.0203,
+                1.0,
+                0.9712
+              ]
+            }
+          ]
+        },
+        "center": {
+          "wallMs": 2509.59,
+          "targetDetected": false,
+          "knownAbsentPredicted": [
+            "mango"
+          ],
+          "boxes": [
+            {
+              "name": "mango",
+              "confidence": 0.2313,
+              "originalXyxyn": [
+                0.2005,
+                0.1998,
+                0.7994,
+                0.7815
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "CHICKEN-01",
+      "role": "positive",
+      "target": "chicken",
+      "views": {
+        "center": {
+          "wallMs": 2693.57,
+          "targetDetected": true,
+          "knownAbsentPredicted": [
+            "pork"
+          ],
+          "boxes": [
+            {
+              "name": "pork",
+              "confidence": 0.6589,
+              "originalXyxyn": [
+                0.2014,
+                0.1993,
+                0.7355,
+                0.7927
+              ]
+            },
+            {
+              "name": "chicken",
+              "confidence": 0.6397,
+              "originalXyxyn": [
+                0.2015,
+                0.1993,
+                0.7966,
+                0.7966
+              ]
+            }
+          ]
+        },
+        "full": {
+          "wallMs": 2006.37,
+          "targetDetected": true,
+          "knownAbsentPredicted": [],
+          "boxes": [
+            {
+              "name": "chicken",
+              "confidence": 0.8678,
+              "originalXyxyn": [
+                0.1826,
+                0.1787,
+                0.8178,
+                0.9301
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "RICE-01",
+      "role": "positive",
+      "target": "rice",
+      "views": {
+        "full": {
+          "wallMs": 2301.24,
+          "targetDetected": false,
+          "knownAbsentPredicted": [
+            "kiwi",
+            "lemon"
+          ],
+          "boxes": [
+            {
+              "name": "lemon",
+              "confidence": 0.7051,
+              "originalXyxyn": [
+                0.035,
+                0.0,
+                0.816,
+                1.0
+              ]
+            },
+            {
+              "name": "kiwi",
+              "confidence": 0.212,
+              "originalXyxyn": [
+                0.0378,
+                0.0,
+                0.8139,
+                1.0
+              ]
+            }
+          ]
+        },
+        "center": {
+          "wallMs": 2096.34,
+          "targetDetected": false,
+          "knownAbsentPredicted": [
+            "lemon"
+          ],
+          "boxes": [
+            {
+              "name": "lemon",
+              "confidence": 0.4723,
+              "originalXyxyn": [
+                0.2,
+                0.2,
+                0.797,
+                0.8
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "LEMON-02",
+      "role": "positive",
+      "target": "lemon",
+      "views": {
+        "center": {
+          "wallMs": 3093.28,
+          "targetDetected": true,
+          "knownAbsentPredicted": [],
+          "boxes": [
+            {
+              "name": "lemon",
+              "confidence": 0.8343,
+              "originalXyxyn": [
+                0.2,
+                0.1998,
+                0.7959,
+                0.7994
+              ]
+            }
+          ]
+        },
+        "full": {
+          "wallMs": 2513.35,
+          "targetDetected": true,
+          "knownAbsentPredicted": [],
+          "boxes": [
+            {
+              "name": "lemon",
+              "confidence": 0.9609,
+              "originalXyxyn": [
+                0.0069,
+                0.0,
+                1.0,
+                0.9994
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "CHICKEN-02",
+      "role": "positive",
+      "target": "chicken",
+      "views": {
+        "full": {
+          "wallMs": 1797.85,
+          "targetDetected": false,
+          "knownAbsentPredicted": [
+            "beef",
+            "garlic"
+          ],
+          "boxes": [
+            {
+              "name": "beef",
+              "confidence": 0.406,
+              "originalXyxyn": [
+                0.001,
+                0.5137,
+                0.2715,
+                0.9938
+              ]
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.359,
+              "originalXyxyn": [
+                0.684,
+                0.0788,
+                0.752,
+                0.1742
+              ]
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.3571,
+              "originalXyxyn": [
+                0.8256,
+                0.1649,
+                0.9038,
+                0.2595
+              ]
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.2733,
+              "originalXyxyn": [
+                0.6078,
+                0.1623,
+                0.7343,
+                0.239
+              ]
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.2475,
+              "originalXyxyn": [
+                0.5523,
+                0.2862,
+                0.6576,
+                0.4519
+              ]
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.2266,
+              "originalXyxyn": [
+                0.6272,
+                0.288,
+                0.6841,
+                0.3928
+              ]
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.2171,
+              "originalXyxyn": [
+                0.9629,
+                0.3475,
+                0.9994,
+                0.4839
+              ]
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.215,
+              "originalXyxyn": [
+                0.5317,
+                0.7825,
+                0.6411,
+                0.9984
+              ]
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.2012,
+              "originalXyxyn": [
+                0.7218,
+                0.4793,
+                0.8142,
+                0.6337
+              ]
+            }
+          ]
+        },
+        "center": {
+          "wallMs": 1998.2,
+          "targetDetected": true,
+          "knownAbsentPredicted": [],
+          "boxes": [
+            {
+              "name": "chicken",
+              "confidence": 0.4917,
+              "originalXyxyn": [
+                0.2034,
+                0.2,
+                0.7418,
+                0.8
+              ]
+            },
+            {
+              "name": "chicken",
+              "confidence": 0.2695,
+              "originalXyxyn": [
+                0.6766,
+                0.4593,
+                0.8,
+                0.7759
+              ]
+            },
+            {
+              "name": "chicken",
+              "confidence": 0.2124,
+              "originalXyxyn": [
+                0.6344,
+                0.3767,
+                0.7397,
+                0.6201
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "RICE-02",
+      "role": "positive",
+      "target": "rice",
+      "views": {
+        "center": {
+          "wallMs": 2284.57,
+          "targetDetected": false,
+          "knownAbsentPredicted": [
+            "tofu"
+          ],
+          "boxes": [
+            {
+              "name": "tofu",
+              "confidence": 0.5749,
+              "originalXyxyn": [
+                0.2002,
+                0.2863,
+                0.8,
+                0.7938
+              ]
+            }
+          ]
+        },
+        "full": {
+          "wallMs": 2003.11,
+          "targetDetected": false,
+          "knownAbsentPredicted": [],
+          "boxes": []
+        }
+      }
+    },
+    {
+      "id": "LEMON-03",
+      "role": "positive",
+      "target": "lemon",
+      "views": {
+        "full": {
+          "wallMs": 1795.23,
+          "targetDetected": true,
+          "knownAbsentPredicted": [
+            "mango"
+          ],
+          "boxes": [
+            {
+              "name": "lemon",
+              "confidence": 0.9425,
+              "originalXyxyn": [
+                0.7307,
+                0.2814,
+                0.8826,
+                0.5176
+              ]
+            },
+            {
+              "name": "lemon",
+              "confidence": 0.9305,
+              "originalXyxyn": [
+                0.4111,
+                0.3993,
+                0.5674,
+                0.64
+              ]
+            },
+            {
+              "name": "lemon",
+              "confidence": 0.3537,
+              "originalXyxyn": [
+                0.6763,
+                0.4002,
+                0.7438,
+                0.5528
+              ]
+            },
+            {
+              "name": "mango",
+              "confidence": 0.2632,
+              "originalXyxyn": [
+                0.4296,
+                0.638,
+                0.4907,
+                0.7274
+              ]
+            },
+            {
+              "name": "mango",
+              "confidence": 0.2113,
+              "originalXyxyn": [
+                0.7285,
+                0.3798,
+                0.7941,
+                0.5069
+              ]
+            }
+          ]
+        },
+        "center": {
+          "wallMs": 2297.85,
+          "targetDetected": true,
+          "knownAbsentPredicted": [
+            "mango"
+          ],
+          "boxes": [
+            {
+              "name": "lemon",
+              "confidence": 0.8792,
+              "originalXyxyn": [
+                0.4093,
+                0.3975,
+                0.5703,
+                0.6405
+              ]
+            },
+            {
+              "name": "lemon",
+              "confidence": 0.6202,
+              "originalXyxyn": [
+                0.6778,
+                0.3994,
+                0.7511,
+                0.556
+              ]
+            },
+            {
+              "name": "lemon",
+              "confidence": 0.3942,
+              "originalXyxyn": [
+                0.7262,
+                0.2656,
+                0.7999,
+                0.5176
+              ]
+            },
+            {
+              "name": "mango",
+              "confidence": 0.2258,
+              "originalXyxyn": [
+                0.7278,
+                0.266,
+                0.7999,
+                0.5153
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "CHICKEN-03",
+      "role": "positive",
+      "target": "chicken",
+      "views": {
+        "center": {
+          "wallMs": 2308.72,
+          "targetDetected": true,
+          "knownAbsentPredicted": [
+            "pork"
+          ],
+          "boxes": [
+            {
+              "name": "pork",
+              "confidence": 0.5753,
+              "originalXyxyn": [
+                0.2006,
+                0.1999,
+                0.7974,
+                0.7997
+              ]
+            },
+            {
+              "name": "chicken",
+              "confidence": 0.2345,
+              "originalXyxyn": [
+                0.2011,
+                0.2008,
+                0.7975,
+                0.8001
+              ]
+            }
+          ]
+        },
+        "full": {
+          "wallMs": 1901.67,
+          "targetDetected": true,
+          "knownAbsentPredicted": [],
+          "boxes": [
+            {
+              "name": "chicken",
+              "confidence": 0.7541,
+              "originalXyxyn": [
+                0.1865,
+                0.0024,
+                0.889,
+                0.9951
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "RICE-03",
+      "role": "positive",
+      "target": "rice",
+      "views": {
+        "full": {
+          "wallMs": 2587.79,
+          "targetDetected": false,
+          "knownAbsentPredicted": [],
+          "boxes": []
+        },
+        "center": {
+          "wallMs": 2798.4,
+          "targetDetected": true,
+          "knownAbsentPredicted": [
+            "pea"
+          ],
+          "boxes": [
+            {
+              "name": "rice",
+              "confidence": 0.3717,
+              "originalXyxyn": [
+                0.2002,
+                0.1994,
+                0.799,
+                0.7996
+              ]
+            },
+            {
+              "name": "pea",
+              "confidence": 0.2851,
+              "originalXyxyn": [
+                0.2,
+                0.1994,
+                0.7997,
+                0.7996
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "NEG-LEMON-01",
+      "role": "hard_negative",
+      "target": "lemon",
+      "views": {
+        "center": {
+          "wallMs": 2144.76,
+          "targetDetected": true,
+          "knownAbsentPredicted": [
+            "lemon"
+          ],
+          "boxes": [
+            {
+              "name": "lemon",
+              "confidence": 0.3529,
+              "originalXyxyn": [
+                0.2422,
+                0.6877,
+                0.4332,
+                0.7999
+              ]
+            }
+          ]
+        },
+        "full": {
+          "wallMs": 2190.64,
+          "targetDetected": false,
+          "knownAbsentPredicted": [
+            "pea"
+          ],
+          "boxes": [
+            {
+              "name": "pea",
+              "confidence": 0.4979,
+              "originalXyxyn": [
+                0.0016,
+                0.1535,
+                0.9903,
+                0.9892
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "OOS-CHICKEN-01",
+      "role": "form_oos",
+      "target": "chicken",
+      "views": {
+        "full": {
+          "wallMs": 2485.84,
+          "targetDetected": false,
+          "knownAbsentPredicted": [
+            "crab"
+          ],
+          "boxes": [
+            {
+              "name": "crab",
+              "confidence": 0.7549,
+              "originalXyxyn": [
+                0.0892,
+                0.2098,
+                0.8449,
+                0.8282
+              ]
+            }
+          ]
+        },
+        "center": {
+          "wallMs": 2008.77,
+          "targetDetected": false,
+          "knownAbsentPredicted": [
+            "crab"
+          ],
+          "boxes": [
+            {
+              "name": "crab",
+              "confidence": 0.4707,
+              "originalXyxyn": [
+                0.2,
+                0.2126,
+                0.8,
+                0.8
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "OOS-BUTTER-01",
+      "role": "oos_control",
+      "target": "ALL_THREE",
+      "views": {
+        "center": {
+          "wallMs": 1884.53,
+          "targetDetected": false,
+          "knownAbsentPredicted": [
+            "tofu"
+          ],
+          "boxes": [
+            {
+              "name": "tofu",
+              "confidence": 0.8639,
+              "originalXyxyn": [
+                0.2001,
+                0.3124,
+                0.4764,
+                0.7967
+              ]
+            },
+            {
+              "name": "tofu",
+              "confidence": 0.4598,
+              "originalXyxyn": [
+                0.4745,
+                0.2176,
+                0.7929,
+                0.6374
+              ]
+            }
+          ]
+        },
+        "full": {
+          "wallMs": 1800.8,
+          "targetDetected": false,
+          "knownAbsentPredicted": [
+            "tofu"
+          ],
+          "boxes": [
+            {
+              "name": "tofu",
+              "confidence": 0.8066,
+              "originalXyxyn": [
+                0.1363,
+                0.3187,
+                0.5977,
+                0.8873
+              ]
+            },
+            {
+              "name": "tofu",
+              "confidence": 0.2128,
+              "originalXyxyn": [
+                0.1362,
+                0.192,
+                0.8344,
+                0.8985
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "OOS-MILK-01",
+      "role": "oos_control",
+      "target": "ALL_THREE",
+      "views": {
+        "full": {
+          "wallMs": 1797.79,
+          "targetDetected": false,
+          "knownAbsentPredicted": [],
+          "boxes": []
+        },
+        "center": {
+          "wallMs": 1992.6,
+          "targetDetected": false,
+          "knownAbsentPredicted": [],
+          "boxes": []
+        }
+      }
+    },
+    {
+      "id": "OOS-BREAD-01",
+      "role": "oos_control",
+      "target": "ALL_THREE",
+      "views": {
+        "center": {
+          "wallMs": 1510.47,
+          "targetDetected": false,
+          "knownAbsentPredicted": [
+            "beef"
+          ],
+          "boxes": [
+            {
+              "name": "beef",
+              "confidence": 0.2308,
+              "originalXyxyn": [
+                0.2,
+                0.4645,
+                0.3101,
+                0.7569
+              ]
+            }
+          ]
+        },
+        "full": {
+          "wallMs": 1512.44,
+          "targetDetected": false,
+          "knownAbsentPredicted": [],
+          "boxes": []
+        }
+      }
+    }
+  ]
+}

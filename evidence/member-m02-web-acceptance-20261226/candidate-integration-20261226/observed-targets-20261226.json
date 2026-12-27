@@ -1,0 +1,285 @@
+{
+  "capturedUtc": "2026-12-26T09:59:38.036571+00:00",
+  "source": "https://desktop-buiavs5.tail3c6ec8.ts.net/api/v1/knowledge/ingredients",
+  "scope": "Public target metadata only. Exact name or alias matches for the observed source fixtures.",
+  "ingredients": [
+    {
+      "canonicalName": "aquafaba (3 tbsp)",
+      "name": "Aquafaba (3 tbsp)",
+      "category": "protein",
+      "aliases": [],
+      "commonUnits": [],
+      "allergenFlags": null,
+      "isCommon": false,
+      "substitutions": []
+    },
+    {
+      "canonicalName": "arctic char",
+      "name": "Arctic char",
+      "category": "protein",
+      "aliases": [],
+      "commonUnits": [],
+      "allergenFlags": null,
+      "isCommon": false,
+      "substitutions": []
+    },
+    {
+      "canonicalName": "eggplant",
+      "name": "Eggplant",
+      "category": "produce",
+      "aliases": [],
+      "commonUnits": [],
+      "allergenFlags": null,
+      "isCommon": true,
+      "substitutions": [
+        {
+          "alternative": "zucchini",
+          "context": "Use zucchini slices in a Parmesan bake.",
+          "ratio": null,
+          "culinaryUses": null,
+          "techniqueEvidence": null,
+          "memberCatalogVersion": "detector-examples-v2"
+        }
+      ]
+    },
+    {
+      "canonicalName": "flax egg (1 tbsp ground flax + 3 tbsp water)",
+      "name": "Flax egg (1 tbsp ground flax + 3 tbsp water)",
+      "category": "protein",
+      "aliases": [],
+      "commonUnits": [],
+      "allergenFlags": null,
+      "isCommon": false,
+      "substitutions": []
+    },
+    {
+      "canonicalName": "galangal",
+      "name": "Galangal",
+      "category": "produce",
+      "aliases": [],
+      "commonUnits": [],
+      "allergenFlags": null,
+      "isCommon": false,
+      "substitutions": []
+    },
+    {
+      "canonicalName": "garlic powder",
+      "name": "garlic powder",
+      "category": "reference",
+      "aliases": [],
+      "commonUnits": [],
+      "allergenFlags": null,
+      "isCommon": false,
+      "substitutions": []
+    },
+    {
+      "canonicalName": "ground ginger",
+      "name": "ground ginger",
+      "category": "reference",
+      "aliases": [],
+      "commonUnits": [],
+      "allergenFlags": null,
+      "isCommon": false,
+      "substitutions": []
+    },
+    {
+      "canonicalName": "kale",
+      "name": "Kale",
+      "category": "produce",
+      "aliases": [],
+      "commonUnits": [],
+      "allergenFlags": null,
+      "isCommon": false,
+      "substitutions": []
+    },
+    {
+      "canonicalName": "leek",
+      "name": "Leek",
+      "category": "produce",
+      "aliases": [],
+      "commonUnits": [],
+      "allergenFlags": null,
+      "isCommon": false,
+      "substitutions": []
+    },
+    {
+      "canonicalName": "lime",
+      "name": "Lime",
+      "category": "produce",
+      "aliases": [
+        "chanh"
+      ],
+      "commonUnits": [
+        "whole",
+        "tbsp juice"
+      ],
+      "allergenFlags": [],
+      "isCommon": true,
+      "substitutions": [
+        {
+          "alternative": "Lemon",
+          "context": "general",
+          "ratio": 1.0,
+          "culinaryUses": null,
+          "techniqueEvidence": null,
+          "memberCatalogVersion": null
+        }
+      ]
+    },
+    {
+      "canonicalName": "paneer",
+      "name": "Paneer",
+      "category": "protein",
+      "aliases": [],
+      "commonUnits": [
+        "g",
+        "cubes"
+      ],
+      "allergenFlags": [
+        "dairy"
+      ],
+      "isCommon": true,
+      "substitutions": [
+        {
+          "alternative": "Tofu",
+          "context": "vegan",
+          "ratio": 1.0,
+          "culinaryUses": null,
+          "techniqueEvidence": null,
+          "memberCatalogVersion": null
+        },
+        {
+          "alternative": "Halloumi",
+          "context": "for grilling",
+          "ratio": 1.0,
+          "culinaryUses": null,
+          "techniqueEvidence": null,
+          "memberCatalogVersion": null
+        }
+      ]
+    },
+    {
+      "canonicalName": "poblano pepper",
+      "name": "Poblano pepper",
+      "category": "produce",
+      "aliases": [],
+      "commonUnits": [],
+      "allergenFlags": null,
+      "isCommon": false,
+      "substitutions": []
+    },
+    {
+      "canonicalName": "rice vinegar",
+      "name": "Rice Vinegar",
+      "category": "condiment",
+      "aliases": [
+        "rice wine vinegar"
+      ],
+      "commonUnits": [
+        "ml",
+        "tbsp"
+      ],
+      "allergenFlags": [],
+      "isCommon": true,
+      "substitutions": [
+        {
+          "alternative": "Apple cider vinegar",
+          "context": "close acidity",
+          "ratio": 1.0,
+          "culinaryUses": null,
+          "techniqueEvidence": null,
+          "memberCatalogVersion": null
+        }
+      ]
+    },
+    {
+      "canonicalName": "scallops",
+      "name": "Scallops",
+      "category": "protein",
+      "aliases": [],
+      "commonUnits": [],
+      "allergenFlags": null,
+      "isCommon": false,
+      "substitutions": []
+    },
+    {
+      "canonicalName": "shallot",
+      "name": "Shallot",
+      "category": "produce",
+      "aliases": [
+        "echalote"
+      ],
+      "commonUnits": [
+        "whole",
+        "tbsp minced"
+      ],
+      "allergenFlags": [],
+      "isCommon": true,
+      "substitutions": [
+        {
+          "alternative": "Red onion",
+          "context": "general",
+          "ratio": 0.5,
+          "culinaryUses": null,
+          "techniqueEvidence": null,
+          "memberCatalogVersion": null
+        }
+      ]
+    },
+    {
+      "canonicalName": "shiitake mushrooms",
+      "name": "Shiitake mushrooms",
+      "category": "produce",
+      "aliases": [],
+      "commonUnits": [],
+      "allergenFlags": null,
+      "isCommon": false,
+      "substitutions": []
+    },
+    {
+      "canonicalName": "swiss chard",
+      "name": "Swiss chard",
+      "category": "produce",
+      "aliases": [],
+      "commonUnits": [],
+      "allergenFlags": null,
+      "isCommon": false,
+      "substitutions": []
+    },
+    {
+      "canonicalName": "tempeh",
+      "name": "Tempeh",
+      "category": "protein",
+      "aliases": [],
+      "commonUnits": [
+        "blocks",
+        "g"
+      ],
+      "allergenFlags": [
+        "soy"
+      ],
+      "isCommon": true,
+      "substitutions": [
+        {
+          "alternative": "Tofu",
+          "context": "softer texture",
+          "ratio": 1.0,
+          "culinaryUses": null,
+          "techniqueEvidence": null,
+          "memberCatalogVersion": null
+        }
+      ]
+    },
+    {
+      "canonicalName": "trout",
+      "name": "Trout",
+      "category": "protein",
+      "aliases": [],
+      "commonUnits": [],
+      "allergenFlags": null,
+      "isCommon": false,
+      "substitutions": []
+    }
+  ],
+  "unresolvedNames": []
+}

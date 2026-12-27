@@ -1,0 +1,3078 @@
+{
+  "recordedUtc": "2026-12-26T04:51:13.329921+00:00",
+  "scope": "Read-only public API snapshot. Separate GETs, no deployed revision attestation. Identity resolution only, not culinary or allergen validation.",
+  "summary": {
+    "nodeCount": 229,
+    "rawSubstitutionCount": 145,
+    "nodesWithRawOutgoing": 107,
+    "nodesWithoutResolvedOutgoing": 123,
+    "apiGraphEdgeCount": 144,
+    "graphResolutionCounts": {
+      "resolved": 144,
+      "self": 1
+    },
+    "photoIdentityResolutionCounts": {
+      "resolved": 145
+    },
+    "derivedGraphMatchesApi": true,
+    "derivedOnlyCount": 0,
+    "apiOnlyCount": 0
+  },
+  "nodes": [
+    {
+      "canonicalName": "garlic",
+      "name": "Garlic",
+      "category": "produce",
+      "rawOutgoing": 2,
+      "resolvedOutgoing": 2
+    },
+    {
+      "canonicalName": "ginger",
+      "name": "Ginger",
+      "category": "produce",
+      "rawOutgoing": 2,
+      "resolvedOutgoing": 2
+    },
+    {
+      "canonicalName": "onion",
+      "name": "Onion",
+      "category": "produce",
+      "rawOutgoing": 2,
+      "resolvedOutgoing": 2
+    },
+    {
+      "canonicalName": "shallot",
+      "name": "Shallot",
+      "category": "produce",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "lemongrass",
+      "name": "Lemongrass",
+      "category": "produce",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "cilantro",
+      "name": "Cilantro",
+      "category": "produce",
+      "rawOutgoing": 2,
+      "resolvedOutgoing": 2
+    },
+    {
+      "canonicalName": "thai basil",
+      "name": "Thai Basil",
+      "category": "produce",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "lime",
+      "name": "Lime",
+      "category": "produce",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "lemon",
+      "name": "Lemon",
+      "category": "produce",
+      "rawOutgoing": 2,
+      "resolvedOutgoing": 2
+    },
+    {
+      "canonicalName": "avocado",
+      "name": "Avocado",
+      "category": "produce",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "tomato",
+      "name": "Tomato",
+      "category": "produce",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "bell pepper",
+      "name": "Bell Pepper",
+      "category": "produce",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "mushrooms",
+      "name": "Mushrooms",
+      "category": "produce",
+      "rawOutgoing": 2,
+      "resolvedOutgoing": 2
+    },
+    {
+      "canonicalName": "spinach",
+      "name": "Spinach",
+      "category": "produce",
+      "rawOutgoing": 2,
+      "resolvedOutgoing": 2
+    },
+    {
+      "canonicalName": "sweet potato",
+      "name": "Sweet Potato",
+      "category": "produce",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "napa cabbage",
+      "name": "Napa Cabbage",
+      "category": "produce",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "daikon",
+      "name": "Daikon",
+      "category": "produce",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "green onion",
+      "name": "Green Onion",
+      "category": "produce",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "bean sprouts",
+      "name": "Bean Sprouts",
+      "category": "produce",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "banana blossom",
+      "name": "Banana Blossom",
+      "category": "produce",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "korean radish",
+      "name": "Korean Radish",
+      "category": "produce",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "chicken breast",
+      "name": "Chicken Breast",
+      "category": "protein",
+      "rawOutgoing": 2,
+      "resolvedOutgoing": 2
+    },
+    {
+      "canonicalName": "chicken thigh",
+      "name": "Chicken Thigh",
+      "category": "protein",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "ground beef",
+      "name": "Ground Beef",
+      "category": "protein",
+      "rawOutgoing": 2,
+      "resolvedOutgoing": 2
+    },
+    {
+      "canonicalName": "pork belly",
+      "name": "Pork Belly",
+      "category": "protein",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "salmon",
+      "name": "Salmon",
+      "category": "protein",
+      "rawOutgoing": 2,
+      "resolvedOutgoing": 2
+    },
+    {
+      "canonicalName": "shrimp",
+      "name": "Shrimp",
+      "category": "protein",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "tofu",
+      "name": "Tofu",
+      "category": "protein",
+      "rawOutgoing": 2,
+      "resolvedOutgoing": 2
+    },
+    {
+      "canonicalName": "eggs",
+      "name": "Eggs",
+      "category": "protein",
+      "rawOutgoing": 2,
+      "resolvedOutgoing": 2
+    },
+    {
+      "canonicalName": "beef bones",
+      "name": "Beef Bones",
+      "category": "protein",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "pork hock",
+      "name": "Pork Hock",
+      "category": "protein",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "goat meat",
+      "name": "Goat Meat",
+      "category": "protein",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "tempeh",
+      "name": "Tempeh",
+      "category": "protein",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "paneer",
+      "name": "Paneer",
+      "category": "protein",
+      "rawOutgoing": 2,
+      "resolvedOutgoing": 2
+    },
+    {
+      "canonicalName": "butter",
+      "name": "Butter",
+      "category": "dairy",
+      "rawOutgoing": 2,
+      "resolvedOutgoing": 2
+    },
+    {
+      "canonicalName": "heavy cream",
+      "name": "Heavy Cream",
+      "category": "dairy",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "parmesan",
+      "name": "Parmesan",
+      "category": "dairy",
+      "rawOutgoing": 2,
+      "resolvedOutgoing": 2
+    },
+    {
+      "canonicalName": "mozzarella",
+      "name": "Mozzarella",
+      "category": "dairy",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "greek yogurt",
+      "name": "Greek Yogurt",
+      "category": "dairy",
+      "rawOutgoing": 2,
+      "resolvedOutgoing": 2
+    },
+    {
+      "canonicalName": "coconut milk",
+      "name": "Coconut Milk",
+      "category": "dairy",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "ghee",
+      "name": "Ghee",
+      "category": "dairy",
+      "rawOutgoing": 2,
+      "resolvedOutgoing": 2
+    },
+    {
+      "canonicalName": "sour cream",
+      "name": "Sour Cream",
+      "category": "dairy",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "pecorino romano",
+      "name": "Pecorino Romano",
+      "category": "dairy",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "cream cheese",
+      "name": "Cream Cheese",
+      "category": "dairy",
+      "rawOutgoing": 2,
+      "resolvedOutgoing": 2
+    },
+    {
+      "canonicalName": "jasmine rice",
+      "name": "Jasmine Rice",
+      "category": "grain",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "basmati rice",
+      "name": "Basmati Rice",
+      "category": "grain",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "spaghetti",
+      "name": "Spaghetti",
+      "category": "grain",
+      "rawOutgoing": 2,
+      "resolvedOutgoing": 2
+    },
+    {
+      "canonicalName": "rice noodles",
+      "name": "Rice Noodles",
+      "category": "grain",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "flour",
+      "name": "All-Purpose Flour",
+      "category": "grain",
+      "rawOutgoing": 2,
+      "resolvedOutgoing": 2
+    },
+    {
+      "canonicalName": "panko",
+      "name": "Panko Breadcrumbs",
+      "category": "grain",
+      "rawOutgoing": 2,
+      "resolvedOutgoing": 2
+    },
+    {
+      "canonicalName": "tipo 00 flour",
+      "name": "Tipo 00 Flour",
+      "category": "grain",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "ramen noodles",
+      "name": "Ramen Noodles",
+      "category": "grain",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "quinoa",
+      "name": "Quinoa",
+      "category": "grain",
+      "rawOutgoing": 2,
+      "resolvedOutgoing": 2
+    },
+    {
+      "canonicalName": "sourdough starter",
+      "name": "Sourdough Starter",
+      "category": "grain",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "gyoza wrappers",
+      "name": "Gyoza Wrappers",
+      "category": "grain",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "cumin",
+      "name": "Cumin",
+      "category": "spice",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "turmeric",
+      "name": "Turmeric",
+      "category": "spice",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "garam masala",
+      "name": "Garam Masala",
+      "category": "spice",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "star anise",
+      "name": "Star Anise",
+      "category": "spice",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "cinnamon",
+      "name": "Cinnamon",
+      "category": "spice",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "black pepper",
+      "name": "Black Pepper",
+      "category": "spice",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "gochugaru",
+      "name": "Gochugaru",
+      "category": "spice",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "paprika",
+      "name": "Paprika",
+      "category": "spice",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "saffron",
+      "name": "Saffron",
+      "category": "spice",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "kasuri methi",
+      "name": "Kasuri Methi",
+      "category": "spice",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "chili flakes",
+      "name": "Chili Flakes",
+      "category": "spice",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "white pepper",
+      "name": "White Pepper",
+      "category": "spice",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "soy sauce",
+      "name": "Soy Sauce",
+      "category": "condiment",
+      "rawOutgoing": 2,
+      "resolvedOutgoing": 2
+    },
+    {
+      "canonicalName": "fish sauce",
+      "name": "Fish Sauce",
+      "category": "condiment",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "oyster sauce",
+      "name": "Oyster Sauce",
+      "category": "condiment",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "sesame oil",
+      "name": "Sesame Oil",
+      "category": "condiment",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "rice vinegar",
+      "name": "Rice Vinegar",
+      "category": "condiment",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "miso paste",
+      "name": "Miso Paste",
+      "category": "condiment",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "gochujang",
+      "name": "Gochujang",
+      "category": "condiment",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "doenjang",
+      "name": "Doenjang",
+      "category": "condiment",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "tahini",
+      "name": "Tahini",
+      "category": "condiment",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "olive oil",
+      "name": "Olive Oil",
+      "category": "condiment",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "hoisin sauce",
+      "name": "Hoisin Sauce",
+      "category": "condiment",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "sriracha",
+      "name": "Sriracha",
+      "category": "condiment",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "honey",
+      "name": "Honey",
+      "category": "condiment",
+      "rawOutgoing": 2,
+      "resolvedOutgoing": 2
+    },
+    {
+      "canonicalName": "annatto oil",
+      "name": "Annatto Oil",
+      "category": "condiment",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "shrimp paste",
+      "name": "Shrimp Paste",
+      "category": "condiment",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "coconut aminos",
+      "name": "Coconut Aminos",
+      "category": "condiment",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "baking powder",
+      "name": "Baking Powder",
+      "category": "baking",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "baking soda",
+      "name": "Baking Soda",
+      "category": "baking",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "vanilla extract",
+      "name": "Vanilla Extract",
+      "category": "baking",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "cocoa powder",
+      "name": "Cocoa Powder",
+      "category": "baking",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "cornstarch",
+      "name": "Cornstarch",
+      "category": "baking",
+      "rawOutgoing": 2,
+      "resolvedOutgoing": 2
+    },
+    {
+      "canonicalName": "yeast",
+      "name": "Active Dry Yeast",
+      "category": "baking",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "sugar",
+      "name": "Sugar",
+      "category": "baking",
+      "rawOutgoing": 2,
+      "resolvedOutgoing": 2
+    },
+    {
+      "canonicalName": "brown sugar",
+      "name": "Brown Sugar",
+      "category": "baking",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "rock sugar",
+      "name": "Rock Sugar",
+      "category": "baking",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "milk",
+      "name": "Milk",
+      "category": "dairy",
+      "rawOutgoing": 3,
+      "resolvedOutgoing": 3
+    },
+    {
+      "canonicalName": "breadcrumbs",
+      "name": "Breadcrumbs",
+      "category": "baking",
+      "rawOutgoing": 3,
+      "resolvedOutgoing": 3
+    },
+    {
+      "canonicalName": "buttermilk",
+      "name": "Buttermilk",
+      "category": "dairy",
+      "rawOutgoing": 3,
+      "resolvedOutgoing": 3
+    },
+    {
+      "canonicalName": "tomato paste",
+      "name": "Tomato Paste",
+      "category": "condiment",
+      "rawOutgoing": 3,
+      "resolvedOutgoing": 3
+    },
+    {
+      "canonicalName": "chicken",
+      "name": "Chicken",
+      "category": "protein",
+      "rawOutgoing": 2,
+      "resolvedOutgoing": 2
+    },
+    {
+      "canonicalName": "rice",
+      "name": "Rice",
+      "category": "grain",
+      "rawOutgoing": 2,
+      "resolvedOutgoing": 2
+    },
+    {
+      "canonicalName": "salt",
+      "name": "Salt",
+      "category": "spice",
+      "rawOutgoing": 2,
+      "resolvedOutgoing": 2
+    },
+    {
+      "canonicalName": "pasta",
+      "name": "Pasta",
+      "category": "grain",
+      "rawOutgoing": 2,
+      "resolvedOutgoing": 2
+    },
+    {
+      "canonicalName": "almond flour",
+      "name": "almond flour",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "almond meal",
+      "name": "almond meal",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "almond milk",
+      "name": "almond milk",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "applesauce",
+      "name": "applesauce",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "avocado oil",
+      "name": "avocado oil",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "canned tomatoes",
+      "name": "canned tomatoes",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "cashew cream",
+      "name": "cashew cream",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "cauliflower rice",
+      "name": "cauliflower rice",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "chia eggs",
+      "name": "chia eggs",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "coconut cream",
+      "name": "coconut cream",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "coconut flour",
+      "name": "coconut flour",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "coconut oil",
+      "name": "coconut oil",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "coconut sugar",
+      "name": "coconut sugar",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "crushed crackers",
+      "name": "crushed crackers",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "flax eggs",
+      "name": "flax eggs",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "garlic paste",
+      "name": "garlic paste",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "garlic powder",
+      "name": "garlic powder",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "gluten-free flour blend",
+      "name": "gluten-free flour blend",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "ground ginger",
+      "name": "ground ginger",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "ketchup",
+      "name": "ketchup",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "leeks",
+      "name": "leeks",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "liquid aminos",
+      "name": "liquid aminos",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "maple syrup",
+      "name": "maple syrup",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "milk + lemon juice",
+      "name": "milk + lemon juice",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "milk + vinegar",
+      "name": "milk + vinegar",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "nutritional yeast",
+      "name": "nutritional yeast",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "oat cream",
+      "name": "oat cream",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "oat milk",
+      "name": "oat milk",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "parsley",
+      "name": "parsley",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "plain yogurt",
+      "name": "plain yogurt",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "roasted red peppers",
+      "name": "roasted red peppers",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "shallots",
+      "name": "shallots",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "soy sauce + lime",
+      "name": "soy sauce + lime",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "stevia",
+      "name": "stevia",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "sun-dried tomatoes",
+      "name": "sun-dried tomatoes",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "tamari",
+      "name": "tamari",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "tomato sauce (reduced)",
+      "name": "tomato sauce (reduced)",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "turkey",
+      "name": "turkey",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "vegetable oil",
+      "name": "vegetable oil",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "white vinegar",
+      "name": "white vinegar",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "worcestershire sauce",
+      "name": "Worcestershire sauce",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "zucchini noodles",
+      "name": "zucchini noodles",
+      "category": "reference",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "zucchini",
+      "name": "Zucchini",
+      "category": "produce",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "carrot",
+      "name": "Carrot",
+      "category": "produce",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "potato",
+      "name": "Potato",
+      "category": "produce",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "pear",
+      "name": "Pear",
+      "category": "produce",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "apple",
+      "name": "Apple",
+      "category": "produce",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "banana",
+      "name": "Banana",
+      "category": "produce",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "beef",
+      "name": "Beef",
+      "category": "protein",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "broccoli slaw",
+      "name": "Broccoli slaw",
+      "category": "produce",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "cabbage",
+      "name": "Cabbage",
+      "category": "produce",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "dried bird eye chillies",
+      "name": "Dried bird eye chillies",
+      "category": "produce",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "chili",
+      "name": "Chili",
+      "category": "produce",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "crab",
+      "name": "Crab",
+      "category": "protein",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "eggplant",
+      "name": "Eggplant",
+      "category": "produce",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "serrano pepper",
+      "name": "Serrano pepper",
+      "category": "produce",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "jalapeno",
+      "name": "Jalapeno",
+      "category": "produce",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "granny smith apple",
+      "name": "Granny smith apple",
+      "category": "produce",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "kiwi",
+      "name": "Kiwi",
+      "category": "produce",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "baby spinach",
+      "name": "Baby spinach",
+      "category": "produce",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "lettuce",
+      "name": "Lettuce",
+      "category": "produce",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "peach",
+      "name": "Peach",
+      "category": "produce",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "mango",
+      "name": "Mango",
+      "category": "produce",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "oyster",
+      "name": "Oyster",
+      "category": "protein",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "pea",
+      "name": "Pea",
+      "category": "produce",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "pork",
+      "name": "Pork",
+      "category": "protein",
+      "rawOutgoing": 1,
+      "resolvedOutgoing": 1
+    },
+    {
+      "canonicalName": "galangal",
+      "name": "Galangal",
+      "category": "produce",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "leek",
+      "name": "Leek",
+      "category": "produce",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "flat-leaf parsley",
+      "name": "Flat-leaf parsley",
+      "category": "produce",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "sweet basil + mint",
+      "name": "Sweet basil + mint",
+      "category": "produce",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "poblano pepper",
+      "name": "Poblano pepper",
+      "category": "produce",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "shiitake mushrooms",
+      "name": "Shiitake mushrooms",
+      "category": "produce",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "kale",
+      "name": "Kale",
+      "category": "produce",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "swiss chard",
+      "name": "Swiss chard",
+      "category": "produce",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "butternut squash",
+      "name": "Butternut squash",
+      "category": "produce",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "savoy cabbage",
+      "name": "Savoy cabbage",
+      "category": "produce",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "jicama",
+      "name": "Jicama",
+      "category": "produce",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "chives",
+      "name": "Chives",
+      "category": "produce",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "shredded cabbage",
+      "name": "Shredded cabbage",
+      "category": "produce",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "ground turkey",
+      "name": "Ground turkey",
+      "category": "protein",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "impossible meat",
+      "name": "Impossible meat",
+      "category": "protein",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "pork shoulder",
+      "name": "Pork shoulder",
+      "category": "protein",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "trout",
+      "name": "Trout",
+      "category": "protein",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "arctic char",
+      "name": "Arctic char",
+      "category": "protein",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "scallops",
+      "name": "Scallops",
+      "category": "protein",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "flax egg (1 tbsp ground flax + 3 tbsp water)",
+      "name": "Flax egg (1 tbsp ground flax + 3 tbsp water)",
+      "category": "protein",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "aquafaba (3 tbsp)",
+      "name": "Aquafaba (3 tbsp)",
+      "category": "protein",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "pork bones",
+      "name": "Pork bones",
+      "category": "protein",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "halloumi",
+      "name": "Halloumi",
+      "category": "dairy-alternatives",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "provolone",
+      "name": "Provolone",
+      "category": "dairy-alternatives",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "coconut yogurt",
+      "name": "Coconut yogurt",
+      "category": "dairy-alternatives",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "mascarpone",
+      "name": "Mascarpone",
+      "category": "dairy-alternatives",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "cashew cream cheese",
+      "name": "Cashew cream cheese",
+      "category": "dairy-alternatives",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "bucatini",
+      "name": "Bucatini",
+      "category": "grains-and-starches",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "gluten-free spaghetti",
+      "name": "Gluten-free spaghetti",
+      "category": "grains-and-starches",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "glass noodles",
+      "name": "Glass noodles",
+      "category": "grains-and-starches",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "regular breadcrumbs",
+      "name": "Regular breadcrumbs",
+      "category": "grains-and-starches",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "crushed cornflakes",
+      "name": "Crushed cornflakes",
+      "category": "grains-and-starches",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "udon noodles",
+      "name": "Udon noodles",
+      "category": "grains-and-starches",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "couscous",
+      "name": "Couscous",
+      "category": "grains-and-starches",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "bulgur wheat",
+      "name": "Bulgur wheat",
+      "category": "grains-and-starches",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "wonton wrappers",
+      "name": "Wonton wrappers",
+      "category": "grains-and-starches",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "caraway seeds",
+      "name": "Caraway seeds",
+      "category": "spices",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "saffron + paprika",
+      "name": "Saffron + paprika",
+      "category": "spices",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "cumin + coriander + cardamom blend",
+      "name": "Cumin + coriander + cardamom blend",
+      "category": "spices",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "five spice powder (1/4 tsp per star)",
+      "name": "Five spice powder (1/4 tsp per star)",
+      "category": "spices",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "aleppo pepper + cayenne (3:1)",
+      "name": "Aleppo pepper + cayenne (3:1)",
+      "category": "spices",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "ancho chili powder",
+      "name": "Ancho chili powder",
+      "category": "spices",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "turmeric + paprika",
+      "name": "Turmeric + paprika",
+      "category": "spices",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "cayenne pepper",
+      "name": "Cayenne pepper",
+      "category": "spices",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "soy sauce + pinch salt",
+      "name": "Soy sauce + pinch salt",
+      "category": "condiments",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "mushroom oyster sauce",
+      "name": "Mushroom oyster sauce",
+      "category": "condiments",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "apple cider vinegar",
+      "name": "Apple cider vinegar",
+      "category": "condiments",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "tahini + soy sauce",
+      "name": "Tahini + soy sauce",
+      "category": "condiments",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "sriracha + miso (2:1)",
+      "name": "Sriracha + miso (2:1)",
+      "category": "condiments",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "sunflower seed butter",
+      "name": "Sunflower seed butter",
+      "category": "condiments",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "bbq sauce + soy sauce (2:1)",
+      "name": "BBQ sauce + soy sauce (2:1)",
+      "category": "condiments",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "sambal oelek",
+      "name": "Sambal oelek",
+      "category": "condiments",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "agave nectar",
+      "name": "Agave nectar",
+      "category": "condiments",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "paprika in oil",
+      "name": "Paprika in oil",
+      "category": "condiments",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "miso paste + anchovy paste",
+      "name": "Miso paste + anchovy paste",
+      "category": "condiments",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "soy sauce (diluted)",
+      "name": "Soy sauce (diluted)",
+      "category": "condiments",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "baking soda + cream of tartar (1:2)",
+      "name": "Baking soda + cream of tartar (1:2)",
+      "category": "baking",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "vanilla bean paste",
+      "name": "Vanilla bean paste",
+      "category": "baking",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "cacao powder",
+      "name": "Cacao powder",
+      "category": "baking",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "arrowroot powder",
+      "name": "Arrowroot powder",
+      "category": "baking",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "potato starch",
+      "name": "Potato starch",
+      "category": "baking",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "monk fruit sweetener",
+      "name": "Monk fruit sweetener",
+      "category": "baking",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    },
+    {
+      "canonicalName": "white sugar + molasses (1 cup + 1 tbsp)",
+      "name": "White sugar + molasses (1 cup + 1 tbsp)",
+      "category": "baking",
+      "rawOutgoing": 0,
+      "resolvedOutgoing": 0
+    }
+  ],
+  "substitutions": [
+    {
+      "source": "garlic",
+      "target": "Garlic powder",
+      "context": "general",
+      "ratio": 0.25,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "garlic powder",
+      "photoTarget": "garlic powder"
+    },
+    {
+      "source": "garlic",
+      "target": "Shallot",
+      "context": "in sauteing",
+      "ratio": 1.5,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "shallot",
+      "photoTarget": "shallot"
+    },
+    {
+      "source": "ginger",
+      "target": "Ground ginger",
+      "context": "in baking",
+      "ratio": 0.25,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "ground ginger",
+      "photoTarget": "ground ginger"
+    },
+    {
+      "source": "ginger",
+      "target": "Galangal",
+      "context": "in thai cooking",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "galangal",
+      "photoTarget": "galangal"
+    },
+    {
+      "source": "onion",
+      "target": "Shallot",
+      "context": "general",
+      "ratio": 1.5,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "shallot",
+      "photoTarget": "shallot"
+    },
+    {
+      "source": "onion",
+      "target": "Leek",
+      "context": "in soups",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "leek",
+      "photoTarget": "leek"
+    },
+    {
+      "source": "shallot",
+      "target": "Red onion",
+      "context": "general",
+      "ratio": 0.5,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "onion",
+      "photoTarget": "onion"
+    },
+    {
+      "source": "lemongrass",
+      "target": "Lemon zest",
+      "context": "general",
+      "ratio": 0.5,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "lemon",
+      "photoTarget": "lemon"
+    },
+    {
+      "source": "cilantro",
+      "target": "Flat-leaf parsley",
+      "context": "general",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "flat-leaf parsley",
+      "photoTarget": "flat-leaf parsley"
+    },
+    {
+      "source": "cilantro",
+      "target": "Thai basil",
+      "context": "in asian dishes",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "thai basil",
+      "photoTarget": "thai basil"
+    },
+    {
+      "source": "thai basil",
+      "target": "Sweet basil + mint",
+      "context": "general",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "sweet basil + mint",
+      "photoTarget": "sweet basil + mint"
+    },
+    {
+      "source": "lime",
+      "target": "Lemon",
+      "context": "general",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "lemon",
+      "photoTarget": "lemon"
+    },
+    {
+      "source": "lemon",
+      "target": "Lime",
+      "context": "general",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "lime",
+      "photoTarget": "lime"
+    },
+    {
+      "source": "lemon",
+      "target": "Rice vinegar",
+      "context": "for acidity",
+      "ratio": 0.5,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "rice vinegar",
+      "photoTarget": "rice vinegar"
+    },
+    {
+      "source": "tomato",
+      "target": "Canned tomatoes",
+      "context": "in cooking",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "canned tomatoes",
+      "photoTarget": "canned tomatoes"
+    },
+    {
+      "source": "bell pepper",
+      "target": "Poblano pepper",
+      "context": "for mild heat",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "poblano pepper",
+      "photoTarget": "poblano pepper"
+    },
+    {
+      "source": "mushrooms",
+      "target": "Shiitake mushrooms",
+      "context": "for umami",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "shiitake mushrooms",
+      "photoTarget": "shiitake mushrooms"
+    },
+    {
+      "source": "mushrooms",
+      "target": "Eggplant",
+      "context": "for texture",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "eggplant",
+      "photoTarget": "eggplant"
+    },
+    {
+      "source": "spinach",
+      "target": "Kale",
+      "context": "general",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "kale",
+      "photoTarget": "kale"
+    },
+    {
+      "source": "spinach",
+      "target": "Swiss chard",
+      "context": "in cooking",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "swiss chard",
+      "photoTarget": "swiss chard"
+    },
+    {
+      "source": "sweet potato",
+      "target": "Butternut squash",
+      "context": "general",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "butternut squash",
+      "photoTarget": "butternut squash"
+    },
+    {
+      "source": "napa cabbage",
+      "target": "Savoy cabbage",
+      "context": "general",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "savoy cabbage",
+      "photoTarget": "savoy cabbage"
+    },
+    {
+      "source": "daikon",
+      "target": "Jicama",
+      "context": "for crunch",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "jicama",
+      "photoTarget": "jicama"
+    },
+    {
+      "source": "green onion",
+      "target": "Chives",
+      "context": "as garnish",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "chives",
+      "photoTarget": "chives"
+    },
+    {
+      "source": "banana blossom",
+      "target": "Shredded cabbage",
+      "context": "for texture",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "shredded cabbage",
+      "photoTarget": "shredded cabbage"
+    },
+    {
+      "source": "korean radish",
+      "target": "Daikon",
+      "context": "general",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "daikon",
+      "photoTarget": "daikon"
+    },
+    {
+      "source": "chicken breast",
+      "target": "Chicken thigh",
+      "context": "for more flavor",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "chicken thigh",
+      "photoTarget": "chicken thigh"
+    },
+    {
+      "source": "chicken breast",
+      "target": "Tofu",
+      "context": "vegan",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "tofu",
+      "photoTarget": "tofu"
+    },
+    {
+      "source": "chicken thigh",
+      "target": "Chicken breast",
+      "context": "for less fat",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "chicken breast",
+      "photoTarget": "chicken breast"
+    },
+    {
+      "source": "ground beef",
+      "target": "Ground turkey",
+      "context": "for less fat",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "ground turkey",
+      "photoTarget": "ground turkey"
+    },
+    {
+      "source": "ground beef",
+      "target": "Impossible meat",
+      "context": "plant-based",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "impossible meat",
+      "photoTarget": "impossible meat"
+    },
+    {
+      "source": "pork belly",
+      "target": "Pork shoulder",
+      "context": "for braising",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "pork shoulder",
+      "photoTarget": "pork shoulder"
+    },
+    {
+      "source": "salmon",
+      "target": "Trout",
+      "context": "similar flavor",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "trout",
+      "photoTarget": "trout"
+    },
+    {
+      "source": "salmon",
+      "target": "Arctic char",
+      "context": "premium swap",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "arctic char",
+      "photoTarget": "arctic char"
+    },
+    {
+      "source": "shrimp",
+      "target": "Scallops",
+      "context": "for similar texture",
+      "ratio": 0.75,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "scallops",
+      "photoTarget": "scallops"
+    },
+    {
+      "source": "tofu",
+      "target": "Tempeh",
+      "context": "for firmer texture",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "tempeh",
+      "photoTarget": "tempeh"
+    },
+    {
+      "source": "tofu",
+      "target": "Paneer",
+      "context": "non-vegan",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "paneer",
+      "photoTarget": "paneer"
+    },
+    {
+      "source": "eggs",
+      "target": "Flax egg (1 tbsp ground flax + 3 tbsp water)",
+      "context": "in baking",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "flax egg (1 tbsp ground flax + 3 tbsp water)",
+      "photoTarget": "flax egg (1 tbsp ground flax + 3 tbsp water)"
+    },
+    {
+      "source": "eggs",
+      "target": "Aquafaba (3 tbsp)",
+      "context": "for whipping",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "aquafaba (3 tbsp)",
+      "photoTarget": "aquafaba (3 tbsp)"
+    },
+    {
+      "source": "beef bones",
+      "target": "Pork bones",
+      "context": "for lighter broth",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "pork bones",
+      "photoTarget": "pork bones"
+    },
+    {
+      "source": "goat meat",
+      "target": "Lamb",
+      "context": "similar flavor profile",
+      "ratio": 1.0,
+      "graphResolution": "self",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": null,
+      "photoTarget": "goat meat"
+    },
+    {
+      "source": "tempeh",
+      "target": "Tofu",
+      "context": "softer texture",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "tofu",
+      "photoTarget": "tofu"
+    },
+    {
+      "source": "paneer",
+      "target": "Tofu",
+      "context": "vegan",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "tofu",
+      "photoTarget": "tofu"
+    },
+    {
+      "source": "paneer",
+      "target": "Halloumi",
+      "context": "for grilling",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "halloumi",
+      "photoTarget": "halloumi"
+    },
+    {
+      "source": "butter",
+      "target": "Ghee",
+      "context": "for higher heat",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "ghee",
+      "photoTarget": "ghee"
+    },
+    {
+      "source": "butter",
+      "target": "Coconut oil",
+      "context": "vegan baking",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "coconut oil",
+      "photoTarget": "coconut oil"
+    },
+    {
+      "source": "heavy cream",
+      "target": "Coconut cream",
+      "context": "vegan",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "coconut cream",
+      "photoTarget": "coconut cream"
+    },
+    {
+      "source": "parmesan",
+      "target": "Pecorino Romano",
+      "context": "for sharper flavor",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "pecorino romano",
+      "photoTarget": "pecorino romano"
+    },
+    {
+      "source": "parmesan",
+      "target": "Nutritional yeast",
+      "context": "vegan",
+      "ratio": 0.5,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "nutritional yeast",
+      "photoTarget": "nutritional yeast"
+    },
+    {
+      "source": "mozzarella",
+      "target": "Provolone",
+      "context": "for melting",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "provolone",
+      "photoTarget": "provolone"
+    },
+    {
+      "source": "greek yogurt",
+      "target": "Coconut yogurt",
+      "context": "vegan",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "coconut yogurt",
+      "photoTarget": "coconut yogurt"
+    },
+    {
+      "source": "greek yogurt",
+      "target": "Sour cream",
+      "context": "general",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "sour cream",
+      "photoTarget": "sour cream"
+    },
+    {
+      "source": "coconut milk",
+      "target": "Oat cream",
+      "context": "thinner consistency",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "oat cream",
+      "photoTarget": "oat cream"
+    },
+    {
+      "source": "ghee",
+      "target": "Coconut oil",
+      "context": "vegan",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "coconut oil",
+      "photoTarget": "coconut oil"
+    },
+    {
+      "source": "ghee",
+      "target": "Butter",
+      "context": "lower heat only",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "butter",
+      "photoTarget": "butter"
+    },
+    {
+      "source": "sour cream",
+      "target": "Greek yogurt",
+      "context": "lighter",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "greek yogurt",
+      "photoTarget": "greek yogurt"
+    },
+    {
+      "source": "pecorino romano",
+      "target": "Parmesan",
+      "context": "milder option",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "parmesan",
+      "photoTarget": "parmesan"
+    },
+    {
+      "source": "cream cheese",
+      "target": "Mascarpone",
+      "context": "richer",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "mascarpone",
+      "photoTarget": "mascarpone"
+    },
+    {
+      "source": "cream cheese",
+      "target": "Cashew cream cheese",
+      "context": "vegan",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "cashew cream cheese",
+      "photoTarget": "cashew cream cheese"
+    },
+    {
+      "source": "jasmine rice",
+      "target": "Basmati rice",
+      "context": "for Indian dishes",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "basmati rice",
+      "photoTarget": "basmati rice"
+    },
+    {
+      "source": "basmati rice",
+      "target": "Jasmine rice",
+      "context": "general",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "jasmine rice",
+      "photoTarget": "jasmine rice"
+    },
+    {
+      "source": "spaghetti",
+      "target": "Bucatini",
+      "context": "thicker tube",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "bucatini",
+      "photoTarget": "bucatini"
+    },
+    {
+      "source": "spaghetti",
+      "target": "Gluten-free spaghetti",
+      "context": "gluten-free",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "gluten-free spaghetti",
+      "photoTarget": "gluten-free spaghetti"
+    },
+    {
+      "source": "rice noodles",
+      "target": "Glass noodles",
+      "context": "for different texture",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "glass noodles",
+      "photoTarget": "glass noodles"
+    },
+    {
+      "source": "flour",
+      "target": "Gluten-free flour blend",
+      "context": "for gluten-free",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "gluten-free flour blend",
+      "photoTarget": "gluten-free flour blend"
+    },
+    {
+      "source": "flour",
+      "target": "Almond flour",
+      "context": "low-carb",
+      "ratio": 0.75,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "almond flour",
+      "photoTarget": "almond flour"
+    },
+    {
+      "source": "panko",
+      "target": "Regular breadcrumbs",
+      "context": "less crispy",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "regular breadcrumbs",
+      "photoTarget": "regular breadcrumbs"
+    },
+    {
+      "source": "panko",
+      "target": "Crushed cornflakes",
+      "context": "gluten-free crunch",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "crushed cornflakes",
+      "photoTarget": "crushed cornflakes"
+    },
+    {
+      "source": "tipo 00 flour",
+      "target": "All-purpose flour",
+      "context": "decent substitute",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "flour",
+      "photoTarget": "flour"
+    },
+    {
+      "source": "ramen noodles",
+      "target": "Udon noodles",
+      "context": "thicker option",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "udon noodles",
+      "photoTarget": "udon noodles"
+    },
+    {
+      "source": "quinoa",
+      "target": "Couscous",
+      "context": "general",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "couscous",
+      "photoTarget": "couscous"
+    },
+    {
+      "source": "quinoa",
+      "target": "Bulgur wheat",
+      "context": "for tabbouleh",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "bulgur wheat",
+      "photoTarget": "bulgur wheat"
+    },
+    {
+      "source": "gyoza wrappers",
+      "target": "Wonton wrappers",
+      "context": "thinner option",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "wonton wrappers",
+      "photoTarget": "wonton wrappers"
+    },
+    {
+      "source": "cumin",
+      "target": "Caraway seeds",
+      "context": "similar flavor",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "caraway seeds",
+      "photoTarget": "caraway seeds"
+    },
+    {
+      "source": "turmeric",
+      "target": "Saffron + paprika",
+      "context": "for color",
+      "ratio": 0.5,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "saffron + paprika",
+      "photoTarget": "saffron + paprika"
+    },
+    {
+      "source": "garam masala",
+      "target": "Cumin + coriander + cardamom blend",
+      "context": "homemade mix",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "cumin + coriander + cardamom blend",
+      "photoTarget": "cumin + coriander + cardamom blend"
+    },
+    {
+      "source": "star anise",
+      "target": "Five spice powder (1/4 tsp per star)",
+      "context": "in broth",
+      "ratio": 0.25,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "five spice powder (1/4 tsp per star)",
+      "photoTarget": "five spice powder (1/4 tsp per star)"
+    },
+    {
+      "source": "black pepper",
+      "target": "White pepper",
+      "context": "milder, for light sauces",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "white pepper",
+      "photoTarget": "white pepper"
+    },
+    {
+      "source": "gochugaru",
+      "target": "Aleppo pepper + cayenne (3:1)",
+      "context": "closest match",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "aleppo pepper + cayenne (3:1)",
+      "photoTarget": "aleppo pepper + cayenne (3:1)"
+    },
+    {
+      "source": "paprika",
+      "target": "Ancho chili powder",
+      "context": "for smokiness",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "ancho chili powder",
+      "photoTarget": "ancho chili powder"
+    },
+    {
+      "source": "saffron",
+      "target": "Turmeric + paprika",
+      "context": "for color only",
+      "ratio": 0.5,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "turmeric + paprika",
+      "photoTarget": "turmeric + paprika"
+    },
+    {
+      "source": "chili flakes",
+      "target": "Cayenne pepper",
+      "context": "hotter",
+      "ratio": 0.5,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "cayenne pepper",
+      "photoTarget": "cayenne pepper"
+    },
+    {
+      "source": "white pepper",
+      "target": "Black pepper",
+      "context": "more visible specks",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "black pepper",
+      "photoTarget": "black pepper"
+    },
+    {
+      "source": "soy sauce",
+      "target": "Tamari",
+      "context": "gluten-free",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "tamari",
+      "photoTarget": "tamari"
+    },
+    {
+      "source": "soy sauce",
+      "target": "Coconut aminos",
+      "context": "soy-free",
+      "ratio": 1.5,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "coconut aminos",
+      "photoTarget": "coconut aminos"
+    },
+    {
+      "source": "fish sauce",
+      "target": "Soy sauce + pinch salt",
+      "context": "vegan approximation",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "soy sauce + pinch salt",
+      "photoTarget": "soy sauce + pinch salt"
+    },
+    {
+      "source": "oyster sauce",
+      "target": "Mushroom oyster sauce",
+      "context": "vegan",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "mushroom oyster sauce",
+      "photoTarget": "mushroom oyster sauce"
+    },
+    {
+      "source": "rice vinegar",
+      "target": "Apple cider vinegar",
+      "context": "close acidity",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "apple cider vinegar",
+      "photoTarget": "apple cider vinegar"
+    },
+    {
+      "source": "miso paste",
+      "target": "Tahini + soy sauce",
+      "context": "approximation",
+      "ratio": 0.75,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "tahini + soy sauce",
+      "photoTarget": "tahini + soy sauce"
+    },
+    {
+      "source": "gochujang",
+      "target": "Sriracha + miso (2:1)",
+      "context": "rough approximation",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "sriracha + miso (2:1)",
+      "photoTarget": "sriracha + miso (2:1)"
+    },
+    {
+      "source": "doenjang",
+      "target": "Red miso",
+      "context": "similar fermented paste",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "miso paste",
+      "photoTarget": "miso paste"
+    },
+    {
+      "source": "tahini",
+      "target": "Sunflower seed butter",
+      "context": "nut-free",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "sunflower seed butter",
+      "photoTarget": "sunflower seed butter"
+    },
+    {
+      "source": "olive oil",
+      "target": "Avocado oil",
+      "context": "for high heat",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "avocado oil",
+      "photoTarget": "avocado oil"
+    },
+    {
+      "source": "hoisin sauce",
+      "target": "BBQ sauce + soy sauce (2:1)",
+      "context": "quick swap",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "bbq sauce + soy sauce (2:1)",
+      "photoTarget": "bbq sauce + soy sauce (2:1)"
+    },
+    {
+      "source": "sriracha",
+      "target": "Sambal oelek",
+      "context": "less sweet, more heat",
+      "ratio": 0.75,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "sambal oelek",
+      "photoTarget": "sambal oelek"
+    },
+    {
+      "source": "honey",
+      "target": "Maple syrup",
+      "context": "vegan",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "maple syrup",
+      "photoTarget": "maple syrup"
+    },
+    {
+      "source": "honey",
+      "target": "Agave nectar",
+      "context": "vegan",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "agave nectar",
+      "photoTarget": "agave nectar"
+    },
+    {
+      "source": "annatto oil",
+      "target": "Paprika in oil",
+      "context": "for color",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "paprika in oil",
+      "photoTarget": "paprika in oil"
+    },
+    {
+      "source": "shrimp paste",
+      "target": "Miso paste + anchovy paste",
+      "context": "approximation",
+      "ratio": 0.5,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "miso paste + anchovy paste",
+      "photoTarget": "miso paste + anchovy paste"
+    },
+    {
+      "source": "coconut aminos",
+      "target": "Soy sauce (diluted)",
+      "context": "general",
+      "ratio": 0.75,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "soy sauce (diluted)",
+      "photoTarget": "soy sauce (diluted)"
+    },
+    {
+      "source": "baking powder",
+      "target": "Baking soda + cream of tartar (1:2)",
+      "context": "in pinch",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "baking soda + cream of tartar (1:2)",
+      "photoTarget": "baking soda + cream of tartar (1:2)"
+    },
+    {
+      "source": "vanilla extract",
+      "target": "Vanilla bean paste",
+      "context": "more flavor",
+      "ratio": 0.75,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "vanilla bean paste",
+      "photoTarget": "vanilla bean paste"
+    },
+    {
+      "source": "cocoa powder",
+      "target": "Cacao powder",
+      "context": "less processed",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "cacao powder",
+      "photoTarget": "cacao powder"
+    },
+    {
+      "source": "cornstarch",
+      "target": "Arrowroot powder",
+      "context": "for thickening",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "arrowroot powder",
+      "photoTarget": "arrowroot powder"
+    },
+    {
+      "source": "cornstarch",
+      "target": "Potato starch",
+      "context": "for frying",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "potato starch",
+      "photoTarget": "potato starch"
+    },
+    {
+      "source": "sugar",
+      "target": "Coconut sugar",
+      "context": "lower GI",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "coconut sugar",
+      "photoTarget": "coconut sugar"
+    },
+    {
+      "source": "sugar",
+      "target": "Monk fruit sweetener",
+      "context": "keto",
+      "ratio": 0.5,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "monk fruit sweetener",
+      "photoTarget": "monk fruit sweetener"
+    },
+    {
+      "source": "brown sugar",
+      "target": "White sugar + molasses (1 cup + 1 tbsp)",
+      "context": "homemade",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "white sugar + molasses (1 cup + 1 tbsp)",
+      "photoTarget": "white sugar + molasses (1 cup + 1 tbsp)"
+    },
+    {
+      "source": "rock sugar",
+      "target": "White sugar",
+      "context": "general",
+      "ratio": 0.8,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "sugar",
+      "photoTarget": "sugar"
+    },
+    {
+      "source": "milk",
+      "target": "almond milk",
+      "context": "general, lighter flavor",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "almond milk",
+      "photoTarget": "almond milk"
+    },
+    {
+      "source": "milk",
+      "target": "oat milk",
+      "context": "in baking and coffee, creamier",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "oat milk",
+      "photoTarget": "oat milk"
+    },
+    {
+      "source": "milk",
+      "target": "coconut milk",
+      "context": "in curries and rich dishes",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "coconut milk",
+      "photoTarget": "coconut milk"
+    },
+    {
+      "source": "breadcrumbs",
+      "target": "panko",
+      "context": "for crispier coating, Japanese-style",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "panko",
+      "photoTarget": "panko"
+    },
+    {
+      "source": "breadcrumbs",
+      "target": "crushed crackers",
+      "context": "general coating alternative",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "crushed crackers",
+      "photoTarget": "crushed crackers"
+    },
+    {
+      "source": "breadcrumbs",
+      "target": "almond meal",
+      "context": "gluten-free, nuttier flavor",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "almond meal",
+      "photoTarget": "almond meal"
+    },
+    {
+      "source": "buttermilk",
+      "target": "milk + lemon juice",
+      "context": "1 cup milk + 1 tbsp lemon, let sit 5 min",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "milk + lemon juice",
+      "photoTarget": "milk + lemon juice"
+    },
+    {
+      "source": "buttermilk",
+      "target": "milk + vinegar",
+      "context": "1 cup milk + 1 tbsp white vinegar",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "milk + vinegar",
+      "photoTarget": "milk + vinegar"
+    },
+    {
+      "source": "buttermilk",
+      "target": "plain yogurt",
+      "context": "thin with milk to buttermilk consistency",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "plain yogurt",
+      "photoTarget": "plain yogurt"
+    },
+    {
+      "source": "tomato paste",
+      "target": "tomato sauce (reduced)",
+      "context": "simmer sauce until thick, use 3x amount",
+      "ratio": 3.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "tomato sauce (reduced)",
+      "photoTarget": "tomato sauce (reduced)"
+    },
+    {
+      "source": "tomato paste",
+      "target": "ketchup",
+      "context": "in a pinch, sweeter and less concentrated",
+      "ratio": 1.5,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "ketchup",
+      "photoTarget": "ketchup"
+    },
+    {
+      "source": "tomato paste",
+      "target": "sun-dried tomatoes",
+      "context": "blend into paste, intense flavor",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "sun-dried tomatoes",
+      "photoTarget": "sun-dried tomatoes"
+    },
+    {
+      "source": "chicken",
+      "target": "tofu",
+      "context": "vegetarian alternative, press well",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "tofu",
+      "photoTarget": "tofu"
+    },
+    {
+      "source": "chicken",
+      "target": "turkey",
+      "context": "leaner, similar cooking times",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "turkey",
+      "photoTarget": "turkey"
+    },
+    {
+      "source": "rice",
+      "target": "cauliflower rice",
+      "context": "low-carb alternative",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "cauliflower rice",
+      "photoTarget": "cauliflower rice"
+    },
+    {
+      "source": "rice",
+      "target": "quinoa",
+      "context": "higher protein, similar cooking method",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "quinoa",
+      "photoTarget": "quinoa"
+    },
+    {
+      "source": "salt",
+      "target": "soy sauce",
+      "context": "adds salt + umami, reduce other liquids",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "soy sauce",
+      "photoTarget": "soy sauce"
+    },
+    {
+      "source": "salt",
+      "target": "lemon juice",
+      "context": "brightens food similarly to salt",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "lemon",
+      "photoTarget": "lemon"
+    },
+    {
+      "source": "pasta",
+      "target": "rice noodles",
+      "context": "gluten-free, lighter texture",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "rice noodles",
+      "photoTarget": "rice noodles"
+    },
+    {
+      "source": "pasta",
+      "target": "zucchini noodles",
+      "context": "low-carb, use spiralizer",
+      "ratio": 1.0,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "zucchini noodles",
+      "photoTarget": "zucchini noodles"
+    },
+    {
+      "source": "carrot",
+      "target": "zucchini",
+      "context": "Carrot cake variation using shredded zucchini and nutmeg.",
+      "ratio": null,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "zucchini",
+      "photoTarget": "zucchini"
+    },
+    {
+      "source": "potato",
+      "target": "sweet potato",
+      "context": "Sweet potato in potato salad.",
+      "ratio": null,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "sweet potato",
+      "photoTarget": "sweet potato"
+    },
+    {
+      "source": "apple",
+      "target": "pear",
+      "context": "Sliced pear in apple crisp.",
+      "ratio": null,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "pear",
+      "photoTarget": "pear"
+    },
+    {
+      "source": "banana",
+      "target": "apple",
+      "context": "Apple in banana oat pancakes.",
+      "ratio": null,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "apple",
+      "photoTarget": "apple"
+    },
+    {
+      "source": "beef",
+      "target": "mushrooms",
+      "context": "Stroganoff variation with mushrooms and a cashew sauce.",
+      "ratio": null,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "mushrooms",
+      "photoTarget": "mushrooms"
+    },
+    {
+      "source": "cabbage",
+      "target": "broccoli slaw",
+      "context": "Use broccoli slaw in honey mustard coleslaw.",
+      "ratio": null,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "broccoli slaw",
+      "photoTarget": "broccoli slaw"
+    },
+    {
+      "source": "chili",
+      "target": "dried bird eye chillies",
+      "context": "For fresh chili in hot sauce only; dried bird eye chillies can be much hotter.",
+      "ratio": null,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "dried bird eye chillies",
+      "photoTarget": "dried bird eye chillies"
+    },
+    {
+      "source": "crab",
+      "target": "shrimp",
+      "context": "Shrimp variation of chunky crab dip; use cooked seafood.",
+      "ratio": null,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "shrimp",
+      "photoTarget": "shrimp"
+    },
+    {
+      "source": "eggplant",
+      "target": "zucchini",
+      "context": "Use zucchini slices in a Parmesan bake.",
+      "ratio": null,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "zucchini",
+      "photoTarget": "zucchini"
+    },
+    {
+      "source": "jalapeno",
+      "target": "serrano pepper",
+      "context": "For chopped peppers in salsa; serranos are hotter, not an equal heat swap.",
+      "ratio": null,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "serrano pepper",
+      "photoTarget": "serrano pepper"
+    },
+    {
+      "source": "kiwi",
+      "target": "granny smith apple",
+      "context": "Use sliced Granny Smith apple in fruit and cheese salad.",
+      "ratio": null,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "granny smith apple",
+      "photoTarget": "granny smith apple"
+    },
+    {
+      "source": "lettuce",
+      "target": "baby spinach",
+      "context": "Use baby spinach for crunchy green salad.",
+      "ratio": null,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "baby spinach",
+      "photoTarget": "baby spinach"
+    },
+    {
+      "source": "mango",
+      "target": "peach",
+      "context": "Use extra peach in the peach and mango salsa for grilled salmon.",
+      "ratio": null,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "peach",
+      "photoTarget": "peach"
+    },
+    {
+      "source": "oyster",
+      "target": "mushrooms",
+      "context": "Mushroom variation of baked oyster soufflé.",
+      "ratio": null,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "mushrooms",
+      "photoTarget": "mushrooms"
+    },
+    {
+      "source": "pea",
+      "target": "mushrooms",
+      "context": "Fry mushrooms briefly before combining with fried rice.",
+      "ratio": null,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "mushrooms",
+      "photoTarget": "mushrooms"
+    },
+    {
+      "source": "pork",
+      "target": "chicken",
+      "context": "Yu Shiang stir-fry using chicken; follow poultry cooking instructions.",
+      "ratio": null,
+      "graphResolution": "resolved",
+      "photoIdentityResolution": "resolved",
+      "graphTarget": "chicken",
+      "photoTarget": "chicken"
+    }
+  ]
+}

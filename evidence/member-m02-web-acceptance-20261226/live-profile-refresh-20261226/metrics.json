@@ -1,0 +1,81 @@
+{
+  "ui": {
+    "chicken": {
+      "runs": 3,
+      "visibleTitles": 3,
+      "matchingYoloBoxes": 3,
+      "sourceInViewport": 3,
+      "unconfirmCleared": 3,
+      "machineMsMedian": 5958,
+      "confirmationWaitMsMedian": 46,
+      "under3000Ms": 0
+    },
+    "rice": {
+      "runs": 3,
+      "visibleTitles": 3,
+      "matchingYoloBoxes": 0,
+      "sourceInViewport": 3,
+      "unconfirmCleared": 3,
+      "machineMsMedian": 6636,
+      "confirmationWaitMsMedian": 50,
+      "under3000Ms": 0
+    }
+  },
+  "detectionStages": {
+    "CHICKEN-01": {
+      "total_ms": 4777.83,
+      "inference_ms": 308.24,
+      "vision_proposal_ms": 4052.27,
+      "vision_evidence_ms": 427.31,
+      "requestMsMedian": 6004.02
+    },
+    "RICE-01": {
+      "total_ms": 5195.77,
+      "inference_ms": 337.79,
+      "vision_proposal_ms": 4458.45,
+      "vision_evidence_ms": 413.7,
+      "requestMsMedian": 6370.12
+    },
+    "LEMON-01": {
+      "total_ms": 6160.62,
+      "inference_ms": 309.46,
+      "vision_proposal_ms": 5475.47,
+      "vision_evidence_ms": 291.8,
+      "requestMsMedian": 7292.41
+    }
+  },
+  "tiles": {
+    "targetImages": 23,
+    "fullFrameTargetHits": 17,
+    "fourTileTargetHits": 21,
+    "fullFrameMsMedian": 439,
+    "fourTilesMsMedian": 1547,
+    "riceImages": 5,
+    "riceFullHits": 2,
+    "riceTileHits": 3
+  },
+  "parallel": {
+    "images": 24,
+    "maxAbsEmbeddingDifference": 0.0,
+    "decisionDifferences": 0,
+    "sameStructure": 24,
+    "scheduling": [
+      {
+        "id": "LEMON-01",
+        "baselineWallMsMedian": 2004.11,
+        "candidateWallMsMedian": 2005.21
+      },
+      {
+        "id": "CHICKEN-01",
+        "baselineWallMsMedian": 2004.92,
+        "candidateWallMsMedian": 2005.53
+      },
+      {
+        "id": "RICE-01",
+        "baselineWallMsMedian": 2005.58,
+        "candidateWallMsMedian": 2008.67
+      }
+    ]
+  },
+  "uiMeasurement": "Corrected per-line link hit testing. Initial viewport source counts in live-ui-refresh-20261226.json may be false negatives."
+}

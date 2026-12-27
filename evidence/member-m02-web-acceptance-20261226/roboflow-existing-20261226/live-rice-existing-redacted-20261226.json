@@ -1,0 +1,152 @@
+{
+  "recordedUtc": "2026-12-26T08:03:02.145Z",
+  "origin": "https://desktop-buiavs5.tail3c6ec8.ts.net",
+  "scope": "Existing photos with supplied provenance. Exploratory live UI diagnostic, not fresh or independently adjudicated.",
+  "cases": [
+    {
+      "id": "RF-RICE-01",
+      "label": "rice",
+      "sha256": "4e409973c2c04d41db63586a30557d8d497ddda5c9884055a7a2822eb4a09ecd",
+      "attribution": "FOOD-INGREDIENTS dataset v4, Roboflow user",
+      "license": "CC BY 4.0",
+      "sourcePage": "https://universe.roboflow.com/food-recipe-ingredient-images-0gnku/food-ingredients-dataset/dataset/4",
+      "modification": "Roboflow dataset export; original form unverified",
+      "detectionHttp": 200,
+      "provider": "real",
+      "detectedNames": [
+        "rice"
+      ],
+      "matchingLabel": true,
+      "matchingYoloBox": true,
+      "graphRequestsBeforeConfirmation": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "candidates": [
+        {
+          "alternative": "cauliflower rice",
+          "resolved": true,
+          "sourceCount": 1
+        },
+        {
+          "alternative": "quinoa",
+          "resolved": true,
+          "sourceCount": 1
+        }
+      ],
+      "cardCount": 2,
+      "firstCandidate": "cauliflower rice",
+      "resolvedSourceInResponse": true,
+      "matchingSourceRendered": true,
+      "timingMs": {
+        "scanToReady": 7723,
+        "confirmationWait": 82,
+        "confirmToVisibleTitle": 333,
+        "machineToVisibleTitle": 8055,
+        "machineToVisibleTitleAndSource": null
+      },
+      "unconfirmClearedGraph": true
+    },
+    {
+      "id": "RF-RICE-02",
+      "label": "rice",
+      "sha256": "7ca38791b3c572b6381a0c3147fe0614971a602ac8d14d5bf11b0adf1497fa42",
+      "attribution": "FOOD-INGREDIENTS dataset v4, Roboflow user",
+      "license": "CC BY 4.0",
+      "sourcePage": "https://universe.roboflow.com/food-recipe-ingredient-images-0gnku/food-ingredients-dataset/dataset/4",
+      "modification": "Roboflow dataset export; original form unverified",
+      "detectionHttp": 200,
+      "provider": "real",
+      "detectedNames": [],
+      "matchingLabel": false,
+      "matchingYoloBox": false,
+      "graphRequestsBeforeConfirmation": 0
+    },
+    {
+      "id": "RF-RICE-03",
+      "label": "rice",
+      "sha256": "d122f3c33c7f56f4c856141a8bd2163c3e1ba940891f2c352c674a3ad6eb950e",
+      "attribution": "FOOD-INGREDIENTS dataset v4, Roboflow user",
+      "license": "CC BY 4.0",
+      "sourcePage": "https://universe.roboflow.com/food-recipe-ingredient-images-0gnku/food-ingredients-dataset/dataset/4",
+      "modification": "Roboflow dataset export; original form unverified",
+      "detectionHttp": 200,
+      "provider": "real",
+      "detectedNames": [
+        "rice"
+      ],
+      "matchingLabel": true,
+      "matchingYoloBox": false,
+      "graphRequestsBeforeConfirmation": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "candidates": [
+        {
+          "alternative": "cauliflower rice",
+          "resolved": true,
+          "sourceCount": 1
+        },
+        {
+          "alternative": "quinoa",
+          "resolved": true,
+          "sourceCount": 1
+        }
+      ],
+      "cardCount": 2,
+      "firstCandidate": "cauliflower rice",
+      "resolvedSourceInResponse": true,
+      "matchingSourceRendered": true,
+      "timingMs": {
+        "scanToReady": 7597,
+        "confirmationWait": 67,
+        "confirmToVisibleTitle": 323,
+        "machineToVisibleTitle": 7920,
+        "machineToVisibleTitleAndSource": null
+      },
+      "unconfirmClearedGraph": true
+    },
+    {
+      "id": "RF-RICE-04",
+      "label": "rice",
+      "sha256": "d299994490cabd6a3d9661eb269a1eb5f27cfc31ecba0ba05282138f51c53250",
+      "attribution": "FOOD-INGREDIENTS dataset v4, Roboflow user",
+      "license": "CC BY 4.0",
+      "sourcePage": "https://universe.roboflow.com/food-recipe-ingredient-images-0gnku/food-ingredients-dataset/dataset/4",
+      "modification": "Roboflow dataset export; original form unverified",
+      "detectionHttp": 200,
+      "provider": "real",
+      "detectedNames": [
+        "rice"
+      ],
+      "matchingLabel": true,
+      "matchingYoloBox": false,
+      "graphRequestsBeforeConfirmation": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "candidates": [
+        {
+          "alternative": "cauliflower rice",
+          "resolved": true,
+          "sourceCount": 1
+        },
+        {
+          "alternative": "quinoa",
+          "resolved": true,
+          "sourceCount": 1
+        }
+      ],
+      "cardCount": 2,
+      "firstCandidate": "cauliflower rice",
+      "resolvedSourceInResponse": true,
+      "matchingSourceRendered": true,
+      "timingMs": {
+        "scanToReady": 7786,
+        "confirmationWait": 74,
+        "confirmToVisibleTitle": 293,
+        "machineToVisibleTitle": 8079,
+        "machineToVisibleTitleAndSource": null
+      },
+      "unconfirmClearedGraph": true
+    }
+  ],
+  "redaction": "Individual image hashes and local paths are excluded from this handoff. The local selector verifies file hashes before upload."
+}

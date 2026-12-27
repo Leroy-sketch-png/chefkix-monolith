@@ -1,0 +1,134 @@
+{
+  "recordedUtc": "2026-12-26T07:00:36.615Z",
+  "origin": "https://desktop-buiavs5.tail3c6ec8.ts.net",
+  "scope": "Unmocked browser session. Images are supplied by the operator. No server revision attestation.",
+  "cases": [
+    {
+      "id": "LEMON-01",
+      "label": "lemon",
+      "expectation": "suggestion",
+      "failures": [
+        "Graph returned no resolved candidate with a usable source"
+      ],
+      "imageSha256": "96db18d709412be732c6b8d815ccddc5feb554ece27a4b9aa7f4e47c2809a751",
+      "detectionHttp": 200,
+      "detectorSource": "real",
+      "matchingYoloBox": true,
+      "graphRequestsBeforeConfirmation": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "graphCandidates": [
+        {
+          "alternative": "Lime",
+          "resolved": true,
+          "sourceCount": 0
+        },
+        {
+          "alternative": "Rice vinegar",
+          "resolved": true,
+          "sourceCount": 0
+        }
+      ],
+      "unconfirmClearedGraph": true,
+      "passed": false
+    },
+    {
+      "id": "CHICKEN-01",
+      "label": "chicken",
+      "expectation": "suggestion",
+      "failures": [
+        "Latency target exceeded"
+      ],
+      "imageSha256": "eb8dd6b8ce398ae6a2659f3dd6ee2bdff330e63897d30bb8a5f7352053d0bc59",
+      "detectionHttp": 200,
+      "detectorSource": "real",
+      "matchingYoloBox": true,
+      "graphRequestsBeforeConfirmation": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "graphCandidates": [
+        {
+          "alternative": "tofu",
+          "resolved": true,
+          "sourceCount": 1
+        },
+        {
+          "alternative": "turkey",
+          "resolved": true,
+          "sourceCount": 1
+        }
+      ],
+      "firstCandidate": "tofu",
+      "source": {
+        "kind": "RECIPE_EXAMPLE",
+        "title": "MIT Dining — Chicken Cutlets + Tofu",
+        "url": "https://dh.mit.edu/recipes/868/"
+      },
+      "sourceInViewport": true,
+      "timingMs": {
+        "scanToReady": 5663,
+        "confirmationWait": 58,
+        "confirmToVisible": 316,
+        "machineTotal": 5979
+      },
+      "unconfirmClearedGraph": true,
+      "passed": false
+    },
+    {
+      "id": "RICE-01",
+      "label": "rice",
+      "expectation": "suggestion",
+      "failures": [
+        "No matching YOLO box in the same response",
+        "Latency target exceeded"
+      ],
+      "imageSha256": "22e95fa3a53c13ed92fe3aed64336e00cd27ae9ab371abd1482ea4df5565e36c",
+      "detectionHttp": 200,
+      "detectorSource": "real",
+      "matchingYoloBox": false,
+      "graphRequestsBeforeConfirmation": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "graphCandidates": [
+        {
+          "alternative": "cauliflower rice",
+          "resolved": true,
+          "sourceCount": 1
+        },
+        {
+          "alternative": "quinoa",
+          "resolved": true,
+          "sourceCount": 1
+        }
+      ],
+      "firstCandidate": "cauliflower rice",
+      "source": {
+        "kind": "RECIPE_EXAMPLE",
+        "title": "Oregon State University Extension — Sautéed Cauliflower Rice",
+        "url": "https://extension.oregonstate.edu/imported-publication/sauteed-cauliflower-rice"
+      },
+      "sourceInViewport": false,
+      "timingMs": {
+        "scanToReady": 7011,
+        "confirmationWait": 54,
+        "confirmToVisible": 392,
+        "machineTotal": 7404
+      },
+      "unconfirmClearedGraph": true,
+      "passed": false
+    },
+    {
+      "id": "OOS-BUTTER-01",
+      "label": "butter",
+      "expectation": "not-detected",
+      "failures": [],
+      "imageSha256": "a767a86e55488d08a62c697a12c7deb74b66be4f46cbe989d897264d872792ac",
+      "detectionHttp": 200,
+      "detectorSource": "real",
+      "matchingYoloBox": false,
+      "graphRequestsBeforeConfirmation": 0,
+      "passed": true
+    }
+  ],
+  "passed": false
+}
