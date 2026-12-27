@@ -1,0 +1,103 @@
+{
+  "recordedUtc": "2026-12-26T04:45:03.620Z",
+  "site": "https://desktop-buiavs5.tail3c6ec8.ts.net",
+  "scope": "Historical images only. Sequential authenticated UI, no profile changes. No deployment revision attestation.",
+  "cases": [
+    {
+      "id": "LEMON-01",
+      "role": "positive",
+      "target": "lemon",
+      "sha256": "96db18d709412be732c6b8d815ccddc5feb554ece27a4b9aa7f4e47c2809a751",
+      "detection": {
+        "http": 200,
+        "model": "yolov8_food_ingredients+local-vision-guard",
+        "labels": [
+          {
+            "name": "lemon",
+            "confidence": 0.9701,
+            "method": "local_vision_guard",
+            "yoloBox": {
+              "method": "yolo",
+              "name": "lemon",
+              "confidence": 0.9701,
+              "boundingBox": {
+                "x": 0.013,
+                "y": 0.0203,
+                "width": 0.987,
+                "height": 0.9508
+              }
+            }
+          }
+        ]
+      },
+      "graphRequestsBeforeConfirmation": 0,
+      "unsupportedLabels": [],
+      "graph": {
+        "http": 200,
+        "status": "recommendations",
+        "candidates": [
+          {
+            "name": "Lime",
+            "targetResolved": true,
+            "sources": []
+          },
+          {
+            "name": "Rice vinegar",
+            "targetResolved": true,
+            "sources": []
+          }
+        ]
+      },
+      "firstVisibleCandidate": "Lime",
+      "visibleCandidateHasPairSource": false,
+      "timingMs": {
+        "uploadToReady": 8964,
+        "confirmationWait": 411,
+        "confirmToVisible": 672,
+        "excludingWait": 9636,
+        "wall": 10047
+      },
+      "outcome": "suggestion_visible",
+      "unconfirmClearedGraph": true
+    },
+    {
+      "id": "NEG-LEMON-01",
+      "role": "hard_negative",
+      "target": "lemon",
+      "sha256": "c0b029fcbefcd0cd9ca1df7c49449d5e1d383662a595ebffd6a99a58071f7965",
+      "detection": {
+        "http": 200,
+        "model": "yolov8_food_ingredients+local-vision-guard",
+        "labels": []
+      },
+      "graphRequestsBeforeConfirmation": 0,
+      "unsupportedLabels": [],
+      "outcome": "control_not_confirmed"
+    },
+    {
+      "id": "OOS-CHICKEN-01",
+      "role": "form_oos",
+      "target": "chicken",
+      "sha256": "d9b0829ab6928b2d716b9fe3c095f4e7b8f301bfe6aaa954d28f3c03ae5d8c30",
+      "detection": {
+        "http": 200,
+        "model": "yolov8_food_ingredients+local-vision-guard",
+        "labels": [
+          {
+            "name": "chicken",
+            "confidence": 0,
+            "method": "local_vision_guard",
+            "yoloBox": null
+          }
+        ]
+      },
+      "graphRequestsBeforeConfirmation": 0,
+      "unsupportedLabels": [
+        "chicken"
+      ],
+      "outcome": "control_not_confirmed"
+    }
+  ],
+  "loginHttp": 200,
+  "plannedCaseCount": 3
+}

@@ -24,7 +24,14 @@ final class PhotoSubstitutionContextSources {
         var catalogReferences = MemberPhotoGraphCatalog.references(source, edge);
         if (!catalogReferences.isEmpty()) return catalogReferences;
 
-        // A juice-and-zest recipe does not establish a whole-lemon substitution.
+        // The guide describes the fruits as flavorings. Its scope does not validate
+        // the graph's ratio or an arbitrary scanned dish.
+        if (matchesLemonToLime(source, edge)) {
+            return List.of(new ContextSource("SUBSTITUTION_GUIDE", "University of Hawaiʻi at Mānoa — Citrus fruits",
+                    "https://manoa.hawaii.edu/ctahr/pacificfoodguide/index.php/grown-from-the-ground/citrus-fruits/",
+                    "The guide describes lemon and lime as alternatives for flavoring fish and other foods. The graph ratio and scanned dish are unverified.",
+                    "Hướng dẫn nêu chanh vàng và chanh xanh có thể thay nhau khi tạo vị cho cá và thực phẩm khác. Tỉ lệ đồ thị và món trong ảnh chưa được xác minh."));
+        }
         if (matchesRice(source, edge)) {
             if ("cauliflower rice".equals(edge.getAlternative())) {
                 return List.of(new ContextSource("RECIPE_EXAMPLE", "Oregon State University Extension — Sautéed Cauliflower Rice",
@@ -73,6 +80,16 @@ final class PhotoSubstitutionContextSources {
                         "https://brunswick.ces.ncsu.edu/news/homegrown-features-bbq/",
                         "A separate dry-rub recipe uses garlic powder. It does not test replacing fresh garlic in this dish.",
                         "Một công thức dry rub khác dùng bột tỏi. Nguồn chưa thử thay tỏi tươi trong món này."));
+    }
+
+    private static boolean matchesLemonToLime(KnowledgeIngredient source, KnowledgeIngredient.Substitution edge) {
+        return "lemon".equals(source.getCanonicalName()) && "Lemon".equals(source.getName())
+                && "produce".equals(source.getCategory())
+                && List.of("fresh lemon", "lemon juice", "lemon zest").equals(source.getAliases())
+                && List.of("whole", "tbsp juice", "tsp zest").equals(source.getCommonUnits())
+                && List.of().equals(source.getAllergenFlags()) && Boolean.TRUE.equals(source.getIsCommon())
+                && "Lime".equalsIgnoreCase(edge.getAlternative()) && "general".equals(edge.getContext())
+                && Objects.equals(1.0, edge.getRatio());
     }
 
     private static boolean matchesTomato(KnowledgeIngredient source, KnowledgeIngredient.Substitution edge) {
