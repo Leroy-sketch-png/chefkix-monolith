@@ -36,7 +36,7 @@ public class EditorialAuthorProvisioner {
     public record Outcome(String userId, String state) {}
 
     /** Explicit administrative invocation only. Never called on startup. */
-    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN') or @localEditorialAccess.isAuthorized(authentication)")
     public Outcome run(boolean apply) {
         var token = identity.exchangeToken(TokenExchangeParam.builder()
                 .grant_type("client_credentials").client_id(clientId)

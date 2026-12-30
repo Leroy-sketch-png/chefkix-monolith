@@ -75,6 +75,7 @@
                     </execution>
                 </executions>
                 <configuration>
+                    <mainClass>com.chefkix.ChefkixApplication</mainClass>
                     <!-- spring-dotenv: loads .env from the working directory.
                          mvnw spring-boot:run -pl application sets CWD to application/ subdir.
                          Override to parent dir where .env lives. -->

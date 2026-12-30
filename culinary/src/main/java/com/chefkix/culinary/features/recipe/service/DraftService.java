@@ -203,7 +203,7 @@ public class DraftService {
 
     /** Administrative first-party publication. Never impersonates the editorial author. */
     @Transactional
-    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN') or @localEditorialAccess.isAuthorized(authentication)")
     public RecipePublishResponse publishEditorialRecipe(String id, String authorId) {
         if (!editorialAuthors.isEditorialAuthor(authorId)) throw new AppException(ErrorCode.UNAUTHORIZED);
         Recipe recipe = recipeRepository.findById(id)
@@ -218,7 +218,7 @@ public class DraftService {
     }
 
     /** Read-only preflight using the publication safety gates without provider fallback. */
-    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN') or @localEditorialAccess.isAuthorized(authentication)")
     public void checkEditorialRecipe(Recipe recipe) {
         validateMandatoryFields(recipe);
         aiIntegrationService.validateRecipeForPublish(recipe, true);

@@ -59,6 +59,11 @@ class VietnameseCatalogTest {
         try (var factory = Validation.buildDefaultValidatorFactory()) {
             var service = new EditorialRecipeImportService(authors, repo, mapper, drafts,
                     factory.getValidator(), new ObjectMapper(), lock);
+            when(authors.findEditorialAuthorId()).thenReturn(null);
+            assertEquals(6, service.operatorPreview().size());
+            assertTrue(stored.isEmpty());
+            verify(drafts, times(6)).checkEditorialRecipe(any());
+            when(authors.findEditorialAuthorId()).thenReturn("editorial-test");
             var preview = service.vietnameseCatalog(false);
             assertEquals(6, preview.size());
             assertTrue(stored.isEmpty());

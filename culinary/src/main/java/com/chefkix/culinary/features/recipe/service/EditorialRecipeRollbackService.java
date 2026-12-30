@@ -26,7 +26,7 @@ public class EditorialRecipeRollbackService {
     private final ApplicationEventPublisher events;
     private final EditorialOperationLock lock;
 
-    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN') or @localEditorialAccess.isAuthorized(authentication)")
     public void archive(String id, String expectedHash) {
         try (var lease = lock.acquire()) {
             archiveLocked(id, expectedHash, lease);

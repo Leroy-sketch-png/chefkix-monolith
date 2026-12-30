@@ -62,7 +62,7 @@ public class EditorialRecipeImportService {
     private final EditorialOperationLock lock;
 
     /** Load only the reviewed catalog. No caller-supplied author or content. */
-    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN') or @localEditorialAccess.isAuthorized(authentication)")
     public List<Result> vietnameseCatalog(boolean apply) {
         Batch batch = loadCatalog();
         return apply ? publish(batch) : preview(batch);
@@ -71,6 +71,10 @@ public class EditorialRecipeImportService {
     private Batch loadCatalog() {
         String authorId = authors.findEditorialAuthorId();
         if (authorId == null) throw conflict();
+        return new Batch(authorId, loadTemplate().items());
+    }
+
+    private Batch loadTemplate() {
         try (var stream = getClass().getResourceAsStream("/editorial/vietnamese-recipes.json")) {
             if (stream == null) throw new IllegalStateException("Editorial catalog missing");
             String catalog = new String(stream.readAllBytes(), StandardCharsets.UTF_8).replace("\r\n", "\n");
@@ -82,14 +86,24 @@ public class EditorialRecipeImportService {
             if (template.items() == null || template.items().size() != VIETNAMESE_KEYS.size()
                     || !template.items().stream().map(Item::sourceKey).collect(java.util.stream.Collectors.toSet())
                     .equals(VIETNAMESE_KEYS)) throw conflict();
-            return new Batch(authorId, template.items());
+            return template;
         } catch (IOException | java.security.NoSuchAlgorithmException e) {
             throw new IllegalStateException("Editorial catalog unreadable", e);
         }
     }
 
+    /** Local operator preflight also validates the catalog before a new author exists. */
+    @PreAuthorize("@localEditorialAccess.isAuthorized(authentication)")
+    public List<String> operatorPreview() {
+        String authorId = authors.findEditorialAuthorId();
+        var batch = new Batch(authorId == null ? "local-preview-only" : authorId, loadTemplate().items());
+        var planned = plan(batch, authorId == null);
+        planned.forEach(p -> drafts.checkEditorialRecipe(p.recipe()));
+        return planned.stream().map(p -> p.item().sourceKey() + ":" + (p.exists() ? "existing" : "new")).toList();
+    }
+
     /** Public-query readback. A missing search result is pending, never a reason to republish. */
-    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN') or @localEditorialAccess.isAuthorized(authentication)")
     public List<Readback> vietnameseReadback() {
         var batch = loadCatalog();
         var results = new ArrayList<Readback>();
@@ -117,14 +131,14 @@ public class EditorialRecipeImportService {
                 .getBytes(StandardCharsets.UTF_8)).toString();
     }
 
-    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN') or @localEditorialAccess.isAuthorized(authentication)")
     public List<Result> preview(Batch batch) {
         var plan = plan(batch);
         plan.forEach(p -> drafts.checkEditorialRecipe(p.recipe()));
         return plan.stream().map(p -> result(p.recipe(), p.exists() ? "existing" : "new")).toList();
     }
 
-    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN') or @localEditorialAccess.isAuthorized(authentication)")
     public List<Result> publish(Batch batch) {
         try (var lease = lock.acquire()) {
             return publishLocked(batch, lease);
@@ -155,8 +169,12 @@ public class EditorialRecipeImportService {
     }
 
     private List<Planned> plan(Batch batch) {
+        return plan(batch, false);
+    }
+
+    private List<Planned> plan(Batch batch, boolean unprovisionedPreview) {
         if (batch == null || !validator.validate(batch).isEmpty() || batch.items() == null
-                || !authors.isEditorialAuthor(batch.authorId())) throw conflict();
+                || (!unprovisionedPreview && !authors.isEditorialAuthor(batch.authorId()))) throw conflict();
         var keys = new HashSet<String>();
         var titles = new HashSet<String>();
         var planned = new ArrayList<Planned>();
