@@ -160,6 +160,10 @@ public class EditorialRecipeImportService {
                 .getContent().stream().anyMatch(r -> id.equals(r.getId()));
     }
 
+    static boolean isReviewedSourceKey(String key) {
+        return key != null && (VIETNAMESE_KEYS.contains(key) || KITCHEN_KEYS.contains(key));
+    }
+
     static String catalogId(String sourceKey) {
         return UUID.nameUUIDFromBytes(("editorial:" + PlatformEditorialAuthor.KEY + ":" + sourceKey)
                 .getBytes(StandardCharsets.UTF_8)).toString();

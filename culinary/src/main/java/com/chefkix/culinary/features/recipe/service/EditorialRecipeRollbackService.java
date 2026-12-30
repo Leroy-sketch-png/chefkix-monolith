@@ -35,7 +35,7 @@ public class EditorialRecipeRollbackService {
         var recipe = recipes.findById(id).orElseThrow(() -> new AppException(ErrorCode.RECIPE_NOT_FOUND));
         String key = recipe.getEditorialSourceKey();
         if (!PlatformEditorialAuthor.matches(recipe) || key == null
-                || !(EditorialRecipeImportService.VIETNAMESE_KEYS.contains(key) || EditorialRecipeImportService.KITCHEN_KEYS.contains(key))
+                || !EditorialRecipeImportService.isReviewedSourceKey(key)
                 || expectedHash == null || !Objects.equals(expectedHash, recipe.getEditorialPayloadHash())
                 || !id.equals(EditorialRecipeImportService.catalogId(key))) {
             throw new AppException(ErrorCode.UNAUTHORIZED);

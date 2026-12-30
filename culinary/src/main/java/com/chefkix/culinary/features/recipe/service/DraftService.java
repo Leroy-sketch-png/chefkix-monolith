@@ -204,7 +204,7 @@ public class DraftService {
         Recipe recipe = recipeRepository.findById(id)
                 .orElseThrow(() -> new AppException(ErrorCode.RECIPE_NOT_FOUND));
         if (!PlatformEditorialAuthor.matches(recipe)
-                || !EditorialRecipeImportService.VIETNAMESE_KEYS.contains(recipe.getEditorialSourceKey())
+                || !EditorialRecipeImportService.isReviewedSourceKey(recipe.getEditorialSourceKey())
                 || !id.equals(EditorialRecipeImportService.catalogId(recipe.getEditorialSourceKey()))
                 || recipe.getEditorialPayloadHash() == null || recipe.getStatus() != RecipeStatus.DRAFT) {
             throw new AppException(ErrorCode.INVALID_ACTION);
