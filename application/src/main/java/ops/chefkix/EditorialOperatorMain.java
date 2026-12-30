@@ -21,7 +21,7 @@ public final class EditorialOperatorMain {
 
     public static void main(String[] args) {
         if (!validArgs(args)) {
-            System.err.println("Usage: preview | apply --confirm-reviewed-six | readback | archive <id> <sha256> --confirm-archive");
+            System.err.println("Usage: preview | apply --confirm-reviewed-six | readback | kitchen-preview | kitchen-apply --confirm-reviewed-kitchen | kitchen-readback | archive <id> <sha256> --confirm-archive");
             System.exit(2);
         }
         int result = 1;
@@ -36,6 +36,17 @@ public final class EditorialOperatorMain {
                 var imports = context.getBean(EditorialRecipeImportService.class);
                 var json = context.getBean(ObjectMapper.class);
                 switch (args[0]) {
+                    case "kitchen-preview" -> System.out.println(json.writeValueAsString(imports.kitchenPreview()));
+                    case "kitchen-readback" -> System.out.println(json.writeValueAsString(imports.kitchenReadback()));
+                    case "kitchen-apply" -> {
+                        System.out.println(json.writeValueAsString(imports.kitchenPreview()));
+                        System.out.println(json.writeValueAsString(imports.kitchenCatalog(true)));
+                        var readback = imports.kitchenReadback();
+                        System.out.println(json.writeValueAsString(readback));
+                        if (readback.stream().anyMatch(r -> !r.contentMatches() || !r.published()
+                                || !r.publicVisible() || !r.searchVisible()))
+                            throw new IllegalStateException("Readback incomplete; reconcile before any retry");
+                    }
                     case "preview" -> System.out.println(json.writeValueAsString(imports.operatorPreview()));
                     case "apply" -> {
                         var preview = imports.operatorPreview();
@@ -74,8 +85,9 @@ public final class EditorialOperatorMain {
     }
 
     static boolean validArgs(String[] args) {
-        return args.length == 1 && ("preview".equals(args[0]) || "readback".equals(args[0]))
+        return args.length == 1 && ("preview".equals(args[0]) || "readback".equals(args[0]) || "kitchen-preview".equals(args[0]) || "kitchen-readback".equals(args[0]))
                 || args.length == 2 && "apply".equals(args[0]) && "--confirm-reviewed-six".equals(args[1])
+                || args.length == 2 && "kitchen-apply".equals(args[0]) && "--confirm-reviewed-kitchen".equals(args[1])
                 || args.length == 4 && "archive".equals(args[0]) && args[1].matches("[0-9a-fA-F-]{36}")
                 && args[2].matches("[0-9a-f]{64}") && "--confirm-archive".equals(args[3]);
     }

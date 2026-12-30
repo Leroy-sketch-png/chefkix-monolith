@@ -9,6 +9,10 @@ import static org.junit.jupiter.api.Assertions.*;
 class EditorialOperatorMainTest {
     @Test void requiresExplicitApplyAndArchiveConfirmation() {
         assertTrue(EditorialOperatorMain.validArgs(new String[] {"preview"}));
+        assertTrue(EditorialOperatorMain.validArgs(new String[] {"kitchen-preview"}));
+        assertTrue(EditorialOperatorMain.validArgs(new String[] {"kitchen-readback"}));
+        assertTrue(EditorialOperatorMain.validArgs(new String[] {"kitchen-apply", "--confirm-reviewed-kitchen"}));
+        assertFalse(EditorialOperatorMain.validArgs(new String[] {"kitchen-apply", "--confirm-reviewed-six"}));
         assertTrue(EditorialOperatorMain.validArgs(new String[] {"readback"}));
         assertFalse(EditorialOperatorMain.validArgs(new String[] {"apply"}));
         assertFalse(EditorialOperatorMain.validArgs(new String[] {"apply", "--yes"}));
@@ -37,7 +41,7 @@ class EditorialOperatorMainTest {
                     assertEquals("@localEditorialAccess.isAuthorized(authentication)", guard.value());
                 }
             }
-            assertEquals(type.getSimpleName().equals("EditorialRecipeImportService") ? 3 : 1, guarded);
+            assertEquals(type.getSimpleName().equals("EditorialRecipeImportService") ? 6 : 1, guarded);
         }
     }
 }

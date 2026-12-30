@@ -73,6 +73,14 @@ class VietnameseCatalogTest {
             assertEquals("Bếp ChefKix", detail.getAuthor().getDisplayName());
             assertNull(detail.getAuthor().getUserId());
             assertEquals("PLATFORM_EDITORIAL", detail.getAuthor().getType());
+            assertEquals(2, service.kitchenPreview().size());
+            var kitchen = service.kitchenCatalog(true);
+            assertEquals(8, stored.size());
+            assertEquals(kitchen, service.kitchenCatalog(true));
+            assertTrue(service.kitchenReadback().stream().allMatch(r ->
+                    r.contentMatches() && r.published() && r.publicVisible() && r.searchVisible()));
+            assertEquals(6, service.vietnameseReadback().size());
+            verify(repo, times(8)).insert(any(Recipe.class));
         }
     }
 }

@@ -47,6 +47,10 @@ public class EditorialRecipeImportService {
             "ca-phe-sua-da", "Cà phê sữa đá", "goi-cuon-tom-thit", "Gỏi cuốn tôm thịt",
             "banh-xeo", "Bánh xèo", "com-tam-suon-nuong", "Cơm tấm sườn nướng",
             "bun-cha-ha-noi", "Bún chả Hà Nội", "che-dau-den", "Chè đậu đen");
+    static final Set<String> KITCHEN_KEYS = Set.of("thit-kho-trung", "che-chuoi-bot-bang");
+    private static final Map<String, String> KITCHEN_TITLES = Map.of(
+            "thit-kho-trung", "Thịt kho trứng", "che-chuoi-bot-bang", "Chè chuối bột báng");
+    private static final String KITCHEN_SHA256 = "b414b2e2a3a8214772f9c49f758d7352198ba3a03d60cf63335d8281f4b4d14c";
     public record Item(@NotBlank String sourceKey, @Valid RecipeRequest recipe,
                        @NotBlank String mediaSource, @NotBlank String mediaLicense,
                        @NotBlank String mediaAttribution) {}
@@ -66,28 +70,28 @@ public class EditorialRecipeImportService {
     /** Load only the reviewed catalog. No caller-supplied author or content. */
     @PreAuthorize("@localEditorialAccess.isAuthorized(authentication)")
     public List<Result> vietnameseCatalog(boolean apply) {
-        Batch batch = loadCatalog();
+        Batch batch = loadCatalog(false);
         return apply ? publish(batch) : preview(batch);
     }
 
-    private Batch loadCatalog() {
-        Batch batch = loadTemplate();
+    private Batch loadCatalog(boolean kitchen) {
+        Batch batch = loadTemplate(kitchen);
         if (batch.authorId() != null) throw conflict();
         return batch;
     }
 
-    private Batch loadTemplate() {
-        try (var stream = getClass().getResourceAsStream("/editorial/vietnamese-recipes.json")) {
+    private Batch loadTemplate(boolean kitchen) {
+        try (var stream = getClass().getResourceAsStream(kitchen ? "/editorial/vietnamese-kitchen-2.json" : "/editorial/vietnamese-recipes.json")) {
             if (stream == null) throw new IllegalStateException("Editorial catalog missing");
             String catalog = new String(stream.readAllBytes(), StandardCharsets.UTF_8).replace("\r\n", "\n");
             String digest = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
                     .digest(catalog.getBytes(StandardCharsets.UTF_8)));
-            if (!REVIEWED_CATALOG_SHA256.equals(digest))
+            if (!(kitchen ? KITCHEN_SHA256 : REVIEWED_CATALOG_SHA256).equals(digest))
                 throw new IllegalStateException("Editorial catalog differs from reviewed batch");
             Batch template = json.readValue(catalog, Batch.class);
-            if (template.items() == null || template.items().size() != VIETNAMESE_KEYS.size()
+            if (template.items() == null || template.items().size() != (kitchen ? KITCHEN_KEYS : VIETNAMESE_KEYS).size()
                     || !template.items().stream().map(Item::sourceKey).collect(java.util.stream.Collectors.toSet())
-                    .equals(VIETNAMESE_KEYS)) throw conflict();
+                    .equals(kitchen ? KITCHEN_KEYS : VIETNAMESE_KEYS)) throw conflict();
             return template;
         } catch (IOException | java.security.NoSuchAlgorithmException e) {
             throw new IllegalStateException("Editorial catalog unreadable", e);
@@ -97,7 +101,7 @@ public class EditorialRecipeImportService {
     /** Local operator preflight validates the exact catalog without writing. */
     @PreAuthorize("@localEditorialAccess.isAuthorized(authentication)")
     public List<String> operatorPreview() {
-        var planned = plan(loadCatalog());
+        var planned = plan(loadCatalog(false));
         for (var p : planned) {
             try {
                 drafts.checkEditorialRecipe(p.recipe());
@@ -109,10 +113,32 @@ public class EditorialRecipeImportService {
         return planned.stream().map(p -> p.item().sourceKey() + ":" + (p.exists() ? "existing" : "new")).toList();
     }
 
+    @PreAuthorize("@localEditorialAccess.isAuthorized(authentication)")
+    public List<String> kitchenPreview() {
+        var planned = plan(loadCatalog(true), true);
+        for (var p : planned) drafts.checkEditorialRecipe(p.recipe());
+        return planned.stream().map(p -> p.item().sourceKey() + ":" + (p.exists() ? "existing" : "new")).toList();
+    }
+
+    @PreAuthorize("@localEditorialAccess.isAuthorized(authentication)")
+    public List<Result> kitchenCatalog(boolean apply) {
+        var batch = loadCatalog(true);
+        if (!apply) return plan(batch, true).stream()
+                .map(p -> result(p.recipe(), p.exists() ? "existing" : "new")).toList();
+        try (var lease = lock.acquire()) { return publishLocked(batch, lease, true); }
+    }
+
     /** Public-query readback. A missing search result is pending, never a reason to republish. */
     @PreAuthorize("@localEditorialAccess.isAuthorized(authentication)")
     public List<Readback> vietnameseReadback() {
-        var batch = loadCatalog();
+        return readback(false);
+    }
+
+    @PreAuthorize("@localEditorialAccess.isAuthorized(authentication)")
+    public List<Readback> kitchenReadback() { return readback(true); }
+
+    private List<Readback> readback(boolean kitchen) {
+        var batch = loadCatalog(kitchen);
         var results = new ArrayList<Readback>();
         for (var item : batch.items()) {
             String id = catalogId(item.sourceKey());
@@ -152,9 +178,13 @@ public class EditorialRecipeImportService {
     }
 
     private List<Result> publishLocked(Batch batch, EditorialOperationLock.Lease lease) {
+        return publishLocked(batch, lease, false);
+    }
+
+    private List<Result> publishLocked(Batch batch, EditorialOperationLock.Lease lease, boolean kitchen) {
         // Check the whole batch before inserting anything. A failure after insertion
         // leaves the deterministic draft ID available for reconciliation and replay.
-        var plan = plan(batch);
+        var plan = plan(batch, kitchen);
         plan.forEach(p -> drafts.checkEditorialRecipe(p.recipe()));
         var results = new ArrayList<Result>();
         for (var p : plan) {
@@ -174,14 +204,18 @@ public class EditorialRecipeImportService {
         return results;
     }
 
-    private List<Planned> plan(Batch batch) {
+    private List<Planned> plan(Batch batch) { return plan(batch, false); }
+
+    private List<Planned> plan(Batch batch, boolean kitchen) {
+        var allowedKeys = kitchen ? KITCHEN_KEYS : VIETNAMESE_KEYS;
+        var localizedTitles = kitchen ? KITCHEN_TITLES : VIETNAMESE_TITLES;
         if (batch == null || batch.authorId() != null || batch.items() == null
                 || !validator.validate(batch).isEmpty()) throw conflict();
         var keys = new HashSet<String>();
         var titles = new HashSet<String>();
         var planned = new ArrayList<Planned>();
         for (var item : batch.items()) {
-            if (item == null || item.recipe() == null || !VIETNAMESE_KEYS.contains(item.sourceKey())
+            if (item == null || item.recipe() == null || !allowedKeys.contains(item.sourceKey())
                     || !keys.add(item.sourceKey())) throw conflict();
             var r = item.recipe();
             if (r.getTitle() == null || !titles.add(r.getTitle().strip().toLowerCase(Locale.ROOT))
@@ -200,7 +234,7 @@ public class EditorialRecipeImportService {
             String expectedId = expected.getId();
             if (recipes.existsByTitleIgnoreCaseAndIdNot(r.getTitle(), expectedId)
                     || recipes.existsByTitleIgnoreCaseAndIdNot(item.sourceKey().replace('-', ' '), expectedId)
-                    || recipes.existsByTitleIgnoreCaseAndIdNot(VIETNAMESE_TITLES.get(item.sourceKey()), expectedId))
+                    || recipes.existsByTitleIgnoreCaseAndIdNot(localizedTitles.get(item.sourceKey()), expectedId))
                 throw new EditorialPreflightException(EditorialPreflightException.Gate.TITLE_COLLISION,
                         item.sourceKey(), ErrorCode.INVALID_REQUEST);
             if (recipes.existsByEditorialSourceKeyAndIdNot(item.sourceKey(), expectedId))

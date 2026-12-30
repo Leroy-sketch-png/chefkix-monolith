@@ -1,0 +1,148 @@
+{
+  "authorId": null,
+  "items": [
+    {
+      "sourceKey": "thit-kho-trung",
+      "recipe": {
+        "title": "Vietnamese caramel pork and eggs",
+        "description": "Pork belly and boiled eggs simmered in savory caramel sauce.",
+        "difficulty": "Intermediate",
+        "prepTimeMinutes": 10,
+        "cookTimeMinutes": 60,
+        "totalTimeMinutes": 70,
+        "servings": 3,
+        "cuisineType": "Vietnamese",
+        "mealRole": "MAIN",
+        "fullIngredientList": [
+          {
+            "name": "Pork belly",
+            "quantity": "400",
+            "unit": "g"
+          },
+          {
+            "name": "Sugar",
+            "quantity": "20",
+            "unit": "g"
+          },
+          {
+            "name": "Fish sauce",
+            "quantity": "25",
+            "unit": "ml"
+          },
+          {
+            "name": "Water",
+            "quantity": "250",
+            "unit": "ml"
+          },
+          {
+            "name": "Shallot",
+            "quantity": "20",
+            "unit": "g"
+          },
+          {
+            "name": "Oil",
+            "quantity": "5",
+            "unit": "ml"
+          },
+          {
+            "name": "Eggs",
+            "quantity": "3",
+            "unit": "pieces"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Season",
+            "description": "Cut pork into 3 cm pieces. Mix with minced shallot and fish sauce. Boil the eggs until firm, cool and peel."
+          },
+          {
+            "stepNumber": 2,
+            "title": "Caramel",
+            "description": "Heat oil and sugar in a heavy pan until amber. Carefully add a little of the measured water to stop browning, keeping clear of splashes."
+          },
+          {
+            "stepNumber": 3,
+            "title": "Braise",
+            "description": "Add pork and remaining water. Simmer partly covered for 40–50 minutes until tender. Add peeled eggs for the last 15 minutes, turning in the sauce."
+          }
+        ],
+        "coverImageUrl": [
+          "/chefkix-bep/thit-kho-trung.webp"
+        ]
+      },
+      "mediaSource": "https://www.flickr.com/photos/hungryhuy/40779385343/",
+      "mediaLicense": "CC BY 2.0",
+      "mediaAttribution": "HungryHuy"
+    },
+    {
+      "sourceKey": "che-chuoi-bot-bang",
+      "recipe": {
+        "title": "Vietnamese banana coconut tapioca",
+        "description": "Bananas and small tapioca pearls in coconut milk.",
+        "difficulty": "Intermediate",
+        "prepTimeMinutes": 10,
+        "cookTimeMinutes": 25,
+        "totalTimeMinutes": 35,
+        "servings": 3,
+        "cuisineType": "Vietnamese",
+        "mealRole": "DESSERT",
+        "fullIngredientList": [
+          {
+            "name": "Ripe bananas",
+            "quantity": "250",
+            "unit": "g"
+          },
+          {
+            "name": "Small tapioca pearls",
+            "quantity": "30",
+            "unit": "g"
+          },
+          {
+            "name": "Coconut milk",
+            "quantity": "200",
+            "unit": "ml"
+          },
+          {
+            "name": "Water",
+            "quantity": "300",
+            "unit": "ml"
+          },
+          {
+            "name": "Sugar",
+            "quantity": "30",
+            "unit": "g"
+          },
+          {
+            "name": "Salt",
+            "quantity": "1",
+            "unit": "g"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Soak",
+            "description": "Soak tapioca pearls in part of the measured water for 10 minutes. Slice peeled bananas into 2 cm pieces."
+          },
+          {
+            "stepNumber": 2,
+            "title": "Cook",
+            "description": "Simmer pearls with their soaking water and remaining water until mostly translucent, stirring gently. Add coconut milk, sugar and salt."
+          },
+          {
+            "stepNumber": 3,
+            "title": "Finish",
+            "description": "Add bananas and simmer gently for 5–8 minutes until tender and pearls are translucent. Serve warm or chilled."
+          }
+        ],
+        "coverImageUrl": [
+          "/chefkix-bep/che-chuoi-bot-bang.webp"
+        ]
+      },
+      "mediaSource": "https://www.flickr.com/photos/hungryhuy/28356997871/",
+      "mediaLicense": "CC BY 2.0",
+      "mediaAttribution": "HungryHuy"
+    }
+  ]
+}
