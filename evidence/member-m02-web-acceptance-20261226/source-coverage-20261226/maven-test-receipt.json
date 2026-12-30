@@ -1,0 +1,37 @@
+{
+  "recordedUtc": "2026-12-26T05:33:01.356328+00:00",
+  "testedCommit": "7b389b055474d65405dc5793a5d67945335dfefe",
+  "exitCode": 0,
+  "scope": "Targeted Maven tests in a network-isolated container with cached dependencies.",
+  "classes": [
+    {
+      "name": "com.chefkix.culinary.features.knowledge.service.PhotoSubstitutionContextSourcesTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.chefkix.culinary.features.knowledge.service.PhotoSubstitutionAllergenBoundaryTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.chefkix.culinary.features.knowledge.service.ObservedPhotoSourceCoverageTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "com.chefkix.culinary.features.knowledge.controller.PhotoSubstitutionContractTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "logSha256": "3ba38af6c469b669ff058bbd669a817599feb666bbef613faa3231be280eb179"
+}

@@ -23,6 +23,8 @@ final class PhotoSubstitutionContextSources {
 
         var catalogReferences = MemberPhotoGraphCatalog.references(source, edge);
         if (!catalogReferences.isEmpty()) return catalogReferences;
+        var observedReferences = ObservedPhotoSourceCoverage.references(source, edge);
+        if (!observedReferences.isEmpty()) return observedReferences;
 
         // The guide describes the fruits as flavorings. Its scope does not validate
         // the graph's ratio or an arbitrary scanned dish.
