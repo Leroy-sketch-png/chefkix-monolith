@@ -26,13 +26,27 @@ public class EditorialAuthorProvisioner {
     public static final class IdentityGateFailure extends RuntimeException {
         private final String stage;
         private final int status;
-        IdentityGateFailure(String stage, int status) {
+        private final String challenge;
+        IdentityGateFailure(String stage, int status, String challenge) {
             super("Editorial identity gate failed");
             this.stage = stage;
             this.status = status;
+            this.challenge = challenge;
         }
         public String stage() { return stage; }
         public int status() { return status; }
+        public String challenge() { return challenge; }
+    }
+
+    // Report only recognized challenge categories. Never emit the raw header.
+    static String challengeCategory(WebClientResponseException e) {
+        String value = e.getHeaders().getFirst("WWW-Authenticate");
+        if (value == null || value.isBlank()) return "absent";
+        String lower = value.toLowerCase(java.util.Locale.ROOT);
+        if (!lower.startsWith("bearer")) return "other";
+        if (lower.contains("invalid_token")) return "bearer-invalid-token";
+        if (lower.contains("insufficient_scope")) return "bearer-insufficient-scope";
+        return "bearer";
     }
     static final String USERNAME = "bep_chefkix";
     static final String DISPLAY_NAME = "Bếp ChefKix";
@@ -57,7 +71,7 @@ public class EditorialAuthorProvisioner {
                     .grant_type("client_credentials").client_id(clientId)
                     .client_secret(clientSecret).scope("openid").build());
         } catch (WebClientResponseException e) {
-            throw new IdentityGateFailure("token-exchange", e.getStatusCode().value());
+            throw new IdentityGateFailure("token-exchange", e.getStatusCode().value(), challengeCategory(e));
         }
         if (token == null || token.getAccessToken() == null || token.getAccessToken().isBlank())
             throw new IllegalStateException("Identity administration unavailable");
@@ -75,7 +89,7 @@ public class EditorialAuthorProvisioner {
         try {
             matches = identity.findExactUsername(adminToken, USERNAME);
         } catch (WebClientResponseException e) {
-            throw new IdentityGateFailure("exact-username-lookup", e.getStatusCode().value());
+            throw new IdentityGateFailure("exact-username-lookup", e.getStatusCode().value(), challengeCategory(e));
         }
         if (matches == null || matches.size() > 1) throw conflict();
         if (profile.isPresent()) {

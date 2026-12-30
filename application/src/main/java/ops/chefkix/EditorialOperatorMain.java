@@ -65,7 +65,8 @@ public final class EditorialOperatorMain {
             for (int i = 0; i < 8 && cause.getCause() != null && cause.getCause() != cause; i++)
                 cause = cause.getCause();
             if (cause instanceof EditorialAuthorProvisioner.IdentityGateFailure gate)
-                System.err.println("Editorial identity gate " + gate.stage() + " HTTP " + gate.status());
+                System.err.println("Editorial identity gate " + gate.stage() + " HTTP " + gate.status()
+                        + " challenge=" + gate.challenge());
             System.err.println("Editorial operation stopped at " + stage + " (" + e.getClass().getSimpleName()
                     + "/" + cause.getClass().getSimpleName()
                     + "); reconcile readback before retrying.");

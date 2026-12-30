@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.HttpHeaders;
 import org.springframework.web.reactive.function.client.WebClientResponseException;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -29,10 +30,15 @@ class EditorialAuthorProvisionerTest {
         var token = assertThrows(EditorialAuthorProvisioner.IdentityGateFailure.class, () -> service.run(false));
         assertEquals("token-exchange", token.stage());
         assertEquals(401, token.status());
+        assertEquals("absent", token.challenge());
         when(identity.findExactUsername("token", "bep_chefkix")).thenThrow(unauthorized);
         var lookup = assertThrows(EditorialAuthorProvisioner.IdentityGateFailure.class, () -> service.ensure("token", false));
         assertEquals("exact-username-lookup", lookup.stage());
         assertEquals(401, lookup.status());
+        var headers = new HttpHeaders();
+        headers.set("WWW-Authenticate", "Bearer error=\"invalid_token\", error_description=\"private detail\"");
+        var invalid = WebClientResponseException.create(401, "Unauthorized", headers, null, null);
+        assertEquals("bearer-invalid-token", EditorialAuthorProvisioner.challengeCategory(invalid));
         verify(identity, never()).createUser(anyString(), any());
     }
 
