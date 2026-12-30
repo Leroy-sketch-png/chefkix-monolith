@@ -38,6 +38,9 @@ import org.springframework.data.domain.PageRequest;
 @Service
 @RequiredArgsConstructor
 public class EditorialRecipeImportService {
+    // Reviewed serialized batch, including canonical English content and media provenance.
+    // Normalize checkout line endings before checking the pinned digest.
+    static final String REVIEWED_CATALOG_SHA256 = "f2ab5aba81ce7ff19fec978db0f487afaf6be5cfe58c72b509853566fed2a9c1";
     static final Set<String> VIETNAMESE_KEYS = Set.of(
             "ca-phe-sua-da", "goi-cuon-tom-thit", "banh-xeo",
             "com-tam-suon-nuong", "bun-cha-ha-noi", "che-dau-den");
@@ -70,12 +73,17 @@ public class EditorialRecipeImportService {
         if (authorId == null) throw conflict();
         try (var stream = getClass().getResourceAsStream("/editorial/vietnamese-recipes.json")) {
             if (stream == null) throw new IllegalStateException("Editorial catalog missing");
-            Batch template = json.readValue(stream, Batch.class);
+            String catalog = new String(stream.readAllBytes(), StandardCharsets.UTF_8).replace("\r\n", "\n");
+            String digest = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
+                    .digest(catalog.getBytes(StandardCharsets.UTF_8)));
+            if (!REVIEWED_CATALOG_SHA256.equals(digest))
+                throw new IllegalStateException("Editorial catalog differs from reviewed batch");
+            Batch template = json.readValue(catalog, Batch.class);
             if (template.items() == null || template.items().size() != VIETNAMESE_KEYS.size()
                     || !template.items().stream().map(Item::sourceKey).collect(java.util.stream.Collectors.toSet())
                     .equals(VIETNAMESE_KEYS)) throw conflict();
             return new Batch(authorId, template.items());
-        } catch (IOException e) {
+        } catch (IOException | java.security.NoSuchAlgorithmException e) {
             throw new IllegalStateException("Editorial catalog unreadable", e);
         }
     }
