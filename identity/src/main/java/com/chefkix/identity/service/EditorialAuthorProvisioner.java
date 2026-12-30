@@ -17,6 +17,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.reactive.function.client.WebClientResponseException;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.oauth2.jwt.JwtDecoder;
+import com.chefkix.shared.security.LocalEditorialAccess;
 
 /** Internal provisioning primitive. No public endpoint or startup invocation. */
 @Service
@@ -27,15 +31,18 @@ public class EditorialAuthorProvisioner {
         private final String stage;
         private final int status;
         private final String challenge;
-        IdentityGateFailure(String stage, int status, String challenge) {
+        private final String verification;
+        IdentityGateFailure(String stage, int status, String challenge, String verification) {
             super("Editorial identity gate failed");
             this.stage = stage;
             this.status = status;
             this.challenge = challenge;
+            this.verification = verification;
         }
         public String stage() { return stage; }
         public int status() { return status; }
         public String challenge() { return challenge; }
+        public String verification() { return verification; }
     }
 
     // Report only recognized challenge categories. Never emit the raw header.
@@ -54,6 +61,8 @@ public class EditorialAuthorProvisioner {
     private final KeycloakAdminClient identity;
     private final UserProfileRepository profiles;
     private final ApplicationEventPublisher events;
+    @Autowired(required = false)
+    private JwtDecoder jwtDecoder;
 
     @Value("${idp.client-id}")
     private String clientId;
@@ -71,7 +80,7 @@ public class EditorialAuthorProvisioner {
                     .grant_type("client_credentials").client_id(clientId)
                     .client_secret(clientSecret).scope("openid").build());
         } catch (WebClientResponseException e) {
-            throw new IdentityGateFailure("token-exchange", e.getStatusCode().value(), challengeCategory(e));
+            throw new IdentityGateFailure("token-exchange", e.getStatusCode().value(), challengeCategory(e), "not-checked");
         }
         if (token == null || token.getAccessToken() == null || token.getAccessToken().isBlank())
             throw new IllegalStateException("Identity administration unavailable");
@@ -89,7 +98,8 @@ public class EditorialAuthorProvisioner {
         try {
             matches = identity.findExactUsername(adminToken, USERNAME);
         } catch (WebClientResponseException e) {
-            throw new IdentityGateFailure("exact-username-lookup", e.getStatusCode().value(), challengeCategory(e));
+            throw new IdentityGateFailure("exact-username-lookup", e.getStatusCode().value(), challengeCategory(e),
+                    verifyOperatorToken(adminToken));
         }
         if (matches == null || matches.size() > 1) throw conflict();
         if (profile.isPresent()) {
@@ -126,6 +136,20 @@ public class EditorialAuthorProvisioner {
         var saved = profiles.save(p);
         events.publishEvent(UserIndexEvent.index(saved));
         return saved.getUserId();
+    }
+
+    /** Verify the already-issued service token locally. Never return claims or token values. */
+    private String verifyOperatorToken(String bearer) {
+        var auth = SecurityContextHolder.getContext().getAuthentication();
+        if (!new LocalEditorialAccess().isAuthorized(auth) || jwtDecoder == null
+                || bearer == null || !bearer.startsWith("Bearer ")) return "not-checked";
+        try {
+            var jwt = jwtDecoder.decode(bearer.substring(7));
+            return jwt.getAudience() != null && jwt.getAudience().contains("realm-management")
+                    ? "valid-realm-management-audience" : "valid-without-realm-management-audience";
+        } catch (RuntimeException e) {
+            return "local-validation-failed";
+        }
     }
 
     private IllegalStateException conflict() {

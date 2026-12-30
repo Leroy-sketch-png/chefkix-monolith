@@ -49,6 +49,29 @@ class EditorialAuthorProvisionerTest {
         verifyNoInteractions(events);
     }
 
+    @Test void localOperatorReceivesOnlyValidatedAudienceCategory() {
+        var decoder = mock(org.springframework.security.oauth2.jwt.JwtDecoder.class);
+        org.springframework.test.util.ReflectionTestUtils.setField(service, "jwtDecoder", decoder);
+        var jwt = org.springframework.security.oauth2.jwt.Jwt.withTokenValue("test-token")
+                .header("alg", "RS256").claim("sub", "test").audience(List.of("realm-management")).build();
+        when(decoder.decode("test-token")).thenReturn(jwt);
+        when(identity.findExactUsername("Bearer test-token", "bep_chefkix"))
+                .thenThrow(WebClientResponseException.create(401, "Unauthorized", null, null, null));
+        var context = org.springframework.security.core.context.SecurityContextHolder.getContext();
+        try {
+            context.setAuthentication(com.chefkix.shared.security.LocalEditorialAccess.operator());
+            var failure = assertThrows(EditorialAuthorProvisioner.IdentityGateFailure.class,
+                    () -> service.ensure("Bearer test-token", false));
+            assertEquals("valid-realm-management-audience", failure.verification());
+            when(decoder.decode("test-token")).thenThrow(new IllegalArgumentException());
+            failure = assertThrows(EditorialAuthorProvisioner.IdentityGateFailure.class,
+                    () -> service.ensure("Bearer test-token", false));
+            assertEquals("local-validation-failed", failure.verification());
+        } finally {
+            org.springframework.security.core.context.SecurityContextHolder.clearContext();
+        }
+    }
+
     @Test void existingUnlinkedIdentityIsRejected() {
         when(identity.findExactUsername("token", "bep_chefkix"))
                 .thenReturn(List.of(Map.of("id", id, "enabled", false)));
