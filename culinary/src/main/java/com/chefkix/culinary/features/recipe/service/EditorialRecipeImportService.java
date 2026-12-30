@@ -98,7 +98,14 @@ public class EditorialRecipeImportService {
     @PreAuthorize("@localEditorialAccess.isAuthorized(authentication)")
     public List<String> operatorPreview() {
         var planned = plan(loadCatalog());
-        planned.forEach(p -> drafts.checkEditorialRecipe(p.recipe()));
+        for (var p : planned) {
+            try {
+                drafts.checkEditorialRecipe(p.recipe());
+            } catch (AppException e) {
+                throw new EditorialPreflightException(EditorialPreflightException.Gate.VALIDATION,
+                        p.item().sourceKey(), e.getErrorCode());
+            }
+        }
         return planned.stream().map(p -> p.item().sourceKey() + ":" + (p.exists() ? "existing" : "new")).toList();
     }
 
@@ -193,8 +200,12 @@ public class EditorialRecipeImportService {
             String expectedId = expected.getId();
             if (recipes.existsByTitleIgnoreCaseAndIdNot(r.getTitle(), expectedId)
                     || recipes.existsByTitleIgnoreCaseAndIdNot(item.sourceKey().replace('-', ' '), expectedId)
-                    || recipes.existsByTitleIgnoreCaseAndIdNot(VIETNAMESE_TITLES.get(item.sourceKey()), expectedId)
-                    || recipes.existsByEditorialSourceKeyAndIdNot(item.sourceKey(), expectedId)) throw conflict();
+                    || recipes.existsByTitleIgnoreCaseAndIdNot(VIETNAMESE_TITLES.get(item.sourceKey()), expectedId))
+                throw new EditorialPreflightException(EditorialPreflightException.Gate.TITLE_COLLISION,
+                        item.sourceKey(), ErrorCode.INVALID_REQUEST);
+            if (recipes.existsByEditorialSourceKeyAndIdNot(item.sourceKey(), expectedId))
+                throw new EditorialPreflightException(EditorialPreflightException.Gate.SOURCE_COLLISION,
+                        item.sourceKey(), ErrorCode.INVALID_REQUEST);
             if (existing.isPresent() && existing.get().getStatus() != RecipeStatus.DRAFT
                     && existing.get().getStatus() != RecipeStatus.PUBLISHED) throw conflict();
             planned.add(new Planned(item, expected, existing.isPresent()));

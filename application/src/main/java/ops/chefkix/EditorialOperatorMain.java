@@ -2,6 +2,8 @@ package ops.chefkix;
 
 import com.chefkix.ChefkixApplication;
 import com.chefkix.culinary.features.recipe.service.EditorialRecipeImportService;
+import com.chefkix.culinary.features.recipe.service.EditorialPreflightException;
+import com.chefkix.shared.exception.AppException;
 import com.chefkix.culinary.features.recipe.service.EditorialRecipeRollbackService;
 import com.chefkix.shared.security.LocalEditorialAccess;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -64,6 +66,8 @@ public final class EditorialOperatorMain {
                 cause = cause.getCause();
             System.err.println("Editorial operation stopped at " + stage + " (" + e.getClass().getSimpleName()
                     + "/" + cause.getClass().getSimpleName()
+                    + (e instanceof EditorialPreflightException p ? "/" + p.diagnostic()
+                        : e instanceof AppException a ? "/" + a.getErrorCode().name() : "")
                     + "); reconcile readback before retrying.");
         }
         System.exit(result);
