@@ -1,0 +1,61 @@
+package com.chefkix.identity.service;
+
+import com.chefkix.identity.client.KeycloakAdminClient;
+import com.chefkix.identity.dto.identity.UserCreationParam;
+import com.chefkix.identity.entity.UserProfile;
+import com.chefkix.identity.repository.UserProfileRepository;
+import java.net.URI;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
+import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.http.ResponseEntity;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+class EditorialAuthorProvisionerTest {
+    private final KeycloakAdminClient identity = mock(KeycloakAdminClient.class);
+    private final UserProfileRepository profiles = mock(UserProfileRepository.class);
+    private final ApplicationEventPublisher events = mock(ApplicationEventPublisher.class);
+    private final EditorialAuthorProvisioner service = new EditorialAuthorProvisioner(identity, profiles, events);
+    private final String id = "123e4567-e89b-12d3-a456-426614174000";
+
+    @Test void dryRunDoesNotCreate() {
+        when(identity.findExactUsername("token", "bep_chefkix")).thenReturn(List.of());
+        assertNull(service.ensure("token", false));
+        verify(identity, never()).createUser(anyString(), any());
+        verifyNoInteractions(events);
+    }
+
+    @Test void existingUnlinkedIdentityIsRejected() {
+        when(identity.findExactUsername("token", "bep_chefkix"))
+                .thenReturn(List.of(Map.of("id", id, "enabled", false)));
+        assertThrows(IllegalStateException.class, () -> service.ensure("token", true));
+        verify(profiles, never()).save(any());
+        verify(identity, never()).createUser(anyString(), any());
+    }
+
+    @Test void createsDisabledIdentityAndLinkedProfile() {
+        when(identity.findExactUsername("token", "bep_chefkix")).thenReturn(List.of());
+        when(identity.createUser(eq("token"), any())).thenReturn(
+                ResponseEntity.created(URI.create("https://example.invalid/users/" + id)).build());
+        when(profiles.save(any(UserProfile.class))).thenAnswer(call -> call.getArgument(0));
+        assertEquals(id, service.ensure("token", true));
+        var request = ArgumentCaptor.forClass(UserCreationParam.class);
+        verify(identity).createUser(eq("token"), request.capture());
+        assertFalse(request.getValue().isEnabled());
+        assertFalse(request.getValue().isEmailVerified());
+        assertNull(request.getValue().getEmail());
+        assertNull(request.getValue().getCredentials());
+        var profile = ArgumentCaptor.forClass(UserProfile.class);
+        verify(profiles).save(profile.capture());
+        assertEquals(id, profile.getValue().getUserId());
+        assertEquals("bep_chefkix", profile.getValue().getUsername());
+        assertEquals("Bếp ChefKix", profile.getValue().getDisplayName());
+        assertEquals("editorial", profile.getValue().getAccountType());
+        assertFalse(profile.getValue().isVerified());
+        verify(events).publishEvent(any(com.chefkix.identity.events.UserIndexEvent.class));
+    }
+}

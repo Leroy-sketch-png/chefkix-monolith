@@ -16,6 +16,7 @@ import java.util.Optional;
 
 @Repository
 public interface RecipeRepository extends MongoRepository<Recipe,String>, RecipeRepositoryCustom {
+    List<Recipe> findByTitleIgnoreCase(String title);
     Page<Recipe> findAllByUserIdInAndStatusAndRecipeVisibilityInOrderByCreatedAtDesc(
             List<String> userIds, RecipeStatus status, List<RecipeVisibility> visibility, Pageable pageable);
 

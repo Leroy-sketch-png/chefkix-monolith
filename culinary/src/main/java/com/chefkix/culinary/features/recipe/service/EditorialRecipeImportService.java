@@ -1,0 +1,236 @@
+package com.chefkix.culinary.features.recipe.service;
+
+import com.chefkix.culinary.common.enums.RecipeStatus;
+import com.chefkix.culinary.common.enums.RecipeVisibility;
+import com.chefkix.culinary.common.dto.query.RecipeSearchQuery;
+import com.chefkix.culinary.features.recipe.dto.request.RecipeRequest;
+import com.chefkix.culinary.features.recipe.entity.Recipe;
+import com.chefkix.culinary.features.recipe.mapper.RecipeMapper;
+import com.chefkix.culinary.features.recipe.repository.RecipeRepository;
+import com.chefkix.identity.api.EditorialAuthorVerifier;
+import com.chefkix.shared.exception.AppException;
+import com.chefkix.shared.exception.ErrorCode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
+import jakarta.validation.Valid;
+import jakarta.validation.Validator;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+import java.net.URI;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.HexFormat;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Objects;
+import java.util.UUID;
+import java.util.Set;
+import java.io.IOException;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.stereotype.Service;
+import org.springframework.data.domain.PageRequest;
+
+/** Bounded first-party import. Publication uses the same domain gates as ordinary drafts. */
+@Service
+@RequiredArgsConstructor
+public class EditorialRecipeImportService {
+    static final Set<String> VIETNAMESE_KEYS = Set.of(
+            "ca-phe-sua-da", "goi-cuon-tom-thit", "banh-xeo",
+            "com-tam-suon-nuong", "bun-cha-ha-noi", "che-dau-den");
+    public record Item(@NotBlank String sourceKey, @Valid RecipeRequest recipe,
+                       @NotBlank String mediaSource, @NotBlank String mediaLicense,
+                       @NotBlank String mediaAttribution) {}
+    public record Batch(@NotBlank String authorId, @Size(min = 1, max = 6) List<@Valid Item> items) {}
+    public record Result(String sourceKey, String id, String state, String payloadHash) {}
+    public record Readback(String sourceKey, String id, String payloadHash, boolean contentMatches,
+                           boolean published, boolean publicVisible, boolean searchVisible) {}
+    private record Planned(Item item, Recipe recipe, boolean exists) {}
+
+    private final EditorialAuthorVerifier authors;
+    private final RecipeRepository recipes;
+    private final RecipeMapper mapper;
+    private final DraftService drafts;
+    private final Validator validator;
+    private final ObjectMapper json;
+    private final EditorialOperationLock lock;
+
+    /** Load only the reviewed catalog. No caller-supplied author or content. */
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+    public List<Result> vietnameseCatalog(boolean apply) {
+        Batch batch = loadCatalog();
+        return apply ? publish(batch) : preview(batch);
+    }
+
+    private Batch loadCatalog() {
+        String authorId = authors.findEditorialAuthorId();
+        if (authorId == null) throw conflict();
+        try (var stream = getClass().getResourceAsStream("/editorial/vietnamese-recipes.json")) {
+            if (stream == null) throw new IllegalStateException("Editorial catalog missing");
+            Batch template = json.readValue(stream, Batch.class);
+            if (template.items() == null || template.items().size() != VIETNAMESE_KEYS.size()
+                    || !template.items().stream().map(Item::sourceKey).collect(java.util.stream.Collectors.toSet())
+                    .equals(VIETNAMESE_KEYS)) throw conflict();
+            return new Batch(authorId, template.items());
+        } catch (IOException e) {
+            throw new IllegalStateException("Editorial catalog unreadable", e);
+        }
+    }
+
+    /** Public-query readback. A missing search result is pending, never a reason to republish. */
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+    public List<Readback> vietnameseReadback() {
+        var batch = loadCatalog();
+        var results = new ArrayList<Readback>();
+        for (var item : batch.items()) {
+            String id = catalogId(batch.authorId(), item.sourceKey());
+            var actual = recipes.findById(id).orElse(null);
+            boolean matches = actual != null && sameContent(actual, expectedRecipe(item, batch.authorId()));
+            boolean published = matches && actual.getStatus() == RecipeStatus.PUBLISHED;
+            boolean visible = published && actual.getRecipeVisibility() == RecipeVisibility.PUBLIC;
+            boolean searchable = visible && recipes.searchRecipes(
+                    RecipeSearchQuery.builder().query(item.recipe().getTitle()).build(), PageRequest.of(0, 100))
+                    .getContent().stream().anyMatch(r -> id.equals(r.getId()));
+            results.add(new Readback(item.sourceKey(), id, actual == null ? null : actual.getEditorialPayloadHash(),
+                    matches, published, visible, searchable));
+        }
+        return results;
+    }
+
+    private String catalogId(String authorId, String sourceKey) {
+        return UUID.nameUUIDFromBytes(("editorial:" + authorId + ":" + sourceKey)
+                .getBytes(StandardCharsets.UTF_8)).toString();
+    }
+
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+    public List<Result> preview(Batch batch) {
+        var plan = plan(batch);
+        plan.forEach(p -> drafts.checkEditorialRecipe(p.recipe()));
+        return plan.stream().map(p -> result(p.recipe(), p.exists() ? "existing" : "new")).toList();
+    }
+
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+    public List<Result> publish(Batch batch) {
+        try (var lease = lock.acquire()) {
+            return publishLocked(batch, lease);
+        }
+    }
+
+    private List<Result> publishLocked(Batch batch, EditorialOperationLock.Lease lease) {
+        // Check the whole batch before inserting anything. A failure after insertion
+        // leaves the deterministic draft ID available for reconciliation and replay.
+        var plan = plan(batch);
+        plan.forEach(p -> drafts.checkEditorialRecipe(p.recipe()));
+        var results = new ArrayList<Result>();
+        for (var p : plan) {
+            lease.renew();
+            Recipe recipe = p.exists() ? recipes.findById(p.recipe().getId()).orElseThrow(this::conflict)
+                    : recipes.insert(p.recipe());
+            if (!sameContent(recipe, p.recipe())) throw conflict();
+            if (recipe.getStatus() == RecipeStatus.DRAFT) {
+                lease.renew();
+                drafts.publishEditorialRecipe(recipe.getId(), batch.authorId());
+                recipe = recipes.findById(recipe.getId()).orElseThrow(this::conflict);
+            }
+            if (recipe.getStatus() != RecipeStatus.PUBLISHED || recipe.getRecipeVisibility() != RecipeVisibility.PUBLIC
+                    || !sameContent(recipe, p.recipe())) throw conflict();
+            results.add(result(recipe, "published"));
+        }
+        return results;
+    }
+
+    private List<Planned> plan(Batch batch) {
+        if (batch == null || !validator.validate(batch).isEmpty() || batch.items() == null
+                || !authors.isEditorialAuthor(batch.authorId())) throw conflict();
+        var keys = new HashSet<String>();
+        var titles = new HashSet<String>();
+        var planned = new ArrayList<Planned>();
+        for (var item : batch.items()) {
+            if (item == null || item.recipe() == null || !item.sourceKey().matches("[a-z0-9][a-z0-9-]{2,80}")
+                    || !keys.add(item.sourceKey())) throw conflict();
+            var r = item.recipe();
+            if (r.getTitle() == null || !titles.add(r.getTitle().strip().toLowerCase(Locale.ROOT))
+                    || r.getDescription() == null || r.getDescription().isBlank()
+                    || r.getServings() <= 0 || r.getFullIngredientList() == null || r.getFullIngredientList().isEmpty()
+                    || r.getSteps() == null || r.getSteps().isEmpty() || r.getCoverImageUrl() == null
+                    || r.getCoverImageUrl().size() != 1 || !https(r.getCoverImageUrl().get(0))
+                    || !https(item.mediaSource()) || !allowedLicense(item.mediaLicense())) throw conflict();
+            for (int i = 0; i < r.getSteps().size(); i++) {
+                if (r.getSteps().get(i) == null || r.getSteps().get(i).getStepNumber() != i + 1) throw conflict();
+            }
+            var expected = expectedRecipe(item, batch.authorId());
+            var existing = recipes.findById(expected.getId());
+            if (existing.isPresent() && !sameContent(existing.get(), expected)) throw conflict();
+            if (recipes.findByTitleIgnoreCase(r.getTitle()).stream()
+                    .anyMatch(x -> !Objects.equals(x.getId(), expected.getId()))) throw conflict();
+            if (recipes.findByTitleIgnoreCase(item.sourceKey().replace('-', ' ')).stream()
+                    .anyMatch(x -> !Objects.equals(x.getId(), expected.getId()))) throw conflict();
+            if (existing.isPresent() && existing.get().getStatus() != RecipeStatus.DRAFT
+                    && existing.get().getStatus() != RecipeStatus.PUBLISHED) throw conflict();
+            planned.add(new Planned(item, expected, existing.isPresent()));
+        }
+        return planned;
+    }
+
+    private Recipe expectedRecipe(Item item, String authorId) {
+        var r = item.recipe();
+        // Do not import reward, validation or enrichment metadata.
+        var clean = RecipeRequest.builder().title(r.getTitle()).description(r.getDescription())
+                .coverImageUrl(r.getCoverImageUrl()).difficulty(r.getDifficulty())
+                .prepTimeMinutes(r.getPrepTimeMinutes()).cookTimeMinutes(r.getCookTimeMinutes())
+                .totalTimeMinutes(r.getTotalTimeMinutes()).servings(r.getServings())
+                .cuisineType(r.getCuisineType()).mealRole(r.getMealRole())
+                .fullIngredientList(r.getFullIngredientList()).steps(r.getSteps()).build();
+        var provenance = Map.of("source", item.mediaSource(), "license", item.mediaLicense(),
+                "attribution", item.mediaAttribution());
+        var expected = mapper.toRecipe(clean);
+        expected.setId(catalogId(authorId, item.sourceKey()));
+        expected.setUserId(authorId);
+        expected.setStatus(RecipeStatus.DRAFT);
+        expected.setEditorialSourceKey(item.sourceKey());
+        expected.setEditorialProvenance(provenance);
+        expected.setEditorialPayloadHash(hash(List.of(clean, provenance)));
+        return expected;
+    }
+
+    private boolean sameContent(Recipe actual, Recipe expected) {
+        return Objects.equals(actual.getUserId(), expected.getUserId())
+                && Objects.equals(actual.getEditorialSourceKey(), expected.getEditorialSourceKey())
+                && Objects.equals(actual.getEditorialPayloadHash(), expected.getEditorialPayloadHash())
+                && Objects.equals(actual.getEditorialProvenance(), expected.getEditorialProvenance())
+                && Objects.equals(actual.getTitle(), expected.getTitle())
+                && Objects.equals(actual.getDescription(), expected.getDescription())
+                && Objects.equals(actual.getCoverImageUrl(), expected.getCoverImageUrl())
+                && actual.getDifficulty() == expected.getDifficulty() && actual.getMealRole() == expected.getMealRole()
+                && Objects.equals(actual.getCuisineType(), expected.getCuisineType())
+                && actual.getPrepTimeMinutes() == expected.getPrepTimeMinutes()
+                && actual.getCookTimeMinutes() == expected.getCookTimeMinutes()
+                && actual.getTotalTimeMinutes() == expected.getTotalTimeMinutes()
+                && actual.getServings() == expected.getServings()
+                && Objects.equals(actual.getFullIngredientList(), expected.getFullIngredientList())
+                && Objects.equals(actual.getSteps(), expected.getSteps());
+    }
+
+    private String hash(Object value) {
+        try {
+            byte[] bytes = json.writer().with(SerializationFeature.ORDER_MAP_ENTRIES_BY_KEYS).writeValueAsBytes(value);
+            return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
+        } catch (Exception e) { throw new IllegalStateException("Cannot hash editorial payload", e); }
+    }
+    private boolean https(String value) {
+        try {
+            var uri = URI.create(value);
+            return "https".equals(uri.getScheme()) && uri.getHost() != null && uri.getUserInfo() == null;
+        } catch (RuntimeException e) { return false; }
+    }
+    private boolean allowedLicense(String license) {
+        return List.of("CC BY 2.0", "CC BY-SA 2.0", "CC BY-SA 4.0", "Public domain", "Pexels License").contains(license);
+    }
+    private Result result(Recipe r, String state) {
+        return new Result(r.getEditorialSourceKey(), r.getId(), state, r.getEditorialPayloadHash());
+    }
+    private AppException conflict() { return new AppException(ErrorCode.INVALID_REQUEST); }
+}

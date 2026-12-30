@@ -65,6 +65,16 @@ public class KeycloakAdminClient {
                 .block();
     }
 
+    public List<Map<String, Object>> findExactUsername(String adminToken, String username) {
+        return webClient.get()
+                .uri(builder -> builder.path("/admin/realms/nottisn/users")
+                        .queryParam("username", username).queryParam("exact", true).build())
+                .header(HttpHeaders.AUTHORIZATION, adminToken)
+                .retrieve()
+                .bodyToFlux(new org.springframework.core.ParameterizedTypeReference<Map<String, Object>>() {})
+                .collectList().timeout(REQUEST_TIMEOUT).block();
+    }
+
     /**
      */
     public ResponseEntity<Void> executeActionsEmail(String bearerToken, String realm,

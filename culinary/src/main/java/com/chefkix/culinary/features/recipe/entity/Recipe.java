@@ -44,6 +44,11 @@ public class Recipe {
 @Indexed
     String userId;
 
+    // Provenance for an authorized first-party editorial import.
+    String editorialSourceKey;
+    String editorialPayloadHash;
+    Map<String, String> editorialProvenance;
+
     @CreatedDate
     Instant createdAt;
 

@@ -17,4 +17,7 @@ public class AIValidationRequest {
     @JsonProperty("check_safety")
     @Builder.Default
     boolean checkSafety = true;
+
+    @JsonProperty("rules_only")
+    boolean rulesOnly;
 }

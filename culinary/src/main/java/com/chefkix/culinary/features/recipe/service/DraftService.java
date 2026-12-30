@@ -14,6 +14,9 @@ import com.chefkix.culinary.common.enums.RecipeStatus;
 import com.chefkix.culinary.features.ai.service.AiIntegrationService;
 import com.chefkix.shared.exception.AppException;
 import com.chefkix.shared.exception.ErrorCode;
+import com.chefkix.identity.api.EditorialAuthorVerifier;
+import org.springframework.security.access.prepost.PreAuthorize;
+import com.chefkix.culinary.common.enums.RecipeVisibility;
 import com.chefkix.culinary.common.helper.AsyncHelper;
 import com.chefkix.culinary.features.recipe.events.RecipeIndexEvent;
 import com.chefkix.culinary.features.recipe.mapper.IngredientMapper;
@@ -47,6 +50,8 @@ public class DraftService {
     private final AsyncHelper asyncHelper;
     private final AiIntegrationService aiIntegrationService;
     private final ApplicationEventPublisher eventPublisher;
+    @org.springframework.beans.factory.annotation.Autowired
+    private EditorialAuthorVerifier editorialAuthors;
 
     @Transactional
     public RecipeDetailResponse createDraft() {
@@ -193,11 +198,44 @@ public class DraftService {
             throw new AppException(ErrorCode.UNAUTHORIZED);
         }
 
+        return publishValidated(recipe, request, false);
+    }
+
+    /** Administrative first-party publication. Never impersonates the editorial author. */
+    @Transactional
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+    public RecipePublishResponse publishEditorialRecipe(String id, String authorId) {
+        if (!editorialAuthors.isEditorialAuthor(authorId)) throw new AppException(ErrorCode.UNAUTHORIZED);
+        Recipe recipe = recipeRepository.findById(id)
+                .orElseThrow(() -> new AppException(ErrorCode.RECIPE_NOT_FOUND));
+        if (!authorId.equals(recipe.getUserId()) || recipe.getEditorialSourceKey() == null
+                || recipe.getEditorialPayloadHash() == null || recipe.getStatus() != RecipeStatus.DRAFT) {
+            throw new AppException(ErrorCode.INVALID_ACTION);
+        }
+        RecipePublishRequest request = new RecipePublishRequest();
+        request.setVisibility(RecipeVisibility.PUBLIC);
+        return publishValidated(recipe, request, true);
+    }
+
+    /** Read-only preflight using the publication safety gates without provider fallback. */
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+    public void checkEditorialRecipe(Recipe recipe) {
+        validateMandatoryFields(recipe);
+        aiIntegrationService.validateRecipeForPublish(recipe, true);
+        aiIntegrationService.moderateRecipeContent(recipe, true);
+    }
+
+    private RecipePublishResponse publishValidated(Recipe recipe, RecipePublishRequest request, boolean rulesOnly) {
+
         validateMandatoryFields(recipe);
 
-        aiIntegrationService.validateRecipeForPublish(recipe);
-
-        aiIntegrationService.moderateRecipeContent(recipe);
+        if (rulesOnly) {
+            aiIntegrationService.validateRecipeForPublish(recipe, true);
+            aiIntegrationService.moderateRecipeContent(recipe, true);
+        } else {
+            aiIntegrationService.validateRecipeForPublish(recipe);
+            aiIntegrationService.moderateRecipeContent(recipe);
+        }
 
         aiIntegrationService.scoreRecipeQuality(recipe);
 
@@ -212,7 +250,7 @@ public class DraftService {
 
         eventPublisher.publishEvent(RecipeIndexEvent.index(savedRecipe));
 
-        log.info("Recipe {} published successfully by user {}", id, currentUserId);
+        log.info("Recipe {} published successfully", recipe.getId());
 
         return RecipePublishResponse.builder()
                 .moderationStatus(savedRecipe.getStatus())

@@ -1,0 +1,519 @@
+{
+  "authorId": null,
+  "items": [
+    {
+      "sourceKey": "ca-phe-sua-da",
+      "recipe": {
+        "title": "Cà phê sữa đá",
+        "description": "Strong phin coffee stirred into sweet condensed milk and poured over ice.\n\nPhoto: Dương Vinh Hoàng · https://commons.wikimedia.org/wiki/File:C%C3%A0_ph%C3%AA_s%E1%BB%AFa_%C4%91%C3%A1_VN.jpg · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). EXIF orientation applied; resized to fit 1280 × 1280; encoded WebP. Cover retains original license.",
+        "difficulty": "Intermediate",
+        "prepTimeMinutes": 5,
+        "cookTimeMinutes": 7,
+        "totalTimeMinutes": 12,
+        "servings": 1,
+        "cuisineType": "Vietnamese",
+        "mealRole": "BREAKFAST",
+        "fullIngredientList": [
+          {
+            "name": "Ground Vietnamese coffee",
+            "quantity": "20",
+            "unit": "g"
+          },
+          {
+            "name": "Hot water",
+            "quantity": "90",
+            "unit": "ml"
+          },
+          {
+            "name": "Sweetened condensed milk",
+            "quantity": "25",
+            "unit": "ml"
+          },
+          {
+            "name": "Ice",
+            "quantity": "1",
+            "unit": "glass"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Prepare the phin",
+            "description": "Rinse the phin with hot water. Put the condensed milk in a heatproof glass."
+          },
+          {
+            "stepNumber": 2,
+            "title": "Brew",
+            "description": "Add the coffee to the phin and level the press loosely. Pour in a little hot water and wait 30 seconds. Add the remaining water and let it drip for 4–7 minutes."
+          },
+          {
+            "stepNumber": 3,
+            "title": "Serve over ice",
+            "description": "Stir the coffee and milk until smooth, then pour over the ice."
+          }
+        ],
+        "coverImageUrl": [
+          "https://desktop-buiavs5.tail3c6ec8.ts.net/chefkix-bep/ca-phe-sua-da.webp"
+        ]
+      },
+      "mediaSource": "https://commons.wikimedia.org/wiki/File:C%C3%A0_ph%C3%AA_s%E1%BB%AFa_%C4%91%C3%A1_VN.jpg",
+      "mediaLicense": "CC BY-SA 4.0",
+      "mediaAttribution": "Dương Vinh Hoàng | https://creativecommons.org/licenses/by-sa/4.0/ | EXIF orientation applied; resized to fit 1280 × 1280; encoded WebP. Cover retains original license."
+    },
+    {
+      "sourceKey": "goi-cuon-tom-thit",
+      "recipe": {
+        "title": "Gỏi cuốn tôm thịt",
+        "description": "Fresh rice-paper rolls with shrimp, pork, herbs and rice noodles, served with a savory dipping sauce.\n\nPhoto: T.Tseng · https://commons.wikimedia.org/wiki/File:Spring_rolls_with_peanut_sauce.jpg · CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). EXIF orientation applied; resized to fit 1280 × 1280; encoded WebP. Cover retains original license.",
+        "difficulty": "Intermediate",
+        "prepTimeMinutes": 25,
+        "cookTimeMinutes": 20,
+        "totalTimeMinutes": 45,
+        "servings": 4,
+        "cuisineType": "Vietnamese",
+        "mealRole": "SIDE",
+        "fullIngredientList": [
+          {
+            "name": "Rice paper wrappers",
+            "quantity": "12",
+            "unit": "sheets"
+          },
+          {
+            "name": "Peeled shrimp",
+            "quantity": "300",
+            "unit": "g"
+          },
+          {
+            "name": "Pork belly",
+            "quantity": "250",
+            "unit": "g"
+          },
+          {
+            "name": "Rice vermicelli",
+            "quantity": "200",
+            "unit": "g"
+          },
+          {
+            "name": "Lettuce",
+            "quantity": "12",
+            "unit": "leaves"
+          },
+          {
+            "name": "Mint and perilla",
+            "quantity": "1",
+            "unit": "handful"
+          },
+          {
+            "name": "Hoisin sauce",
+            "quantity": "4",
+            "unit": "tbsp"
+          },
+          {
+            "name": "Peanut butter",
+            "quantity": "1",
+            "unit": "tbsp"
+          },
+          {
+            "name": "Water",
+            "quantity": "3",
+            "unit": "tbsp"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Cook the fillings",
+            "description": "Simmer the pork until its center reaches 63°C, then rest 3 minutes and slice thinly. Cook shrimp until opaque and firm, then halve lengthwise. Keep raw meat utensils separate."
+          },
+          {
+            "stepNumber": 2,
+            "title": "Prepare greens and sauce",
+            "description": "Wash and drain the greens. Warm hoisin, peanut butter and water together until smooth. Loosen with a little more water if needed."
+          },
+          {
+            "stepNumber": 3,
+            "title": "Roll",
+            "description": "Briefly dip a wrapper in water. Lay it on a clean board, add lettuce, herbs, noodles and pork. Place shrimp near the far edge, fold in the sides and roll snugly. Repeat and serve with sauce."
+          }
+        ],
+        "coverImageUrl": [
+          "https://desktop-buiavs5.tail3c6ec8.ts.net/chefkix-bep/goi-cuon-tom-thit.webp"
+        ]
+      },
+      "mediaSource": "https://commons.wikimedia.org/wiki/File:Spring_rolls_with_peanut_sauce.jpg",
+      "mediaLicense": "CC BY 2.0",
+      "mediaAttribution": "T.Tseng | https://creativecommons.org/licenses/by/2.0/ | EXIF orientation applied; resized to fit 1280 × 1280; encoded WebP. Cover retains original license."
+    },
+    {
+      "sourceKey": "banh-xeo",
+      "recipe": {
+        "title": "Bánh xèo",
+        "description": "Thin turmeric rice crepes folded around shrimp, pork and bean sprouts, wrapped in greens at the table.\n\nPhoto: DuyTran16 · https://commons.wikimedia.org/wiki/File:B%C3%A1nh_x%C3%A8o.jpg · Public domain (https://commons.wikimedia.org/wiki/Template:PD-self). EXIF orientation applied; resized to fit 1280 × 1280; encoded WebP. Cover retains original license.",
+        "difficulty": "Intermediate",
+        "prepTimeMinutes": 30,
+        "cookTimeMinutes": 30,
+        "totalTimeMinutes": 60,
+        "servings": 4,
+        "cuisineType": "Vietnamese",
+        "mealRole": "MAIN",
+        "fullIngredientList": [
+          {
+            "name": "Rice flour",
+            "quantity": "180",
+            "unit": "g"
+          },
+          {
+            "name": "Coconut milk",
+            "quantity": "120",
+            "unit": "ml"
+          },
+          {
+            "name": "Water",
+            "quantity": "240",
+            "unit": "ml"
+          },
+          {
+            "name": "Turmeric powder",
+            "quantity": "1",
+            "unit": "tsp"
+          },
+          {
+            "name": "Shrimp",
+            "quantity": "200",
+            "unit": "g"
+          },
+          {
+            "name": "Pork shoulder",
+            "quantity": "200",
+            "unit": "g"
+          },
+          {
+            "name": "Bean sprouts",
+            "quantity": "200",
+            "unit": "g"
+          },
+          {
+            "name": "Scallions",
+            "quantity": "3",
+            "unit": "stalks"
+          },
+          {
+            "name": "Cooking oil",
+            "quantity": "4",
+            "unit": "tbsp"
+          },
+          {
+            "name": "Fish sauce",
+            "quantity": "3",
+            "unit": "tbsp"
+          },
+          {
+            "name": "Lime juice",
+            "quantity": "2",
+            "unit": "tbsp"
+          },
+          {
+            "name": "Sugar",
+            "quantity": "2",
+            "unit": "tbsp"
+          },
+          {
+            "name": "Lettuce and herbs",
+            "quantity": "1",
+            "unit": "bunch"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Mix the batter",
+            "description": "Whisk flour, coconut milk, water, turmeric and sliced scallions. Rest 20 minutes. Thinly slice pork and peel shrimp."
+          },
+          {
+            "stepNumber": 2,
+            "title": "Cook the crepes",
+            "description": "Heat a lightly oiled skillet. Cook a portion of pork and shrimp thoroughly, reaching 63°C plus a 3-minute rest for whole-cut pork and opaque firm shrimp. Swirl in a thin layer of batter. Add sprouts, cover briefly until cooked, then uncover and crisp the base. Fold and repeat."
+          },
+          {
+            "stepNumber": 3,
+            "title": "Mix the dipping sauce",
+            "description": "Dissolve sugar in 3 tbsp warm water, then stir in fish sauce and lime juice. Serve the hot crepes with washed greens and sauce."
+          }
+        ],
+        "coverImageUrl": [
+          "https://desktop-buiavs5.tail3c6ec8.ts.net/chefkix-bep/banh-xeo.webp"
+        ]
+      },
+      "mediaSource": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_x%C3%A8o.jpg",
+      "mediaLicense": "Public domain",
+      "mediaAttribution": "DuyTran16 | https://commons.wikimedia.org/wiki/Template:PD-self | EXIF orientation applied; resized to fit 1280 × 1280; encoded WebP. Cover retains original license."
+    },
+    {
+      "sourceKey": "com-tam-suon-nuong",
+      "recipe": {
+        "title": "Cơm tấm sườn nướng",
+        "description": "Grilled lemongrass pork over broken rice with cucumber, pickles and sweet fish sauce.\n\nPhoto: Nguyen Tran · https://www.pexels.com/photo/delicious-cooked-food-on-a-plate-8791778/ · Pexels License (https://www.pexels.com/license/). EXIF orientation applied; resized to fit 1280 × 1280; encoded WebP. Cover retains original license.",
+        "difficulty": "Intermediate",
+        "prepTimeMinutes": 40,
+        "cookTimeMinutes": 35,
+        "totalTimeMinutes": 75,
+        "servings": 4,
+        "cuisineType": "Vietnamese",
+        "mealRole": "MAIN",
+        "fullIngredientList": [
+          {
+            "name": "Broken rice",
+            "quantity": "300",
+            "unit": "g"
+          },
+          {
+            "name": "Pork chops",
+            "quantity": "600",
+            "unit": "g"
+          },
+          {
+            "name": "Minced lemongrass",
+            "quantity": "2",
+            "unit": "tbsp"
+          },
+          {
+            "name": "Minced garlic",
+            "quantity": "1",
+            "unit": "tbsp"
+          },
+          {
+            "name": "Fish sauce",
+            "quantity": "4",
+            "unit": "tbsp"
+          },
+          {
+            "name": "Sugar",
+            "quantity": "3",
+            "unit": "tbsp"
+          },
+          {
+            "name": "Cooking oil",
+            "quantity": "2",
+            "unit": "tbsp"
+          },
+          {
+            "name": "Cucumber",
+            "quantity": "1",
+            "unit": ""
+          },
+          {
+            "name": "Carrot",
+            "quantity": "1",
+            "unit": ""
+          },
+          {
+            "name": "Daikon",
+            "quantity": "150",
+            "unit": "g"
+          },
+          {
+            "name": "Rice vinegar",
+            "quantity": "4",
+            "unit": "tbsp"
+          },
+          {
+            "name": "Lime juice",
+            "quantity": "1",
+            "unit": "tbsp"
+          },
+          {
+            "name": "Water",
+            "quantity": "As needed",
+            "unit": ""
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Marinate the pork",
+            "description": "Mix lemongrass, garlic, 2 tbsp fish sauce, 1 tbsp sugar and oil. Coat the pork and refrigerate for 30 minutes."
+          },
+          {
+            "stepNumber": 2,
+            "title": "Cook rice and pickles",
+            "description": "Rinse and cook rice according to its package. Julienne carrot and daikon. Toss with 2 tbsp vinegar, 1 tbsp sugar and a little water; rest 20 minutes."
+          },
+          {
+            "stepNumber": 3,
+            "title": "Grill and serve",
+            "description": "Grill pork until the center reaches 63°C; rest 3 minutes. Mix remaining fish sauce, sugar, lime juice and 4 tbsp water for dressing. Serve with rice, sliced cucumber and drained pickles."
+          }
+        ],
+        "coverImageUrl": [
+          "https://desktop-buiavs5.tail3c6ec8.ts.net/chefkix-bep/com-tam-suon-nuong.webp"
+        ]
+      },
+      "mediaSource": "https://www.pexels.com/photo/delicious-cooked-food-on-a-plate-8791778/",
+      "mediaLicense": "Pexels License",
+      "mediaAttribution": "Nguyen Tran | https://www.pexels.com/license/ | EXIF orientation applied; resized to fit 1280 × 1280; encoded WebP. Cover retains original license."
+    },
+    {
+      "sourceKey": "bun-cha-ha-noi",
+      "recipe": {
+        "title": "Bún chả Hà Nội",
+        "description": "Charred pork patties and sliced pork belly served with rice noodles, herbs and a warm sweet-sour fish sauce.\n\nPhoto: stu_spivack · https://commons.wikimedia.org/wiki/File:Bun_cha_hanoi.jpg · CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0/). EXIF orientation applied; resized to fit 1280 × 1280; encoded WebP. Cover retains original license.",
+        "difficulty": "Intermediate",
+        "prepTimeMinutes": 40,
+        "cookTimeMinutes": 35,
+        "totalTimeMinutes": 75,
+        "servings": 4,
+        "cuisineType": "Vietnamese",
+        "mealRole": "MAIN",
+        "fullIngredientList": [
+          {
+            "name": "Ground pork",
+            "quantity": "350",
+            "unit": "g"
+          },
+          {
+            "name": "Pork belly",
+            "quantity": "300",
+            "unit": "g"
+          },
+          {
+            "name": "Shallots",
+            "quantity": "3",
+            "unit": ""
+          },
+          {
+            "name": "Garlic",
+            "quantity": "3",
+            "unit": "cloves"
+          },
+          {
+            "name": "Fish sauce",
+            "quantity": "5",
+            "unit": "tbsp"
+          },
+          {
+            "name": "Sugar",
+            "quantity": "4",
+            "unit": "tbsp"
+          },
+          {
+            "name": "Rice vinegar",
+            "quantity": "3",
+            "unit": "tbsp"
+          },
+          {
+            "name": "Rice vermicelli",
+            "quantity": "600",
+            "unit": "g"
+          },
+          {
+            "name": "Green papaya or kohlrabi",
+            "quantity": "200",
+            "unit": "g"
+          },
+          {
+            "name": "Herbs and lettuce",
+            "quantity": "1",
+            "unit": "bunch"
+          },
+          {
+            "name": "Water",
+            "quantity": "250",
+            "unit": "ml"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Season the pork",
+            "description": "Mince shallots and garlic. Mix with 2 tbsp fish sauce and 2 tbsp sugar. Divide the seasoning in half. Mix one half with ground pork and the other with thinly sliced belly in a separate bowl. Refrigerate 30 minutes."
+          },
+          {
+            "stepNumber": 2,
+            "title": "Grill the meat",
+            "description": "Shape the ground pork into small flat patties. Grill patties to 71°C in the center and belly to 63°C with a 3-minute rest. Turn often to avoid burning."
+          },
+          {
+            "stepNumber": 3,
+            "title": "Make the dipping broth",
+            "description": "Dissolve remaining sugar in warm water, then add remaining fish sauce and vinegar. Slice the peeled papaya thinly and soak briefly in the dressing. Serve pork in the warm dressing with noodles and washed herbs."
+          }
+        ],
+        "coverImageUrl": [
+          "https://desktop-buiavs5.tail3c6ec8.ts.net/chefkix-bep/bun-cha-ha-noi.webp"
+        ]
+      },
+      "mediaSource": "https://commons.wikimedia.org/wiki/File:Bun_cha_hanoi.jpg",
+      "mediaLicense": "CC BY-SA 2.0",
+      "mediaAttribution": "stu_spivack | https://creativecommons.org/licenses/by-sa/2.0/ | EXIF orientation applied; resized to fit 1280 × 1280; encoded WebP. Cover retains original license."
+    },
+    {
+      "sourceKey": "che-dau-den",
+      "recipe": {
+        "title": "Chè đậu đen",
+        "description": "Tender black beans simmered in pandan-scented syrup, served warm or chilled with coconut milk. Soak the beans overnight before cooking.\n\nPhoto: Phương Huy · https://commons.wikimedia.org/wiki/File:Ch%C3%A8_%C4%91%E1%BA%ADu_%C4%91en_nh%C3%A0_l%C3%A0m_%28th%C3%A1ng_1_n%C4%83m_2018%29_%288%29.jpg · Public domain (https://commons.wikimedia.org/wiki/Template:PD-self). EXIF orientation applied; resized to fit 1280 × 1280; encoded WebP. Cover retains original license.",
+        "difficulty": "Intermediate",
+        "prepTimeMinutes": 735,
+        "cookTimeMinutes": 75,
+        "totalTimeMinutes": 810,
+        "servings": 4,
+        "cuisineType": "Vietnamese",
+        "mealRole": "DESSERT",
+        "fullIngredientList": [
+          {
+            "name": "Dried black beans",
+            "quantity": "200",
+            "unit": "g"
+          },
+          {
+            "name": "Water",
+            "quantity": "1.2",
+            "unit": "L plus soaking water"
+          },
+          {
+            "name": "Sugar",
+            "quantity": "100",
+            "unit": "g"
+          },
+          {
+            "name": "Pandan leaves",
+            "quantity": "2",
+            "unit": ""
+          },
+          {
+            "name": "Coconut milk",
+            "quantity": "200",
+            "unit": "ml"
+          },
+          {
+            "name": "Salt",
+            "quantity": "1",
+            "unit": "pinch"
+          }
+        ],
+        "steps": [
+          {
+            "stepNumber": 1,
+            "title": "Soak the beans",
+            "description": "Sort and rinse the beans. Soak in plenty of water in the refrigerator overnight. Drain and rinse before cooking."
+          },
+          {
+            "stepNumber": 2,
+            "title": "Simmer until tender",
+            "description": "Cover beans with fresh water and knotted pandan leaves. Bring to a boil, then simmer until fully tender, about 45–75 minutes. Add water as needed. Stir in sugar only after the beans soften and simmer 10 minutes."
+          },
+          {
+            "stepNumber": 3,
+            "title": "Serve with coconut milk",
+            "description": "Warm coconut milk gently with salt. Remove pandan leaves. Spoon chè into bowls and top with coconut milk. Cool promptly and refrigerate leftovers."
+          }
+        ],
+        "coverImageUrl": [
+          "https://desktop-buiavs5.tail3c6ec8.ts.net/chefkix-bep/che-dau-den.webp"
+        ]
+      },
+      "mediaSource": "https://commons.wikimedia.org/wiki/File:Ch%C3%A8_%C4%91%E1%BA%ADu_%C4%91en_nh%C3%A0_l%C3%A0m_%28th%C3%A1ng_1_n%C4%83m_2018%29_%288%29.jpg",
+      "mediaLicense": "Public domain",
+      "mediaAttribution": "Phương Huy | https://commons.wikimedia.org/wiki/Template:PD-self | EXIF orientation applied; resized to fit 1280 × 1280; encoded WebP. Cover retains original license."
+    }
+  ]
+}
