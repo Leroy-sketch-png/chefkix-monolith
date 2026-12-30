@@ -360,7 +360,9 @@ public class AiIntegrationService {
                 .contentType("recipe")
                 .build();
 
-        AIModerationResponse response = aiRestClient.moderateContent(request, rulesOnly);
+        AIModerationResponse response = rulesOnly
+                ? aiRestClient.moderateContent(request, true)
+                : aiRestClient.moderateContent(request);
 
         if (response == null || !response.isApproved()) {
             String action = response == null ? "missing" : response.getAction();
