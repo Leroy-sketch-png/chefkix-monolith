@@ -276,7 +276,8 @@ throw e;
     }
 
     public boolean processCreatorBonus(Recipe recipe, String cookerId, String sessionId) {
-        if (recipe.getUserId().equals(cookerId)) return false;
+        // Platform editorial recipes have no user to receive a creator bonus.
+        if (recipe.getUserId() == null || recipe.getUserId().equals(cookerId)) return false;
 
         int bonusAmount = (int) (recipe.getXpReward() * 0.04);
         if (bonusAmount > 0) {

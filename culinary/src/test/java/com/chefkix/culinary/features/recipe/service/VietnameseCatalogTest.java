@@ -5,7 +5,6 @@ import com.chefkix.culinary.common.enums.RecipeVisibility;
 import com.chefkix.culinary.features.recipe.entity.Recipe;
 import com.chefkix.culinary.features.recipe.mapper.*;
 import com.chefkix.culinary.features.recipe.repository.RecipeRepository;
-import com.chefkix.identity.api.EditorialAuthorVerifier;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.validation.Validation;
 import java.util.HashMap;
@@ -27,9 +26,6 @@ class VietnameseCatalogTest {
         var mapper = Mappers.getMapper(RecipeMapper.class);
         ReflectionTestUtils.setField(mapper, "ingredientMapper", ingredient);
         ReflectionTestUtils.setField(mapper, "stepMapper", step);
-        var authors = mock(EditorialAuthorVerifier.class);
-        when(authors.findEditorialAuthorId()).thenReturn("editorial-test");
-        when(authors.isEditorialAuthor("editorial-test")).thenReturn(true);
         var repo = mock(RecipeRepository.class);
         var stored = new HashMap<String, Recipe>();
         when(repo.findById(anyString())).thenAnswer(i -> Optional.ofNullable(stored.get(i.getArgument(0))));
@@ -50,20 +46,18 @@ class VietnameseCatalogTest {
         var drafts = mock(DraftService.class);
         var lock = mock(EditorialOperationLock.class);
         when(lock.acquire()).thenReturn(mock(EditorialOperationLock.Lease.class));
-        when(drafts.publishEditorialRecipe(anyString(), eq("editorial-test"))).thenAnswer(i -> {
+        when(drafts.publishEditorialRecipe(anyString())).thenAnswer(i -> {
             Recipe r = stored.get(i.getArgument(0));
             r.setStatus(RecipeStatus.PUBLISHED);
             r.setRecipeVisibility(RecipeVisibility.PUBLIC);
             return null;
         });
         try (var factory = Validation.buildDefaultValidatorFactory()) {
-            var service = new EditorialRecipeImportService(authors, repo, mapper, drafts,
+            var service = new EditorialRecipeImportService(repo, mapper, drafts,
                     factory.getValidator(), new ObjectMapper(), lock);
-            when(authors.findEditorialAuthorId()).thenReturn(null);
             assertEquals(6, service.operatorPreview().size());
             assertTrue(stored.isEmpty());
             verify(drafts, times(6)).checkEditorialRecipe(any());
-            when(authors.findEditorialAuthorId()).thenReturn("editorial-test");
             var preview = service.vietnameseCatalog(false);
             assertEquals(6, preview.size());
             assertTrue(stored.isEmpty());
@@ -73,7 +67,12 @@ class VietnameseCatalogTest {
             assertTrue(service.vietnameseReadback().stream().allMatch(r ->
                     r.contentMatches() && r.published() && r.publicVisible() && r.searchVisible()));
             verify(repo, times(6)).insert(any(Recipe.class));
-            verify(drafts, times(6)).publishEditorialRecipe(anyString(), eq("editorial-test"));
+            verify(drafts, times(6)).publishEditorialRecipe(anyString());
+            assertTrue(stored.values().stream().allMatch(PlatformEditorialAuthor::matches));
+            var detail = mapper.toRecipeDetailResponse(stored.values().iterator().next());
+            assertEquals("Bếp ChefKix", detail.getAuthor().getDisplayName());
+            assertNull(detail.getAuthor().getUserId());
+            assertEquals("PLATFORM_EDITORIAL", detail.getAuthor().getType());
         }
     }
 }

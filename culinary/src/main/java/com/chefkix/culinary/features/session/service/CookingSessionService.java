@@ -570,7 +570,8 @@ public class CookingSessionService {
             badgesEarned,
             recipe.getId());
 
-        boolean creatorBonusQueued = helper.processCreatorBonus(recipe, userId, sessionId);
+        boolean creatorBonusQueued = recipe.getUserId() != null
+                && helper.processCreatorBonus(recipe, userId, sessionId);
         session.setLinkDeliveryPending(false);
         saveDeliveryProgress(session);
 

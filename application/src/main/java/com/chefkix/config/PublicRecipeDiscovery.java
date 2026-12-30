@@ -77,7 +77,8 @@ record PublicRecipeDiscovery(MongoTemplate mongo, List<String> difficulty, List<
         var docs = ordered.values().stream().limit(WINDOW).skip((long) (page - 1) * limit).limit(limit)
                 .map(TypesenseDataSyncer::mongoRecipeToDocument).toList();
         var authors = new HashMap<String, TypesenseDataSyncer.PublicAuthor>();
-        var authorIds = docs.stream().map(doc -> doc.get("authorId").toString()).filter(id -> !id.isBlank()).toList();
+        var authorIds = docs.stream().map(doc -> Objects.toString(doc.get("authorId"), ""))
+                .filter(id -> !id.isBlank()).toList();
         if (!authorIds.isEmpty()) {
             Query profiles = Query.query(Criteria.where("userId").in(authorIds));
             profiles.fields().include("userId", "displayName", "username", "avatarUrl", "verified");
@@ -101,7 +102,7 @@ record PublicRecipeDiscovery(MongoTemplate mongo, List<String> difficulty, List<
         if (qualityTier != null) c.and("qualityTier").in(exact(List.of(qualityTier, qualityTier.replace(' ', '_'))));
         Query q = Query.query(c);
         q.fields().include("title","description","cuisineType","difficulty","totalTimeMinutes","cookCount",
-                "averageRating","xpReward","qualityTier","fullIngredientList.name","dietaryTags","userId",
+                "averageRating","xpReward","qualityTier","fullIngredientList.name","dietaryTags","userId","editorialAuthorKey",
                 "coverImageUrl","createdAt");
         return q;
     }

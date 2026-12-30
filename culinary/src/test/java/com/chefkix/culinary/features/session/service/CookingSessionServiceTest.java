@@ -509,6 +509,44 @@ class CookingSessionServiceTest {
     }
 
     @Test
+    void platformRecipeCompletesWithoutInventingACreator() {
+        String userId = "cook";
+        String sessionId = "session";
+        Recipe recipe = buildRecipe("recipe", "Platform recipe", 0);
+        recipe.setUserId(null);
+        recipe.setEditorialAuthorKey("chefkix-platform");
+        recipe.setRecipeVisibility(RecipeVisibility.PUBLIC);
+        CookingSession session = buildActiveSession(userId, sessionId, recipe.getId());
+        when(sessionRepository.findById(sessionId)).thenReturn(Optional.of(session));
+        when(recipeRepository.findById(recipe.getId())).thenReturn(Optional.of(recipe));
+        when(helper.calculateMasteryMultiplier(userId, recipe.getId())).thenReturn(1.0);
+        when(profileProvider.isShowCookingActivity(userId)).thenReturn(false);
+        when(profileProvider.updateAfterCompletion(any(CompletionRequest.class)))
+                .thenReturn(CompletionResult.builder().userId(userId).build());
+        var result = cookingSessionService.completeSession(userId, sessionId, buildCompletionRequest());
+        assertThat(result.getStatus()).isEqualTo("COMPLETED");
+        verify(helper, never()).processCreatorBonus(any(), any(), any());
+    }
+
+    @Test
+    void linkingPlatformRecipeDoesNotSendCreatorBonus() {
+        CookingSession session = CookingSession.builder().id("s").userId("u").recipeId("r")
+                .status(SessionStatus.COMPLETED).baseXpAwarded(0.0).pendingXp(0.0).build();
+        Recipe recipe = Recipe.builder().id("r").editorialAuthorKey("chefkix-platform").build();
+        SessionLinkingRequest request = new SessionLinkingRequest();
+        request.setPostId("p");
+        when(helper.validateSessionForLinking("s", "u", "p")).thenReturn(session);
+        when(helper.validateAndGetPost("p", "u")).thenReturn(PostLinkInfo.builder()
+                .postId("p").userId("u").sessionId("s").postType("RECENT_COOK")
+                .manualCookingPost(true).build());
+        when(recipeRepository.findById("r")).thenReturn(Optional.of(recipe));
+        when(helper.calculateFinalXpForLinking(session, helper.validateAndGetPost("p", "u"))).thenReturn(0);
+        var response = cookingSessionService.linkSession("u", "s", request);
+        assertThat(response.isCreatorBonusAwarded()).isFalse();
+        verify(helper, never()).processCreatorBonus(any(), any(), any());
+    }
+
+    @Test
     void completeSessionContinuesWhenRecentCookAutoDraftFailsAndSyncCarriesCookingContext() {
         String userId = "user-1";
         String sessionId = "session-1";

@@ -17,14 +17,14 @@ public class RecipeSpecification {
 
         criteriaList.add(Criteria.where("status").is("PUBLISHED"));
 
-        if (queryDto.getCurrentUserId() != null) {
+        if (StringUtils.hasText(queryDto.getCurrentUserId()) && !"anonymousUser".equals(queryDto.getCurrentUserId())) {
             List<Criteria> visibilityCriteria = new ArrayList<>();
             visibilityCriteria.add(Criteria.where("recipeVisibility").is("PUBLIC"));
             visibilityCriteria.add(Criteria.where("userId").is(queryDto.getCurrentUserId()));
-            if (queryDto.getFriendIds() != null && !queryDto.getFriendIds().isEmpty()) {
+            if (queryDto.getFriendIds() != null && queryDto.getFriendIds().stream().anyMatch(StringUtils::hasText)) {
                 visibilityCriteria.add(new Criteria().andOperator(
                         Criteria.where("recipeVisibility").is("FRIENDS_ONLY"),
-                        Criteria.where("userId").in(queryDto.getFriendIds())
+                        Criteria.where("userId").in(queryDto.getFriendIds().stream().filter(StringUtils::hasText).toList())
                 ));
             }
             criteriaList.add(new Criteria().orOperator(visibilityCriteria.toArray(new Criteria[0])));

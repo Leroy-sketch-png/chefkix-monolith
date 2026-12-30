@@ -7,7 +7,6 @@ import com.chefkix.culinary.features.recipe.dto.request.RecipeRequest;
 import com.chefkix.culinary.features.recipe.entity.Recipe;
 import com.chefkix.culinary.features.recipe.mapper.RecipeMapper;
 import com.chefkix.culinary.features.recipe.repository.RecipeRepository;
-import com.chefkix.identity.api.EditorialAuthorVerifier;
 import com.chefkix.shared.exception.AppException;
 import com.chefkix.shared.exception.ErrorCode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -44,16 +43,19 @@ public class EditorialRecipeImportService {
     static final Set<String> VIETNAMESE_KEYS = Set.of(
             "ca-phe-sua-da", "goi-cuon-tom-thit", "banh-xeo",
             "com-tam-suon-nuong", "bun-cha-ha-noi", "che-dau-den");
+    private static final Map<String, String> VIETNAMESE_TITLES = Map.of(
+            "ca-phe-sua-da", "Cà phê sữa đá", "goi-cuon-tom-thit", "Gỏi cuốn tôm thịt",
+            "banh-xeo", "Bánh xèo", "com-tam-suon-nuong", "Cơm tấm sườn nướng",
+            "bun-cha-ha-noi", "Bún chả Hà Nội", "che-dau-den", "Chè đậu đen");
     public record Item(@NotBlank String sourceKey, @Valid RecipeRequest recipe,
                        @NotBlank String mediaSource, @NotBlank String mediaLicense,
                        @NotBlank String mediaAttribution) {}
-    public record Batch(@NotBlank String authorId, @Size(min = 1, max = 6) List<@Valid Item> items) {}
+    public record Batch(String authorId, @Size(min = 1, max = 6) List<@Valid Item> items) {}
     public record Result(String sourceKey, String id, String state, String payloadHash) {}
-    public record Readback(String sourceKey, String id, String payloadHash, boolean contentMatches,
+    public record Readback(String sourceKey, String id, String title, String payloadHash, boolean contentMatches,
                            boolean published, boolean publicVisible, boolean searchVisible) {}
     private record Planned(Item item, Recipe recipe, boolean exists) {}
 
-    private final EditorialAuthorVerifier authors;
     private final RecipeRepository recipes;
     private final RecipeMapper mapper;
     private final DraftService drafts;
@@ -62,16 +64,16 @@ public class EditorialRecipeImportService {
     private final EditorialOperationLock lock;
 
     /** Load only the reviewed catalog. No caller-supplied author or content. */
-    @PreAuthorize("hasAuthority('ROLE_ADMIN') or @localEditorialAccess.isAuthorized(authentication)")
+    @PreAuthorize("@localEditorialAccess.isAuthorized(authentication)")
     public List<Result> vietnameseCatalog(boolean apply) {
         Batch batch = loadCatalog();
         return apply ? publish(batch) : preview(batch);
     }
 
     private Batch loadCatalog() {
-        String authorId = authors.findEditorialAuthorId();
-        if (authorId == null) throw conflict();
-        return new Batch(authorId, loadTemplate().items());
+        Batch batch = loadTemplate();
+        if (batch.authorId() != null) throw conflict();
+        return batch;
     }
 
     private Batch loadTemplate() {
@@ -92,30 +94,29 @@ public class EditorialRecipeImportService {
         }
     }
 
-    /** Local operator preflight also validates the catalog before a new author exists. */
+    /** Local operator preflight validates the exact catalog without writing. */
     @PreAuthorize("@localEditorialAccess.isAuthorized(authentication)")
     public List<String> operatorPreview() {
-        String authorId = authors.findEditorialAuthorId();
-        var batch = new Batch(authorId == null ? "local-preview-only" : authorId, loadTemplate().items());
-        var planned = plan(batch, authorId == null);
+        var planned = plan(loadCatalog());
         planned.forEach(p -> drafts.checkEditorialRecipe(p.recipe()));
         return planned.stream().map(p -> p.item().sourceKey() + ":" + (p.exists() ? "existing" : "new")).toList();
     }
 
     /** Public-query readback. A missing search result is pending, never a reason to republish. */
-    @PreAuthorize("hasAuthority('ROLE_ADMIN') or @localEditorialAccess.isAuthorized(authentication)")
+    @PreAuthorize("@localEditorialAccess.isAuthorized(authentication)")
     public List<Readback> vietnameseReadback() {
         var batch = loadCatalog();
         var results = new ArrayList<Readback>();
         for (var item : batch.items()) {
-            String id = catalogId(batch.authorId(), item.sourceKey());
+            String id = catalogId(item.sourceKey());
             var actual = recipes.findById(id).orElse(null);
-            boolean matches = actual != null && sameContent(actual, expectedRecipe(item, batch.authorId()));
+            boolean matches = actual != null && sameContent(actual, expectedRecipe(item));
             boolean published = matches && actual.getStatus() == RecipeStatus.PUBLISHED;
             boolean visible = published && actual.getRecipeVisibility() == RecipeVisibility.PUBLIC;
             boolean searchable = visible && searchContains(id, item.recipe().getTitle())
                     && searchContains(id, item.sourceKey().replace('-', ' '));
-            results.add(new Readback(item.sourceKey(), id, actual == null ? null : actual.getEditorialPayloadHash(),
+            results.add(new Readback(item.sourceKey(), id, item.recipe().getTitle(),
+                    actual == null ? null : actual.getEditorialPayloadHash(),
                     matches, published, visible, searchable));
         }
         return results;
@@ -126,20 +127,18 @@ public class EditorialRecipeImportService {
                 .getContent().stream().anyMatch(r -> id.equals(r.getId()));
     }
 
-    private String catalogId(String authorId, String sourceKey) {
-        return UUID.nameUUIDFromBytes(("editorial:" + authorId + ":" + sourceKey)
+    static String catalogId(String sourceKey) {
+        return UUID.nameUUIDFromBytes(("editorial:" + PlatformEditorialAuthor.KEY + ":" + sourceKey)
                 .getBytes(StandardCharsets.UTF_8)).toString();
     }
 
-    @PreAuthorize("hasAuthority('ROLE_ADMIN') or @localEditorialAccess.isAuthorized(authentication)")
-    public List<Result> preview(Batch batch) {
+    List<Result> preview(Batch batch) {
         var plan = plan(batch);
         plan.forEach(p -> drafts.checkEditorialRecipe(p.recipe()));
         return plan.stream().map(p -> result(p.recipe(), p.exists() ? "existing" : "new")).toList();
     }
 
-    @PreAuthorize("hasAuthority('ROLE_ADMIN') or @localEditorialAccess.isAuthorized(authentication)")
-    public List<Result> publish(Batch batch) {
+    List<Result> publish(Batch batch) {
         try (var lease = lock.acquire()) {
             return publishLocked(batch, lease);
         }
@@ -158,7 +157,7 @@ public class EditorialRecipeImportService {
             if (!sameContent(recipe, p.recipe())) throw conflict();
             if (recipe.getStatus() == RecipeStatus.DRAFT) {
                 lease.renew();
-                drafts.publishEditorialRecipe(recipe.getId(), batch.authorId());
+                drafts.publishEditorialRecipe(recipe.getId());
                 recipe = recipes.findById(recipe.getId()).orElseThrow(this::conflict);
             }
             if (recipe.getStatus() != RecipeStatus.PUBLISHED || recipe.getRecipeVisibility() != RecipeVisibility.PUBLIC
@@ -169,17 +168,13 @@ public class EditorialRecipeImportService {
     }
 
     private List<Planned> plan(Batch batch) {
-        return plan(batch, false);
-    }
-
-    private List<Planned> plan(Batch batch, boolean unprovisionedPreview) {
-        if (batch == null || !validator.validate(batch).isEmpty() || batch.items() == null
-                || (!unprovisionedPreview && !authors.isEditorialAuthor(batch.authorId()))) throw conflict();
+        if (batch == null || batch.authorId() != null || batch.items() == null
+                || !validator.validate(batch).isEmpty()) throw conflict();
         var keys = new HashSet<String>();
         var titles = new HashSet<String>();
         var planned = new ArrayList<Planned>();
         for (var item : batch.items()) {
-            if (item == null || item.recipe() == null || !item.sourceKey().matches("[a-z0-9][a-z0-9-]{2,80}")
+            if (item == null || item.recipe() == null || !VIETNAMESE_KEYS.contains(item.sourceKey())
                     || !keys.add(item.sourceKey())) throw conflict();
             var r = item.recipe();
             if (r.getTitle() == null || !titles.add(r.getTitle().strip().toLowerCase(Locale.ROOT))
@@ -191,13 +186,15 @@ public class EditorialRecipeImportService {
             for (int i = 0; i < r.getSteps().size(); i++) {
                 if (r.getSteps().get(i) == null || r.getSteps().get(i).getStepNumber() != i + 1) throw conflict();
             }
-            var expected = expectedRecipe(item, batch.authorId());
+            var expected = expectedRecipe(item);
             var existing = recipes.findById(expected.getId());
             if (existing.isPresent() && !sameContent(existing.get(), expected)) throw conflict();
-            if (recipes.findByTitleIgnoreCase(r.getTitle()).stream()
-                    .anyMatch(x -> !Objects.equals(x.getId(), expected.getId()))) throw conflict();
-            if (recipes.findByTitleIgnoreCase(item.sourceKey().replace('-', ' ')).stream()
-                    .anyMatch(x -> !Objects.equals(x.getId(), expected.getId()))) throw conflict();
+            // Existence queries detect collisions without loading other users' recipes.
+            String expectedId = expected.getId();
+            if (recipes.existsByTitleIgnoreCaseAndIdNot(r.getTitle(), expectedId)
+                    || recipes.existsByTitleIgnoreCaseAndIdNot(item.sourceKey().replace('-', ' '), expectedId)
+                    || recipes.existsByTitleIgnoreCaseAndIdNot(VIETNAMESE_TITLES.get(item.sourceKey()), expectedId)
+                    || recipes.existsByEditorialSourceKeyAndIdNot(item.sourceKey(), expectedId)) throw conflict();
             if (existing.isPresent() && existing.get().getStatus() != RecipeStatus.DRAFT
                     && existing.get().getStatus() != RecipeStatus.PUBLISHED) throw conflict();
             planned.add(new Planned(item, expected, existing.isPresent()));
@@ -205,7 +202,7 @@ public class EditorialRecipeImportService {
         return planned;
     }
 
-    private Recipe expectedRecipe(Item item, String authorId) {
+    private Recipe expectedRecipe(Item item) {
         var r = item.recipe();
         // Do not import reward, validation or enrichment metadata.
         var clean = RecipeRequest.builder().title(r.getTitle()).description(r.getDescription())
@@ -217,8 +214,9 @@ public class EditorialRecipeImportService {
         var provenance = Map.of("source", item.mediaSource(), "license", item.mediaLicense(),
                 "attribution", item.mediaAttribution());
         var expected = mapper.toRecipe(clean);
-        expected.setId(catalogId(authorId, item.sourceKey()));
-        expected.setUserId(authorId);
+        expected.setId(catalogId(item.sourceKey()));
+        expected.setUserId(null);
+        expected.setEditorialAuthorKey(PlatformEditorialAuthor.KEY);
         expected.setStatus(RecipeStatus.DRAFT);
         expected.setEditorialSourceKey(item.sourceKey());
         expected.setEditorialProvenance(provenance);
@@ -228,6 +226,7 @@ public class EditorialRecipeImportService {
 
     private boolean sameContent(Recipe actual, Recipe expected) {
         return Objects.equals(actual.getUserId(), expected.getUserId())
+                && Objects.equals(actual.getEditorialAuthorKey(), expected.getEditorialAuthorKey())
                 && Objects.equals(actual.getEditorialSourceKey(), expected.getEditorialSourceKey())
                 && Objects.equals(actual.getEditorialPayloadHash(), expected.getEditorialPayloadHash())
                 && Objects.equals(actual.getEditorialProvenance(), expected.getEditorialProvenance())

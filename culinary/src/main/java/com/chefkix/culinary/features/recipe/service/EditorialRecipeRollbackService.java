@@ -5,7 +5,6 @@ import com.chefkix.culinary.common.enums.SessionStatus;
 import com.chefkix.culinary.features.recipe.events.RecipeIndexEvent;
 import com.chefkix.culinary.features.recipe.repository.RecipeRepository;
 import com.chefkix.culinary.features.session.repository.CookingSessionRepository;
-import com.chefkix.identity.api.EditorialAuthorVerifier;
 import com.chefkix.shared.exception.AppException;
 import com.chefkix.shared.exception.ErrorCode;
 import java.nio.charset.StandardCharsets;
@@ -22,11 +21,10 @@ import org.springframework.stereotype.Service;
 public class EditorialRecipeRollbackService {
     private final RecipeRepository recipes;
     private final CookingSessionRepository sessions;
-    private final EditorialAuthorVerifier authors;
     private final ApplicationEventPublisher events;
     private final EditorialOperationLock lock;
 
-    @PreAuthorize("hasAuthority('ROLE_ADMIN') or @localEditorialAccess.isAuthorized(authentication)")
+    @PreAuthorize("@localEditorialAccess.isAuthorized(authentication)")
     public void archive(String id, String expectedHash) {
         try (var lease = lock.acquire()) {
             archiveLocked(id, expectedHash, lease);
@@ -34,14 +32,12 @@ public class EditorialRecipeRollbackService {
     }
 
     private void archiveLocked(String id, String expectedHash, EditorialOperationLock.Lease lease) {
-        String author = authors.findEditorialAuthorId();
         var recipe = recipes.findById(id).orElseThrow(() -> new AppException(ErrorCode.RECIPE_NOT_FOUND));
         String key = recipe.getEditorialSourceKey();
-        if (author == null || !author.equals(recipe.getUserId()) || key == null
+        if (!PlatformEditorialAuthor.matches(recipe) || key == null
                 || !EditorialRecipeImportService.VIETNAMESE_KEYS.contains(key)
                 || expectedHash == null || !Objects.equals(expectedHash, recipe.getEditorialPayloadHash())
-                || !id.equals(UUID.nameUUIDFromBytes(("editorial:" + author + ":" + key)
-                        .getBytes(StandardCharsets.UTF_8)).toString())) {
+                || !id.equals(EditorialRecipeImportService.catalogId(key))) {
             throw new AppException(ErrorCode.UNAUTHORIZED);
         }
         if (recipe.getStatus() == RecipeStatus.ARCHIVED) return;

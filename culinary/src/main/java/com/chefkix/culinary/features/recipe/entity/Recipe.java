@@ -47,6 +47,8 @@ public class Recipe {
     // Provenance for an authorized first-party editorial import.
     @Indexed(sparse = true)
     String editorialSourceKey;
+    // Platform attribution is independent of a login/user identity.
+    String editorialAuthorKey;
     String editorialPayloadHash;
     Map<String, String> editorialProvenance;
 

@@ -3,7 +3,6 @@ package ops.chefkix;
 import com.chefkix.ChefkixApplication;
 import com.chefkix.culinary.features.recipe.service.EditorialRecipeImportService;
 import com.chefkix.culinary.features.recipe.service.EditorialRecipeRollbackService;
-import com.chefkix.identity.service.EditorialAuthorProvisioner;
 import com.chefkix.shared.security.LocalEditorialAccess;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.Map;
@@ -39,7 +38,6 @@ public final class EditorialOperatorMain {
                     case "apply" -> {
                         var preview = imports.operatorPreview();
                         System.out.println(json.writeValueAsString(preview));
-                        context.getBean(EditorialAuthorProvisioner.class).run(true);
                         var published = imports.vietnameseCatalog(true);
                         System.out.println(json.writeValueAsString(published));
                         var readback = imports.vietnameseReadback();
@@ -64,9 +62,6 @@ public final class EditorialOperatorMain {
             Throwable cause = e;
             for (int i = 0; i < 8 && cause.getCause() != null && cause.getCause() != cause; i++)
                 cause = cause.getCause();
-            if (cause instanceof EditorialAuthorProvisioner.IdentityGateFailure gate)
-                System.err.println("Editorial identity gate " + gate.stage() + " HTTP " + gate.status()
-                        + " challenge=" + gate.challenge() + " verification=" + gate.verification());
             System.err.println("Editorial operation stopped at " + stage + " (" + e.getClass().getSimpleName()
                     + "/" + cause.getClass().getSimpleName()
                     + "); reconcile readback before retrying.");

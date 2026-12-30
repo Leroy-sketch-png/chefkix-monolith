@@ -20,6 +20,24 @@ class EditorialOperatorMainTest {
         var access = new LocalEditorialAccess();
         assertTrue(access.isAuthorized(LocalEditorialAccess.operator()));
         assertFalse(access.isAuthorized(UsernamePasswordAuthenticationToken.authenticated("local-editorial-operator", null, List.of())));
+        assertFalse(access.isAuthorized(UsernamePasswordAuthenticationToken.authenticated("admin", null,
+                List.of(new org.springframework.security.core.authority.SimpleGrantedAuthority("ROLE_ADMIN")))));
         assertFalse(access.isAuthorized(null));
+    }
+
+    @Test void editorialOperationsRequireTheLocalCapability() throws Exception {
+        for (Class<?> type : List.of(
+                com.chefkix.culinary.features.recipe.service.EditorialRecipeImportService.class,
+                com.chefkix.culinary.features.recipe.service.EditorialRecipeRollbackService.class)) {
+            int guarded = 0;
+            for (var method : type.getDeclaredMethods()) {
+                var guard = method.getAnnotation(org.springframework.security.access.prepost.PreAuthorize.class);
+                if (guard != null) {
+                    guarded++;
+                    assertEquals("@localEditorialAccess.isAuthorized(authentication)", guard.value());
+                }
+            }
+            assertEquals(type.getSimpleName().equals("EditorialRecipeImportService") ? 3 : 1, guarded);
+        }
     }
 }

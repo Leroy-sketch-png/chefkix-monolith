@@ -14,7 +14,6 @@ import com.chefkix.culinary.common.enums.RecipeStatus;
 import com.chefkix.culinary.features.ai.service.AiIntegrationService;
 import com.chefkix.shared.exception.AppException;
 import com.chefkix.shared.exception.ErrorCode;
-import com.chefkix.identity.api.EditorialAuthorVerifier;
 import org.springframework.security.access.prepost.PreAuthorize;
 import com.chefkix.culinary.common.enums.RecipeVisibility;
 import com.chefkix.culinary.common.helper.AsyncHelper;
@@ -50,9 +49,6 @@ public class DraftService {
     private final AsyncHelper asyncHelper;
     private final AiIntegrationService aiIntegrationService;
     private final ApplicationEventPublisher eventPublisher;
-    @org.springframework.beans.factory.annotation.Autowired
-    private EditorialAuthorVerifier editorialAuthors;
-
     @Transactional
     public RecipeDetailResponse createDraft() {
         String userId = SecurityContextHolder.getContext().getAuthentication().getName();
@@ -92,7 +88,7 @@ public class DraftService {
                 .orElseThrow(() -> new AppException(ErrorCode.RECIPE_NOT_FOUND));
 
         String currentUserId = SecurityContextHolder.getContext().getAuthentication().getName();
-        if (!recipe.getUserId().equals(currentUserId)) {
+        if (currentUserId == null || !currentUserId.equals(recipe.getUserId())) {
             throw new AppException(ErrorCode.UNAUTHORIZED);
         }
 
@@ -176,7 +172,7 @@ public class DraftService {
 
         String currentUserId = SecurityContextHolder.getContext().getAuthentication().getName();
 
-        if (!recipe.getUserId().equals(currentUserId)) {
+        if (currentUserId == null || !currentUserId.equals(recipe.getUserId())) {
             throw new AppException(ErrorCode.UNAUTHORIZED);
         }
 
@@ -194,7 +190,7 @@ public class DraftService {
         Recipe recipe = recipeRepository.findById(id)
                 .orElseThrow(() -> new AppException(ErrorCode.RECIPE_NOT_FOUND));
 
-        if (!recipe.getUserId().equals(currentUserId)) {
+        if (currentUserId == null || !currentUserId.equals(recipe.getUserId())) {
             throw new AppException(ErrorCode.UNAUTHORIZED);
         }
 
@@ -203,12 +199,13 @@ public class DraftService {
 
     /** Administrative first-party publication. Never impersonates the editorial author. */
     @Transactional
-    @PreAuthorize("hasAuthority('ROLE_ADMIN') or @localEditorialAccess.isAuthorized(authentication)")
-    public RecipePublishResponse publishEditorialRecipe(String id, String authorId) {
-        if (!editorialAuthors.isEditorialAuthor(authorId)) throw new AppException(ErrorCode.UNAUTHORIZED);
+    @PreAuthorize("@localEditorialAccess.isAuthorized(authentication)")
+    public RecipePublishResponse publishEditorialRecipe(String id) {
         Recipe recipe = recipeRepository.findById(id)
                 .orElseThrow(() -> new AppException(ErrorCode.RECIPE_NOT_FOUND));
-        if (!authorId.equals(recipe.getUserId()) || recipe.getEditorialSourceKey() == null
+        if (!PlatformEditorialAuthor.matches(recipe)
+                || !EditorialRecipeImportService.VIETNAMESE_KEYS.contains(recipe.getEditorialSourceKey())
+                || !id.equals(EditorialRecipeImportService.catalogId(recipe.getEditorialSourceKey()))
                 || recipe.getEditorialPayloadHash() == null || recipe.getStatus() != RecipeStatus.DRAFT) {
             throw new AppException(ErrorCode.INVALID_ACTION);
         }
@@ -218,7 +215,7 @@ public class DraftService {
     }
 
     /** Read-only preflight using the publication safety gates without provider fallback. */
-    @PreAuthorize("hasAuthority('ROLE_ADMIN') or @localEditorialAccess.isAuthorized(authentication)")
+    @PreAuthorize("@localEditorialAccess.isAuthorized(authentication)")
     public void checkEditorialRecipe(Recipe recipe) {
         validateMandatoryFields(recipe);
         aiIntegrationService.validateRecipeForPublish(recipe, true);
@@ -269,7 +266,7 @@ public class DraftService {
         Recipe source = recipeRepository.findById(sourceId)
                 .orElseThrow(() -> new AppException(ErrorCode.RECIPE_NOT_FOUND));
 
-        if (!source.getUserId().equals(userId)) {
+        if (userId == null || !userId.equals(source.getUserId())) {
             throw new AppException(ErrorCode.UNAUTHORIZED);
         }
 
