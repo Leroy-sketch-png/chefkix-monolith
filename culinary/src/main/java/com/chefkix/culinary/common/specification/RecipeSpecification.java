@@ -35,11 +35,13 @@ public class RecipeSpecification {
         if (StringUtils.hasText(queryDto.getQuery())) {
             String escaped = Pattern.quote(queryDto.getQuery().trim());
             String regex = ".*" + escaped + ".*";
-            criteriaList.add(new Criteria().orOperator(
+            List<Criteria> matches = new ArrayList<>(List.of(
                     Criteria.where("title").regex(regex, "i"),
                     Criteria.where("description").regex(regex, "i"),
-                    Criteria.where("fullIngredientList.name").regex(regex, "i")
-            ));
+                    Criteria.where("fullIngredientList.name").regex(regex, "i")));
+            var editorial = EditorialRecipeSearch.sourceKeyPrefix(queryDto.getQuery());
+            if (editorial != null) matches.add(Criteria.where("editorialSourceKey").regex(editorial));
+            criteriaList.add(new Criteria().orOperator(matches.toArray(Criteria[]::new)));
         }
 
         if (queryDto.getDifficulty() != null) {

@@ -1,6 +1,7 @@
 package com.chefkix.config;
 
 import com.chefkix.shared.exception.AppException;
+import com.chefkix.culinary.common.specification.EditorialRecipeSearch;
 import com.chefkix.shared.exception.ErrorCode;
 import java.util.*;
 import java.util.function.Supplier;
@@ -18,6 +19,13 @@ record PublicRecipeDiscovery(MongoTemplate mongo, List<String> difficulty, List<
 
     // One bounded index window; never infer a public count from unverified later hits.
     static final int WINDOW = 250;
+
+    static boolean hasEditorialAlias(MongoTemplate mongo, String text) {
+        Pattern key = EditorialRecipeSearch.sourceKeyPrefix(text);
+        if (key == null) return false;
+        return mongo.exists(Query.query(Criteria.where("status").is("PUBLISHED")
+                .and("recipeVisibility").is("PUBLIC").and("editorialSourceKey").regex(key)), "recipes");
+    }
 
     Map<String, Object> search(String text, int limit, int page, Supplier<Map<String, Object>> index) {
         Map<String, Object> result;
@@ -49,6 +57,13 @@ record PublicRecipeDiscovery(MongoTemplate mongo, List<String> difficulty, List<
                     .with(Sort.by(Sort.Direction.DESC, "createdAt", "_id")).limit(WINDOW);
             for (var doc : mongo.find(exactTitles, Document.class, "recipes"))
                 ordered.put(doc.get("_id").toString(), doc);
+            Pattern editorial = EditorialRecipeSearch.sourceKeyPrefix(term);
+            if (editorial != null) {
+                var aliases = query().addCriteria(Criteria.where("editorialSourceKey").regex(editorial))
+                        .with(Sort.by(Sort.Direction.DESC, "createdAt", "_id")).limit(WINDOW);
+                for (var doc : mongo.find(aliases, Document.class, "recipes"))
+                    ordered.put(doc.get("_id").toString(), doc);
+            }
         }
         if (!term.isEmpty() && verified.isEmpty() && ordered.size() < WINDOW) {
             String literal = Pattern.quote(term);

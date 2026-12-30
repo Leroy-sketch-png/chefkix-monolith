@@ -45,6 +45,7 @@ public class Recipe {
     String userId;
 
     // Provenance for an authorized first-party editorial import.
+    @Indexed(sparse = true)
     String editorialSourceKey;
     String editorialPayloadHash;
     Map<String, String> editorialProvenance;

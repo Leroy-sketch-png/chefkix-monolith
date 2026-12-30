@@ -44,7 +44,8 @@ class VietnameseCatalogTest {
             return new PageImpl<>(stored.values().stream()
                     .filter(r -> r.getStatus() == RecipeStatus.PUBLISHED
                             && r.getRecipeVisibility() == RecipeVisibility.PUBLIC
-                            && r.getTitle().equals(query.getQuery())).toList());
+                            && (r.getTitle().equals(query.getQuery())
+                            || r.getEditorialSourceKey().replace('-', ' ').equals(query.getQuery()))).toList());
         });
         var drafts = mock(DraftService.class);
         var lock = mock(EditorialOperationLock.class);

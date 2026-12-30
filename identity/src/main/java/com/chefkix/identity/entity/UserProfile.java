@@ -46,6 +46,9 @@ public class UserProfile {
   @TextIndexed(weight = 3)
   String bio;
 String accountType;
+  /** Set only when the dedicated editorial identity is provisioned. */
+  @com.fasterxml.jackson.annotation.JsonIgnore
+  String editorialProvisioningVersion;
   String location;
 
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)

@@ -12,6 +12,7 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface UserProfileRepository extends MongoRepository<UserProfile, String> {
   Optional<UserProfile> findByEmail(String email);
+  boolean existsByEmailIsNull();
 
   Optional<UserProfile> findByUserId(String userId);
 

@@ -4,8 +4,8 @@
     {
       "sourceKey": "ca-phe-sua-da",
       "recipe": {
-        "title": "Cà phê sữa đá",
-        "description": "Strong phin coffee stirred into sweet condensed milk and poured over ice.\n\nPhoto: Dương Vinh Hoàng · https://commons.wikimedia.org/wiki/File:C%C3%A0_ph%C3%AA_s%E1%BB%AFa_%C4%91%C3%A1_VN.jpg · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). EXIF orientation applied; resized to fit 1280 × 1280; encoded WebP. Cover retains original license.",
+        "title": "Vietnamese iced milk coffee",
+        "description": "Strong phin coffee stirred into sweet condensed milk and poured over ice.",
         "difficulty": "Intermediate",
         "prepTimeMinutes": 5,
         "cookTimeMinutes": 7,
@@ -53,7 +53,7 @@
           }
         ],
         "coverImageUrl": [
-          "https://desktop-buiavs5.tail3c6ec8.ts.net/chefkix-bep/ca-phe-sua-da.webp"
+          "/chefkix-bep/ca-phe-sua-da.webp"
         ]
       },
       "mediaSource": "https://commons.wikimedia.org/wiki/File:C%C3%A0_ph%C3%AA_s%E1%BB%AFa_%C4%91%C3%A1_VN.jpg",
@@ -63,8 +63,8 @@
     {
       "sourceKey": "goi-cuon-tom-thit",
       "recipe": {
-        "title": "Gỏi cuốn tôm thịt",
-        "description": "Fresh rice-paper rolls with shrimp, pork, herbs and rice noodles, served with a savory dipping sauce.\n\nPhoto: T.Tseng · https://commons.wikimedia.org/wiki/File:Spring_rolls_with_peanut_sauce.jpg · CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). EXIF orientation applied; resized to fit 1280 × 1280; encoded WebP. Cover retains original license.",
+        "title": "Vietnamese shrimp and pork fresh rolls",
+        "description": "Fresh rice-paper rolls with shrimp, pork, herbs and rice noodles, served with a savory dipping sauce.",
         "difficulty": "Intermediate",
         "prepTimeMinutes": 25,
         "cookTimeMinutes": 20,
@@ -137,7 +137,7 @@
           }
         ],
         "coverImageUrl": [
-          "https://desktop-buiavs5.tail3c6ec8.ts.net/chefkix-bep/goi-cuon-tom-thit.webp"
+          "/chefkix-bep/goi-cuon-tom-thit.webp"
         ]
       },
       "mediaSource": "https://commons.wikimedia.org/wiki/File:Spring_rolls_with_peanut_sauce.jpg",
@@ -147,8 +147,8 @@
     {
       "sourceKey": "banh-xeo",
       "recipe": {
-        "title": "Bánh xèo",
-        "description": "Thin turmeric rice crepes folded around shrimp, pork and bean sprouts, wrapped in greens at the table.\n\nPhoto: DuyTran16 · https://commons.wikimedia.org/wiki/File:B%C3%A1nh_x%C3%A8o.jpg · Public domain (https://commons.wikimedia.org/wiki/Template:PD-self). EXIF orientation applied; resized to fit 1280 × 1280; encoded WebP. Cover retains original license.",
+        "title": "Vietnamese crispy rice crepes",
+        "description": "Thin turmeric rice crepes folded around shrimp, pork and bean sprouts, wrapped in greens at the table.",
         "difficulty": "Intermediate",
         "prepTimeMinutes": 30,
         "cookTimeMinutes": 30,
@@ -241,7 +241,7 @@
           }
         ],
         "coverImageUrl": [
-          "https://desktop-buiavs5.tail3c6ec8.ts.net/chefkix-bep/banh-xeo.webp"
+          "/chefkix-bep/banh-xeo.webp"
         ]
       },
       "mediaSource": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_x%C3%A8o.jpg",
@@ -251,8 +251,8 @@
     {
       "sourceKey": "com-tam-suon-nuong",
       "recipe": {
-        "title": "Cơm tấm sườn nướng",
-        "description": "Grilled lemongrass pork over broken rice with cucumber, pickles and sweet fish sauce.\n\nPhoto: Nguyen Tran · https://www.pexels.com/photo/delicious-cooked-food-on-a-plate-8791778/ · Pexels License (https://www.pexels.com/license/). EXIF orientation applied; resized to fit 1280 × 1280; encoded WebP. Cover retains original license.",
+        "title": "Broken rice with grilled pork chop",
+        "description": "Grilled lemongrass pork over broken rice with cucumber, pickles and sweet fish sauce.",
         "difficulty": "Intermediate",
         "prepTimeMinutes": 40,
         "cookTimeMinutes": 35,
@@ -345,7 +345,7 @@
           }
         ],
         "coverImageUrl": [
-          "https://desktop-buiavs5.tail3c6ec8.ts.net/chefkix-bep/com-tam-suon-nuong.webp"
+          "/chefkix-bep/com-tam-suon-nuong.webp"
         ]
       },
       "mediaSource": "https://www.pexels.com/photo/delicious-cooked-food-on-a-plate-8791778/",
@@ -355,8 +355,8 @@
     {
       "sourceKey": "bun-cha-ha-noi",
       "recipe": {
-        "title": "Bún chả Hà Nội",
-        "description": "Charred pork patties and sliced pork belly served with rice noodles, herbs and a warm sweet-sour fish sauce.\n\nPhoto: stu_spivack · https://commons.wikimedia.org/wiki/File:Bun_cha_hanoi.jpg · CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0/). EXIF orientation applied; resized to fit 1280 × 1280; encoded WebP. Cover retains original license.",
+        "title": "Hanoi grilled pork vermicelli",
+        "description": "Charred pork patties and sliced pork belly served with rice noodles, herbs and a warm sweet-sour fish sauce.",
         "difficulty": "Intermediate",
         "prepTimeMinutes": 40,
         "cookTimeMinutes": 35,
@@ -439,7 +439,7 @@
           }
         ],
         "coverImageUrl": [
-          "https://desktop-buiavs5.tail3c6ec8.ts.net/chefkix-bep/bun-cha-ha-noi.webp"
+          "/chefkix-bep/bun-cha-ha-noi.webp"
         ]
       },
       "mediaSource": "https://commons.wikimedia.org/wiki/File:Bun_cha_hanoi.jpg",
@@ -449,8 +449,8 @@
     {
       "sourceKey": "che-dau-den",
       "recipe": {
-        "title": "Chè đậu đen",
-        "description": "Tender black beans simmered in pandan-scented syrup, served warm or chilled with coconut milk. Soak the beans overnight before cooking.\n\nPhoto: Phương Huy · https://commons.wikimedia.org/wiki/File:Ch%C3%A8_%C4%91%E1%BA%ADu_%C4%91en_nh%C3%A0_l%C3%A0m_%28th%C3%A1ng_1_n%C4%83m_2018%29_%288%29.jpg · Public domain (https://commons.wikimedia.org/wiki/Template:PD-self). EXIF orientation applied; resized to fit 1280 × 1280; encoded WebP. Cover retains original license.",
+        "title": "Vietnamese black bean sweet soup",
+        "description": "Tender black beans simmered in pandan-scented syrup, served warm or chilled with coconut milk. Soak the beans overnight before cooking.",
         "difficulty": "Intermediate",
         "prepTimeMinutes": 735,
         "cookTimeMinutes": 75,
@@ -508,7 +508,7 @@
           }
         ],
         "coverImageUrl": [
-          "https://desktop-buiavs5.tail3c6ec8.ts.net/chefkix-bep/che-dau-den.webp"
+          "/chefkix-bep/che-dau-den.webp"
         ]
       },
       "mediaSource": "https://commons.wikimedia.org/wiki/File:Ch%C3%A8_%C4%91%E1%BA%ADu_%C4%91en_nh%C3%A0_l%C3%A0m_%28th%C3%A1ng_1_n%C4%83m_2018%29_%288%29.jpg",

@@ -91,13 +91,17 @@ public class EditorialRecipeImportService {
             boolean matches = actual != null && sameContent(actual, expectedRecipe(item, batch.authorId()));
             boolean published = matches && actual.getStatus() == RecipeStatus.PUBLISHED;
             boolean visible = published && actual.getRecipeVisibility() == RecipeVisibility.PUBLIC;
-            boolean searchable = visible && recipes.searchRecipes(
-                    RecipeSearchQuery.builder().query(item.recipe().getTitle()).build(), PageRequest.of(0, 100))
-                    .getContent().stream().anyMatch(r -> id.equals(r.getId()));
+            boolean searchable = visible && searchContains(id, item.recipe().getTitle())
+                    && searchContains(id, item.sourceKey().replace('-', ' '));
             results.add(new Readback(item.sourceKey(), id, actual == null ? null : actual.getEditorialPayloadHash(),
                     matches, published, visible, searchable));
         }
         return results;
+    }
+
+    private boolean searchContains(String id, String query) {
+        return recipes.searchRecipes(RecipeSearchQuery.builder().query(query).build(), PageRequest.of(0, 100))
+                .getContent().stream().anyMatch(r -> id.equals(r.getId()));
     }
 
     private String catalogId(String authorId, String sourceKey) {
@@ -156,7 +160,7 @@ public class EditorialRecipeImportService {
                     || r.getDescription() == null || r.getDescription().isBlank()
                     || r.getServings() <= 0 || r.getFullIngredientList() == null || r.getFullIngredientList().isEmpty()
                     || r.getSteps() == null || r.getSteps().isEmpty() || r.getCoverImageUrl() == null
-                    || r.getCoverImageUrl().size() != 1 || !https(r.getCoverImageUrl().get(0))
+                    || r.getCoverImageUrl().size() != 1 || !validCover(r.getCoverImageUrl().get(0), item.sourceKey())
                     || !https(item.mediaSource()) || !allowedLicense(item.mediaLicense())) throw conflict();
             for (int i = 0; i < r.getSteps().size(); i++) {
                 if (r.getSteps().get(i) == null || r.getSteps().get(i).getStepNumber() != i + 1) throw conflict();
@@ -225,6 +229,11 @@ public class EditorialRecipeImportService {
             var uri = URI.create(value);
             return "https".equals(uri.getScheme()) && uri.getHost() != null && uri.getUserInfo() == null;
         } catch (RuntimeException e) { return false; }
+    }
+    private boolean validCover(String value, String sourceKey) {
+        // Bundled covers use the frontend's same-origin path so its credit link
+        // and image resolve together. Never accept arbitrary relative paths.
+        return ("/chefkix-bep/" + sourceKey + ".webp").equals(value) || https(value);
     }
     private boolean allowedLicense(String license) {
         return List.of("CC BY 2.0", "CC BY-SA 2.0", "CC BY-SA 4.0", "Public domain", "Pexels License").contains(license);

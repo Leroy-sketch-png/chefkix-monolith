@@ -37,6 +37,14 @@ class EditorialAuthorProvisionerTest {
         verify(identity, never()).createUser(anyString(), any());
     }
 
+    @Test void missingEmailIndexConflictStopsBeforeIdentityCreation() {
+        when(identity.findExactUsername("token", "bep_chefkix")).thenReturn(List.of());
+        when(profiles.existsByEmailIsNull()).thenReturn(true);
+        assertThrows(IllegalStateException.class, () -> service.ensure("token", true));
+        verify(identity, never()).createUser(anyString(), any());
+        verify(profiles, never()).save(any());
+    }
+
     @Test void createsDisabledIdentityAndLinkedProfile() {
         when(identity.findExactUsername("token", "bep_chefkix")).thenReturn(List.of());
         when(identity.createUser(eq("token"), any())).thenReturn(
@@ -55,6 +63,8 @@ class EditorialAuthorProvisionerTest {
         assertEquals("bep_chefkix", profile.getValue().getUsername());
         assertEquals("Bếp ChefKix", profile.getValue().getDisplayName());
         assertEquals("editorial", profile.getValue().getAccountType());
+        assertEquals(EditorialAuthorProvisioner.PROVISIONING_VERSION,
+                profile.getValue().getEditorialProvisioningVersion());
         assertFalse(profile.getValue().isVerified());
         verify(events).publishEvent(any(com.chefkix.identity.events.UserIndexEvent.class));
     }

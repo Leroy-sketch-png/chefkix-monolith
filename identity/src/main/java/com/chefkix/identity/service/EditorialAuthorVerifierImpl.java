@@ -25,6 +25,7 @@ public class EditorialAuthorVerifierImpl implements EditorialAuthorVerifier {
         return profiles.findByUserId(userId).filter(p ->
                 "bep_chefkix".equals(p.getUsername()) && "Bếp ChefKix".equals(p.getDisplayName())
                 && "editorial".equals(p.getAccountType()) && !p.isVerified()
+                && EditorialAuthorProvisioner.PROVISIONING_VERSION.equals(p.getEditorialProvisioningVersion())
                 && (p.getEmail() == null || p.getEmail().isBlank())).isPresent();
     }
 }

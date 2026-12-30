@@ -89,4 +89,14 @@ class EditorialRecipeImportServiceTest {
                 "author", List.of(item("rice", "Different")))));
         assertEquals(1, stored.size());
     }
+
+    @Test void bundledCoverMustMatchItsSourceKey() {
+        var item = item("rice", "Rice");
+        item.recipe().setCoverImageUrl(List.of("/chefkix-bep/other.webp"));
+        assertThrows(AppException.class, () -> service.preview(
+                new EditorialRecipeImportService.Batch("author", List.of(item))));
+        item.recipe().setCoverImageUrl(List.of("/chefkix-bep/rice.webp"));
+        assertEquals("new", service.preview(
+                new EditorialRecipeImportService.Batch("author", List.of(item))).get(0).state());
+    }
 }

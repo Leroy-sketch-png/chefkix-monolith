@@ -23,6 +23,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 public class EditorialAuthorProvisioner {
     static final String USERNAME = "bep_chefkix";
     static final String DISPLAY_NAME = "Bếp ChefKix";
+    static final String PROVISIONING_VERSION = "chefkix-editorial-v1";
     private final KeycloakAdminClient identity;
     private final UserProfileRepository profiles;
     private final ApplicationEventPublisher events;
@@ -58,7 +59,8 @@ public class EditorialAuthorProvisioner {
             var p = profile.get();
             if (matches.size() != 1 || !p.getUserId().equals(matches.get(0).get("id"))
                     || !DISPLAY_NAME.equals(p.getDisplayName())
-                    || !"editorial".equals(p.getAccountType()) || p.isVerified()
+                    || !"editorial".equals(p.getAccountType())
+                    || !PROVISIONING_VERSION.equals(p.getEditorialProvisioningVersion()) || p.isVerified()
                     || (p.getEmail() != null && !p.getEmail().isBlank())
                     || !Boolean.FALSE.equals(matches.get(0).get("enabled"))
                     || matches.get(0).get("email") != null) throw conflict();
@@ -66,7 +68,7 @@ public class EditorialAuthorProvisioner {
         }
         if (!matches.isEmpty()) throw conflict();
         // The existing unique email index can reject another missing email.
-        if (profiles.findByEmail(null).isPresent())
+        if (profiles.existsByEmailIsNull())
             throw new IllegalStateException("Email-less profile index conflict");
         if (!apply) return null;
         var request = UserCreationParam.builder().username(USERNAME).enabled(false)
@@ -82,6 +84,7 @@ public class EditorialAuthorProvisioner {
             throw new IllegalStateException("Profile conflict after identity creation; reconcile before retry");
         var p = UserProfile.builder().userId(id).username(USERNAME).displayName(DISPLAY_NAME)
                 .firstName("Bếp").lastName("ChefKix").accountType("editorial")
+                .editorialProvisioningVersion(PROVISIONING_VERSION)
                 .verified(false).statistics(Statistics.builder().build()).build();
         var saved = profiles.save(p);
         events.publishEvent(UserIndexEvent.index(saved));
