@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.reactive.function.client.WebClientResponseException;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
@@ -21,6 +22,19 @@ class EditorialAuthorProvisionerTest {
     private final ApplicationEventPublisher events = mock(ApplicationEventPublisher.class);
     private final EditorialAuthorProvisioner service = new EditorialAuthorProvisioner(identity, profiles, events);
     private final String id = "123e4567-e89b-12d3-a456-426614174000";
+
+    @Test void identityFailuresExposeOnlyStageAndStatus() {
+        var unauthorized = WebClientResponseException.create(401, "Unauthorized", null, null, null);
+        when(identity.exchangeToken(any())).thenThrow(unauthorized);
+        var token = assertThrows(EditorialAuthorProvisioner.IdentityGateFailure.class, () -> service.run(false));
+        assertEquals("token-exchange", token.stage());
+        assertEquals(401, token.status());
+        when(identity.findExactUsername("token", "bep_chefkix")).thenThrow(unauthorized);
+        var lookup = assertThrows(EditorialAuthorProvisioner.IdentityGateFailure.class, () -> service.ensure("token", false));
+        assertEquals("exact-username-lookup", lookup.stage());
+        assertEquals(401, lookup.status());
+        verify(identity, never()).createUser(anyString(), any());
+    }
 
     @Test void dryRunDoesNotCreate() {
         when(identity.findExactUsername("token", "bep_chefkix")).thenReturn(List.of());

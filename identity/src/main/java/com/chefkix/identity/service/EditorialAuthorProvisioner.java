@@ -16,11 +16,24 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.reactive.function.client.WebClientResponseException;
 
 /** Internal provisioning primitive. No public endpoint or startup invocation. */
 @Service
 @RequiredArgsConstructor
 public class EditorialAuthorProvisioner {
+    /** Safe diagnostics: never include a response body, token or client credential. */
+    public static final class IdentityGateFailure extends RuntimeException {
+        private final String stage;
+        private final int status;
+        IdentityGateFailure(String stage, int status) {
+            super("Editorial identity gate failed");
+            this.stage = stage;
+            this.status = status;
+        }
+        public String stage() { return stage; }
+        public int status() { return status; }
+    }
     static final String USERNAME = "bep_chefkix";
     static final String DISPLAY_NAME = "Bếp ChefKix";
     static final String PROVISIONING_VERSION = "chefkix-editorial-v1";
@@ -38,9 +51,14 @@ public class EditorialAuthorProvisioner {
     /** Explicit administrative invocation only. Never called on startup. */
     @PreAuthorize("hasAuthority('ROLE_ADMIN') or @localEditorialAccess.isAuthorized(authentication)")
     public Outcome run(boolean apply) {
-        var token = identity.exchangeToken(TokenExchangeParam.builder()
-                .grant_type("client_credentials").client_id(clientId)
-                .client_secret(clientSecret).scope("openid").build());
+        com.chefkix.identity.dto.identity.TokenExchangeResponse token;
+        try {
+            token = identity.exchangeToken(TokenExchangeParam.builder()
+                    .grant_type("client_credentials").client_id(clientId)
+                    .client_secret(clientSecret).scope("openid").build());
+        } catch (WebClientResponseException e) {
+            throw new IdentityGateFailure("token-exchange", e.getStatusCode().value());
+        }
         if (token == null || token.getAccessToken() == null || token.getAccessToken().isBlank())
             throw new IllegalStateException("Identity administration unavailable");
         String id = ensure("Bearer " + token.getAccessToken(), apply);
@@ -53,7 +71,12 @@ public class EditorialAuthorProvisioner {
      */
     public String ensure(String adminToken, boolean apply) {
         var profile = profiles.findByUsername(USERNAME);
-        List<Map<String, Object>> matches = identity.findExactUsername(adminToken, USERNAME);
+        List<Map<String, Object>> matches;
+        try {
+            matches = identity.findExactUsername(adminToken, USERNAME);
+        } catch (WebClientResponseException e) {
+            throw new IdentityGateFailure("exact-username-lookup", e.getStatusCode().value());
+        }
         if (matches == null || matches.size() > 1) throw conflict();
         if (profile.isPresent()) {
             var p = profile.get();
