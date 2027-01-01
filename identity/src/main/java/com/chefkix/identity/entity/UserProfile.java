@@ -53,9 +53,8 @@ String accountType;
 
   List<String> preferences;
 
-  /** Stable allergen identifiers and user-entered custom allergen values. */
-  @Builder.Default
-  List<String> allergenFlags = new ArrayList<>();
+  /** Null means the field was never recorded. An explicitly stored empty list is distinct. */
+  List<String> allergenFlags;
 
 
   Statistics statistics;

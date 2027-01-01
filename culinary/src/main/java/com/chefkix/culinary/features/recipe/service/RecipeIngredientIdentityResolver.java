@@ -1,6 +1,7 @@
 package com.chefkix.culinary.features.recipe.service;
 
 import com.chefkix.culinary.features.knowledge.product.ChefKixIngredientIdentityCatalog;
+import com.chefkix.culinary.features.knowledge.product.FoodbIngredientIdentityCatalog;
 import com.chefkix.culinary.features.knowledge.product.NativeIngredientIdentityCatalog;
 import com.chefkix.culinary.features.knowledge.product.LocalCulinaryVocabulary;
 import com.chefkix.culinary.features.recipe.entity.IngredientIdentity;
@@ -18,7 +19,8 @@ public final class RecipeIngredientIdentityResolver {
         var resolution = ChefKixIngredientIdentityCatalog.resolveGraphName(name);
         var identity = resolution.identity();
         var form = resolution.form();
-        var source = identity == null ? null : identity.foodb();
+        var source = resolution.kind() == ChefKixIngredientIdentityCatalog.ResolutionKind.CANONICAL
+                ? FoodbIngredientIdentityCatalog.resolve(name).orElse(null) : null;
         var nativeIdentity = NativeIngredientIdentityCatalog.resolve(name).orElse(null);
         var localIdentity = LocalCulinaryVocabulary.resolve(name).orElse(null);
         return IngredientIdentity.builder()

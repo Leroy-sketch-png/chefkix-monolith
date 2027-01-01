@@ -1,0 +1,435 @@
+{
+  "version": 2,
+  "sourceRelease": "FooDB 1.0 JSON 2020-04-07",
+  "sourceFoodJsonSha256": "c8a0bcd193ea37b11f7a2e5ade6306fe27309a4bda2e390924548483ec7c881e",
+  "mappings": [
+    {
+      "canonicalName": "almond milk",
+      "chefkixId": "CKI-0003",
+      "acceptCanonical": true,
+      "aliases": [],
+      "foodId": "969",
+      "officialName": "Almond milk",
+      "publicId": "FOOD00937",
+      "scientificName": null,
+      "basis": "Existing exact source name mapping"
+    },
+    {
+      "canonicalName": "avocado oil",
+      "chefkixId": "CKI-0005",
+      "acceptCanonical": true,
+      "aliases": [],
+      "foodId": "977",
+      "officialName": "Avocado oil",
+      "publicId": "FOOD00945",
+      "scientificName": null,
+      "basis": "Existing exact source name mapping"
+    },
+    {
+      "canonicalName": "black pepper",
+      "chefkixId": "CKI-0006",
+      "acceptCanonical": true,
+      "aliases": [
+        "black pepper",
+        "tiêu đen"
+      ],
+      "foodId": "139",
+      "officialName": "Pepper (Spice)",
+      "publicId": "FOOD00139",
+      "scientificName": "Piper nigrum",
+      "basis": "Source Pepper (Spice), Piper nigrum; source description explicitly identifies Black pepper."
+    },
+    {
+      "canonicalName": "butter",
+      "chefkixId": "CKI-0008",
+      "acceptCanonical": true,
+      "aliases": [
+        "butter",
+        "bơ sữa"
+      ],
+      "foodId": "667",
+      "officialName": "Butter",
+      "publicId": "FOOD00648",
+      "scientificName": null,
+      "basis": "Existing exact source name mapping"
+    },
+    {
+      "canonicalName": "buttermilk",
+      "chefkixId": "CKI-0009",
+      "acceptCanonical": true,
+      "aliases": [],
+      "foodId": "714",
+      "officialName": "Buttermilk",
+      "publicId": "FOOD00692",
+      "scientificName": null,
+      "basis": "Existing exact source name mapping"
+    },
+    {
+      "canonicalName": "chicken",
+      "chefkixId": "CKI-0014",
+      "acceptCanonical": true,
+      "aliases": [],
+      "foodId": "334",
+      "officialName": "Chicken",
+      "publicId": "FOOD00329",
+      "scientificName": "Gallus gallus",
+      "basis": "Existing exact source name mapping"
+    },
+    {
+      "canonicalName": "coconut milk",
+      "chefkixId": "CKI-0019",
+      "acceptCanonical": true,
+      "aliases": [],
+      "foodId": "970",
+      "officialName": "Coconut milk",
+      "publicId": "FOOD00938",
+      "scientificName": null,
+      "basis": "Existing exact source name mapping"
+    },
+    {
+      "canonicalName": "coconut oil",
+      "chefkixId": "CKI-0020",
+      "acceptCanonical": true,
+      "aliases": [
+        "coconut oil",
+        "dầu dừa",
+        "melted coconut oil",
+        "coconut oil, melted"
+      ],
+      "foodId": "973",
+      "officialName": "Coconut oil",
+      "publicId": "FOOD00941",
+      "scientificName": null,
+      "basis": "Existing exact source name mapping"
+    },
+    {
+      "canonicalName": "eggs",
+      "chefkixId": "CKI-0023",
+      "acceptCanonical": true,
+      "aliases": [
+        "eggs",
+        "egg",
+        "trứng"
+      ],
+      "foodId": "633",
+      "officialName": "Eggs",
+      "publicId": "FOOD00619",
+      "scientificName": null,
+      "basis": "Existing exact source name mapping"
+    },
+    {
+      "canonicalName": "flour",
+      "chefkixId": "CKI-0026",
+      "acceptCanonical": true,
+      "aliases": [
+        "flour"
+      ],
+      "foodId": "825",
+      "officialName": "Flour",
+      "publicId": "FOOD00799",
+      "scientificName": null,
+      "basis": "Category-level Flour identity only. All-purpose flour must use a reviewed exact original form; it does not inherit this broad Food ID."
+    },
+    {
+      "canonicalName": "garlic",
+      "chefkixId": "CKI-0027",
+      "acceptCanonical": true,
+      "aliases": [
+        "garlic",
+        "tỏi",
+        "garlic clove",
+        "garlic cloves",
+        "fresh garlic",
+        "minced garlic"
+      ],
+      "foodId": "8",
+      "officialName": "Garlic",
+      "publicId": "FOOD00008",
+      "scientificName": "Allium sativum",
+      "basis": "Existing exact source name mapping"
+    },
+    {
+      "canonicalName": "ginger",
+      "chefkixId": "CKI-0030",
+      "acceptCanonical": true,
+      "aliases": [
+        "ginger",
+        "ginger root",
+        "gừng"
+      ],
+      "foodId": "206",
+      "officialName": "Ginger",
+      "publicId": "FOOD00206",
+      "scientificName": "Zingiber officinale",
+      "basis": "Existing exact source name mapping"
+    },
+    {
+      "canonicalName": "honey",
+      "chefkixId": "CKI-0036",
+      "acceptCanonical": true,
+      "aliases": [
+        "honey",
+        "mật ong"
+      ],
+      "foodId": "643",
+      "officialName": "Honey",
+      "publicId": "FOOD00626",
+      "scientificName": null,
+      "basis": "Existing exact source name mapping"
+    },
+    {
+      "canonicalName": "ketchup",
+      "chefkixId": "CKI-0037",
+      "acceptCanonical": true,
+      "aliases": [],
+      "foodId": "781",
+      "officialName": "Ketchup",
+      "publicId": "FOOD00756",
+      "scientificName": null,
+      "basis": "Existing exact source name mapping"
+    },
+    {
+      "canonicalName": "leeks",
+      "chefkixId": "CKI-0038",
+      "acceptCanonical": true,
+      "aliases": [
+        "leeks",
+        "leek",
+        "tỏi tây"
+      ],
+      "foodId": "7",
+      "officialName": "Leek",
+      "publicId": "FOOD00007",
+      "scientificName": "Allium porrum",
+      "basis": "Leeks is the plural of source Leek; Allium porrum."
+    },
+    {
+      "canonicalName": "lemon",
+      "chefkixId": "CKI-0039",
+      "acceptCanonical": true,
+      "aliases": [],
+      "foodId": "54",
+      "officialName": "Lemon",
+      "publicId": "FOOD00054",
+      "scientificName": "Citrus limon",
+      "basis": "Existing exact source name mapping"
+    },
+    {
+      "canonicalName": "lime",
+      "chefkixId": "CKI-0040",
+      "acceptCanonical": false,
+      "aliases": [
+        "key lime",
+        "mexican lime",
+        "west indian lime"
+      ],
+      "foodId": "53",
+      "officialName": "Lime",
+      "publicId": "FOOD00053",
+      "scientificName": "Citrus aurantiifolia",
+      "basis": "Food 53 describes Key lime (Citrus aurantiifolia), not every lime. Generic lime and Persian lime must not inherit this ID."
+    },
+    {
+      "canonicalName": "milk",
+      "chefkixId": "CKI-0043",
+      "acceptCanonical": false,
+      "aliases": [
+        "cow milk",
+        "cow's milk",
+        "sữa bò"
+      ],
+      "foodId": "632",
+      "officialName": "Milk (Cow)",
+      "publicId": "FOOD00618",
+      "scientificName": "",
+      "basis": "Cow origin must be explicit; generic milk stays unresolved."
+    },
+    {
+      "canonicalName": "olive oil",
+      "chefkixId": "CKI-0049",
+      "acceptCanonical": true,
+      "aliases": [
+        "olive oil",
+        "dầu ô liu"
+      ],
+      "foodId": "941",
+      "officialName": "Olive oil",
+      "publicId": "FOOD00909",
+      "scientificName": null,
+      "basis": "Existing exact source name mapping"
+    },
+    {
+      "canonicalName": "onion",
+      "chefkixId": "CKI-0050",
+      "acceptCanonical": true,
+      "aliases": [
+        "onion",
+        "onions",
+        "garden onion",
+        "hành tây"
+      ],
+      "foodId": "6",
+      "officialName": "Garden onion",
+      "publicId": "FOOD00006",
+      "scientificName": "Allium cepa",
+      "basis": "Source Garden onion is Allium cepa; source description also names common/bulb onion."
+    },
+    {
+      "canonicalName": "parmesan",
+      "chefkixId": "CKI-0052",
+      "acceptCanonical": true,
+      "aliases": [
+        "parmesan",
+        "parmesan cheese"
+      ],
+      "foodId": "968",
+      "officialName": "Parmesan cheese",
+      "publicId": "FOOD00936",
+      "scientificName": null,
+      "basis": "Source name Parmesan cheese explicitly identifies Parmesan."
+    },
+    {
+      "canonicalName": "parsley",
+      "chefkixId": "CKI-0053",
+      "acceptCanonical": true,
+      "aliases": [],
+      "foodId": "131",
+      "officialName": "Parsley",
+      "publicId": "FOOD00131",
+      "scientificName": "Petroselinum crispum",
+      "basis": "Existing exact source name mapping"
+    },
+    {
+      "canonicalName": "pasta",
+      "chefkixId": "CKI-0054",
+      "acceptCanonical": true,
+      "aliases": [],
+      "foodId": "274",
+      "officialName": "Pasta",
+      "publicId": "FOOD00273",
+      "scientificName": null,
+      "basis": "Existing exact source name mapping"
+    },
+    {
+      "canonicalName": "quinoa",
+      "chefkixId": "CKI-0057",
+      "acceptCanonical": true,
+      "aliases": [
+        "quinoa",
+        "hạt quinoa"
+      ],
+      "foodId": "450",
+      "officialName": "Quinoa",
+      "publicId": "FOOD00441",
+      "scientificName": "Chenopodium quinoa",
+      "basis": "Existing exact source name mapping"
+    },
+    {
+      "canonicalName": "rice",
+      "chefkixId": "CKI-0058",
+      "acceptCanonical": true,
+      "aliases": [],
+      "foodId": "125",
+      "officialName": "Rice",
+      "publicId": "FOOD00125",
+      "scientificName": "Oryza sativa",
+      "basis": "Existing exact source name mapping"
+    },
+    {
+      "canonicalName": "salt",
+      "chefkixId": "CKI-0061",
+      "acceptCanonical": true,
+      "aliases": [
+        "salt",
+        "muối"
+      ],
+      "foodId": "666",
+      "officialName": "Salt",
+      "publicId": "FOOD00647",
+      "scientificName": null,
+      "basis": "Existing exact source name mapping"
+    },
+    {
+      "canonicalName": "shallots",
+      "chefkixId": "CKI-0062",
+      "acceptCanonical": true,
+      "aliases": [
+        "shallots",
+        "shallot",
+        "hành tím"
+      ],
+      "foodId": "243",
+      "officialName": "Shallot",
+      "publicId": "FOOD00243",
+      "scientificName": "Allium ascalonicum",
+      "basis": "Shallots is the plural of source Shallot; Allium ascalonicum."
+    },
+    {
+      "canonicalName": "soy sauce",
+      "chefkixId": "CKI-0063",
+      "acceptCanonical": true,
+      "aliases": [
+        "soy sauce",
+        "soya sauce",
+        "nước tương"
+      ],
+      "foodId": "716",
+      "officialName": "Soy sauce",
+      "publicId": "FOOD00694",
+      "scientificName": null,
+      "basis": "Existing exact source name mapping"
+    },
+    {
+      "canonicalName": "sugar",
+      "chefkixId": "CKI-0066",
+      "acceptCanonical": true,
+      "aliases": [
+        "sugar",
+        "đường"
+      ],
+      "foodId": "670",
+      "officialName": "Sugar",
+      "publicId": "FOOD00651",
+      "scientificName": null,
+      "basis": "Existing exact source name mapping"
+    },
+    {
+      "canonicalName": "tomato",
+      "chefkixId": "CKI-0070",
+      "acceptCanonical": true,
+      "aliases": [
+        "tomato",
+        "tomatoes",
+        "garden tomato",
+        "cà chua"
+      ],
+      "foodId": "171",
+      "officialName": "Garden tomato",
+      "publicId": "FOOD00171",
+      "scientificName": "Solanum lycopersicum",
+      "basis": "Source Garden tomato is Solanum lycopersicum; source description explicitly identifies tomato."
+    },
+    {
+      "canonicalName": "tofu",
+      "chefkixId": "CKI-0073",
+      "acceptCanonical": true,
+      "aliases": [],
+      "foodId": "718",
+      "officialName": "Tofu",
+      "publicId": "FOOD00696",
+      "scientificName": null,
+      "basis": "Existing exact source name mapping"
+    },
+    {
+      "canonicalName": "turkey",
+      "chefkixId": "CKI-0074",
+      "acceptCanonical": true,
+      "aliases": [],
+      "foodId": "505",
+      "officialName": "Turkey",
+      "publicId": "FOOD00494",
+      "scientificName": "Meleagris gallopavo",
+      "basis": "Existing exact source name mapping"
+    }
+  ]
+}

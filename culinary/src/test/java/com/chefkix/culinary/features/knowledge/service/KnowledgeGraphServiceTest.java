@@ -38,10 +38,8 @@ class KnowledgeGraphServiceTest {
     void photoGraphCandidateCarriesExactFooDbCrosswalkForBothResolvedNodes() {
         var butter = ingredient("butter", "coconut oil", 1.0);
         var coconutOil = ingredient("coconut oil", null, null);
-        when(ingredientRepo.searchByNameOrAlias("^" + Pattern.quote("butter") + "$"))
-                .thenReturn(List.of(butter));
-        when(ingredientRepo.searchByNameOrAlias("^" + Pattern.quote("coconut oil") + "$"))
-                .thenReturn(List.of(coconutOil));
+        when(ingredientRepo.findAll()).thenReturn(List.of(butter, coconutOil));
+
 
         var result = service.resolvePhotoSubstitutions(new PhotoSubstitutionRequest(
                 "butter", "cake", List.of("butter"), List.of(), List.of()));
@@ -79,12 +77,9 @@ class KnowledgeGraphServiceTest {
                 .build();
         var tofu = ingredient("tofu", null, null);
         var turkey = ingredient("turkey", null, null);
-        when(ingredientRepo.searchByNameOrAlias("^" + Pattern.quote("thịt gà") + "$"))
-                .thenReturn(List.of(chicken));
-        when(ingredientRepo.searchByNameOrAlias("^" + Pattern.quote("tofu") + "$"))
-                .thenReturn(List.of(tofu));
-        when(ingredientRepo.searchByNameOrAlias("^" + Pattern.quote("turkey") + "$"))
-                .thenReturn(List.of(turkey));
+        when(ingredientRepo.findAll()).thenReturn(List.of(chicken, tofu, turkey));
+
+
 
         var result = service.resolvePhotoSubstitutions(new PhotoSubstitutionRequest(
                 "thịt gà", "rice bowl", List.of("thịt gà"), List.of(), List.of()));
@@ -103,10 +98,8 @@ class KnowledgeGraphServiceTest {
     @Test
     void photoGraphCandidateKeepsExactFoodbIdentityWhenTargetNodeIsMissingFromKnowledgeGraph() {
         var butter = ingredient("butter", "coconut oil", 1.0);
-        when(ingredientRepo.searchByNameOrAlias("^" + Pattern.quote("butter") + "$"))
-                .thenReturn(List.of(butter));
-        when(ingredientRepo.searchByNameOrAlias("^" + Pattern.quote("coconut oil") + "$"))
-                .thenReturn(List.of());
+        when(ingredientRepo.findAll()).thenReturn(List.of(butter));
+
 
         var result = service.resolvePhotoSubstitutions(new PhotoSubstitutionRequest(
                 "butter", "cake", List.of("butter"), List.of(), List.of()));
@@ -132,8 +125,7 @@ class KnowledgeGraphServiceTest {
                 .substitutions(List.of(KnowledgeIngredient.Substitution.builder()
                         .alternative("white vinegar").context("for acidity only").ratio(0.5).build()))
                 .build();
-        when(ingredientRepo.searchByNameOrAlias("^" + Pattern.quote("lemon juice") + "$"))
-                .thenReturn(List.of(lemon));
+        when(ingredientRepo.findAll()).thenReturn(List.of(lemon));
 
         var result = service.resolvePhotoSubstitutions(new PhotoSubstitutionRequest(
                 "lemon juice", "dressing", List.of("lemon juice"), List.of(), List.of()));
@@ -186,6 +178,39 @@ class KnowledgeGraphServiceTest {
         assertThat(freshSeed.getSubstitutions().get(0).getCulinaryUses())
                 .containsExactly(KnowledgeIngredient.CulinaryUse.SAUTEING,
                         KnowledgeIngredient.CulinaryUse.ROASTING);
+    }
+
+    @Test
+    void photoCandidatesExposeOnlyAuthoredUseTagsWithoutChangingStoredRows() {
+        var butter = legacyButterWithoutUseTags();
+        when(ingredientRepo.findAll()).thenReturn(List.of(butter));
+
+        var result = service.resolvePhotoSubstitutions(new PhotoSubstitutionRequest(
+                "butter", "", List.of("butter"), List.of(), List.of()));
+
+        assertThat(result.candidates()).extracting(candidate -> candidate.alternative())
+                .containsExactly("olive oil", "coconut oil", "ghee");
+        assertThat(result.candidates().get(0).culinaryUses()).containsExactly(
+                KnowledgeIngredient.CulinaryUse.SAUTEING, KnowledgeIngredient.CulinaryUse.ROASTING);
+        assertThat(result.candidates().get(1).culinaryUses())
+                .containsExactly(KnowledgeIngredient.CulinaryUse.BAKING);
+        assertThat(result.candidates().get(2).culinaryUses()).isNull();
+        assertThat(butter.getSubstitutions()).allSatisfy(edge -> assertThat(edge.getCulinaryUses()).isNull());
+        JsonNode json = new ObjectMapper().valueToTree(result);
+        assertThat(json.at("/candidates/0/culinaryUses/0").asText()).isEqualTo("SAUTEING");
+        assertThat(json.at("/candidates/1/culinaryUses/0").asText()).isEqualTo("BAKING");
+    }
+
+    @Test
+    void photoCandidatesDoNotInferTagsFromEditedLegacyContext() {
+        var butter = legacyButterWithoutUseTags();
+        butter.getSubstitutions().get(0).setContext("in baking");
+        when(ingredientRepo.findAll()).thenReturn(List.of(butter));
+
+        var result = service.resolvePhotoSubstitutions(new PhotoSubstitutionRequest(
+                "butter", "", List.of("butter"), List.of(), List.of()));
+
+        assertThat(result.candidates()).allSatisfy(candidate -> assertThat(candidate.culinaryUses()).isNull());
     }
 
     @Test

@@ -29,7 +29,7 @@ class ProfileProviderPantryRestrictionsTest {
         when(profiles.findByUserId("first")).thenReturn(Optional.of(
                 UserProfile.builder().userId("first").allergenFlags(List.of("milk")).build()));
         when(profiles.findByUserId("second")).thenReturn(Optional.of(
-                UserProfile.builder().userId("second").build()));
+                UserProfile.builder().userId("second").allergenFlags(List.of()).build()));
         when(settings.findByUserId("first")).thenReturn(
                 cooking("first", List.of("vegetarian"), List.of("sesame")),
                 cooking("first", List.of("no-pork"), List.of("sesame")));
@@ -53,7 +53,7 @@ class ProfileProviderPantryRestrictionsTest {
     @Test
     void incompletePersistedRestrictionListsDoNotBecomeKnownEmpty() {
         when(profiles.findByUserId("cook")).thenReturn(Optional.of(
-                UserProfile.builder().userId("cook").build()));
+                UserProfile.builder().userId("cook").allergenFlags(List.of()).build()));
         when(settings.findByUserId("cook")).thenReturn(
                 cooking("cook", null, List.of()),
                 cooking("cook", List.of(), null),

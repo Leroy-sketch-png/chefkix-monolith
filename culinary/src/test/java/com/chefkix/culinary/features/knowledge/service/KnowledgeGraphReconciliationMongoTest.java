@@ -1,0 +1,123 @@
+package com.chefkix.culinary.features.knowledge.service;
+
+import com.chefkix.culinary.features.knowledge.dto.PhotoSubstitutionRequest;
+import com.chefkix.culinary.features.knowledge.repository.KnowledgeIngredientRepository;
+import com.chefkix.culinary.features.knowledge.repository.KnowledgeTechniqueRepository;
+import com.mongodb.client.MongoClients;
+import org.bson.Document;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.repository.support.MongoRepositoryFactory;
+import java.nio.charset.StandardCharsets;
+import java.text.Normalizer;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+import java.util.LinkedHashMap;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.chefkix.culinary.features.knowledge.entity.KnowledgeIngredient;
+import static org.assertj.core.api.Assertions.assertThat;
+
+@EnabledIfSystemProperty(named="memberPhotoTestMongoPort", matches="[0-9]+")
+class KnowledgeGraphReconciliationMongoTest {
+    @Test
+    void populatedLegacyStoreGetsMissingSourcesWithoutReplacingExistingRecords() throws Exception {
+        int port=Integer.parseInt(System.getProperty("memberPhotoTestMongoPort"));
+        if(port<=1024 || port==27017 || port>65535) throw new IllegalArgumentException("Disposable Mongo only");
+        String database="ck_reconcile_"+UUID.randomUUID().toString().replace("-", "");
+        try(var mongo=MongoClients.create("mongodb://127.0.0.1:"+port+"/?serverSelectionTimeoutMS=3000")) {
+            try {
+                var template=new MongoTemplate(mongo,database);
+                var collection=template.getCollection("kg_ingredients");
+                String fixture=new String(getClass().getResourceAsStream("/kg-legacy-92-20261225.json").readAllBytes(),StandardCharsets.UTF_8);
+                var before=Document.parse("{\"nodes\":"+fixture+"}").getList("nodes",Document.class);
+                collection.insertMany(before);
+                var factory=new MongoRepositoryFactory(template);
+                var ingredients=factory.getRepository(KnowledgeIngredientRepository.class);
+                var techniques=factory.getRepository(KnowledgeTechniqueRepository.class);
+                var seeder=new KnowledgeGraphSeeder(ingredients,techniques);
+                var service=new KnowledgeGraphService(ingredients,techniques);
+                assertThat(ingredients.findByCanonicalName("chicken")).isEmpty();
+                assertThat(ingredients.findByCanonicalName("rice")).isEmpty();
+                writeAudit("before",ingredients,service);
+                seeder.seed();
+                for(String name:List.of("chicken","thịt gà","rice","gạo","egg","mushroom")) {
+                    var result=service.resolvePhotoSubstitutions(new PhotoSubstitutionRequest(name,"",List.of(name),List.of(),List.of()));
+                    assertThat(result.status()).as(name).isEqualTo("recommendations");
+                }
+                for(var original:before) {
+                    var after=collection.find(new Document("_id",original.get("_id"))).first();
+                    assertThat(after).isNotNull();
+                    var originalOther=new Document(original); originalOther.remove("aliases");
+                    var afterOther=new Document(after); afterOther.remove("aliases");
+                    assertThat(afterOther).as("preserve original metadata %s",original.get("canonicalName")).isEqualTo(originalOther);
+                    assertThat(after.getList("aliases",String.class)).containsAll(original.getList("aliases",String.class));
+                }
+                assertThat(service.resolvePhotoSubstitutions(new PhotoSubstitutionRequest("chicken breast","",List.of("chicken breast"),List.of(),List.of())).sourceIngredient()).isEqualTo("chicken breast");
+                String spaced=Normalizer.normalize("  THỊT\u00a0  GÀ  ",Normalizer.Form.NFD);
+                assertThat(service.resolvePhotoSubstitutions(new PhotoSubstitutionRequest(spaced,"",List.of("chicken"),List.of(),List.of())).status()).isEqualTo("recommendations");
+                assertThat(service.resolvePhotoSubstitutions(new PhotoSubstitutionRequest("cooked rice","",List.of("cooked rice"),List.of(),List.of())).status()).isEqualTo("source_not_in_graph");
+                assertThat(service.resolvePhotoSubstitutions(new PhotoSubstitutionRequest("chicken","",List.of("chicken"),List.of("soy"),List.of())).candidates()).isEmpty();
+                for(String name:List.of("chicken","rice")) {
+                    var result=service.resolvePhotoSubstitutions(new PhotoSubstitutionRequest(name,"",List.of(name),List.of(),List.of()));
+                    assertThat(result.candidates()).allSatisfy(candidate->assertThat(candidate.targetResolved()).isTrue());
+                }
+                var reference=ingredients.findByCanonicalName("cauliflower rice").orElseThrow();
+                assertThat(reference.getCategory()).isEqualTo("reference");
+                assertThat(reference.getAllergenFlags()).isNull();
+                assertThat(reference.getSubstitutions()).isEmpty();
+                writeAudit("after",ingredients,service);
+                var once=collection.find().sort(new Document("_id",1)).into(new ArrayList<>());
+                seeder.seed();
+                assertThat(collection.find().sort(new Document("_id",1)).into(new ArrayList<>())).isEqualTo(once);
+            } finally {mongo.getDatabase(database).drop();}
+        }
+    }
+
+    private void writeAudit(String phase,KnowledgeIngredientRepository repo,KnowledgeGraphService service) throws Exception {
+        String destination=System.getProperty("memberGraphAuditOutput","");
+        if(destination.isBlank()) return;
+        var nodes=repo.findAll(); var index=new KnowledgeIngredientIdentityIndex(nodes);
+        var rows=new ArrayList<Object>();
+        for(String name:List.of("apple","banana","beef","bell pepper","cabbage","carrot","chicken","chili","crab","egg","eggplant","garlic","ginger","jalapeno","kiwi","lemon","lettuce","mango","mushroom","onion","oyster","pea","pork","potato","rice","salmon","shrimp","spinach","tofu","tomato","thịt gà","gạo","chicken breast","jasmine rice")) {
+            var match=index.resolve(name);
+            var result=service.resolvePhotoSubstitutions(new PhotoSubstitutionRequest(name,"",List.of(name),List.of(),List.of()));
+            var row=new LinkedHashMap<String,Object>();row.put("query",name);row.put("canonical",match.ingredient()==null?null:match.ingredient().getCanonicalName());
+            row.put("ambiguous",match.ambiguous());row.put("status",result.status());row.put("candidates",result.candidates());rows.add(row);
+        }
+        var missing=new ArrayList<Object>();
+        for(var node:nodes) if(node.getSubstitutions()!=null) for(var edge:node.getSubstitutions()) {
+            if(index.resolve(edge.getAlternative()).ingredient()==null) missing.add(java.util.Map.of("source",node.getCanonicalName(),"target",edge.getAlternative(),"ambiguous",index.resolve(edge.getAlternative()).ambiguous()));
+        }
+        var report=new LinkedHashMap<String,Object>();report.put("scope","Disposable Mongo replay of 92-node local graph; not deployed database");report.put("node_count",nodes.size());report.put("ambiguous_keys",index.ambiguousKeys());report.put("class_and_alias_queries",rows);report.put("unresolved_relations",missing);
+        Files.writeString(Path.of(destination,phase+"-mapping-audit.json"),new ObjectMapper().writerWithDefaultPrettyPrinter().writeValueAsString(report),StandardCharsets.UTF_8);
+    }
+
+    @Test void aliasMigrationHandlesNullAndConflictsWithoutOverwritingAuthoredEdges() {
+        int port=Integer.parseInt(System.getProperty("memberPhotoTestMongoPort"));
+        if(port<=1024 || port==27017 || port>65535) throw new IllegalArgumentException("Disposable Mongo only");
+        String database="ck_reconcile_boundary_"+UUID.randomUUID().toString().replace("-", "");
+        try(var mongo=MongoClients.create("mongodb://127.0.0.1:"+port+"/?serverSelectionTimeoutMS=3000")) {
+            try {
+                var template=new MongoTemplate(mongo,database);
+                var repo=new MongoRepositoryFactory(template).getRepository(KnowledgeIngredientRepository.class);
+                var authored=repo.insert(KnowledgeIngredient.builder().canonicalName("rice").name("Rice").aliases(null)
+                        .category("authored").substitutions(List.of(KnowledgeIngredient.Substitution.builder().alternative("oats").context("authored only").ratio(7.0).build())).build());
+                repo.insert(KnowledgeIngredient.builder().canonicalName("special rice").name("Special rice").aliases(List.of("gạo")).build());
+                var seed=KnowledgeIngredient.builder().canonicalName("rice").name("Rice").aliases(List.of("gạo","$literal","white rice")).substitutions(List.of()).build();
+                new KnowledgeIngredientSeedReconciler(repo).reconcile(List.of(seed));
+                var after=repo.findById(authored.getId()).orElseThrow();
+                assertThat(after.getAliases()).containsExactlyInAnyOrder("$literal","white rice");
+                assertThat(after.getCategory()).isEqualTo("authored");
+                assertThat(after.getSubstitutions()).isEqualTo(authored.getSubstitutions());
+                assertThat(new KnowledgeIngredientIdentityIndex(repo.findAll()).resolve("gạo").ingredient().getCanonicalName()).isEqualTo("special rice");
+                var conflict=KnowledgeIngredient.builder().canonicalName("gạo").name("gạo").build();
+                new KnowledgeIngredientSeedReconciler(repo).reconcile(List.of(conflict));
+                assertThat(repo.findByCanonicalName("gạo")).isEmpty();
+            } finally {mongo.getDatabase(database).drop();}
+        }
+    }
+}

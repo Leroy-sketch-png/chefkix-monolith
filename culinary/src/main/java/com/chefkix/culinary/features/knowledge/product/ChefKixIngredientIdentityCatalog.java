@@ -1,6 +1,7 @@
 package com.chefkix.culinary.features.knowledge.product;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.chefkix.culinary.features.knowledge.identity.IngredientIdentityKey;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -199,7 +200,7 @@ public final class ChefKixIngredientIdentityCatalog {
     }
 
     private static String normalize(String value) {
-        return value.trim().replaceAll("\\s+", " ").toLowerCase(Locale.ROOT);
+        return IngredientIdentityKey.normalize(value);
     }
 
     private static CatalogDocument freeze(CatalogDocument document) {

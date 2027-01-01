@@ -1,0 +1,1663 @@
+{
+  "version": "chefkix-ingredient-policy-20270101-v1",
+  "scope": "Bounded ingredient-source screening. Not product, lot, cross-contact or clinical safety certification.",
+  "groups": [
+    "milk",
+    "eggs",
+    "wheat",
+    "cereals_gluten",
+    "soybeans",
+    "peanuts",
+    "tree_nuts",
+    "fish",
+    "crustaceans",
+    "molluscs",
+    "sesame",
+    "mustard",
+    "celery",
+    "lupin",
+    "sulphites"
+  ],
+  "sources": {
+    "fda-groups": {
+      "title": "FDA — Food Allergies",
+      "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+      "role": "major source categories and label/cross-contact limitations"
+    },
+    "fsa-14": {
+      "title": "FSA — Food allergen labelling technical guidance",
+      "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+      "role": "category definitions; species and derivative scope, not allergen absence"
+    },
+    "fare-milk": {
+      "title": "FARE — Milk Allergy",
+      "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/milk",
+      "role": "positive milk ingredient examples"
+    },
+    "fare-soy": {
+      "title": "FARE — Soy Allergy",
+      "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/soy",
+      "role": "positive soy ingredient examples and product variation"
+    },
+    "fare-egg": {
+      "title": "FARE — Egg Allergy",
+      "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/egg",
+      "role": "egg-source ingredients"
+    },
+    "fare-wheat": {
+      "title": "FARE — Wheat Allergy",
+      "url": "https://www.foodallergy.org/living-food-allergies/food-allergy-essentials/common-allergens/wheat",
+      "role": "wheat-source ingredients"
+    },
+    "fare-nuts": {
+      "title": "FARE — Tree Nut Allergy",
+      "url": "https://www.foodallergy.org/living-food-allergies/food-allergy-essentials/common-allergens/tree-nut",
+      "role": "positive tree nut sources; coconut not automatically tree nut"
+    },
+    "fare-peanut": {
+      "title": "FARE — Peanut Allergy",
+      "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/peanut",
+      "role": "peanut-source ingredients"
+    },
+    "fare-fish": {
+      "title": "FARE — Fish Allergy",
+      "url": "https://www.foodallergy.org/living-food-allergies/food-allergy-essentials/common-allergens/fish",
+      "role": "fish-source ingredients"
+    },
+    "fare-shellfish": {
+      "title": "FARE — Shellfish Allergy",
+      "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/shellfish",
+      "role": "shellfish sources; crustaceans and molluscs kept separate"
+    },
+    "fare-sesame": {
+      "title": "FARE — Sesame Allergy",
+      "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/sesame",
+      "role": "sesame-source ingredients"
+    },
+    "ndsu": {
+      "title": "NDSU Extension — Ingredient Substitutions, FN198",
+      "url": "https://www.ndsu.edu/agriculture/extension/publications/ingredient-substitutions",
+      "role": "exact table alternatives; quantities and limits retained"
+    },
+    "kab-dairy": {
+      "title": "King Arthur Baking — How to bake dairy-free",
+      "url": "https://www.kingarthurbaking.com/blog/2018/05/10/how-to-bake-dairy-free",
+      "role": "baking-specific substitutions"
+    },
+    "bob-flax": {
+      "title": "Bob's Red Mill — How to Make Flax Egg Replacer",
+      "url": "https://www.bobsredmill.com/recipes/how-to-make/flaxseed-meal-egg-replacer",
+      "role": "one flax egg recipe, not egg-white whipping"
+    },
+    "atk-agave": {
+      "title": "America's Test Kitchen — Using Agave Nectar in Place of Honey in Baking",
+      "url": "https://www.americastestkitchen.com/how-tos/6464-using-agave-nectar-in-place-of-honey-in-baking",
+      "role": "light agave baking test; no explicit numeric conversion established"
+    },
+    "healthunit": {
+      "title": "North Bay Parry Sound District Health Unit — Ingredient Substitutions",
+      "url": "https://www.myhealthunit.ca/en/health-professionals-and-partners/resources/Nutrition-Resources/Adventures-In-Cooking/Helpful-Extras/Ingredient-Susbstitution-AIC-2025.pdf",
+      "role": "measured reference substitutions and structural egg exclusions"
+    },
+    "kab-buttermilk": {
+      "title": "King Arthur Baking — Buttermilk substitute: What to use",
+      "url": "https://www.kingarthurbaking.com/blog/2019/01/28/how-to-substitute-for-buttermilk",
+      "role": "baking tests; thinned yogurt and acidified milk"
+    },
+    "hawaii-citrus": {
+      "title": "University of Hawaiʻi — Citrus Fruits",
+      "url": "https://manoa.hawaii.edu/ctahr/pacificfoodguide/index.php/grown-from-the-ground/citrus-fruits/",
+      "role": "flavour alternative only; no whole-fruit ratio"
+    },
+    "osu-cauliflower": {
+      "title": "Oregon State University Extension — Sautéed Cauliflower Rice",
+      "url": "https://extension.oregonstate.edu/imported-publication/sauteed-cauliflower-rice",
+      "role": "separate preparation example, no rice conversion"
+    },
+    "harvard-quinoa": {
+      "title": "Harvard Nutrition Source — Quinoa",
+      "url": "https://nutritionsource.hsph.harvard.edu/food-features/quinoa/",
+      "role": "rice alternative; no measured equivalence"
+    },
+    "csu-tomato": {
+      "title": "Colorado State University Extension — How to Use Tomatoes",
+      "url": "https://extension.colostate.edu/resource/how-to-use-tomatoes/",
+      "role": "fresh/canned tomato use; no universal conversion"
+    },
+    "fare-substitutes": {
+      "title": "FARE — How to Use Substitutes for Common Food Allergens",
+      "url": "https://www.foodallergy.org/sites/default/files/2025-06/Substitutes%20for%20Common%20Food%20Allergens%201%201.pdf",
+      "role": "named ingredient-source alternatives, with product-label and other-allergen cautions"
+    },
+    "osu-eggs": {
+      "title": "Oregon State University Extension — Nutritious Alternatives to Eggs",
+      "url": "https://extension.oregonstate.edu/sites/extd8/files/documents/9371/growingmar-aprfinalweb.pdf",
+      "role": "March–April 2023, egg-function alternatives"
+    },
+    "madhava": {
+      "title": "Madhava Foods — FAQs",
+      "url": "https://www.madhavafoods.com/pages/faqs",
+      "role": "manufacturer-specific coconut sugar replacement; not an agave/honey ratio"
+    },
+    "bob-arrowroot": {
+      "title": "Bob’s Red Mill — Arrowroot, Cornstarch, Tapioca Powder",
+      "url": "https://www.bobsredmill.com/articles/arrowroot-cornstarch-tapioca-powder-more-what-are-the-different-types-of-starches",
+      "role": "starch replacement; numeric 1:1 confirmation in manufacturer Q&A"
+    },
+    "bob-arrowroot-qa": {
+      "title": "Bob’s Red Mill — Arrowroot Q&A",
+      "url": "https://www.bobsredmill.com/_dynamic?action=blitz%2Finclude%2Fdynamic&index=2296959842",
+      "role": "manufacturer reply confirming cornstarch/arrowroot 1:1; limited to starch role"
+    },
+    "mccormick-pepper": {
+      "title": "McCormick — Flavor Story: Pure Ground Black Pepper",
+      "url": "https://www.mccormick.com/blogs/how-to/flavor-story-pure-ground-black-pepper",
+      "role": "white pepper alternative, no measured ratio"
+    },
+    "atk-pepper": {
+      "title": "America’s Test Kitchen — Substituting Black Pepper for White Pepper",
+      "url": "https://www.americastestkitchen.com/how-tos/9291-substituting-black-pepper-for-white-pepper",
+      "role": "small-dose stir-fry comparison, large-dose soup not interchangeable"
+    },
+    "atk-yogurt": {
+      "title": "America’s Test Kitchen — Substituting Greek Yogurt for Sour Cream",
+      "url": "https://www.americastestkitchen.com/how-tos/9647-substituting-greek-yogurt-for-sour-cream-in-recipes",
+      "role": "whole-fat Greek yogurt in biscuits/cold sauce; hot sauce can split"
+    },
+    "kikkoman-tamari": {
+      "title": "Kikkoman USA — Soy Sauce Marinades",
+      "url": "https://kikkomanusa.com/soy-sauce-marinades/",
+      "role": "1:1 only for the listed Kikkoman product line"
+    },
+    "kab-heavy": {
+      "title": "King Arthur Baking — Heavy cream substitute",
+      "url": "https://www.kingarthurbaking.com/blog/2025/11/17/heavy-cream-substitute",
+      "role": "unsweetened coconut cream option; not the milk/butter emulsion’s 75% ratio"
+    },
+    "psu-substitutes": {
+      "title": "Penn State Extension — Ingredient Substitutions in a Pinch",
+      "url": "https://extension.psu.edu/ingredient-substitutions-in-a-pinch",
+      "role": "specific substitutions; does not validate every graph edge"
+    },
+    "mit-tofu": {
+      "title": "MIT Dining — Chicken Cutlets + Tofu",
+      "url": "https://dh.mit.edu/recipes/868/",
+      "role": "separately prepared tofu option; no raw-chicken conversion"
+    },
+    "va-turkey": {
+      "title": "US Department of Veterans Affairs — Rosemary Chicken Salad Sandwiches",
+      "url": "https://www.nutrition.va.gov/NUTRITION/docs/Recipes/MainDishes/Rosemary-Chicken-Salad-Sandwiches2020.pdf",
+      "role": "leftover cooked turkey instead of cooked chicken in this salad"
+    },
+    "ky-cake": {
+      "title": "University of Kentucky Extension — Carrot or Zucchini Cake",
+      "url": "https://allen.ca.uky.edu/sites/allen.ca.uky.edu/files/2025%20Fair%20Showcase%20book%20FINAL.pdf#page=67",
+      "role": "one shredded-vegetable cake variation; no general swap"
+    },
+    "vt-sweet-potato": {
+      "title": "Virginia Cooperative Extension — Sweet Potatoes",
+      "url": "https://ext.vt.edu/content/pubs_ext_vt_edu/en/HNFE/HNFE-320/HNFE-320-6/HNFE-320-6.html",
+      "role": "sweet potato salad example, preparation differs"
+    },
+    "mass-pear": {
+      "title": "Massachusetts Good Food Project — Apple Crisp",
+      "url": "https://www.mass.gov/doc/apple-crisp-0/download#page=2",
+      "role": "sliced pear option within this crisp recipe"
+    },
+    "umn-apple": {
+      "title": "University of Minnesota — Banana Pancakes",
+      "url": "https://reallifegoodfood.umn.edu/breakfast/banana-pancakes",
+      "role": "apple variation in the named pancake recipe"
+    }
+  },
+  "groupSources": {
+    "milk": "fare-milk",
+    "eggs": "fare-egg",
+    "wheat": "fare-wheat",
+    "cereals_gluten": "fsa-14",
+    "soybeans": "fare-soy",
+    "peanuts": "fare-peanut",
+    "tree_nuts": "fare-nuts",
+    "fish": "fare-fish",
+    "crustaceans": "fare-shellfish",
+    "molluscs": "fare-shellfish",
+    "sesame": "fare-sesame",
+    "mustard": "fsa-14",
+    "celery": "fsa-14",
+    "lupin": "fsa-14",
+    "sulphites": "fsa-14"
+  },
+  "groupMembers": {
+    "milk": [
+      "butter",
+      "buttermilk",
+      "casein",
+      "cheddar",
+      "condensed milk",
+      "cow milk",
+      "cream",
+      "cream cheese",
+      "evaporated milk",
+      "ghee",
+      "goat milk",
+      "greek yogurt",
+      "half and half",
+      "halloumi",
+      "heavy cream",
+      "mascarpone",
+      "milk",
+      "milk powder",
+      "mozzarella",
+      "paneer",
+      "parmesan",
+      "pecorino romano",
+      "plain yogurt",
+      "provolone",
+      "ricotta",
+      "skim milk",
+      "sodium caseinate",
+      "sour cream",
+      "whey",
+      "whole milk",
+      "yogurt"
+    ],
+    "eggs": [
+      "egg",
+      "egg white",
+      "egg whites",
+      "egg yolk",
+      "egg yolks",
+      "eggs",
+      "mayo",
+      "mayonnaise",
+      "whole egg"
+    ],
+    "wheat": [
+      "all-purpose flour",
+      "bread flour",
+      "bucatini",
+      "bulgur wheat",
+      "couscous",
+      "flour",
+      "seitan",
+      "semolina",
+      "spaghetti",
+      "tipo 00 flour",
+      "wheat",
+      "wheat flour",
+      "wheat starch"
+    ],
+    "cereals_gluten": [
+      "all-purpose flour",
+      "barley",
+      "bread flour",
+      "bucatini",
+      "bulgur wheat",
+      "couscous",
+      "flour",
+      "rye",
+      "seitan",
+      "semolina",
+      "spaghetti",
+      "tipo 00 flour",
+      "wheat",
+      "wheat flour",
+      "wheat starch"
+    ],
+    "soybeans": [
+      "doenjang",
+      "edamame",
+      "extra firm tofu",
+      "firm tofu",
+      "miso paste",
+      "red miso",
+      "soy",
+      "soy butter",
+      "soy flour",
+      "soy lecithin",
+      "soy milk",
+      "soy protein",
+      "soy sauce",
+      "soya",
+      "soybeans",
+      "tamari",
+      "tempeh",
+      "tofu"
+    ],
+    "peanuts": [
+      "peanut",
+      "peanut butter",
+      "peanut flour",
+      "peanut oil",
+      "peanuts",
+      "roasted peanuts"
+    ],
+    "tree_nuts": [
+      "almond",
+      "almond butter",
+      "almond flour",
+      "almond meal",
+      "almond milk",
+      "almonds",
+      "brazil nut",
+      "cashew",
+      "cashew butter",
+      "cashew cream",
+      "cashew cream cheese",
+      "cashew milk",
+      "cashews",
+      "hazelnut",
+      "hazelnuts",
+      "macadamia",
+      "pecan",
+      "pecans",
+      "pine nut",
+      "pistachio",
+      "pistachios",
+      "walnut",
+      "walnuts"
+    ],
+    "fish": [
+      "anchovies",
+      "anchovy",
+      "anchovy paste",
+      "arctic char",
+      "cod",
+      "fish",
+      "fish sauce",
+      "salmon",
+      "sardine",
+      "sardines",
+      "trout",
+      "tuna"
+    ],
+    "crustaceans": [
+      "crab",
+      "crayfish",
+      "langoustine",
+      "lobster",
+      "prawn",
+      "prawns",
+      "shrimp",
+      "shrimp paste"
+    ],
+    "molluscs": [
+      "clam",
+      "clams",
+      "mussel",
+      "mussels",
+      "octopus",
+      "oyster",
+      "oysters",
+      "scallop",
+      "scallops",
+      "squid"
+    ],
+    "sesame": [
+      "sesame",
+      "sesame oil",
+      "sesame seeds",
+      "tahini"
+    ],
+    "mustard": [
+      "mustard",
+      "mustard powder",
+      "mustard seeds"
+    ],
+    "celery": [
+      "celeriac",
+      "celery",
+      "celery salt",
+      "celery seed"
+    ],
+    "lupin": [
+      "lupin",
+      "lupin beans",
+      "lupin flour"
+    ],
+    "sulphites": [
+      "potassium metabisulfite",
+      "sodium metabisulfite",
+      "sulfites",
+      "sulfur dioxide",
+      "sulphites"
+    ]
+  },
+  "singleIngredients": [
+    "garlic",
+    "ginger",
+    "onion",
+    "shallot",
+    "shallots",
+    "lemongrass",
+    "cilantro",
+    "thai basil",
+    "lime",
+    "lemon",
+    "avocado",
+    "tomato",
+    "bell pepper",
+    "mushrooms",
+    "spinach",
+    "sweet potato",
+    "napa cabbage",
+    "daikon",
+    "green onion",
+    "banana blossom",
+    "korean radish",
+    "chicken breast",
+    "chicken thigh",
+    "ground beef",
+    "pork belly",
+    "beef bones",
+    "pork hock",
+    "goat meat",
+    "jasmine rice",
+    "basmati rice",
+    "quinoa",
+    "cumin",
+    "turmeric",
+    "star anise",
+    "cinnamon",
+    "black pepper",
+    "gochugaru",
+    "paprika",
+    "saffron",
+    "kasuri methi",
+    "chili flakes",
+    "white pepper",
+    "olive oil",
+    "honey",
+    "baking soda",
+    "cocoa powder",
+    "cornstarch",
+    "yeast",
+    "sugar",
+    "brown sugar",
+    "rock sugar",
+    "chicken",
+    "rice",
+    "salt",
+    "applesauce",
+    "avocado oil",
+    "cauliflower rice",
+    "coconut flour",
+    "coconut oil",
+    "coconut sugar",
+    "garlic powder",
+    "ground ginger",
+    "leeks",
+    "maple syrup",
+    "nutritional yeast",
+    "parsley",
+    "shallots",
+    "turkey",
+    "white vinegar",
+    "zucchini noodles",
+    "zucchini",
+    "carrot",
+    "potato",
+    "pear",
+    "apple",
+    "banana",
+    "beef",
+    "cabbage",
+    "dried bird eye chillies",
+    "chili",
+    "eggplant",
+    "serrano pepper",
+    "jalapeno",
+    "granny smith apple",
+    "kiwi",
+    "baby spinach",
+    "lettuce",
+    "peach",
+    "mango",
+    "pea",
+    "pork",
+    "galangal",
+    "leek",
+    "flat-leaf parsley",
+    "poblano pepper",
+    "shiitake mushrooms",
+    "kale",
+    "swiss chard",
+    "butternut squash",
+    "savoy cabbage",
+    "jicama",
+    "chives",
+    "shredded cabbage",
+    "ground turkey",
+    "pork shoulder",
+    "pork bones",
+    "caraway seeds",
+    "ancho chili powder",
+    "cayenne pepper",
+    "sunflower seed butter",
+    "agave nectar",
+    "cacao powder",
+    "arrowroot powder",
+    "potato starch",
+    "water",
+    "flaxseed",
+    "ground flaxseed",
+    "chia seeds",
+    "chickpeas",
+    "chickpea flour",
+    "lentils",
+    "beans",
+    "green peas",
+    "corn",
+    "cornmeal",
+    "rice flour",
+    "tapioca flour",
+    "tapioca starch",
+    "coconut",
+    "lemon juice",
+    "lime juice",
+    "orange",
+    "orange juice",
+    "mint",
+    "sweet basil",
+    "coriander",
+    "cardamom",
+    "molasses",
+    "cream of tartar",
+    "vegetable broth",
+    "gelatin",
+    "canola oil",
+    "sunflower oil",
+    "grapeseed oil",
+    "safflower oil",
+    "beetroot",
+    "oat flour",
+    "rolled oats",
+    "oats",
+    "oat bran",
+    "oatmeal",
+    "lamb",
+    "lemon zest",
+    "red onion",
+    "white sugar",
+    "annatto",
+    "aleppo pepper",
+    "rice milk",
+    "soy milk",
+    "mashed banana",
+    "whole milk",
+    "whole egg",
+    "roasted peanuts",
+    "half and half"
+  ],
+  "variableIngredients": {
+    "bean sprouts": [
+      "soybeans"
+    ],
+    "coconut milk": [],
+    "coconut cream": [],
+    "oat milk": [
+      "cereals_gluten"
+    ],
+    "oat cream": [
+      "cereals_gluten"
+    ],
+    "almond milk": [],
+    "cashew cream": [],
+    "coconut yogurt": [],
+    "cashew cream cheese": [],
+    "gluten-free flour blend": [],
+    "gluten-free spaghetti": [],
+    "impossible meat": [],
+    "mushroom oyster sauce": [],
+    "oyster sauce": [
+      "molluscs",
+      "wheat",
+      "soybeans"
+    ],
+    "worcestershire sauce": [
+      "fish",
+      "wheat",
+      "soybeans"
+    ],
+    "soy sauce": [
+      "wheat"
+    ],
+    "tamari": [
+      "wheat"
+    ],
+    "miso paste": [
+      "wheat",
+      "cereals_gluten"
+    ],
+    "red miso": [
+      "wheat",
+      "cereals_gluten"
+    ],
+    "doenjang": [
+      "wheat",
+      "cereals_gluten"
+    ],
+    "hoisin sauce": [
+      "soybeans",
+      "wheat",
+      "sesame"
+    ],
+    "gochujang": [
+      "soybeans",
+      "wheat",
+      "cereals_gluten"
+    ],
+    "sriracha": [],
+    "sambal oelek": [],
+    "coconut aminos": [],
+    "liquid aminos": [
+      "soybeans"
+    ],
+    "vegetable oil": [
+      "soybeans",
+      "peanuts",
+      "sesame",
+      "tree_nuts"
+    ],
+    "panko": [
+      "wheat",
+      "eggs"
+    ],
+    "breadcrumbs": [
+      "wheat",
+      "eggs",
+      "milk",
+      "soybeans"
+    ],
+    "regular breadcrumbs": [
+      "wheat",
+      "eggs",
+      "milk",
+      "soybeans"
+    ],
+    "crushed crackers": [
+      "wheat",
+      "eggs",
+      "milk",
+      "soybeans"
+    ],
+    "crushed cornflakes": [
+      "cereals_gluten"
+    ],
+    "rice noodles": [
+      "wheat",
+      "eggs"
+    ],
+    "glass noodles": [],
+    "ramen noodles": [
+      "wheat",
+      "eggs"
+    ],
+    "udon noodles": [
+      "wheat"
+    ],
+    "gyoza wrappers": [
+      "wheat",
+      "eggs"
+    ],
+    "wonton wrappers": [
+      "wheat",
+      "eggs"
+    ],
+    "sourdough starter": [
+      "wheat",
+      "cereals_gluten"
+    ],
+    "garam masala": [],
+    "five spice powder (1/4 tsp per star)": [],
+    "garlic paste": [],
+    "canned tomatoes": [],
+    "roasted red peppers": [],
+    "sun-dried tomatoes": [
+      "sulphites"
+    ],
+    "tomato paste": [],
+    "tomato sauce (reduced)": [],
+    "ketchup": [],
+    "baking powder": [],
+    "vanilla extract": [],
+    "vanilla bean paste": [],
+    "stevia": [],
+    "monk fruit sweetener": [],
+    "pasta": [
+      "wheat",
+      "eggs"
+    ],
+    "broccoli slaw": [],
+    "aquafaba (3 tbsp)": [
+      "soybeans"
+    ],
+    "aquafaba": [
+      "soybeans"
+    ],
+    "bbq sauce": [
+      "wheat",
+      "soybeans",
+      "mustard"
+    ],
+    "vinegar": [
+      "cereals_gluten",
+      "sulphites"
+    ],
+    "rice vinegar": [
+      "cereals_gluten",
+      "sulphites"
+    ],
+    "apple cider vinegar": [
+      "sulphites"
+    ]
+  },
+  "mixtures": {
+    "sweet basil + mint": [
+      "sweet basil",
+      "mint"
+    ],
+    "chia eggs": [
+      "chia seeds",
+      "water"
+    ],
+    "flax eggs": [
+      "ground flaxseed",
+      "water"
+    ],
+    "flax egg (1 tbsp ground flax + 3 tbsp water)": [
+      "ground flaxseed",
+      "water"
+    ],
+    "milk + lemon juice": [
+      "milk",
+      "lemon juice"
+    ],
+    "milk + vinegar": [
+      "milk",
+      "vinegar"
+    ],
+    "soy sauce + lime": [
+      "soy sauce",
+      "lime juice"
+    ],
+    "saffron + paprika": [
+      "saffron",
+      "paprika"
+    ],
+    "cumin + coriander + cardamom blend": [
+      "cumin",
+      "coriander",
+      "cardamom"
+    ],
+    "aleppo pepper + cayenne (3:1)": [
+      "aleppo pepper",
+      "cayenne pepper"
+    ],
+    "turmeric + paprika": [
+      "turmeric",
+      "paprika"
+    ],
+    "soy sauce + pinch salt": [
+      "soy sauce",
+      "salt"
+    ],
+    "tahini + soy sauce": [
+      "tahini",
+      "soy sauce"
+    ],
+    "sriracha + miso (2:1)": [
+      "sriracha",
+      "miso paste"
+    ],
+    "bbq sauce + soy sauce (2:1)": [
+      "bbq sauce",
+      "soy sauce"
+    ],
+    "paprika in oil": [
+      "paprika",
+      "vegetable oil"
+    ],
+    "annatto oil": [
+      "annatto",
+      "vegetable oil"
+    ],
+    "miso paste + anchovy paste": [
+      "miso paste",
+      "anchovy paste"
+    ],
+    "soy sauce (diluted)": [
+      "soy sauce",
+      "water"
+    ],
+    "baking soda + cream of tartar (1:2)": [
+      "baking soda",
+      "cream of tartar"
+    ],
+    "white sugar + molasses (1 cup + 1 tbsp)": [
+      "sugar",
+      "molasses"
+    ]
+  },
+  "aliases": {
+    "dairy butter": "butter",
+    "fresh garlic": "garlic",
+    "garlic clove": "garlic",
+    "garlic cloves": "garlic",
+    "fresh ginger": "ginger",
+    "fresh grated ginger": "ginger",
+    "almond beverage": "almond milk",
+    "agave syrup": "agave nectar",
+    "flax egg": "flax eggs",
+    "chia egg": "chia eggs",
+    "flaxseed meal": "ground flaxseed",
+    "ground flax": "ground flaxseed",
+    "chickpea water": "aquafaba",
+    "soybean milk": "soy milk",
+    "soya milk": "soy milk",
+    "firm bean curd": "firm tofu",
+    "silken tofu": "tofu",
+    "extra-firm tofu": "extra firm tofu",
+    "chickpea brine": "aquafaba",
+    "sữa bò": "cow milk",
+    "trứng": "eggs",
+    "đậu phộng": "peanuts",
+    "bột mì": "wheat flour",
+    "nước tương": "soy sauce",
+    "dầu mè": "sesame oil",
+    "mè": "sesame",
+    "đậu nành": "soybeans",
+    "tôm": "shrimp",
+    "cua": "crab",
+    "sữa hạnh nhân": "almond milk",
+    "bơ đậu phộng": "peanut butter",
+    "white sugar": "sugar",
+    "mashed banana": "banana"
+  },
+  "guideSearchSources": [
+    "ndsu",
+    "kab-dairy",
+    "bob-flax",
+    "atk-agave",
+    "healthunit",
+    "kab-buttermilk",
+    "hawaii-citrus",
+    "osu-cauliflower",
+    "harvard-quinoa",
+    "csu-tomato",
+    "osu-eggs",
+    "madhava",
+    "bob-arrowroot",
+    "bob-arrowroot-qa",
+    "mccormick-pepper",
+    "atk-pepper",
+    "atk-yogurt",
+    "kikkoman-tamari",
+    "kab-heavy",
+    "psu-substitutes",
+    "mit-tofu",
+    "va-turkey",
+    "ky-cake",
+    "vt-sweet-potato",
+    "mass-pear",
+    "umn-apple"
+  ],
+  "guides": [
+    {
+      "id": "garlic-small-clove-powder",
+      "originals": [
+        "garlic"
+      ],
+      "candidates": [
+        "garlic powder"
+      ],
+      "sourceRef": "ndsu",
+      "ratioStatus": "verified_reference",
+      "methodStatus": "verified_reference",
+      "inputAmount": 1,
+      "inputUnit": "small clove",
+      "outputAmount": 0.125,
+      "outputUnit": "tsp",
+      "contexts": [
+        "seasoning"
+      ],
+      "note": "Small-clove reference only; size matters.",
+      "noteVi": "Chỉ là tham chiếu cho tép tỏi nhỏ; cần xác nhận kích thước.",
+      "method": "Use garlic powder as the seasoning alternative for a small fresh clove.",
+      "methodVi": "Dùng bột tỏi làm gia vị thay cho tép tỏi tươi nhỏ theo lượng tham chiếu."
+    },
+    {
+      "id": "ginger-grated-ground",
+      "originals": [
+        "ginger"
+      ],
+      "candidates": [
+        "ground ginger"
+      ],
+      "sourceRef": "ndsu",
+      "ratioStatus": "verified_reference",
+      "methodStatus": "verified_reference",
+      "inputAmount": 1,
+      "inputUnit": "tbsp",
+      "outputAmount": 0.125,
+      "outputUnit": "tsp",
+      "contexts": [
+        "seasoning"
+      ],
+      "requiredForm": "grated",
+      "note": "Grated fresh ginger reference; flavour changes.",
+      "noteVi": "Tham chiếu cho gừng tươi đã bào; hương vị sẽ khác.",
+      "method": "Use powdered ginger as the alternative to grated fresh ginger; flavour differs.",
+      "methodVi": "Dùng gừng bột thay phần gừng tươi đã bào theo lượng tham chiếu; hương vị khác."
+    },
+    {
+      "id": "breadcrumbs-cracker-crumbs",
+      "originals": [
+        "breadcrumbs"
+      ],
+      "candidates": [
+        "crushed crackers"
+      ],
+      "sourceRef": "ndsu",
+      "ratioStatus": "verified_reference",
+      "methodStatus": "verified_reference",
+      "inputAmount": 1,
+      "inputUnit": "cup",
+      "outputAmount": 0.75,
+      "outputUnit": "cup",
+      "contexts": [
+        "coating"
+      ],
+      "note": "Crumb-volume reference, not whole crackers.",
+      "noteVi": "Tham chiếu theo thể tích vụn bánh, không phải bánh nguyên.",
+      "method": "Use crushed cracker crumbs rather than whole crackers.",
+      "methodVi": "Dùng vụn bánh cracker đã nghiền, không dùng bánh nguyên để đo."
+    },
+    {
+      "id": "buttermilk-plain-yogurt",
+      "originals": [
+        "buttermilk"
+      ],
+      "candidates": [
+        "plain yogurt"
+      ],
+      "sourceRef": "ndsu",
+      "ratioStatus": "verified_reference",
+      "methodStatus": "verified_reference",
+      "inputAmount": 1,
+      "inputUnit": "cup",
+      "outputAmount": 1,
+      "outputUnit": "cup",
+      "contexts": [
+        "baking"
+      ],
+      "note": "Plain yogurt; do not infer the same for sweetened products.",
+      "noteVi": "Sữa chua nguyên vị; không áp dụng tự động cho loại có đường.",
+      "method": "Use plain yogurt in place of the buttermilk in the recipe.",
+      "methodVi": "Dùng sữa chua nguyên vị thay phần buttermilk theo tham chiếu."
+    },
+    {
+      "id": "buttermilk-acidified-milk",
+      "originals": [
+        "buttermilk"
+      ],
+      "candidates": [
+        "milk + lemon juice",
+        "milk + vinegar"
+      ],
+      "sourceRef": "ndsu",
+      "ratioStatus": "verified_reference",
+      "methodStatus": "verified_reference",
+      "inputAmount": 1,
+      "inputUnit": "cup",
+      "outputAmount": 1,
+      "outputUnit": "cup",
+      "recipe": [
+        {
+          "ingredient": "milk",
+          "amount": 0.9375,
+          "unit": "cup"
+        },
+        {
+          "ingredient": "lemon juice or vinegar",
+          "amount": 1,
+          "unit": "tbsp"
+        }
+      ],
+      "contexts": [
+        "baking"
+      ],
+      "method": "Mix milk with the acid and rest for 5–10 minutes.",
+      "methodVi": "Trộn sữa với phần axit rồi để yên 5–10 phút.",
+      "note": "Reference mixture makes one cup; not a milk-allergy alternative.",
+      "noteVi": "Hỗn hợp tham chiếu đủ một cốc; vẫn chứa sữa."
+    },
+    {
+      "id": "egg-flax-baking",
+      "originals": [
+        "eggs",
+        "egg"
+      ],
+      "candidates": [
+        "flax eggs",
+        "flax egg (1 tbsp ground flax + 3 tbsp water)"
+      ],
+      "sourceRef": "bob-flax",
+      "ratioStatus": "verified_reference",
+      "methodStatus": "verified_reference",
+      "inputAmount": 1,
+      "inputUnit": "egg",
+      "outputAmount": 1,
+      "outputUnit": "batch",
+      "recipe": [
+        {
+          "ingredient": "ground flaxseed",
+          "amount": 1,
+          "unit": "tbsp"
+        },
+        {
+          "ingredient": "water",
+          "amount": 3,
+          "unit": "tbsp"
+        }
+      ],
+      "contexts": [
+        "baking"
+      ],
+      "excludeContexts": [
+        "whipping",
+        "egg_main"
+      ],
+      "method": "Combine ground flaxseed and water; leave for about five minutes before mixing into the batter.",
+      "methodVi": "Trộn hạt lanh xay với nước; để khoảng năm phút trước khi trộn vào bột bánh.",
+      "note": "Baking binder; not a whipped-white replacement.",
+      "noteVi": "Dùng kết dính bột bánh; không thay lòng trắng đánh bông."
+    },
+    {
+      "id": "honey-light-agave-baking",
+      "originals": [
+        "honey"
+      ],
+      "candidates": [
+        "agave nectar"
+      ],
+      "sourceRef": "atk-agave",
+      "ratioStatus": "not_established",
+      "methodStatus": "verified_reference",
+      "contexts": [
+        "baking"
+      ],
+      "requiredForm": "light",
+      "note": "Light agave worked in tested rolls/cornbread; numeric conversion was not stated. Amber agave was rejected.",
+      "noteVi": "Agave nhạt màu dùng được trong các mẫu bánh đã thử; bài không công bố tỷ lệ số. Agave màu hổ phách không được khuyến nghị.",
+      "method": "Use light agave in the tested baking role; amber agave is not recommended.",
+      "methodVi": "Dùng agave nhạt màu cho vai trò làm bánh được nguồn thử; không dùng kết quả này cho agave màu hổ phách."
+    },
+    {
+      "id": "lemon-lime-flavour",
+      "originals": [
+        "lemon",
+        "lime"
+      ],
+      "candidates": [
+        "lime",
+        "lemon"
+      ],
+      "sourceRef": "hawaii-citrus",
+      "ratioStatus": "not_established",
+      "methodStatus": "not_established",
+      "contexts": [
+        "seasoning",
+        "cold_sauce"
+      ],
+      "note": "Flavour alternative only; whole-fruit juice yield is not established.",
+      "noteVi": "Chỉ là lựa chọn tạo vị; chưa xác định lượng nước ép của từng quả."
+    },
+    {
+      "id": "rice-cauliflower-example",
+      "originals": [
+        "rice"
+      ],
+      "candidates": [
+        "cauliflower rice"
+      ],
+      "sourceRef": "osu-cauliflower",
+      "ratioStatus": "not_established",
+      "methodStatus": "not_established",
+      "contexts": [
+        "side"
+      ],
+      "note": "Separate cauliflower-side recipe; not a rice-water or cooking-time conversion.",
+      "noteVi": "Là công thức ăn kèm riêng; không xác nhận lượng nước hay thời gian thay cơm."
+    },
+    {
+      "id": "rice-quinoa-example",
+      "originals": [
+        "rice"
+      ],
+      "candidates": [
+        "quinoa"
+      ],
+      "sourceRef": "harvard-quinoa",
+      "ratioStatus": "not_established",
+      "methodStatus": "not_established",
+      "contexts": [
+        "side"
+      ],
+      "note": "Alternative grain; prepare quinoa separately, with its own instructions.",
+      "noteVi": "Lựa chọn hạt khác; chuẩn bị quinoa theo hướng dẫn riêng."
+    },
+    {
+      "id": "tomato-canned-example",
+      "originals": [
+        "tomato"
+      ],
+      "candidates": [
+        "canned tomatoes"
+      ],
+      "sourceRef": "csu-tomato",
+      "ratioStatus": "not_established",
+      "methodStatus": "not_established",
+      "contexts": [
+        "soup",
+        "cooked_sauce"
+      ],
+      "note": "Fresh/canned tomato use has different texture and liquid.",
+      "noteVi": "Cà chua tươi và đóng hộp khác kết cấu và lượng nước."
+    },
+    {
+      "id": "butter-coconut-baking",
+      "originals": [
+        "butter"
+      ],
+      "candidates": [
+        "coconut oil"
+      ],
+      "sourceRef": "kab-dairy",
+      "contexts": [
+        "baking"
+      ],
+      "ratioStatus": "verified_reference",
+      "methodStatus": "verified_reference",
+      "note": "Chỉ cho bột bánh, vỏ bánh hoặc bánh mì; khác vị và kết cấu.",
+      "noteVi": "Chỉ cho bột bánh, vỏ bánh hoặc bánh mì; khác vị và kết cấu.",
+      "inputAmount": 1,
+      "inputUnit": "cup",
+      "outputAmount": 1,
+      "outputUnit": "cup",
+      "method": "Use coconut oil for the butter in the listed bread, pastry or cake applications.",
+      "methodVi": "Dùng dầu dừa thay phần bơ trong các ứng dụng bánh mì, vỏ bánh hoặc bánh ngọt đã nêu."
+    },
+    {
+      "id": "milk-almond-baking",
+      "originals": [
+        "milk"
+      ],
+      "candidates": [
+        "almond milk"
+      ],
+      "sourceRef": "kab-dairy",
+      "contexts": [
+        "baking"
+      ],
+      "ratioStatus": "verified_reference",
+      "methodStatus": "verified_reference",
+      "note": "Sữa thực vật nguyên vị, không đường; cần khớp loại sữa trong công thức.",
+      "noteVi": "Sữa thực vật nguyên vị, không đường; cần khớp loại sữa trong công thức.",
+      "inputAmount": 1,
+      "inputUnit": "cup",
+      "outputAmount": 1,
+      "outputUnit": "cup",
+      "requiredForm": "unsweetened",
+      "method": "Use unflavoured, unsweetened plant milk in the baking milk role.",
+      "methodVi": "Dùng sữa thực vật nguyên vị, không đường cho phần sữa trong bột bánh."
+    },
+    {
+      "id": "milk-oat-baking",
+      "originals": [
+        "milk"
+      ],
+      "candidates": [
+        "oat milk"
+      ],
+      "sourceRef": "kab-dairy",
+      "contexts": [
+        "baking"
+      ],
+      "ratioStatus": "verified_reference",
+      "methodStatus": "verified_reference",
+      "note": "Hướng dẫn chung cho sữa thực vật nguyên vị không đường, không phải hồ sơ nhãn hàng.",
+      "noteVi": "Hướng dẫn chung cho sữa thực vật nguyên vị không đường, không phải hồ sơ nhãn hàng.",
+      "inputAmount": 1,
+      "inputUnit": "cup",
+      "outputAmount": 1,
+      "outputUnit": "cup",
+      "requiredForm": "unsweetened",
+      "method": "Use unflavoured, unsweetened plant milk in the baking milk role.",
+      "methodVi": "Dùng sữa thực vật nguyên vị, không đường cho phần sữa trong bột bánh."
+    },
+    {
+      "id": "milk-coconut-baking",
+      "originals": [
+        "milk"
+      ],
+      "candidates": [
+        "coconut milk"
+      ],
+      "sourceRef": "kab-dairy",
+      "contexts": [
+        "baking"
+      ],
+      "ratioStatus": "verified_reference",
+      "methodStatus": "verified_reference",
+      "note": "Phải là sữa dừa đóng hộp đã lắc đều, không phải nước dừa.",
+      "noteVi": "Phải là sữa dừa đóng hộp đã lắc đều, không phải nước dừa.",
+      "inputAmount": 1,
+      "inputUnit": "cup",
+      "outputAmount": 1,
+      "outputUnit": "cup",
+      "requiredForm": "canned",
+      "method": "Use well-shaken canned coconut milk in the named baking applications.",
+      "methodVi": "Dùng sữa dừa đóng hộp đã lắc đều trong các ứng dụng bánh được nguồn nêu."
+    },
+    {
+      "id": "cream-coconut-option",
+      "originals": [
+        "heavy cream"
+      ],
+      "candidates": [
+        "coconut cream"
+      ],
+      "sourceRef": "kab-heavy",
+      "contexts": [
+        "baking"
+      ],
+      "ratioStatus": "not_established",
+      "methodStatus": "verified_reference",
+      "note": "Chọn coconut cream không đường; bài không xác nhận tỷ lệ số riêng cho lựa chọn này.",
+      "noteVi": "Chọn coconut cream không đường; bài không xác nhận tỷ lệ số riêng cho lựa chọn này.",
+      "method": "Choose unsweetened coconut cream as the plant-based cream option.",
+      "methodVi": "Chọn coconut cream không đường làm lựa chọn kem thực vật."
+    },
+    {
+      "id": "yogurt-coconut-option",
+      "originals": [
+        "greek yogurt"
+      ],
+      "candidates": [
+        "coconut yogurt"
+      ],
+      "sourceRef": "fare-substitutes",
+      "contexts": [
+        "baking",
+        "cold_sauce"
+      ],
+      "ratioStatus": "not_established",
+      "methodStatus": "verified_reference",
+      "note": "Nguồn nêu yogurt thực vật thay yogurt sữa; không xác nhận riêng độ đặc của Greek yogurt hay tỷ lệ.",
+      "noteVi": "Nguồn nêu yogurt thực vật thay yogurt sữa; không xác nhận riêng độ đặc của Greek yogurt hay tỷ lệ.",
+      "method": "Choose coconut-milk yogurt as a milk-yogurt alternative and check its ingredients.",
+      "methodVi": "Chọn yogurt từ sữa dừa làm lựa chọn thay yogurt sữa và kiểm tra thành phần."
+    },
+    {
+      "id": "sourcream-greek-option",
+      "originals": [
+        "sour cream"
+      ],
+      "candidates": [
+        "greek yogurt"
+      ],
+      "sourceRef": "atk-yogurt",
+      "contexts": [
+        "baking",
+        "cold_sauce"
+      ],
+      "ratioStatus": "not_established",
+      "methodStatus": "verified_reference",
+      "note": "Dùng Greek yogurt nguyên béo; không dùng kết quả thử nguội để suy ra phù hợp sốt nóng.",
+      "noteVi": "Dùng Greek yogurt nguyên béo; không dùng kết quả thử nguội để suy ra phù hợp sốt nóng.",
+      "method": "Choose whole-fat Greek yogurt; the source warns that high heat can split it.",
+      "methodVi": "Chọn Greek yogurt nguyên béo; nguồn cảnh báo nhiệt cao có thể làm tách hỗn hợp."
+    },
+    {
+      "id": "sugar-coconut-manufacturer",
+      "originals": [
+        "sugar"
+      ],
+      "candidates": [
+        "coconut sugar"
+      ],
+      "sourceRef": "madhava",
+      "contexts": [
+        "baking"
+      ],
+      "ratioStatus": "verified_reference",
+      "methodStatus": "verified_reference",
+      "note": "Tham chiếu của Madhava cho coconut sugar; chưa xác nhận sản phẩm user đang có.",
+      "noteVi": "Tham chiếu của Madhava cho coconut sugar; chưa xác nhận sản phẩm user đang có.",
+      "inputAmount": 1,
+      "inputUnit": "cup",
+      "outputAmount": 1,
+      "outputUnit": "cup",
+      "requiredForm": "madhava",
+      "method": "Use the manufacturer’s coconut sugar in its refined-sugar role.",
+      "methodVi": "Dùng coconut sugar của nhà sản xuất trong vai trò thay đường tinh luyện theo hướng dẫn hãng."
+    },
+    {
+      "id": "cornstarch-arrowroot",
+      "originals": [
+        "cornstarch"
+      ],
+      "candidates": [
+        "arrowroot powder"
+      ],
+      "sourceRef": "bob-arrowroot-qa",
+      "contexts": [
+        "cooked_sauce"
+      ],
+      "ratioStatus": "verified_reference",
+      "methodStatus": "not_established",
+      "note": "Chỉ vai trò tinh bột làm đặc; không đổi thành bột mì hay hỗn hợp bột.",
+      "noteVi": "Chỉ vai trò tinh bột làm đặc; không đổi thành bột mì hay hỗn hợp bột.",
+      "inputAmount": 1,
+      "inputUnit": "tbsp",
+      "outputAmount": 1,
+      "outputUnit": "tbsp"
+    },
+    {
+      "id": "soy-kikkoman-tamari",
+      "originals": [
+        "soy sauce"
+      ],
+      "candidates": [
+        "tamari"
+      ],
+      "sourceRef": "kikkoman-tamari",
+      "contexts": [
+        "seasoning",
+        "cold_sauce",
+        "cooked_sauce"
+      ],
+      "ratioStatus": "verified_reference",
+      "methodStatus": "not_established",
+      "note": "Tỷ lệ của các sản phẩm Kikkoman được liệt kê; generic tamari không tự được xác nhận cùng sản phẩm.",
+      "noteVi": "Tỷ lệ của các sản phẩm Kikkoman được liệt kê; generic tamari không tự được xác nhận cùng sản phẩm.",
+      "inputAmount": 1,
+      "inputUnit": "tbsp",
+      "outputAmount": 1,
+      "outputUnit": "tbsp",
+      "requiredForm": "kikkoman_pair_confirmed"
+    },
+    {
+      "id": "black-white-pepper",
+      "originals": [
+        "black pepper"
+      ],
+      "candidates": [
+        "white pepper"
+      ],
+      "sourceRef": "mccormick-pepper",
+      "contexts": [
+        "seasoning"
+      ],
+      "ratioStatus": "not_established",
+      "methodStatus": "verified_reference",
+      "note": "Có lựa chọn thay vị; nguồn không công bố tỷ lệ đo.",
+      "noteVi": "Có lựa chọn thay vị; nguồn không công bố tỷ lệ đo.",
+      "method": "White pepper is an alternative seasoning; taste and appearance differ.",
+      "methodVi": "Tiêu trắng là lựa chọn gia vị thay thế; vị và màu sẽ khác."
+    },
+    {
+      "id": "white-black-pepper",
+      "originals": [
+        "white pepper"
+      ],
+      "candidates": [
+        "black pepper"
+      ],
+      "sourceRef": "atk-pepper",
+      "contexts": [
+        "seasoning"
+      ],
+      "ratioStatus": "not_established",
+      "methodStatus": "verified_reference",
+      "note": "Chỉ thử ở lượng nhỏ; món dùng nhiều tiêu trắng có khác vị rõ, không xác nhận thay ngang toàn cục.",
+      "noteVi": "Chỉ thử ở lượng nhỏ; món dùng nhiều tiêu trắng có khác vị rõ, không xác nhận thay ngang toàn cục.",
+      "method": "Limit this reference to small seasoning amounts; the soup test had a noticeable flavour difference.",
+      "methodVi": "Chỉ tham chiếu cho lượng gia vị nhỏ; thử nghiệm súp dùng nhiều có khác vị rõ."
+    },
+    {
+      "id": "egg-aquafaba",
+      "originals": [
+        "eggs",
+        "egg"
+      ],
+      "candidates": [
+        "aquafaba (3 tbsp)",
+        "aquafaba"
+      ],
+      "sourceRef": "osu-eggs",
+      "contexts": [
+        "baking",
+        "whipping"
+      ],
+      "ratioStatus": "verified_reference",
+      "methodStatus": "not_established",
+      "note": "Phải là nước từ đậu gà theo nguồn; không mặc định mọi nước đậu giống nhau.",
+      "noteVi": "Phải là nước từ đậu gà theo nguồn; không mặc định mọi nước đậu giống nhau.",
+      "inputAmount": 1,
+      "inputUnit": "egg",
+      "outputAmount": 3,
+      "outputUnit": "tbsp",
+      "requiredForm": "chickpea"
+    },
+    {
+      "id": "chicken-tofu-example",
+      "originals": [
+        "chicken"
+      ],
+      "candidates": [
+        "tofu"
+      ],
+      "sourceRef": "mit-tofu",
+      "contexts": [
+        "side"
+      ],
+      "ratioStatus": "not_established",
+      "methodStatus": "not_established",
+      "note": "Ví dụ dùng đậu phụ chế biến riêng; chưa xác nhận lượng hay thời gian thay gà sống.",
+      "noteVi": "Ví dụ dùng đậu phụ chế biến riêng; chưa xác nhận lượng hay thời gian thay gà sống."
+    },
+    {
+      "id": "chicken-turkey-salad",
+      "originals": [
+        "chicken"
+      ],
+      "candidates": [
+        "turkey"
+      ],
+      "sourceRef": "va-turkey",
+      "contexts": [
+        "cold_sauce"
+      ],
+      "ratioStatus": "not_established",
+      "methodStatus": "not_established",
+      "note": "Chỉ là salad với thịt đã chín; không suy ra cùng thời gian nấu thịt sống.",
+      "noteVi": "Chỉ là salad với thịt đã chín; không suy ra cùng thời gian nấu thịt sống."
+    },
+    {
+      "id": "carrot-zucchini-cake",
+      "originals": [
+        "carrot"
+      ],
+      "candidates": [
+        "zucchini"
+      ],
+      "sourceRef": "ky-cake",
+      "contexts": [
+        "baking"
+      ],
+      "ratioStatus": "not_established",
+      "methodStatus": "not_established",
+      "note": "Ví dụ bánh với bí ngòi bào; chỉ tham chiếu công thức riêng, không gán tỷ lệ toàn cục.",
+      "noteVi": "Ví dụ bánh với bí ngòi bào; chỉ tham chiếu công thức riêng, không gán tỷ lệ toàn cục."
+    },
+    {
+      "id": "potato-sweet-potato-salad",
+      "originals": [
+        "potato"
+      ],
+      "candidates": [
+        "sweet potato"
+      ],
+      "sourceRef": "vt-sweet-potato",
+      "contexts": [
+        "cold_sauce"
+      ],
+      "ratioStatus": "not_established",
+      "methodStatus": "not_established",
+      "note": "Ví dụ salad khoai lang; cần cách chuẩn bị riêng, chưa có quy đổi cho mọi món.",
+      "noteVi": "Ví dụ salad khoai lang; cần cách chuẩn bị riêng, chưa có quy đổi cho mọi món."
+    },
+    {
+      "id": "apple-pear-crisp",
+      "originals": [
+        "apple"
+      ],
+      "candidates": [
+        "pear"
+      ],
+      "sourceRef": "mass-pear",
+      "contexts": [
+        "baking"
+      ],
+      "ratioStatus": "not_established",
+      "methodStatus": "not_established",
+      "note": "Lê thái lát dùng trong công thức crisp đã nêu; không coi khối lượng quả là tương đương.",
+      "noteVi": "Lê thái lát dùng trong công thức crisp đã nêu; không coi khối lượng quả là tương đương."
+    },
+    {
+      "id": "banana-apple-pancake",
+      "originals": [
+        "banana"
+      ],
+      "candidates": [
+        "apple"
+      ],
+      "sourceRef": "umn-apple",
+      "contexts": [
+        "baking"
+      ],
+      "ratioStatus": "not_established",
+      "methodStatus": "not_established",
+      "note": "Biến thể trái cây trong pancake; không thay đổi độ chín hoặc lượng theo suy đoán.",
+      "noteVi": "Biến thể trái cây trong pancake; không thay đổi độ chín hoặc lượng theo suy đoán."
+    },
+    {
+      "id": "egg-banana-baking",
+      "originals": [
+        "egg",
+        "eggs"
+      ],
+      "candidates": [
+        "mashed banana"
+      ],
+      "sourceRef": "fare-substitutes",
+      "contexts": [
+        "baking"
+      ],
+      "ratioStatus": "verified_reference",
+      "methodStatus": "verified_reference",
+      "note": "Thay một quả trứng trong bột bánh; có thể có vị chuối.",
+      "noteVi": "Thay một quả trứng trong bột bánh; có thể có vị chuối.",
+      "inputAmount": 1,
+      "inputUnit": "egg",
+      "outputAmount": 0.25,
+      "outputUnit": "cup",
+      "method": "Use mashed banana in the egg role in baking; expect banana flavour.",
+      "methodVi": "Dùng chuối nghiền cho vai trò trứng trong bột bánh; có thể có vị chuối."
+    },
+    {
+      "id": "egg-applesauce-baking",
+      "originals": [
+        "egg",
+        "eggs"
+      ],
+      "candidates": [
+        "applesauce"
+      ],
+      "sourceRef": "fare-substitutes",
+      "contexts": [
+        "baking"
+      ],
+      "ratioStatus": "not_established",
+      "methodStatus": "not_established",
+      "note": "Nguồn cần applesauce không đường kèm baking powder; không coi applesauce đơn độc là cùng công thức.",
+      "noteVi": "Nguồn cần applesauce không đường kèm baking powder; không coi applesauce đơn độc là cùng công thức."
+    }
+  ],
+  "ingredientSourceRefs": {
+    "rice milk": [
+      "fare-substitutes"
+    ],
+    "soy milk": [
+      "fare-substitutes"
+    ],
+    "almond milk": [
+      "fare-substitutes"
+    ],
+    "coconut milk": [
+      "fare-substitutes"
+    ],
+    "cashew milk": [
+      "fare-substitutes"
+    ],
+    "oat milk": [
+      "fare-substitutes"
+    ],
+    "coconut yogurt": [
+      "fare-substitutes"
+    ],
+    "sunflower seed butter": [
+      "fare-substitutes"
+    ],
+    "soy butter": [
+      "fare-substitutes"
+    ],
+    "tahini": [
+      "fare-substitutes"
+    ],
+    "almond butter": [
+      "fare-substitutes"
+    ],
+    "applesauce": [
+      "fare-substitutes"
+    ],
+    "mashed banana": [
+      "fare-substitutes"
+    ],
+    "flax eggs": [
+      "fare-substitutes"
+    ],
+    "flax egg (1 tbsp ground flax + 3 tbsp water)": [
+      "fare-substitutes"
+    ]
+  },
+  "specificEvidenceNeeds": {
+    "oats": [
+      "cereals_gluten"
+    ],
+    "rolled oats": [
+      "cereals_gluten"
+    ],
+    "oat flour": [
+      "cereals_gluten"
+    ],
+    "oat bran": [
+      "cereals_gluten"
+    ],
+    "oatmeal": [
+      "cereals_gluten"
+    ]
+  }
+}

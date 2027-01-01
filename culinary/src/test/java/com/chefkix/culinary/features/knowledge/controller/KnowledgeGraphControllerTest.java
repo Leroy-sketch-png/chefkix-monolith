@@ -21,6 +21,7 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -28,6 +29,23 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 class KnowledgeGraphControllerTest {
+    @Test
+    void unauthenticatedPhotoSubstitutionReturnsNoCandidatesWithoutReadingAProfile() {
+        var profiles = mock(ProfileProvider.class);
+        var controller = new KnowledgeGraphController(
+                new KnowledgeGraphService(
+                        mock(KnowledgeIngredientRepository.class),
+                        mock(KnowledgeTechniqueRepository.class)),
+                profiles);
+        var request = new PhotoSubstitutionRequest("Lemon", "", List.of("Lemon"), List.of(), List.of());
+
+        var response = controller.resolvePhotoSubstitutions(request, null).getData();
+
+        assertEquals("allergen_profile_unavailable", response.status());
+        assertTrue(response.candidates().isEmpty());
+        verifyNoInteractions(profiles);
+    }
+
     @Test
     void savedMilkProfileFiltersGheeEvenWhenClientSendsAnEmptyList() {
         var ingredients = mock(KnowledgeIngredientRepository.class);
@@ -41,8 +59,8 @@ class KnowledgeGraphControllerTest {
                         KnowledgeIngredient.Substitution.builder().alternative("Coconut oil").build())).build();
         var ghee = KnowledgeIngredient.builder().name("Ghee").canonicalName("ghee")
                 .allergenFlags(List.of("milk")).build();
-        when(ingredients.searchByNameOrAlias("^\\QButter\\E$")).thenReturn(List.of(butter));
-        when(ingredients.searchByNameOrAlias("^\\QGhee\\E$")).thenReturn(List.of(ghee));
+        when(ingredients.findAll()).thenReturn(List.of(butter, ghee));
+
         var request = new PhotoSubstitutionRequest("Butter", "", List.of("Butter"), List.of(), List.of());
 
         when(profiles.findAllergenFlags("cook")).thenReturn(Optional.of(List.of()));

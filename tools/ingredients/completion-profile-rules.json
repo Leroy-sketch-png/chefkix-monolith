@@ -1,0 +1,177 @@
+{
+  "schema": "chefkix.ingredient-completion-rules.v1",
+  "scope": ["cashew cream", "chia eggs", "flax eggs", "milk + lemon juice", "milk + vinegar", "oat cream", "soy sauce + lime", "thai basil", "tomato sauce (reduced)"],
+  "externalProfiles": [
+    {
+      "id": "manufacturer:ecomil:cashew-cuisine-bio-200ml",
+      "ingredient": "cashew cream",
+      "kind": "manufacturer_label",
+      "title": "Ecomil Cuisine Cashew Bio 200 ml — cooking cream, 7% cashew",
+      "sourceKey": "ecomil-cashew-cuisine",
+      "basis": "100 g",
+      "brand": "Ecomil",
+      "ingredients": "Water, cashew (7%), sunflower oil, arabic gum, xanthan gum, sea salt",
+      "note": "Hồ sơ đúng sản phẩm kem nấu ăn Ecomil. Có dầu và chất ổn định; không đại diện cho kem hạt điều tự xay chỉ với nước.",
+      "sourceValues": {"energy_kcal": 93, "fat_total": 8.3, "carbohydrate_available": 2.8, "protein_total": 1.3, "salt": 0.3},
+      "sourceLabels": {"energy_kcal": "Energy", "fat_total": "Fat", "carbohydrate_available": "Carbohydrate", "protein_total": "Protein", "salt": "Salt"}
+    },
+    {
+      "id": "manufacturer:oatly:creamy-oat-250ml-gb",
+      "ingredient": "oat cream",
+      "kind": "manufacturer_label",
+      "title": "Oatly Creamy Oat 250 ml — cooking cream, oats 9%",
+      "sourceKey": "oatly-creamy-oat",
+      "basis": "100 ml",
+      "brand": "Oatly",
+      "ingredients": "Water, rapeseed oil, oats (9%), E472e, xanthan gum, salt",
+      "note": "Hồ sơ nhãn Oatly Creamy Oat bản UK 250 ml; không phải oat milk hay coffee creamer. Cơ sở nguồn là 100 ml.",
+      "sourceValues": {"energy_kcal": 149, "fat_total": 13, "carbohydrate_available": 5.9, "protein_total": 0.9, "salt": 0.12},
+      "sourceLabels": {"energy_kcal": "Energy", "fat_total": "Fat", "carbohydrate_available": "Carbohydrates", "protein_total": "Protein", "salt": "Salt"}
+    },
+    {
+      "id": "thai-fcd:2025:N37",
+      "ingredient": "thai basil",
+      "kind": "food_composition",
+      "title": "Thai FCD N37 — Horapha leaves / โหระพา, ใบ",
+      "sourceKey": "thaifcd-252",
+      "basis": "100 g edible portion",
+      "sourceFoodCode": "N37",
+      "sourceEnglishName": "Sweet basil, leaves",
+      "sourceThaiName": "โหระพา, ใบ",
+      "scientificName": "Ocimum basilicum",
+      "note": "Đối chiếu tên địa phương Horapha trong Thai FCD N37. N157 là basil Ý và được loại riêng. Nguồn không ghi giống thyrsiflora cụ thể. Carbohydrate là loại available, không gán thành total carbohydrate USDA.",
+      "attribution": "Institute of Nutrition, Mahidol University (2025), Thai Food Composition Database, Online version 3, August 2025. Non-commercial source use with acknowledgement.",
+      "sourceValues": {"energy_calculated": 32, "fat_total": 0.22, "carbohydrate_available": 2.56, "protein_total": 2.89, "sodium": 26, "iron": 2.84},
+      "sourceLabels": {"energy_calculated": "Energy, by calculation", "fat_total": "Fat, total", "carbohydrate_available": "Carbohydrate, available", "protein_total": "Protein, total", "sodium": "Sodium", "iron": "Iron"}
+    }
+  ],
+  "recipes": [
+    {
+      "id": "recipe:bbc-good-food:cashew-cream:100g-200ml",
+      "ingredient": "cashew cream",
+      "title": "Homemade cashew cream — BBC Good Food, 100 g raw cashews + 200 ml blending water",
+      "sourceKey": "bbc-cashew-preparation",
+      "matchesSeedQuantities": false,
+      "matchesSeedPreparation": true,
+      "requiresProcessingRetention": true,
+      "publishedYieldMilliliters": 300,
+      "soakingWaterMilliliters": 300,
+      "soakingWaterDiscarded": true,
+      "note": "Đúng cách làm tự xay hạt điều đã ngâm trong seed. Tác giả dùng 100 g hạt sống trước ngâm, ngâm rồi chắt bỏ nước, thêm 200 ml nước để xay; công bố khoảng 300 ml kem. Chọn bản không thêm muối tùy chọn. Các số dinh dưỡng dưới đây chỉ cộng hạt sống trước ngâm và nước thêm để xay; chưa hiệu chỉnh chất hòa tan mất vào nước ngâm, nước hấp thụ hoặc gram kem sau xay. Không coi tổng này là dinh dưỡng thành phẩm đo thực tế.",
+      "components": [
+        {"name": "raw cashews, weighed before soaking", "fdcId": 170162, "publishedGrams": 100},
+        {"name": "water added for blending", "fdcId": 173647, "portionId": 93025, "milliliters": 200}
+      ]
+    },
+    {
+      "id": "recipe:jessica-gavin:flax-egg:7g-45ml",
+      "ingredient": "flax eggs",
+      "title": "Flax egg — 7 g ground flaxseed + 45 ml water",
+      "sourceKey": "jessica-egg-substitutes",
+      "matchesSeedQuantities": true,
+      "note": "Công thức nguồn phù hợp 1 tbsp flax + 3 tbsp water trong seed. Dùng dạng xay. Giá trị tính cho toàn bộ đầu vào của một mẻ, chưa phải phép đo hỗn hợp.",
+      "components": [
+        {"name": "ground flaxseed", "fdcId": 169414, "portionId": 84818, "count": 1, "declaredGrams": 7},
+        {"name": "water", "fdcId": 173647, "portionId": 93025, "milliliters": 45}
+      ]
+    },
+    {
+      "id": "recipe:jessica-gavin:chia-egg:13g-45ml",
+      "ingredient": "chia eggs",
+      "title": "Chia egg — 13 g chia seeds + 45 ml water",
+      "sourceKey": "jessica-egg-substitutes",
+      "matchesSeedQuantities": true,
+      "note": "Công thức của Jessica Gavin ghi 1 tbsp chia là 13 g và 3 tbsp nước là 45 ml. Khối lượng chia lấy từ tác giả, không mượn khối lượng thìa hạt lanh.",
+      "components": [
+        {"name": "chia seeds", "fdcId": 170554, "publishedGrams": 13},
+        {"name": "water", "fdcId": 173647, "portionId": 93025, "milliliters": 45}
+      ]
+    },
+    {
+      "id": "recipe:chefkix:milk-lemon:whole-with-vitamin-d",
+      "ingredient": "milk + lemon juice",
+      "title": "1 cup whole milk with vitamin D + 1 tbsp raw lemon juice",
+      "sourceKey": "king-arthur-buttermilk",
+      "matchesSeedQuantities": true,
+      "note": "Đúng lượng seed: một cốc sữa cộng một thìa nước chanh, không phải đổ sữa cho vừa tổng một cốc. Hồ sơ sữa 3,25% béo có bổ sung vitamin D.",
+      "components": [
+        {"name": "whole milk, with vitamin D", "fdcId": 171265, "portionId": 88314, "count": 1},
+        {"name": "lemon juice, raw", "fdcId": 167747, "portionId": 81887, "cupFraction": "1/16"}
+      ]
+    },
+    {
+      "id": "recipe:chefkix:milk-lemon:whole-unfortified",
+      "ingredient": "milk + lemon juice",
+      "title": "1 cup unfortified whole milk + 1 tbsp raw lemon juice",
+      "sourceKey": "king-arthur-buttermilk",
+      "matchesSeedQuantities": true,
+      "note": "Cùng lượng seed, nhưng dùng sữa nguyên kem không bổ sung vitamin A/D. Giữ thành lựa chọn nguồn riêng.",
+      "components": [
+        {"name": "whole milk, unfortified", "fdcId": 172217, "portionId": 90101, "count": 1},
+        {"name": "lemon juice, raw", "fdcId": 167747, "portionId": 81887, "cupFraction": "1/16"}
+      ]
+    },
+    {
+      "id": "recipe:chefkix:milk-vinegar:whole-with-vitamin-d",
+      "ingredient": "milk + vinegar",
+      "title": "1 cup whole milk with vitamin D + 1 tbsp distilled vinegar",
+      "sourceKey": "king-arthur-buttermilk",
+      "matchesSeedQuantities": true,
+      "note": "Tỷ lệ seed được giữ nguyên. Cốc sữa 244 g và thìa giấm 14,9 g đều có dòng khẩu phần USDA cụ thể.",
+      "components": [
+        {"name": "whole milk, with vitamin D", "fdcId": 171265, "portionId": 88314, "count": 1},
+        {"name": "distilled vinegar", "fdcId": 172237, "portionId": 90136, "count": 1}
+      ]
+    },
+    {
+      "id": "recipe:chefkix:milk-vinegar:whole-unfortified",
+      "ingredient": "milk + vinegar",
+      "title": "1 cup unfortified whole milk + 1 tbsp distilled vinegar",
+      "sourceKey": "king-arthur-buttermilk",
+      "matchesSeedQuantities": true,
+      "note": "Giữ riêng sữa nguyên kem không bổ sung vitamin A/D; không tự chọn thay cho loại sữa người dùng đang có.",
+      "components": [
+        {"name": "whole milk, unfortified", "fdcId": 172217, "portionId": 90101, "count": 1},
+        {"name": "distilled vinegar", "fdcId": 172237, "portionId": 90136, "count": 1}
+      ]
+    },
+    {
+      "id": "recipe:bitemybun:soy-lime:shoyu-1-1",
+      "ingredient": "soy sauce + lime",
+      "title": "Published soy–lime variant 1:1 by volume — shoyu + raw lime juice",
+      "sourceKey": "soy-lime-published-variant",
+      "matchesSeedQuantities": false,
+      "note": "Tỷ lệ 1:1 là biến thể được tác giả công bố cho sốt ponzu thay thế, không phải tỷ lệ có sẵn trong seed hay kết luận thay được nước mắm trong mọi món. Chỉ tính khi bạn chọn đúng biến thể này.",
+      "components": [
+        {"name": "soy sauce, shoyu", "fdcId": 174277, "portionId": 94068, "count": 1},
+        {"name": "lime juice, raw", "fdcId": 168156, "portionId": 82572, "cupFraction": "1/16"}
+      ]
+    },
+    {
+      "id": "recipe:bitemybun:soy-lime:tamari-1-1",
+      "ingredient": "soy sauce + lime",
+      "title": "Published soy–lime variant 1:1 by volume — tamari + raw lime juice",
+      "sourceKey": "soy-lime-published-variant",
+      "matchesSeedQuantities": false,
+      "note": "Chọn tamari thay cho shoyu tạo một hồ sơ thành phần khác. Biến thể 1:1 được chọn rõ ràng, không gán tự động cho mọi hỗn hợp soy sauce + lime.",
+      "components": [
+        {"name": "soy sauce, tamari", "fdcId": 174278, "portionId": 94072, "count": 1},
+        {"name": "lime juice, raw", "fdcId": 168156, "portionId": 82572, "cupFraction": "1/16"}
+      ]
+    }
+  ],
+  "processes": [
+    {
+      "id": "process:land-o-lakes:tomato-sauce-reduced:half-volume",
+      "ingredient": "tomato sauce (reduced)",
+      "title": "Tomato sauce cooked down — published 1/2 cup to 1/4 cup variant",
+      "sourceKey": "land-o-lakes-reduced-sauce",
+      "fdcId": 170054,
+      "portionId": 85971,
+      "inputCupFraction": "1/2",
+      "outputCups": 0.25,
+      "outputGrams": null,
+      "note": "Nguồn công bố giảm thể tích một nửa. Đây là biến thể cụ thể; ratio 3.0 trong seed là tỷ lệ thay thế và không xác định lượng nước mất. Không biến thể tích sau cô thành gram hoặc mượn hồ sơ reduced-sodium. Chưa tính dinh dưỡng thành phẩm khi chưa có khối lượng sau cô và mô hình lưu giữ dinh dưỡng."
+    }
+  ]
+}

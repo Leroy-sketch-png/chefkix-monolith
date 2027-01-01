@@ -1,0 +1,249 @@
+{
+  "scope": "Local verification, synthetic identities; no deployment, paid provider, FDC food records or human study",
+  "workspace": {
+    "chefkix-monolith": {
+      "head": "0c1acd7e09558ece3162eff39c6af0aac79b0579",
+      "testedTreeMatches": true,
+      "tree": "23b2bf301a774e19f332820a9fe4eb8976054a5e"
+    },
+    "chefkix-fe": {
+      "head": "b956835692ecdcd467b7438a542703c28d4787c1",
+      "testedTreeMatches": true,
+      "tree": "a45c193895c2d82877741c9faf90d5a04ca9f68c"
+    },
+    "chefkix-ai-service": {
+      "head": "a035808cd69b0630b2c1062f51fc5a12fb97d9b3",
+      "testedTreeMatches": true,
+      "tree": "9cd3cc75262bdad16e8cc23ad0fad5d54535f31e"
+    },
+    "chefkix-infrastructure": {
+      "head": "df4d6daff32882e54de3185f3dee55497c7affb9"
+    }
+  },
+  "sourceComparison": {
+    "monolith": {
+      "matched": 892,
+      "missingEvidenceOnly": 13,
+      "different": 0,
+      "invalidSnapshot": 0
+    },
+    "fe": {
+      "matched": 1313,
+      "missingEvidenceOnly": 0,
+      "different": 0,
+      "invalidSnapshot": 0
+    },
+    "ai": {
+      "matched": 180,
+      "missingEvidenceOnly": 0,
+      "different": 0,
+      "invalidSnapshot": 0
+    }
+  },
+  "regression": {
+    "monolith": {
+      "tests": 724,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 20,
+      "suites": 145
+    },
+    "fe": {
+      "skipped": 21,
+      "passed": 2052,
+      "total": 2073
+    },
+    "ai": {
+      "passed": 1043,
+      "skipped": 20,
+      "warnings": 2,
+      "excluded": [
+        "test_artifact_backed_graph_provider.py"
+      ]
+    },
+    "calibrationFocused": {
+      "passed": 88,
+      "skipped": 5,
+      "warnings": 2
+    },
+    "scanHandoff": {
+      "passed": 45,
+      "total": 45
+    },
+    "graphProxyTests": 13,
+    "productionBuild": {
+      "proxy-build": 0,
+      "proxy-assets": 0
+    }
+  },
+  "m01": {
+    "apiCasesPassed": true,
+    "graphAndProfilesUnchanged": true,
+    "exactPairDisplayed": true,
+    "unresolvedPairWithheld": true
+  },
+  "m02": {
+    "checks": {
+      "apiCasesPassed": true,
+      "graphAndProfilesUnchanged": true,
+      "profileUpdatesPassed": true,
+      "browserCompleted": true,
+      "browserPositiveAndWithheld": true
+    },
+    "profiles": {
+      "empty": {
+        "attempts": 26,
+        "outcomes": {
+          "suggestion_visible": 13,
+          "wrong_or_out_of_scope": 4,
+          "no_candidate": 9
+        },
+        "dispositions": {
+          "target_and_graph_source_match": 13,
+          "no_visible_substitute": 13
+        },
+        "strict_matches_under_3000_ms": 13,
+        "strict_matches_at_or_above_3000_ms": 0,
+        "strict_match_machine_time": {
+          "n": 13,
+          "median_ms": 782,
+          "p95_ms": 1140,
+          "min_ms": 674,
+          "max_ms": 1140
+        },
+        "strict_match_viewport_time_including_automation": {
+          "n": 13,
+          "median_ms": 1012,
+          "p95_ms": 1649,
+          "min_ms": 890,
+          "max_ms": 1649
+        },
+        "strict_matches_with_automated_scroll": 0
+      },
+      "peanuts": {
+        "attempts": 1,
+        "outcomes": {
+          "constraint_evidence_incomplete": 1
+        },
+        "dispositions": {
+          "no_visible_substitute": 1
+        },
+        "strict_matches_under_3000_ms": 0,
+        "strict_matches_at_or_above_3000_ms": 0,
+        "strict_match_machine_time": {
+          "n": 0,
+          "median_ms": null,
+          "p95_ms": null,
+          "min_ms": null,
+          "max_ms": null
+        },
+        "strict_match_viewport_time_including_automation": {
+          "n": 0,
+          "median_ms": null,
+          "p95_ms": null,
+          "min_ms": null,
+          "max_ms": null
+        },
+        "strict_matches_with_automated_scroll": 0
+      }
+    }
+  },
+  "assisted": {
+    "checks": {
+      "apiCasesPassed": true,
+      "graphAndProfilesUnchanged": true,
+      "profileUpdatesPassed": true,
+      "t08SyntheticApi": true,
+      "browserCompleted": true,
+      "assistedCompleted": true,
+      "t08SyntheticBrowser": true
+    },
+    "outcomes": {
+      "suggestion_visible": 8
+    },
+    "t08SyntheticCases": 4
+  },
+  "provenance": {
+    "checks": {
+      "apiCasesPassed": true,
+      "graphAndProfilesUnchanged": true,
+      "unknownIdentityRefused": true,
+      "browserHashesVisible": true,
+      "auditResponsesStable": true,
+      "auditMongoUnchanged": true,
+      "auditRedisUnchanged": true,
+      "auditControlsDetected": true,
+      "provenanceRoutesStable": true,
+      "serverManifestMatches": true
+    },
+    "mutationAudit": {
+      "collectionCount": 60,
+      "changedCollections": [],
+      "mongoProfileCommands": {
+        "find": 23,
+        "aggregate": 2
+      },
+      "mongoWrites": [],
+      "mongoUnknown": [],
+      "mongoProfileEntries": 25,
+      "redisDelta": {
+        "cmdstat_auth": 3,
+        "cmdstat_info": 1,
+        "cmdstat_keys": 2
+      },
+      "redisKeysUnchanged": true,
+      "mongoControl": {
+        "operations": [
+          "insert",
+          "remove"
+        ],
+        "detected": true
+      },
+      "redisControl": true,
+      "responseBefore": "eb6cceeb944d122070344612f0792992077b9d0d811c33277cbeab876fb0061d",
+      "responseDuring": [
+        "eb6cceeb944d122070344612f0792992077b9d0d811c33277cbeab876fb0061d",
+        "eb6cceeb944d122070344612f0792992077b9d0d811c33277cbeab876fb0061d",
+        "eb6cceeb944d122070344612f0792992077b9d0d811c33277cbeab876fb0061d"
+      ]
+    }
+  },
+  "t10": {
+    "startTime": "2026-12-22T15:52:19.584Z",
+    "duration": 34123.666,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0,
+    "localRecordings": 6
+  },
+  "t11": {
+    "monolith": {
+      "paths": 77,
+      "binaryFiles": 0,
+      "replayTreeMatches": true,
+      "patternFindings": 0,
+      "localAbsolutePaths": 0
+    },
+    "fe": {
+      "paths": 41,
+      "binaryFiles": 0,
+      "replayTreeMatches": true,
+      "patternFindings": 0,
+      "localAbsolutePaths": 0
+    },
+    "ai": {
+      "paths": 1,
+      "binaryFiles": 0,
+      "replayTreeMatches": true,
+      "patternFindings": 0,
+      "localAbsolutePaths": 0
+    }
+  },
+  "artifacts": {
+    "nextBuildId": "tpJ7Wu2rUBjVilegwSz9A",
+    "workspaceCatalogSha256": "89b8ba22ab73ccad1c4de4d55706ff6efdf45f071ec5929934be7b73b0f74e75",
+    "jarSha256": "2e2d041bf9a2de6276f3211d4ba47cfee1f848adfc85e2c64290b9803baf440f",
+    "yoloSha256": "06e0965c4ab1530a3e2e82914c204556f4e3f9ad653775874e1e46344272311f"
+  }
+}

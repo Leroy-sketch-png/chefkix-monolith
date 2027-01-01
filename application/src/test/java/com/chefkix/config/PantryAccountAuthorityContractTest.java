@@ -54,7 +54,7 @@ class PantryAccountAuthorityContractTest {
 
             for (String user : List.of("first", "second")) {
                 when(profiles.findByUserId(user))
-                        .thenReturn(Optional.of(UserProfile.builder().userId(user).build()));
+                        .thenReturn(Optional.of(UserProfile.builder().userId(user).allergenFlags(List.of()).build()));
             }
             when(settings.findByUserId("first")).thenReturn(Optional.empty());
             when(settings.findByUserId("second")).thenReturn(saved("second", List.of("vegetarian")));

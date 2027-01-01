@@ -1,5 +1,9 @@
 # Iron Chef — MEMBER backlog
 
+## Kiểm chứng cục bộ 22/12/2026
+
+[Biên nhận kiểm chứng mới](evidence/member-fulfillment-20261222/README.md) ghi kết quả M-01, M-02, Scan → Cook Now và các cổng C5. Bản sửa nguồn đã được kiểm tra trên bản sao cô lập. Các cổng cần runtime phát hành, nhà cung cấp thật hoặc quyết định của LEAD/HUMAN tiếp tục mở. Chưa triển khai hoặc công bố.
+
 **Active: 2026-12-12.** MEMBER owns design, implementation, diagnosis, verification and integration of the graph-to-explanation and image-flow items below. [LEAD owns the independent research comparison](BACKLOG_LEAD.md). The [previous board at `e0be238`](https://github.com/Leroy-sketch-png/chefkix-monolith/blob/e0be2386d899f953ad8e2ad66802e3676209d00b/BACKLOG_MEMBER.md) is history, not an approval gate.
 
 **ID note:** Local M-01–M-03 labels are execution items; strategy §17's proposed M-A–M-I packages are separate and must not be conflated.
