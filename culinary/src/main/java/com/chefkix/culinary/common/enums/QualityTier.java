@@ -33,4 +33,10 @@ public enum QualityTier {
         }
         return null;
     }
+
+    // Mirrors the scoring service's _compute_tier; legacy missing scores could deserialize as zero.
+    public boolean matchesScore(Integer score) {
+        if (score == null || score < 0 || score > 100) return false;
+        return this == (score >= 85 ? FOOLPROOF : score >= 65 ? GOOD : score >= 40 ? NEEDS_WORK : DRAFT_QUALITY);
+    }
 }
