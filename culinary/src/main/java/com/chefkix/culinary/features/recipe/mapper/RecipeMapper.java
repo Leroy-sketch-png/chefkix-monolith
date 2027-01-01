@@ -14,11 +14,26 @@ import org.mapstruct.*;
         collectionMappingStrategy = CollectionMappingStrategy.ADDER_PREFERRED)
 public interface RecipeMapper {
 
+    @Named("consistentQualityScore")
+    default Integer consistentQualityScore(Recipe recipe) {
+        return recipe.getQualityTier() != null && recipe.getQualityTier().matchesScore(recipe.getQualityScore())
+                ? recipe.getQualityScore() : null;
+    }
+
+    @Named("consistentQualityTier")
+    default String consistentQualityTier(Recipe recipe) {
+        return consistentQualityScore(recipe) == null ? null : recipe.getQualityTier().name();
+    }
+
     Recipe toRecipe(RecipeRequest request);
     @Mapping(target = "recipeStatus", source = "status")
     @Mapping(target = "author", expression = "java(com.chefkix.culinary.features.recipe.service.PlatformEditorialAuthor.response(recipe))")
+    @Mapping(target = "qualityScore", source = "recipe", qualifiedByName = "consistentQualityScore")
+    @Mapping(target = "qualityTier", source = "recipe", qualifiedByName = "consistentQualityTier")
     RecipeDetailResponse toRecipeDetailResponse(Recipe recipe);
     @Mapping(target = "author", expression = "java(com.chefkix.culinary.features.recipe.service.PlatformEditorialAuthor.response(recipe))")
+    @Mapping(target = "qualityScore", source = "recipe", qualifiedByName = "consistentQualityScore")
+    @Mapping(target = "qualityTier", source = "recipe", qualifiedByName = "consistentQualityTier")
     RecipeSummaryResponse toRecipeSummaryResponse(Recipe recipe);
 
     @Mapping(target = "steps", ignore = true)

@@ -452,9 +452,10 @@ public class AiIntegrationService {
 
             AIQualityScoreResponse response = aiRestClient.scoreRecipeQuality(request);
             if (response != null) {
+                var tier = com.chefkix.culinary.common.enums.QualityTier.fromValue(response.getTier());
+                if (tier == null || !tier.matchesScore(response.getOverallScore())) return false;
                 recipe.setQualityScore(response.getOverallScore());
-                recipe.setQualityTier(
-                        com.chefkix.culinary.common.enums.QualityTier.fromValue(response.getTier()));
+                recipe.setQualityTier(tier);
                 log.info("Recipe {} scored: {} ({})", recipe.getId(),
                         response.getOverallScore(), response.getTier());
                 return true;
