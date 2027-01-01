@@ -48,6 +48,25 @@ def main():
         receipt.append(dict(original=a,candidate=b,scanRetrieved=bool(retrieved),
                             sharedCardBasis=card['basis'],amount=card['amount'],
                             method=card['method'],refs=card['amountSourceRefs']))
+    # Exercise two real recipe records with their authored measurements.
+    ids = {r['title']:r['id'] for r in live.demo.success('/api/v1/recipes?page=0&size=100')}
+    sugar = 'monk fruit sweetener'
+    recipe = dict(recipeId=ids['Banana Bread'],stepNumber=2)
+    recipe_result = live.policy('sugar',[sugar],**recipe)
+    assert recipe_result['quantityContext']['unit']=='g'
+    before = recipe_result['results'][0]['guidance']
+    assert {q['key'] for q in before['questions']} == {'originalForm','candidateForm'}
+    forms = {'originalForm':'granulated','candidateForm':'lakanto classic erythritol'}
+    after = live.policy('sugar',[sugar],clarifications={sugar:forms},**recipe)['results'][0]['guidance']
+    assert {q['key'] for q in after['questions']} == {'measuredQuantity','measuredUnit'}
+    assert not after['calculation']
+    measured = live.policy('sugar',[sugar],clarifications={sugar:{**forms,
+                         'measuredQuantity':'1/2','measuredUnit':'cup'}},**recipe)['results'][0]['guidance']
+    assert measured['amount']=='0.5 cup'
+    falafel = live.policy('baking powder',['baking soda + cream of tartar (1:2)'],
+                          recipeId=ids['Falafel'],stepNumber=2)
+    assert falafel['quantityContext']['unit']=='tsp'
+    assert falafel['results'][0]['guidance']['calculation'] is None
     assert 'milk' in live.login('testuser')
     scanned=live.graph('butter',[])
     excluded=next(r for r in scanned['excludedCandidates'] if r['alternative'].casefold()=='ghee')
@@ -55,7 +74,9 @@ def main():
     assert excluded['allergenAssessment']['matchedAllergens']==blocked['allergenAssessment']['matchedAllergens']==['milk']
     assert blocked['allergenAssessment']['decision']=='blocked' and blocked['guidance']['amount'] is None
     result=dict(version=catalog['version'],rows=receipt,scanReturned=sum(x['scanRetrieved'] for x in receipt),
-                pairsChecked=len(receipt),savedMilkGhee='blocked')
+                pairsChecked=len(receipt),savedMilkGhee='blocked',
+                bananaBreadSugar={'authored':recipe_result['quantityContext'],'separatelyMeasuredExample':'0.5 cup','output':measured['amount']},
+                falafelLeavener={'authored':falafel['quantityContext'],'calculated':False})
     (OUT/'live-74.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n','utf-8')
     print(f"Authenticated card checks: {len(receipt)}, retrieved in scan: {result['scanReturned']}, saved milk/ghee: blocked.")
     assert result['scanReturned']==len(receipt)
