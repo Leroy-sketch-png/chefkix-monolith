@@ -1,4 +1,7 @@
 """Check every reviewed graph pair and its card against the shared local API."""
+from collections import Counter
+from itertools import groupby
+import csv
 import importlib.util
 import json
 import sys
@@ -82,5 +85,43 @@ def main():
     assert result['scanReturned']==len(receipt)
 
 
+def replay_card_http():
+    """Use the raw candidates as a fixed slate; the graph is not asked to generate them."""
+    assert not live.login('chef_minh'), 'Expected the unrestricted demo profile'
+    with (OUT/'replay-624.csv').open(encoding='utf-8-sig') as data:
+        saved = list(csv.DictReader(data))
+    counts = Counter()
+    differences = []
+    explicit_intent_differences = []
+    nonempty = 0
+    n_cases = 0
+    for query, group in groupby(saved, key=lambda r:r['query']):
+        cells = list(group)
+        flags = json.loads(cells[0]['flags'])
+        request_names = [c['candidate'] for c in cells]
+        evaluated = live.policy(cells[0]['original'],request_names,additionalAllergens=flags)['results']
+        assert len(cells)==len(evaluated)==3, (query, request_names, [r.get('candidate') for r in evaluated])
+        nonempty += any(r['allergenAssessment']['decision']=='allow_bounded' for r in evaluated)
+        for wanted,received in zip(cells,evaluated):
+            assert received['candidate']==wanted['candidate'], (query, wanted['candidate'], received['candidate'])
+            outcome = received['allergenAssessment']['decision']
+            counts[outcome] += 1
+            if outcome != wanted['availabilityCard']:
+                differences.append(dict(query=query,candidate=wanted['candidate'],expected=wanted['availabilityCard'],actual=outcome))
+            if outcome != wanted['currentCard']:
+                explicit_intent_differences.append(dict(query=query,candidate=wanted['candidate'],expected=wanted['currentCard'],actual=outcome))
+        n_cases += 1
+    receipt = dict(cases=n_cases,candidates=sum(counts.values()),counts=dict(counts),differences=differences,
+                   savedAllergens=[],reason='unavailable', nonempty=nonempty,
+                   differencesFromExplicitAllergyReason=explicit_intent_differences,
+                   input='original candidates, order and declared allergens')
+    (OUT/'replay-http.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n','utf-8')
+    print('Authenticated HTTP replay', n_cases, dict(counts), 'different decisions',len(differences))
+    assert n_cases==208 and not differences
+
+
 if __name__=='__main__':
-    main()
+    if '--replay' in sys.argv:
+        replay_card_http()
+    else:
+        main()
