@@ -144,7 +144,7 @@ public class KnowledgeGraphService {
                                 target.ingredient() != null,
                                 FoodbIngredientIdentityCatalog.resolvePair(sourceText, edge.getAlternative()),
                                 MemberPhotoGraphCatalog.culinaryUses(source.ingredient(), edge),
-                                PhotoSubstitutionContextSources.forRelation(source.ingredient(), edge));
+                                PhotoSubstitutionContextSources.forRequest(source.ingredient(), edge, sourceText));
                     })
                     .toList();
             return photoSubstitutionResult("recommendations", dishName,
