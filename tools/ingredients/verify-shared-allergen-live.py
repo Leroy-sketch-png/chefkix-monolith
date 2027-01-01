@@ -1,4 +1,5 @@
 """Real authenticated app checks; saved milk fixture is restored in finally."""
+import os
 import collections
 import datetime
 import json
@@ -40,7 +41,7 @@ def write(name,value):
 
 def main():
     global TOKEN
-    code,body=request('/api/v1/auth/login',{'emailOrUsername':'chef_minh','password':'test123'},auth=False)
+    code,body=request('/api/v1/auth/login',{'emailOrUsername':'chef_minh','password':os.environ['CHEFKIX_DEMO_PASSWORD']},auth=False)
     assert code==200 and body.get('success')
     TOKEN=body['data'].get('accessToken') or body['data'].get('token');assert TOKEN
     (PRIVATE/'chef_minh-token.txt').write_text(TOKEN,encoding='utf-8')

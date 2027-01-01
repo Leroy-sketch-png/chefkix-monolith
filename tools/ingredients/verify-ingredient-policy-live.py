@@ -2,6 +2,7 @@
 
 No model calls or invented clinical labels. Original 624 replay remains pending.
 """
+import os
 import collections
 import datetime
 import hashlib
@@ -40,7 +41,7 @@ def request(path,payload=None,account='chef_minh',direct=False,auth=True):
 
 
 def login(account):
-    req=urllib.request.Request(BASE+'/api/v1/auth/login',json.dumps({'emailOrUsername':account,'password':'test123'}).encode(),{'Content-Type':'application/json'})
+    req=urllib.request.Request(BASE+'/api/v1/auth/login',json.dumps({'emailOrUsername':account,'password':os.environ['CHEFKIX_DEMO_PASSWORD']}).encode(),{'Content-Type':'application/json'})
     with urllib.request.urlopen(req,timeout=30) as response:
         d=json.load(response)['data'];TOKENS[account]=d.get('accessToken') or d.get('token')
     (PRIVATE/(account+'-token.txt')).write_text(TOKENS[account],encoding='utf-8')

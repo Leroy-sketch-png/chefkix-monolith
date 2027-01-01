@@ -1,0 +1,8 @@
+2027-01-01 15:57:37 [info     ] model_registry_initialized_defaults count=8
+/usr/local/lib/python3.11/site-packages/google/api_core/_python_version_support.py:273: FutureWarning: You are using a Python version (3.11.17) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.api_core past that date.
+  warnings.warn(message, FutureWarning)
+2027-01-01 15:57:44 [info     ] cache_disabled
+2027-01-01 15:57:45 [warning  ] cross_modal_artifacts_missing  artifacts_present=False
+2027-01-01 15:57:46 [info     ] request_completed              duration_ms=65.92 request_id=1ddbdc5a status_code=200
+2027-01-01 15:57:46 [info     ] request_completed              duration_ms=6.38 request_id=9dad396e status_code=200
+T06 HTTP abstention: 2/2 passed

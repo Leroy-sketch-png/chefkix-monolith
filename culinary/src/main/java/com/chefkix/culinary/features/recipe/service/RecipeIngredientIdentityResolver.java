@@ -19,8 +19,12 @@ public final class RecipeIngredientIdentityResolver {
         var resolution = ChefKixIngredientIdentityCatalog.resolveGraphName(name);
         var identity = resolution.identity();
         var form = resolution.form();
-        var source = resolution.kind() == ChefKixIngredientIdentityCatalog.ResolutionKind.CANONICAL
-                ? FoodbIngredientIdentityCatalog.resolve(name).orElse(null) : null;
+        var source = switch (resolution.kind()) {
+            case CANONICAL -> FoodbIngredientIdentityCatalog.resolve(name).orElse(null);
+            case UNKNOWN -> FoodbIngredientIdentityCatalog.resolve(name)
+                    .filter(record -> record.chefkixIdentityId() == null).orElse(null);
+            default -> null;
+        };
         var nativeIdentity = NativeIngredientIdentityCatalog.resolve(name).orElse(null);
         var localIdentity = LocalCulinaryVocabulary.resolve(name).orElse(null);
         return IngredientIdentity.builder()
@@ -34,12 +38,9 @@ public final class RecipeIngredientIdentityResolver {
                 .nativeGraphNodeId(nativeIdentity == null ? null : nativeIdentity.canonicalId())
                 .chefkixIdentityId(identity != null ? identity.id()
                         : form != null ? form.parentIngredientId() : null)
-                .foodbFoodId(resolution.kind() == ChefKixIngredientIdentityCatalog.ResolutionKind.CANONICAL
-                        && source != null ? source.foodId() : null)
-                .foodbOfficialName(resolution.kind() == ChefKixIngredientIdentityCatalog.ResolutionKind.CANONICAL
-                        && source != null ? source.officialName() : null)
-                .foodbPublicId(resolution.kind() == ChefKixIngredientIdentityCatalog.ResolutionKind.CANONICAL
-                        && source != null ? source.publicId() : null)
+                .foodbFoodId(source != null ? source.foodId() : null)
+                .foodbOfficialName(source != null ? source.officialName() : null)
+                .foodbPublicId(source != null ? source.publicId() : null)
                 .build();
     }
 }

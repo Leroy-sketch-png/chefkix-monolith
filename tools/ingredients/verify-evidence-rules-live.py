@@ -1,6 +1,7 @@
 """Read-only acceptance against the live local app using the two existing demo profiles."""
 from collections import Counter
 import os
+import re
 from datetime import datetime,timezone
 import importlib.util
 import json
@@ -19,7 +20,7 @@ from src.substitution_guidance import rules
 
 
 def login(name):
-    status,body=demo.request('/api/v1/auth/login',{'emailOrUsername':name,'password':'test123'},auth=False)
+    status,body=demo.request('/api/v1/auth/login',{'emailOrUsername':name,'password':os.environ['CHEFKIX_DEMO_PASSWORD']},auth=False)
     assert status==200 and body.get('success')
     demo.TOKEN=body['data'].get('accessToken') or body['data']['token']
     return demo.success('/api/v1/auth/me')['allergenFlags']
@@ -64,15 +65,38 @@ def check():
     represented={normalize(n['canonicalName']) for n in [*seed['identities'],*nodes]}
     assert represented | {n for p in actual for n in p}==set(names)
     print('Runtime graph pair and seed inventory matched.',flush=True)
+    OUT.mkdir(parents=True, exist_ok=True)
     live=[]
+    revision=os.environ.get('CHEFKIX_EXPECTED_GRAPH_REVISION')
     flags=['eggs','sesame','soybeans','milk']
     for index in range(0,len(names),100):
         batch=policy('butter',names[index:index+100],additionalAllergens=flags)
         for row in batch['results']:
-            assert row['allergenAssessment']==evaluate_pair('butter',row['candidate'],allergen_flags=flags)['allergenAssessment'],row['candidate']
+            assessment=dict(row['allergenAssessment'])
+            actual_revision=assessment.pop('graphRevision',None)
+            if revision is None and not live:
+                revision=actual_revision
+            assert actual_revision==revision and (revision is None or re.fullmatch('[0-9a-f]{64}',revision))
+            assert assessment==evaluate_pair('butter',row['candidate'],allergen_flags=flags)['allergenAssessment'],row['candidate']
             live.append(dict(name=row['candidate'],decision=row['allergenAssessment']['decision']))
     assert len(live)==len(names)
-    controls=json.loads((ROOT/'output/deterministic-guidance-audit-20270101/positive-controls-15.json').read_text(encoding='utf-8'))
+    controls=[dict(group=group,candidate=name) for group,name in [
+        ('milk', 'ghee'),
+        ('eggs', 'egg whites'),
+        ('wheat', 'wheat flour'),
+        ('cereals_gluten', 'barley'),
+        ('soybeans', 'tofu'),
+        ('peanuts', 'peanut'),
+        ('tree_nuts', 'almond'),
+        ('fish', 'salmon'),
+        ('crustaceans', 'shrimp'),
+        ('molluscs', 'scallops'),
+        ('sesame', 'sesame seeds'),
+        ('mustard', 'mustard seeds'),
+        ('celery', 'celery'),
+        ('lupin', 'lupin flour'),
+        ('sulphites', 'sulphites'),
+    ]]
     for c in controls:
         a=policy('butter',[c['candidate']],additionalAllergens=[c['group']])['results'][0]['allergenAssessment']
         assert a['decision']=='blocked' and c['group'] in a['matchedAllergens'] and a['explanation']['claims']
@@ -129,7 +153,7 @@ def check():
     assert all(unchanged.get(k)==session.get(k) for k in ('sessionId','currentStep','completedSteps','status'))
     status,anon=demo.request('/api/v1/knowledge/ingredient-policy/evaluate',{'original':'butter','candidates':['ghee']},auth=False)
     assert status in (401,403) or not anon.get('success')
-    receipt=dict(completedAtUtc=datetime.now(timezone.utc).isoformat(),runtimePairs=len(actual),runtimeNames=len(live),
+    receipt=dict(completedAtUtc=datetime.now(timezone.utc).isoformat(),graphRevision=revision,runtimePairs=len(actual),runtimeNames=len(live),
                  passedIndependentPositiveControls=len(controls),profileDecisions=dict(Counter(r['decision'] for r in live)),
                  matchedInputPolicyChecks=paired,garlic=dict(questions=before['questions'],unknown=unsure['evidenceGaps'],
                  confirmedAmount=correct['amount'],evidence=correct['evidence']),unsupportedPair=missing['evidenceGaps'],
@@ -143,4 +167,3 @@ def check():
 
 if __name__=='__main__':
     check()
-

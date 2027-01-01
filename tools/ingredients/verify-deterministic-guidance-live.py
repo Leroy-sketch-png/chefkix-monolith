@@ -1,4 +1,5 @@
 """Real Java/AI boundary, source calculations, recipe allocation and safety controls."""
+import os
 import importlib.util
 import json
 from pathlib import Path
@@ -39,7 +40,7 @@ def main():
         rows.append(value)
     shared.write('live-quantity-calculations.json',rows)
     # Read the existing user session, without changing allergies or progress.
-    code,body=shared.request('/api/v1/auth/login',{'emailOrUsername':'testuser','password':'test123'},auth=False)
+    code,body=shared.request('/api/v1/auth/login',{'emailOrUsername':'testuser','password':os.environ['CHEFKIX_DEMO_PASSWORD']},auth=False)
     assert code==200 and body.get('success')
     shared.TOKEN=body['data'].get('accessToken') or body['data'].get('token')
     session=shared.success('/api/v1/cooking-sessions/current')

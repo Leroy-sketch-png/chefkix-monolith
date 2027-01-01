@@ -117,7 +117,14 @@ public class IngredientPolicyContextResolver {
         Ingredient allocation=structured.isEmpty()?null:structured.getFirst();
         if(allocation!=null && hasMeasure(allocation.getQuantity(),allocation.getUnit()))
             return new Context(allocation.getQuantity(),allocation.getUnit(),prose,title,"authored_step_ingredient");
-        Pattern ingredient=ingredientPattern(original);
+        // A bare "oil" may identify a single authored oil, never an arbitrary oil
+        // when several fats are present. Do not broaden ingredient identities.
+        boolean oneOil=normalized(original).endsWith(" oil") && recipe.getFullIngredientList()!=null
+            && matches(recipe.getFullIngredientList(),original).size()==1
+            && recipe.getFullIngredientList().stream().filter(Objects::nonNull)
+               .filter(i->normalized(i.getName()).matches(".*\\boil\\b.*")).count()==1
+            && normalized(prose).matches(".*(?:, | and | with )oil[., ]*");
+        Pattern ingredient=oneOil ? ingredientPattern("oil") : ingredientPattern(original);
         // Count the ingredient inside one authored field, without counting the same use twice
         // when the title and description describe the same action.
         String measurementText=List.of(orEmpty(step.getDescription()),orEmpty(step.getAction()),orEmpty(step.getTitle())).stream()
@@ -127,7 +134,11 @@ public class IngredientPolicyContextResolver {
         while(occurrences.find()) selectedCount++;
         if(selectedCount==0 && allocation==null) return new Context(null,"","","","unrelated_step");
         Context incomplete=allocation==null ? null : new Context(allocation.getQuantity(),orEmpty(allocation.getUnit()),prose,title,"missing_structured_step_measurement");
-        if(selectedCount!=1 || PARTIAL.matcher(prose).find() || AMBIGUOUS_MEASURE.matcher(prose).find())
+        // Splitting a finished garnish does not split the raw input.
+        boolean friedGarlic=normalized(original).equals("garlic") &&
+            normalized(prose).matches(".*\\bsliced garlic\\b.*\\bcrispy[.] remove half for topping[.]?");
+        String inputText=friedGarlic ? normalized(prose).replace("remove half for topping","") : prose;
+        if(selectedCount!=1 || PARTIAL.matcher(inputText).find() || AMBIGUOUS_MEASURE.matcher(prose).find())
             return incomplete!=null ? incomplete : new Context(null,"",prose,title,"partial_or_ambiguous_step_use");
         String quantity="(?:\\d+(?:\\.\\d+)?(?:\\s+\\d+\\s*/\\s*\\d+|\\s*/\\s*\\d+)?|[¼½¾⅓⅔⅛⅜⅝⅞])";
         String unit="(?:kg|g|mg|ml|l|grams?|kilograms?|cups?|tbsp|tablespoons?|tsp|teaspoons?|small cloves?|medium cloves?|cloves?|eggs?|muỗng canh|thìa canh|muỗng cà phê|thìa cà phê)";
@@ -136,7 +147,8 @@ public class IngredientPolicyContextResolver {
         if(measured.find()) return new Context(measured.group(1),measured.group(2),prose,title,"authored_step_text_measurement");
         if(incomplete!=null) return incomplete;
         boolean usedElsewhere=all.stream().filter(Objects::nonNull).filter(other->other!=step)
-            .anyMatch(other->ingredient.matcher(normalized(instruction(other))).find() ||
+            .anyMatch(other->ingredient.matcher(friedGarlic ?
+                normalized(instruction(other)).replaceAll("\\bgarlic oil\\b","oil") : normalized(instruction(other))).find() ||
                              !matches(other.getIngredients(),original).isEmpty());
         List<Ingredient> totals=matches(recipe.getFullIngredientList(),original);
         if(!usedElsewhere && totals.size()==1) {

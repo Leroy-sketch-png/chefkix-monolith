@@ -1,4 +1,5 @@
 """Snapshot the running demo's ingredient relations without changing its database."""
+import os
 import collections
 import datetime
 import hashlib
@@ -15,7 +16,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     PRIVATE.mkdir(parents=True, exist_ok=True)
     req = urllib.request.Request('http://localhost:3300/api/v1/auth/login',
-        json.dumps({'emailOrUsername': 'chef_minh', 'password': 'test123'}).encode(),
+        json.dumps({'emailOrUsername': 'chef_minh', 'password': os.environ['CHEFKIX_DEMO_PASSWORD']}).encode(),
         {'Content-Type': 'application/json'})
     with urllib.request.urlopen(req, timeout=30) as response:
         data = json.load(response)['data']

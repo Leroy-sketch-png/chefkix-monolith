@@ -20,4 +20,3 @@ if __name__=='__main__':
         verify.PRIVATE=Path(private)
         (verify.PRIVATE/'access-token.txt').write_text(demo.demo.TOKEN,encoding='utf-8')
         verify.main()
-

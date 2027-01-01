@@ -1,4 +1,5 @@
 """Live scan and substitution checks using an existing unrestricted demo profile."""
+import os
 import collections
 import concurrent.futures
 import hashlib
@@ -23,7 +24,7 @@ def main():
     auth_lock=threading.Lock()
     def authenticate():
         nonlocal token
-        req=urllib.request.Request(BASE+'/api/v1/auth/login',json.dumps({'emailOrUsername':'chef_minh','password':'test123'}).encode(),{'Content-Type':'application/json'})
+        req=urllib.request.Request(BASE+'/api/v1/auth/login',json.dumps({'emailOrUsername':'chef_minh','password':os.environ['CHEFKIX_DEMO_PASSWORD']}).encode(),{'Content-Type':'application/json'})
         with urllib.request.urlopen(req,timeout=30) as response:
             data=json.load(response)['data'];token=data.get('accessToken') or data.get('token')
         token_path.write_text(token,encoding='utf-8')

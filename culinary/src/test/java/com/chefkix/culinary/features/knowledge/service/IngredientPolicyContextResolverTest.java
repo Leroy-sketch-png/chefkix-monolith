@@ -116,4 +116,25 @@ class IngredientPolicyContextResolverTest {
         var c=resolve(recipe(List.of(other,step(2,"Melt butter"))),2);
         assertNull(c.quantity());
     }
+    @Test void oilAliasRequiresOneAuthoredOilAndOnlyOneUse() {
+        var r=recipe(List.of(step(1,"Blend chilies, oregano, oil.")));
+        var olive=new Ingredient("Olive oil","100","ml");
+        r.setFullIngredientList(List.of(olive));
+        var service=resolver(r);
+        assertEquals("100",service.resolve("recipe",1,"viewer","Olive oil",null,"","","").quantity());
+        r.setFullIngredientList(List.of(olive,new Ingredient("Sesame oil","1","tbsp")));
+        assertNull(service.resolve("recipe",1,"viewer","Olive oil",null,"","","").quantity());
+        r.setFullIngredientList(List.of(olive));
+        r.setSteps(List.of(step(1,"Blend chilies, oregano, oil."),step(2,"Brush with oil.")));
+        assertNull(service.resolve("recipe",1,"viewer","Olive oil",null,"","","").quantity());
+    }
+    @Test void onlyTheFriedGarnishIsSplit() {
+        var r=recipe(List.of(step(1,"Thinly sliced garlic in oil until crispy. Remove half for topping."),
+            step(2,"Toss in garlic oil.")));
+        r.setFullIngredientList(List.of(new Ingredient("Garlic","8","cloves")));
+        var service=resolver(r);
+        assertEquals("8",service.resolve("recipe",1,"viewer","Garlic",null,"","","").quantity());
+        r.setSteps(List.of(step(1,"Fry half the garlic until crispy. Remove half for topping.")));
+        assertNull(service.resolve("recipe",1,"viewer","Garlic",null,"","","").quantity());
+    }
 }
