@@ -29,7 +29,7 @@ public class IngredientPolicyController {
         Object quantity, @Size(max=50) String unit, @Size(max=10) String locale,
         boolean requireCrossContact,
         @Size(max=100) String recipeId, @Min(1) @Max(1000) Integer stepNumber,
-        @Size(max=100) Map<@Size(max=200) String, @Size(max=8) Map<@Size(max=40) String, @Size(max=100) String>> clarifications) {
+        @Size(max=100) Map<@Size(max=200) String, @Size(max=14) Map<@Size(max=40) String, @Size(max=500) String>> clarifications) {
         public EvaluationRequest(String original,List<String> candidates,List<String> additionalAllergens,
                 List<String> dietaryTags,String step,String recipeTitle,Object quantity,String unit,String locale,
                 boolean requireCrossContact,String recipeId,Integer stepNumber) {
@@ -60,10 +60,11 @@ public class IngredientPolicyController {
         if (request.additionalAllergens() != null) combined.addAll(request.additionalAllergens());
         var context=contexts.resolve(request.recipeId(),request.stepNumber(),principal.getSubject(),request.original(),
             request.quantity(),request.unit(),request.step(),request.recipeTitle());
+        var answers = request.clarifications() == null ? Map.<String,Map<String,String>>of() : request.clarifications();
         Map<String,Object> result = gateway.evaluate(request.original(), request.candidates(),
                 List.copyOf(combined), request.dietaryTags() == null ? List.of() : request.dietaryTags(),
                 context.step(), context.title(), context.quantity(), context.unit(), request.locale(),
-                request.requireCrossContact(), request.clarifications() == null ? Map.of() : request.clarifications());
+                request.requireCrossContact(), answers, context.recipeIngredients());
         Map<String,Object> enriched=new LinkedHashMap<>(result);
         enriched.put("quantityContext",context.provenance());
         return ApiResponse.<Map<String,Object>>builder().success(true).statusCode(200).data(enriched).build();

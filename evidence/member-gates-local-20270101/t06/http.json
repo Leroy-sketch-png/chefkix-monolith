@@ -1,0 +1,71 @@
+{
+  "scope": "isolated current image, accepted M-A graph mounted read-only, network none; no production setting changed",
+  "manifestSha256": "5e3e5a905de6f60a26ceb7abc2d5c9db100fbd4379bc5d2908ad8c2f14574b5e",
+  "cases": [
+    {
+      "request": {
+        "ingredient": "0",
+        "reason": "unavailable",
+        "allergen_flags": [
+          "soy"
+        ]
+      },
+      "http": 200,
+      "response": {
+        "success": true,
+        "data": {
+          "contractVersion": "graph-evidence-v1",
+          "graphStatus": "ready",
+          "graphProvenance": {
+            "artifactId": "chefkix.graph_eval_v4",
+            "manifestSha256": "5e3e5a905de6f60a26ceb7abc2d5c9db100fbd4379bc5d2908ad8c2f14574b5e",
+            "sourceSplit": "train",
+            "transformationId": "chefkix.graph_eval_v4.recipe1msubs_train.v1"
+          },
+          "calibration": {
+            "status": "no_guarantee",
+            "bindingStatus": "missing",
+            "manifestSha256": null,
+            "calibrationReceiptSha256": null,
+            "calibrationCaseCount": 0,
+            "tHat": null,
+            "noGuaranteeReason": "missing_artifact"
+          },
+          "disposition": "abstain",
+          "rankerProvenance": null,
+          "hardFilterProvenance": null,
+          "abstentionReasons": [
+            "hard_filter_unavailable",
+            "calibration_not_ok"
+          ],
+          "candidates": []
+        },
+        "message": null,
+        "statusCode": 200
+      }
+    },
+    {
+      "request": {
+        "ingredient": "unmapped_control_c5",
+        "reason": "unavailable",
+        "allergen_flags": [
+          "soy"
+        ]
+      },
+      "http": 200,
+      "response": {
+        "success": true,
+        "data": {
+          "contractVersion": "graph-preflight-v2",
+          "sourceIdentityStatus": "unresolved",
+          "sourceIngredientId": null,
+          "graphStatus": "not_evaluated",
+          "disposition": "abstain",
+          "abstentionReason": "source_identity_unresolved"
+        },
+        "message": null,
+        "statusCode": 200
+      }
+    }
+  ]
+}

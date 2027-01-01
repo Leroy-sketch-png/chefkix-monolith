@@ -23,21 +23,21 @@ class IngredientPolicyControllerTest {
     @Test void anEmptyRequestDoesNotRemoveTheSavedAllergy() {
         var gateway=mock(IngredientPolicyGateway.class);var profiles=mock(ProfileProvider.class);
         when(profiles.findAllergenFlags("demo-user")).thenReturn(Optional.of(List.of("milk")));
-        when(gateway.evaluate(anyString(),anyList(),anyList(),anyList(),anyString(),anyString(),any(),anyString(),anyString(),anyBoolean(),anyMap()))
+        when(gateway.evaluate(anyString(),anyList(),anyList(),anyList(),anyString(),anyString(),any(),anyString(),anyString(),anyBoolean(),anyMap(),isNull()))
             .thenReturn(Map.of("catalogVersion","fixture","results",List.of()));
         controller(gateway,profiles).evaluate(request(List.of()),principal());
         verify(gateway).evaluate(eq("butter"),eq(List.of("ghee")),eq(List.of("milk")),eq(List.of()),
-            eq("Mix the sauce"),eq("Sauce"),eq(2),eq("tbsp"),eq("vi"),eq(false),eq(Map.of()));
+            eq("Mix the sauce"),eq("Sauce"),eq(2),eq("tbsp"),eq("vi"),eq(false),eq(Map.of()),isNull());
     }
 
     @Test void additionalConstraintsOnlyStrengthenTheSavedProfile() {
         var gateway=mock(IngredientPolicyGateway.class);var profiles=mock(ProfileProvider.class);
         when(profiles.findAllergenFlags("demo-user")).thenReturn(Optional.of(List.of("milk")));
-        when(gateway.evaluate(anyString(),anyList(),anyList(),anyList(),anyString(),anyString(),any(),anyString(),anyString(),anyBoolean(),anyMap()))
+        when(gateway.evaluate(anyString(),anyList(),anyList(),anyList(),anyString(),anyString(),any(),anyString(),anyString(),anyBoolean(),anyMap(),isNull()))
             .thenReturn(Map.of("results",List.of()));
         controller(gateway,profiles).evaluate(request(List.of("eggs")),principal());
         verify(gateway).evaluate(eq("butter"),eq(List.of("ghee")),eq(List.of("milk","eggs")),eq(List.of()),
-            anyString(),anyString(),any(),anyString(),anyString(),eq(false),eq(Map.of()));
+            anyString(),anyString(),any(),anyString(),anyString(),eq(false),eq(Map.of()),isNull());
     }
 
     @Test void unreadableProfileDoesNotReachThePolicyAsEmpty() {

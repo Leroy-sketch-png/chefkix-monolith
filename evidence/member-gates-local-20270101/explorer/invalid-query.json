@@ -1,0 +1,12 @@
+{
+  "path": "/api/v1/graph/evidence/snapshot?centerIngredientId=bad&limit=100",
+  "http": 400,
+  "body": {
+    "contractVersion": "graph-evidence-snapshot.v1",
+    "status": "UNAVAILABLE",
+    "unavailableReason": "INVALID_QUERY",
+    "artifactIntegrity": null,
+    "center": null,
+    "snapshot": null
+  }
+}

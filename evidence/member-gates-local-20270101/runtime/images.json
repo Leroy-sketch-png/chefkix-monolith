@@ -1,0 +1,30 @@
+[
+  {
+    "name": "/chefkix-local-latest-chefkix",
+    "image": "chefkix-local-demo-backend:swap-v8",
+    "imageId": "sha256:7f59db8fc09c6b9b77af2a06281fe67beb19c09bbca2fd1ad8bb4881a67dd6a7",
+    "startedAt": "2027-01-01T14:57:26.3280287Z",
+    "health": "healthy",
+    "graphConfig": [
+      "GRAPH_EVIDENCE_BUNDLE_PATH=/opt/chefkix/graph_eval_v4_clean",
+      "GRAPH_EVIDENCE_ENABLED=true",
+      "GRAPH_EVIDENCE_EXPECTED_MANIFEST_SHA256=ade85c3312b8d72c851c525d34869e70d759aec144b0d1c2d6d2be6f114c1ef1"
+    ]
+  },
+  {
+    "name": "/chefkix-local-latest-ai-service",
+    "image": "chefkix-local-demo-ai:cook-context-v3",
+    "imageId": "sha256:3f69d33c7a6eceb900108d6300b5882ddc4bab18beaafc529391aba982ae4807",
+    "startedAt": "2027-01-01T15:04:06.2416615Z",
+    "health": "healthy",
+    "graphConfig": []
+  },
+  {
+    "name": "/chefkix-local-latest-frontend",
+    "image": "chefkix-local-demo-frontend:cook-context-v2",
+    "imageId": "sha256:a9faec7de1664393cdba458a00cc9c34c744146b8b5e57ab0ca2b1665aabf187",
+    "startedAt": "2027-01-01T14:57:48.8368388Z",
+    "health": "healthy",
+    "graphConfig": []
+  }
+]

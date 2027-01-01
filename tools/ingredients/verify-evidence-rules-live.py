@@ -48,7 +48,14 @@ def check():
     for node in nodes:
         if node.get('substitutions'):
             name=node['canonicalName']
-            for row in demo.success('/api/v1/knowledge/ingredients/'+quote(name,safe='')+'/substitutions'):
+            if any(c in name for c in '/?#'):
+                matches=demo.success('/api/v1/knowledge/ingredients?q='+quote(name,safe=''))
+                exact=[r for r in matches if normalize(r['canonicalName'])==normalize(name)]
+                assert len(exact)==1, name
+                rows=exact[0]['substitutions']
+            else:
+                rows=demo.success('/api/v1/knowledge/ingredients/'+quote(name,safe='')+'/substitutions')
+            for row in rows:
                 actual.add((normalize(name),normalize(row['alternative'])))
     ruleset={(p['original'],p['candidate']) for p in rules()['pairs']}
     assert actual==ruleset,sorted(actual^ruleset)

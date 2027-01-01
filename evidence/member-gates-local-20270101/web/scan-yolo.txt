@@ -1,0 +1,3 @@
+Browser tab: 72256250, Title: "Chefkix - Gamified Cooking Recipes & Community", URL: "http://localhost:3300/scan".
+There has been no change in the accessibility tree.
+The focused UI element is 147 button (expanded) Description: Xem cách thay nếu thiếu hoặc không dùng được banana, Secondary Actions: Collapse

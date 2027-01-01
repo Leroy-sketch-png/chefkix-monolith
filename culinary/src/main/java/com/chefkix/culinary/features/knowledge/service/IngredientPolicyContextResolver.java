@@ -19,7 +19,11 @@ import java.util.regex.Pattern;
 public class IngredientPolicyContextResolver {
     private final RecipeRepository recipes;
 
-    public record Context(Object quantity, String unit, String step, String title, String status) {
+    public record Context(Object quantity, String unit, String step, String title, String status,
+                          List<String> recipeIngredients) {
+        Context(Object quantity, String unit, String step, String title, String status) {
+            this(quantity, unit, step, title, status, null);
+        }
         public Map<String,Object> provenance() {
             Map<String,Object> result = new LinkedHashMap<>();
             result.put("status",status); result.put("quantity",quantity); result.put("unit",unit);
@@ -88,6 +92,26 @@ public class IngredientPolicyContextResolver {
         Step step=selected.getFirst();
         String prose=instruction(step);
         String title=orEmpty(recipe.getTitle());
+        Context resolved=selectedContext(recipe,step,all,original,prose,title);
+        if (Set.of("unrelated_step", "ambiguous_step_ingredient").contains(resolved.status())) return resolved;
+        // Only the server can attach recipe evidence. An empty list still identifies
+        // an authorized step, whereas null means only caller-supplied prose is available.
+        Set<String> names=new LinkedHashSet<>();
+        if (step.getIngredients()!=null) for (Ingredient item:step.getIngredients()) {
+            if (item!=null && item.getName()!=null && !item.getName().isBlank()) names.add(item.getName().strip());
+        }
+        if (recipe.getFullIngredientList()!=null) for (Ingredient item:recipe.getFullIngredientList()) {
+            if (item==null || item.getName()==null) continue;
+            String name=item.getName().strip();
+            String head=name.split("\\(",2)[0].strip();
+            if (!head.isBlank() && head.length()<=200 && (ingredientPattern(head).matcher(prose).find()
+                    || names.stream().anyMatch(n -> normalized(n).equals(normalized(head))))) names.add(name);
+        }
+        if (names.size()>100 || names.stream().anyMatch(n -> n.length()>500)) return resolved;
+        return new Context(resolved.quantity(),resolved.unit(),prose,title,resolved.status(),List.copyOf(names));
+    }
+
+    private Context selectedContext(Recipe recipe, Step step, List<Step> all, String original, String prose, String title) {
         List<Ingredient> structured=matches(step.getIngredients(),original);
         if(structured.size()>1) return new Context(null,"",prose,title,"ambiguous_step_ingredient");
         Ingredient allocation=structured.isEmpty()?null:structured.getFirst();

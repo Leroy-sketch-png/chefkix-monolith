@@ -1,5 +1,16 @@
 # T52 C5 Acceptance Map — 2026-10-22
 
+## Local runtime addendum — 2027-01-01
+
+See [current local gate handoff](../member-gates-local-20270101/LEADER-NOTE.md), [full receipt](../member-gates-local-20270101/README.md), and [machine-readable results](../member-gates-local-20270101/SUMMARY.json).
+
+- T-03: passed for the current local **product Explorer**, with disk/API/UI manifest, node and edge hashes matched. The separate research UI is not closed by this result; its API hash matched but its page rendered an error.
+- T-06: two real HTTP abstention controls passed on the current serving AI image in an isolated, network-disabled process with a read-only accepted M-A bundle. No production setting or ranking authorization changed. This does not close T-07.
+- T-09: local read-window differential passed for all 65 MongoDB collections and three business API responses, with unchanged graph files. Redis/operational telemetry was outside this receipt.
+- T-08: **PRODUCT_POLICY_CHANGED / STRICT_GATE_OPEN**. The user intentionally requested selectable yellow unknown candidates with a clear uncertainty warning; known conflicts remain blocked. This is not a pass of the old unknown-withholding criterion, nor evidence of allergen clearance. All 89 historical blocked-to-unknown rows were reviewed against the live Mongo-backed policy; four contradictory identities remain specifically flagged for follow-up.
+
+These bounded local dispositions do not override the historical source/rights/research-runtime limitations below or certify deployment to another host. Leader review is pending.
+
 ## Source and authority
 
 Canonical source: `academic_vision_and_strategy.md` §12, paragraph beginning “Acceptance T01–T12”. It enumerates twelve behaviors in order. Protocol v1 §5 resolves train-row provenance and §7 retains the C5 acceptance gate. This map makes those existing behaviors executable; it does not alter the frozen protocol or claim historical fixture files were recovered.

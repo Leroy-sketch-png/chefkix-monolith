@@ -1,0 +1,52 @@
+{
+  "scope": "Local localhost:3300; no deployment to Tailscale; current image identities in runtime/images.json",
+  "T03": {
+    "status": "PASS_LOCAL_PRODUCT_EXPLORER",
+    "hashChecks": {
+      "manifestSha256": true,
+      "nodesSha256": true,
+      "edgesSha256": true
+    },
+    "researchApiHashMatched": true,
+    "researchUi": "Local research panel refused/rendered error; no research UI closure claimed."
+  },
+  "T06": {
+    "status": "PASS_CURRENT_IMAGE_ISOLATED_HTTP",
+    "casesPassed": 2,
+    "candidatesReturned": 0,
+    "productionSettingsChanged": false,
+    "scope": "isolated current image, accepted M-A graph mounted read-only, network none; no production setting changed"
+  },
+  "T09": {
+    "status": "PASS_LOCAL_READ_WINDOW",
+    "collections": 65,
+    "changedCollections": [],
+    "apiIdentical": {
+      "graph-substitutions": true,
+      "scan": true,
+      "cook-policy": true
+    },
+    "graphFilesUnchanged": true,
+    "startUtc": "2027-01-01T15:54:45.961080+00:00",
+    "endUtc": "2027-01-01T15:55:39.943931+00:00",
+    "negativeControl": "Changed an in-memory copy only; detected; no database write performed."
+  },
+  "T08": {
+    "status": "INTENTIONAL_PRODUCT_POLICY_CHANGE_GATE_OPEN",
+    "reviewed": 89,
+    "currentDecisions": {
+      "unknown": 89
+    },
+    "reviewCategories": {
+      "specific_product_recipe_or_claim_evidence_missing": 72,
+      "group_or_substitution_role_not_direct_conflict": 13,
+      "contradictory_identity_requires_resolution": 4
+    },
+    "notASafetyClearance": true
+  },
+  "regression": {
+    "scan": "Real banana image through YOLO on web; score 0.78; one detection; apple graph option and profile assessment displayed.",
+    "cookNow": "Ghee blocked for Milk; coconut oil source amount 0.509 cup for 115 g butter; AI disabled; no selection saved; returned to pre-test step 3.",
+    "consoleErrors": "No error/warning returned in Scan and Cook Now tabs."
+  }
+}

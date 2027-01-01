@@ -1,0 +1,3744 @@
+{
+  "graph-substitutions": {
+    "request": {
+      "path": "/api/v1/knowledge/ingredients/butter/substitutions",
+      "payload": null
+    },
+    "response": {
+      "http": 200,
+      "body": {
+        "success": true,
+        "statusCode": 200,
+        "data": [
+          {
+            "alternative": "Ghee",
+            "context": "for higher heat",
+            "ratio": 1.0,
+            "culinaryUses": null,
+            "techniqueEvidence": {
+              "sourceIngredientCanonicalName": "butter",
+              "alternativeCanonicalName": "ghee",
+              "job": "AROMATICS_BEFORE_TOMATO",
+              "kind": "SOURCE_EXAMPLE",
+              "sourceTitle": "Indian Cooking at Home — Sur La Table",
+              "sourceUrl": "https://www.surlatable.com/on/demandware.static/-/Sites/default/dw88a917fc/images/slt_at_home/Indian_Cooking_at_Home_FEB_2021.pdf#page=6",
+              "sourceLocation": "Classic Butter Chicken, PDF page 6, step 2",
+              "sourceExample": "A separate Butter Chicken recipe lists ghee or coconut oil for its sauce fat. Its step 2 heats ghee, cooks onion, then garlic and ginger before tomato paste.",
+              "sourceExampleVi": "Một công thức Butter Chicken khác liệt kê ghee hoặc dầu dừa làm chất béo cho sốt. Ở bước 2, công thức làm nóng ghee, nấu hành, rồi thêm tỏi và gừng trước khi cho tương cà chua.",
+              "limitations": "This is a source example in another recipe, not a direct butter-to-ghee test, conversion ratio, proof for this recipe's finishing step, or safety assessment.",
+              "limitationsVi": "Đây là ví dụ từ một công thức khác, không phải phép thử thay bơ bằng ghee, tỉ lệ quy đổi, bằng chứng cho bước hoàn thiện của công thức này hay đánh giá an toàn."
+            },
+            "memberCatalogVersion": null
+          },
+          {
+            "alternative": "Coconut oil",
+            "context": "vegan baking",
+            "ratio": 1.0,
+            "culinaryUses": null,
+            "techniqueEvidence": null,
+            "memberCatalogVersion": null
+          },
+          {
+            "alternative": "olive oil",
+            "context": "in saute and roasting",
+            "ratio": 0.75,
+            "culinaryUses": [
+              "SAUTEING",
+              "ROASTING"
+            ],
+            "techniqueEvidence": null,
+            "memberCatalogVersion": null
+          }
+        ]
+      }
+    }
+  },
+  "scan": {
+    "request": {
+      "path": "/api/photo-intelligence/photo-substitutions",
+      "payload": {
+        "ingredientToReplace": "butter",
+        "dishIngredients": [
+          "butter"
+        ],
+        "allergenConstraints": [
+          "milk"
+        ],
+        "dietaryConstraints": []
+      }
+    },
+    "response": {
+      "http": 200,
+      "body": {
+        "success": true,
+        "statusCode": 200,
+        "data": {
+          "status": "recommendations",
+          "dishName": "",
+          "sourceIngredient": "butter",
+          "allergenConstraints": [
+            "milk"
+          ],
+          "candidates": [
+            {
+              "alternative": "Coconut oil",
+              "context": "vegan baking",
+              "ratio": 1.0,
+              "targetResolved": true,
+              "productGraphIdentity": {
+                "status": "resolved",
+                "originalChefKixIdentityId": "CKI-0008",
+                "originalFoodId": "667",
+                "originalFoodName": "Butter",
+                "originalFoodPublicId": "FOOD00648",
+                "candidateChefKixIdentityId": "CKI-0020",
+                "candidateFoodId": "973",
+                "candidateFoodName": "Coconut oil",
+                "candidateFoodPublicId": "FOOD00941",
+                "sourceRelease": "FooDB 1.0 JSON 2020-04-07",
+                "sourceFoodJsonSha256": "c8a0bcd193ea37b11f7a2e5ade6306fe27309a4bda2e390924548483ec7c881e"
+              },
+              "culinaryUses": null,
+              "contextSources": [],
+              "ingredientPolicy": {
+                "original": "butter",
+                "candidate": "Coconut oil",
+                "allergenAssessment": {
+                  "decision": "allow_bounded",
+                  "reasonCode": "ingredient_sources_screened",
+                  "matchedAllergens": [],
+                  "requestedGroups": [
+                    "milk"
+                  ],
+                  "evidence": {
+                    "name": "Coconut oil",
+                    "canonicalName": "coconut oil",
+                    "chefkixId": "CKI-0020",
+                    "question": null,
+                    "recognized": true,
+                    "intrinsicGroups": [],
+                    "uncertainGroups": [],
+                    "sourceRefs": [
+                      "fda-groups",
+                      "fsa-14"
+                    ],
+                    "leafIngredients": [
+                      "coconut oil"
+                    ],
+                    "kind": "single_ingredient_source",
+                    "crossContactStatus": "unknown",
+                    "scope": "ingredient_source_only"
+                  },
+                  "catalogVersion": "chefkix-ingredient-policy-v3.0",
+                  "scope": "ingredient_source_only",
+                  "crossContactStatus": "unknown",
+                  "sources": [
+                    {
+                      "title": "FDA — Food Allergies",
+                      "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                      "role": "major source categories and label/cross-contact limitations"
+                    },
+                    {
+                      "title": "FSA — Food allergen labelling technical guidance",
+                      "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                      "role": "category definitions; species and derivative scope, not allergen absence"
+                    }
+                  ],
+                  "reason": "No conflict in the reviewed ingredient-source scope; not a medical or cross-contact guarantee. Verify product labels.",
+                  "assessmentVersion": "chefkix-allergen-assessment-v2",
+                  "groupRegistryVersion": "chefkix-allergen-groups-20270101-v1",
+                  "presentGroups": [],
+                  "uncertainGroups": [],
+                  "profileAllergenFlags": [
+                    "milk"
+                  ],
+                  "profileCustomTerms": [],
+                  "matchedCustomTerms": [],
+                  "profileMatchStatus": "no_conflict_in_reviewed_scope",
+                  "evidenceRecognized": true,
+                  "groupEvidence": [
+                    {
+                      "id": "milk",
+                      "labelVi": "Sữa",
+                      "labelEn": "Milk",
+                      "sourceRefs": [
+                        "fda-groups",
+                        "fsa-14",
+                        "fare-milk"
+                      ],
+                      "status": "not_indicated",
+                      "requested": true,
+                      "matched": false,
+                      "sources": [
+                        {
+                          "title": "FDA — Food Allergies",
+                          "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                          "role": "major source categories and label/cross-contact limitations"
+                        },
+                        {
+                          "title": "FSA — Food allergen labelling technical guidance",
+                          "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                          "role": "category definitions; species and derivative scope, not allergen absence"
+                        },
+                        {
+                          "title": "FARE — Milk Allergy",
+                          "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/milk",
+                          "role": "positive milk ingredient examples"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "eggs",
+                      "labelVi": "Trứng",
+                      "labelEn": "Eggs",
+                      "sourceRefs": [
+                        "fda-groups",
+                        "fsa-14",
+                        "fare-egg"
+                      ],
+                      "status": "not_indicated",
+                      "requested": false,
+                      "matched": false,
+                      "sources": [
+                        {
+                          "title": "FDA — Food Allergies",
+                          "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                          "role": "major source categories and label/cross-contact limitations"
+                        },
+                        {
+                          "title": "FSA — Food allergen labelling technical guidance",
+                          "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                          "role": "category definitions; species and derivative scope, not allergen absence"
+                        },
+                        {
+                          "title": "FARE — Egg Allergy",
+                          "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/egg",
+                          "role": "egg-source ingredients"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "wheat",
+                      "labelVi": "Lúa mì",
+                      "labelEn": "Wheat",
+                      "sourceRefs": [
+                        "fda-groups",
+                        "fare-wheat"
+                      ],
+                      "status": "not_indicated",
+                      "requested": false,
+                      "matched": false,
+                      "sources": [
+                        {
+                          "title": "FDA — Food Allergies",
+                          "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                          "role": "major source categories and label/cross-contact limitations"
+                        },
+                        {
+                          "title": "FARE — Wheat Allergy",
+                          "url": "https://www.foodallergy.org/living-food-allergies/food-allergy-essentials/common-allergens/wheat",
+                          "role": "wheat-source ingredients"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "cereals_gluten",
+                      "labelVi": "Ngũ cốc chứa gluten",
+                      "labelEn": "Cereals containing gluten",
+                      "sourceRefs": [
+                        "fsa-14"
+                      ],
+                      "noteVi": "Tách yêu cầu tránh gluten khỏi dị ứng lúa mì; dạng sản phẩm như yến mạch cần bằng chứng riêng.",
+                      "noteEn": "Gluten-related requirements and wheat allergy are distinct; product forms such as oats need specific evidence.",
+                      "status": "not_indicated",
+                      "requested": false,
+                      "matched": false,
+                      "sources": [
+                        {
+                          "title": "FSA — Food allergen labelling technical guidance",
+                          "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                          "role": "category definitions; species and derivative scope, not allergen absence"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "soybeans",
+                      "labelVi": "Đậu nành",
+                      "labelEn": "Soybeans",
+                      "sourceRefs": [
+                        "fda-groups",
+                        "fsa-14",
+                        "fare-soy"
+                      ],
+                      "status": "not_indicated",
+                      "requested": false,
+                      "matched": false,
+                      "sources": [
+                        {
+                          "title": "FDA — Food Allergies",
+                          "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                          "role": "major source categories and label/cross-contact limitations"
+                        },
+                        {
+                          "title": "FSA — Food allergen labelling technical guidance",
+                          "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                          "role": "category definitions; species and derivative scope, not allergen absence"
+                        },
+                        {
+                          "title": "FARE — Soy Allergy",
+                          "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/soy",
+                          "role": "positive soy ingredient examples and product variation"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "peanuts",
+                      "labelVi": "Đậu phộng",
+                      "labelEn": "Peanuts",
+                      "sourceRefs": [
+                        "fda-groups",
+                        "fsa-14",
+                        "fare-peanut"
+                      ],
+                      "status": "not_indicated",
+                      "requested": false,
+                      "matched": false,
+                      "sources": [
+                        {
+                          "title": "FDA — Food Allergies",
+                          "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                          "role": "major source categories and label/cross-contact limitations"
+                        },
+                        {
+                          "title": "FSA — Food allergen labelling technical guidance",
+                          "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                          "role": "category definitions; species and derivative scope, not allergen absence"
+                        },
+                        {
+                          "title": "FARE — Peanut Allergy",
+                          "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/peanut",
+                          "role": "peanut-source ingredients"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "tree_nuts",
+                      "labelVi": "Các loại hạt cây",
+                      "labelEn": "Tree nuts",
+                      "sourceRefs": [
+                        "fda-groups",
+                        "fsa-14",
+                        "fare-nuts"
+                      ],
+                      "status": "not_indicated",
+                      "requested": false,
+                      "matched": false,
+                      "sources": [
+                        {
+                          "title": "FDA — Food Allergies",
+                          "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                          "role": "major source categories and label/cross-contact limitations"
+                        },
+                        {
+                          "title": "FSA — Food allergen labelling technical guidance",
+                          "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                          "role": "category definitions; species and derivative scope, not allergen absence"
+                        },
+                        {
+                          "title": "FARE — Tree Nut Allergy",
+                          "url": "https://www.foodallergy.org/living-food-allergies/food-allergy-essentials/common-allergens/tree-nut",
+                          "role": "positive tree nut sources; coconut not automatically tree nut"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "fish",
+                      "labelVi": "Cá",
+                      "labelEn": "Fish",
+                      "sourceRefs": [
+                        "fda-groups",
+                        "fsa-14",
+                        "fare-fish"
+                      ],
+                      "status": "not_indicated",
+                      "requested": false,
+                      "matched": false,
+                      "sources": [
+                        {
+                          "title": "FDA — Food Allergies",
+                          "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                          "role": "major source categories and label/cross-contact limitations"
+                        },
+                        {
+                          "title": "FSA — Food allergen labelling technical guidance",
+                          "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                          "role": "category definitions; species and derivative scope, not allergen absence"
+                        },
+                        {
+                          "title": "FARE — Fish Allergy",
+                          "url": "https://www.foodallergy.org/living-food-allergies/food-allergy-essentials/common-allergens/fish",
+                          "role": "fish-source ingredients"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "crustaceans",
+                      "labelVi": "Giáp xác (tôm, cua…)",
+                      "labelEn": "Crustaceans",
+                      "sourceRefs": [
+                        "fda-groups",
+                        "fsa-14",
+                        "fare-shellfish"
+                      ],
+                      "status": "not_indicated",
+                      "requested": false,
+                      "matched": false,
+                      "sources": [
+                        {
+                          "title": "FDA — Food Allergies",
+                          "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                          "role": "major source categories and label/cross-contact limitations"
+                        },
+                        {
+                          "title": "FSA — Food allergen labelling technical guidance",
+                          "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                          "role": "category definitions; species and derivative scope, not allergen absence"
+                        },
+                        {
+                          "title": "FARE — Shellfish Allergy",
+                          "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/shellfish",
+                          "role": "shellfish sources; crustaceans and molluscs kept separate"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "molluscs",
+                      "labelVi": "Nhuyễn thể (nghêu, mực…)",
+                      "labelEn": "Molluscs",
+                      "sourceRefs": [
+                        "fsa-14"
+                      ],
+                      "status": "not_indicated",
+                      "requested": false,
+                      "matched": false,
+                      "sources": [
+                        {
+                          "title": "FSA — Food allergen labelling technical guidance",
+                          "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                          "role": "category definitions; species and derivative scope, not allergen absence"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "sesame",
+                      "labelVi": "Mè / vừng",
+                      "labelEn": "Sesame",
+                      "sourceRefs": [
+                        "fda-groups",
+                        "fsa-14",
+                        "fare-sesame"
+                      ],
+                      "status": "not_indicated",
+                      "requested": false,
+                      "matched": false,
+                      "sources": [
+                        {
+                          "title": "FDA — Food Allergies",
+                          "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                          "role": "major source categories and label/cross-contact limitations"
+                        },
+                        {
+                          "title": "FSA — Food allergen labelling technical guidance",
+                          "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                          "role": "category definitions; species and derivative scope, not allergen absence"
+                        },
+                        {
+                          "title": "FARE — Sesame Allergy",
+                          "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/sesame",
+                          "role": "sesame-source ingredients"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "mustard",
+                      "labelVi": "Mù tạt",
+                      "labelEn": "Mustard",
+                      "sourceRefs": [
+                        "fsa-14"
+                      ],
+                      "status": "not_indicated",
+                      "requested": false,
+                      "matched": false,
+                      "sources": [
+                        {
+                          "title": "FSA — Food allergen labelling technical guidance",
+                          "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                          "role": "category definitions; species and derivative scope, not allergen absence"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "celery",
+                      "labelVi": "Cần tây",
+                      "labelEn": "Celery",
+                      "sourceRefs": [
+                        "fsa-14"
+                      ],
+                      "status": "not_indicated",
+                      "requested": false,
+                      "matched": false,
+                      "sources": [
+                        {
+                          "title": "FSA — Food allergen labelling technical guidance",
+                          "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                          "role": "category definitions; species and derivative scope, not allergen absence"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "lupin",
+                      "labelVi": "Đậu lupin",
+                      "labelEn": "Lupin",
+                      "sourceRefs": [
+                        "fsa-14"
+                      ],
+                      "status": "not_indicated",
+                      "requested": false,
+                      "matched": false,
+                      "sources": [
+                        {
+                          "title": "FSA — Food allergen labelling technical guidance",
+                          "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                          "role": "category definitions; species and derivative scope, not allergen absence"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "sulphites",
+                      "labelVi": "Sulfite / SO₂",
+                      "labelEn": "Sulphites / sulphur dioxide",
+                      "sourceRefs": [
+                        "fsa-14"
+                      ],
+                      "noteVi": "Cần dữ liệu sản phẩm và nồng độ; không suy ra không có sulfite chỉ từ tên nguyên liệu.",
+                      "noteEn": "Product and concentration evidence is needed; a food name cannot establish sulphite absence.",
+                      "status": "not_indicated",
+                      "requested": false,
+                      "matched": false,
+                      "sources": [
+                        {
+                          "title": "FSA — Food allergen labelling technical guidance",
+                          "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                          "role": "category definitions; species and derivative scope, not allergen absence"
+                        }
+                      ]
+                    }
+                  ],
+                  "classificationScope": "declared_ingredient_sources_not_product_or_cross_contact",
+                  "customAllergyCoverage": "unrecognized_custom_terms_require_evidence",
+                  "explanation": {
+                    "version": "chefkix-evidence-v3.1",
+                    "reviewedAt": "2027-01-01",
+                    "reviewer": "ChefKix · automated source review",
+                    "summary": "Các thành phần đã rà chưa ghi nhận nhóm trùng với hồ sơ.",
+                    "claims": [
+                      {
+                        "id": "scope:ingredient_sources_screened",
+                        "kind": "scope",
+                        "group": "milk",
+                        "path": [
+                          "coconut oil"
+                        ],
+                        "statement": "Kết quả dựa trên thành phần ChefKix đã nhận diện. Nguồn dưới đây quy định phạm vi phân nhóm. Nhãn của sản phẩm và điều kiện chế biến vẫn cần đối chiếu riêng.",
+                        "sourceRef": "fsa-14",
+                        "source": {
+                          "title": "FSA — Food allergen labelling technical guidance",
+                          "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                          "locator": "Part 1 · Milk (§§40–42)"
+                        }
+                      },
+                      {
+                        "id": "graph-FOOD00941",
+                        "kind": "identity",
+                        "group": null,
+                        "path": [
+                          "coconut oil"
+                        ],
+                        "statement": "Nguồn giúp nhận diện nguyên liệu hoặc thành phần gốc. Không dùng để kết luận không có dị nguyên.",
+                        "sourceRef": "graph-FOOD00941",
+                        "source": {
+                          "title": "FooDB · FOOD00941 — Coconut oil",
+                          "url": "https://foodb.ca/foods/FOOD00941",
+                          "locator": "Nhận diện nguyên liệu"
+                        }
+                      }
+                    ],
+                    "scope": "ingredient_source",
+                    "decisionCode": "ingredient_sources_screened",
+                    "catalogEntry": "coconut oil",
+                    "productEvidence": "not_verified",
+                    "crossContactEvidence": "unknown"
+                  },
+                  "graphRevision": "0e3cfc6a48ba8d9bac92a5fcc4f66d6d781d7291edf358b00a0565cf611b5232",
+                  "selectionPolicy": {
+                    "mode": "eligible",
+                    "reason": "screened"
+                  },
+                  "pairEvidence": {
+                    "key": "butter → coconut oil",
+                    "tier": "guide",
+                    "links": [
+                      {
+                        "title": "King Arthur Baking — How to bake dairy-free",
+                        "url": "https://www.kingarthurbaking.com/blog/2018/05/10/how-to-bake-dairy-free"
+                      }
+                    ],
+                    "scopeVi": "Chỉ áp dụng khi đúng dạng nguyên liệu và công đoạn ghi trong hướng dẫn.",
+                    "scopeEn": "Use only for the ingredient form and cooking step described in the guide.",
+                    "sourceVersion": "pair-evidence-v1"
+                  }
+                },
+                "guidance": {
+                  "catalogVersion": "chefkix-guidance-v4",
+                  "original": "butter",
+                  "candidate": "Coconut oil",
+                  "status": "needs_context_or_evidence",
+                  "ratioStatus": "not_established",
+                  "methodStatus": "system_procedure",
+                  "amountStatus": "needs_quantity",
+                  "amount": "Cần bổ sung thông tin bên dưới để tính.",
+                  "method": "Hướng dẫn hệ thống: Dùng coconut oil ở phần chất béo lỏng của món. Không dùng phép cân bằng chất béo này cho bước đánh bông bơ, cán lớp hoặc nhũ hóa; phần nước chênh lệch chỉ để đối chiếu.",
+                  "sources": [],
+                  "sourceGuides": [
+                    {
+                      "id": "butter-coconut-baking",
+                      "source": {
+                        "title": "King Arthur Baking — How to bake dairy-free",
+                        "url": "https://www.kingarthurbaking.com/blog/2018/05/10/how-to-bake-dairy-free",
+                        "role": "baking-specific substitutions",
+                        "locator": "Substitutions by ingredient · dairy-free baking"
+                      },
+                      "applicable": false,
+                      "ratioStatus": "verified_reference",
+                      "methodStatus": "verified_reference",
+                      "referenceAmount": "1 cup → 1 cup",
+                      "condition": "Chỉ cho bột bánh, vỏ bánh hoặc bánh mì; khác vị và kết cấu.",
+                      "requiredOriginalTerms": [],
+                      "requiredCandidateTerms": []
+                    }
+                  ],
+                  "amountSourceRefs": [],
+                  "methodSourceRefs": [],
+                  "notes": [],
+                  "missingInputs": [
+                    "step_quantity",
+                    "quantity_unit"
+                  ],
+                  "applicableToCurrentStep": false,
+                  "canAutoApply": false,
+                  "usesLlm": false,
+                  "calculation": null,
+                  "questions": [
+                    {
+                      "key": "quantity",
+                      "label": "Bước này dùng bao nhiêu?",
+                      "kind": "quantity"
+                    },
+                    {
+                      "key": "unit",
+                      "label": "Đơn vị đã đo là gì?",
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "g",
+                          "label": "g"
+                        },
+                        {
+                          "value": "kg",
+                          "label": "kg"
+                        },
+                        {
+                          "value": "mg",
+                          "label": "mg"
+                        },
+                        {
+                          "value": "ml",
+                          "label": "ml"
+                        },
+                        {
+                          "value": "l",
+                          "label": "l"
+                        },
+                        {
+                          "value": "cup",
+                          "label": "cup"
+                        },
+                        {
+                          "value": "tbsp",
+                          "label": "tbsp"
+                        },
+                        {
+                          "value": "tsp",
+                          "label": "tsp"
+                        }
+                      ]
+                    },
+                    {
+                      "key": "operation",
+                      "label": "Bạn dùng nguyên liệu ở công đoạn nào?",
+                      "kind": "select",
+                      "options": [
+                        {
+                          "value": "baking",
+                          "label": "Trộn bột làm bánh"
+                        },
+                        {
+                          "value": "cold_sauce",
+                          "label": "Trộn salad hoặc sốt nguội"
+                        },
+                        {
+                          "value": "cooked_sauce",
+                          "label": "Nấu canh hoặc đun sốt"
+                        },
+                        {
+                          "value": "heated",
+                          "label": "Xào hoặc áp chảo"
+                        },
+                        {
+                          "value": "structural_fat",
+                          "label": "Đánh bông bơ hoặc cán lớp"
+                        },
+                        {
+                          "value": "unknown",
+                          "label": "Khác hoặc chưa rõ"
+                        }
+                      ]
+                    }
+                  ],
+                  "evidenceGaps": [],
+                  "inputTrace": {
+                    "originalMeasurement": {
+                      "quantity": null,
+                      "unit": ""
+                    },
+                    "stepSupplied": false,
+                    "confirmed": {},
+                    "effectiveQuantity": null,
+                    "effectiveUnit": "",
+                    "version": "chefkix-guidance-v4"
+                  },
+                  "basis": "awaiting_input",
+                  "evidence": [],
+                  "graphRevision": "0e3cfc6a48ba8d9bac92a5fcc4f66d6d781d7291edf358b00a0565cf611b5232"
+                }
+              }
+            },
+            {
+              "alternative": "olive oil",
+              "context": "in saute and roasting",
+              "ratio": 0.75,
+              "targetResolved": true,
+              "productGraphIdentity": {
+                "status": "resolved",
+                "originalChefKixIdentityId": "CKI-0008",
+                "originalFoodId": "667",
+                "originalFoodName": "Butter",
+                "originalFoodPublicId": "FOOD00648",
+                "candidateChefKixIdentityId": "CKI-0049",
+                "candidateFoodId": "941",
+                "candidateFoodName": "Olive oil",
+                "candidateFoodPublicId": "FOOD00909",
+                "sourceRelease": "FooDB 1.0 JSON 2020-04-07",
+                "sourceFoodJsonSha256": "c8a0bcd193ea37b11f7a2e5ade6306fe27309a4bda2e390924548483ec7c881e"
+              },
+              "culinaryUses": [
+                "SAUTEING",
+                "ROASTING"
+              ],
+              "contextSources": [],
+              "ingredientPolicy": {
+                "original": "butter",
+                "candidate": "olive oil",
+                "allergenAssessment": {
+                  "decision": "allow_bounded",
+                  "reasonCode": "ingredient_sources_screened",
+                  "matchedAllergens": [],
+                  "requestedGroups": [
+                    "milk"
+                  ],
+                  "evidence": {
+                    "name": "olive oil",
+                    "canonicalName": "olive oil",
+                    "chefkixId": "CKI-0049",
+                    "question": null,
+                    "recognized": true,
+                    "intrinsicGroups": [],
+                    "uncertainGroups": [],
+                    "sourceRefs": [
+                      "fda-groups",
+                      "fsa-14"
+                    ],
+                    "leafIngredients": [
+                      "olive oil"
+                    ],
+                    "kind": "single_ingredient_source",
+                    "crossContactStatus": "unknown",
+                    "scope": "ingredient_source_only"
+                  },
+                  "catalogVersion": "chefkix-ingredient-policy-v3.0",
+                  "scope": "ingredient_source_only",
+                  "crossContactStatus": "unknown",
+                  "sources": [
+                    {
+                      "title": "FDA — Food Allergies",
+                      "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                      "role": "major source categories and label/cross-contact limitations"
+                    },
+                    {
+                      "title": "FSA — Food allergen labelling technical guidance",
+                      "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                      "role": "category definitions; species and derivative scope, not allergen absence"
+                    }
+                  ],
+                  "reason": "No conflict in the reviewed ingredient-source scope; not a medical or cross-contact guarantee. Verify product labels.",
+                  "assessmentVersion": "chefkix-allergen-assessment-v2",
+                  "groupRegistryVersion": "chefkix-allergen-groups-20270101-v1",
+                  "presentGroups": [],
+                  "uncertainGroups": [],
+                  "profileAllergenFlags": [
+                    "milk"
+                  ],
+                  "profileCustomTerms": [],
+                  "matchedCustomTerms": [],
+                  "profileMatchStatus": "no_conflict_in_reviewed_scope",
+                  "evidenceRecognized": true,
+                  "groupEvidence": [
+                    {
+                      "id": "milk",
+                      "labelVi": "Sữa",
+                      "labelEn": "Milk",
+                      "sourceRefs": [
+                        "fda-groups",
+                        "fsa-14",
+                        "fare-milk"
+                      ],
+                      "status": "not_indicated",
+                      "requested": true,
+                      "matched": false,
+                      "sources": [
+                        {
+                          "title": "FDA — Food Allergies",
+                          "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                          "role": "major source categories and label/cross-contact limitations"
+                        },
+                        {
+                          "title": "FSA — Food allergen labelling technical guidance",
+                          "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                          "role": "category definitions; species and derivative scope, not allergen absence"
+                        },
+                        {
+                          "title": "FARE — Milk Allergy",
+                          "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/milk",
+                          "role": "positive milk ingredient examples"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "eggs",
+                      "labelVi": "Trứng",
+                      "labelEn": "Eggs",
+                      "sourceRefs": [
+                        "fda-groups",
+                        "fsa-14",
+                        "fare-egg"
+                      ],
+                      "status": "not_indicated",
+                      "requested": false,
+                      "matched": false,
+                      "sources": [
+                        {
+                          "title": "FDA — Food Allergies",
+                          "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                          "role": "major source categories and label/cross-contact limitations"
+                        },
+                        {
+                          "title": "FSA — Food allergen labelling technical guidance",
+                          "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                          "role": "category definitions; species and derivative scope, not allergen absence"
+                        },
+                        {
+                          "title": "FARE — Egg Allergy",
+                          "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/egg",
+                          "role": "egg-source ingredients"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "wheat",
+                      "labelVi": "Lúa mì",
+                      "labelEn": "Wheat",
+                      "sourceRefs": [
+                        "fda-groups",
+                        "fare-wheat"
+                      ],
+                      "status": "not_indicated",
+                      "requested": false,
+                      "matched": false,
+                      "sources": [
+                        {
+                          "title": "FDA — Food Allergies",
+                          "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                          "role": "major source categories and label/cross-contact limitations"
+                        },
+                        {
+                          "title": "FARE — Wheat Allergy",
+                          "url": "https://www.foodallergy.org/living-food-allergies/food-allergy-essentials/common-allergens/wheat",
+                          "role": "wheat-source ingredients"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "cereals_gluten",
+                      "labelVi": "Ngũ cốc chứa gluten",
+                      "labelEn": "Cereals containing gluten",
+                      "sourceRefs": [
+                        "fsa-14"
+                      ],
+                      "noteVi": "Tách yêu cầu tránh gluten khỏi dị ứng lúa mì; dạng sản phẩm như yến mạch cần bằng chứng riêng.",
+                      "noteEn": "Gluten-related requirements and wheat allergy are distinct; product forms such as oats need specific evidence.",
+                      "status": "not_indicated",
+                      "requested": false,
+                      "matched": false,
+                      "sources": [
+                        {
+                          "title": "FSA — Food allergen labelling technical guidance",
+                          "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                          "role": "category definitions; species and derivative scope, not allergen absence"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "soybeans",
+                      "labelVi": "Đậu nành",
+                      "labelEn": "Soybeans",
+                      "sourceRefs": [
+                        "fda-groups",
+                        "fsa-14",
+                        "fare-soy"
+                      ],
+                      "status": "not_indicated",
+                      "requested": false,
+                      "matched": false,
+                      "sources": [
+                        {
+                          "title": "FDA — Food Allergies",
+                          "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                          "role": "major source categories and label/cross-contact limitations"
+                        },
+                        {
+                          "title": "FSA — Food allergen labelling technical guidance",
+                          "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                          "role": "category definitions; species and derivative scope, not allergen absence"
+                        },
+                        {
+                          "title": "FARE — Soy Allergy",
+                          "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/soy",
+                          "role": "positive soy ingredient examples and product variation"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "peanuts",
+                      "labelVi": "Đậu phộng",
+                      "labelEn": "Peanuts",
+                      "sourceRefs": [
+                        "fda-groups",
+                        "fsa-14",
+                        "fare-peanut"
+                      ],
+                      "status": "not_indicated",
+                      "requested": false,
+                      "matched": false,
+                      "sources": [
+                        {
+                          "title": "FDA — Food Allergies",
+                          "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                          "role": "major source categories and label/cross-contact limitations"
+                        },
+                        {
+                          "title": "FSA — Food allergen labelling technical guidance",
+                          "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                          "role": "category definitions; species and derivative scope, not allergen absence"
+                        },
+                        {
+                          "title": "FARE — Peanut Allergy",
+                          "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/peanut",
+                          "role": "peanut-source ingredients"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "tree_nuts",
+                      "labelVi": "Các loại hạt cây",
+                      "labelEn": "Tree nuts",
+                      "sourceRefs": [
+                        "fda-groups",
+                        "fsa-14",
+                        "fare-nuts"
+                      ],
+                      "status": "not_indicated",
+                      "requested": false,
+                      "matched": false,
+                      "sources": [
+                        {
+                          "title": "FDA — Food Allergies",
+                          "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                          "role": "major source categories and label/cross-contact limitations"
+                        },
+                        {
+                          "title": "FSA — Food allergen labelling technical guidance",
+                          "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                          "role": "category definitions; species and derivative scope, not allergen absence"
+                        },
+                        {
+                          "title": "FARE — Tree Nut Allergy",
+                          "url": "https://www.foodallergy.org/living-food-allergies/food-allergy-essentials/common-allergens/tree-nut",
+                          "role": "positive tree nut sources; coconut not automatically tree nut"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "fish",
+                      "labelVi": "Cá",
+                      "labelEn": "Fish",
+                      "sourceRefs": [
+                        "fda-groups",
+                        "fsa-14",
+                        "fare-fish"
+                      ],
+                      "status": "not_indicated",
+                      "requested": false,
+                      "matched": false,
+                      "sources": [
+                        {
+                          "title": "FDA — Food Allergies",
+                          "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                          "role": "major source categories and label/cross-contact limitations"
+                        },
+                        {
+                          "title": "FSA — Food allergen labelling technical guidance",
+                          "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                          "role": "category definitions; species and derivative scope, not allergen absence"
+                        },
+                        {
+                          "title": "FARE — Fish Allergy",
+                          "url": "https://www.foodallergy.org/living-food-allergies/food-allergy-essentials/common-allergens/fish",
+                          "role": "fish-source ingredients"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "crustaceans",
+                      "labelVi": "Giáp xác (tôm, cua…)",
+                      "labelEn": "Crustaceans",
+                      "sourceRefs": [
+                        "fda-groups",
+                        "fsa-14",
+                        "fare-shellfish"
+                      ],
+                      "status": "not_indicated",
+                      "requested": false,
+                      "matched": false,
+                      "sources": [
+                        {
+                          "title": "FDA — Food Allergies",
+                          "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                          "role": "major source categories and label/cross-contact limitations"
+                        },
+                        {
+                          "title": "FSA — Food allergen labelling technical guidance",
+                          "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                          "role": "category definitions; species and derivative scope, not allergen absence"
+                        },
+                        {
+                          "title": "FARE — Shellfish Allergy",
+                          "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/shellfish",
+                          "role": "shellfish sources; crustaceans and molluscs kept separate"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "molluscs",
+                      "labelVi": "Nhuyễn thể (nghêu, mực…)",
+                      "labelEn": "Molluscs",
+                      "sourceRefs": [
+                        "fsa-14"
+                      ],
+                      "status": "not_indicated",
+                      "requested": false,
+                      "matched": false,
+                      "sources": [
+                        {
+                          "title": "FSA — Food allergen labelling technical guidance",
+                          "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                          "role": "category definitions; species and derivative scope, not allergen absence"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "sesame",
+                      "labelVi": "Mè / vừng",
+                      "labelEn": "Sesame",
+                      "sourceRefs": [
+                        "fda-groups",
+                        "fsa-14",
+                        "fare-sesame"
+                      ],
+                      "status": "not_indicated",
+                      "requested": false,
+                      "matched": false,
+                      "sources": [
+                        {
+                          "title": "FDA — Food Allergies",
+                          "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                          "role": "major source categories and label/cross-contact limitations"
+                        },
+                        {
+                          "title": "FSA — Food allergen labelling technical guidance",
+                          "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                          "role": "category definitions; species and derivative scope, not allergen absence"
+                        },
+                        {
+                          "title": "FARE — Sesame Allergy",
+                          "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/sesame",
+                          "role": "sesame-source ingredients"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "mustard",
+                      "labelVi": "Mù tạt",
+                      "labelEn": "Mustard",
+                      "sourceRefs": [
+                        "fsa-14"
+                      ],
+                      "status": "not_indicated",
+                      "requested": false,
+                      "matched": false,
+                      "sources": [
+                        {
+                          "title": "FSA — Food allergen labelling technical guidance",
+                          "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                          "role": "category definitions; species and derivative scope, not allergen absence"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "celery",
+                      "labelVi": "Cần tây",
+                      "labelEn": "Celery",
+                      "sourceRefs": [
+                        "fsa-14"
+                      ],
+                      "status": "not_indicated",
+                      "requested": false,
+                      "matched": false,
+                      "sources": [
+                        {
+                          "title": "FSA — Food allergen labelling technical guidance",
+                          "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                          "role": "category definitions; species and derivative scope, not allergen absence"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "lupin",
+                      "labelVi": "Đậu lupin",
+                      "labelEn": "Lupin",
+                      "sourceRefs": [
+                        "fsa-14"
+                      ],
+                      "status": "not_indicated",
+                      "requested": false,
+                      "matched": false,
+                      "sources": [
+                        {
+                          "title": "FSA — Food allergen labelling technical guidance",
+                          "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                          "role": "category definitions; species and derivative scope, not allergen absence"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "sulphites",
+                      "labelVi": "Sulfite / SO₂",
+                      "labelEn": "Sulphites / sulphur dioxide",
+                      "sourceRefs": [
+                        "fsa-14"
+                      ],
+                      "noteVi": "Cần dữ liệu sản phẩm và nồng độ; không suy ra không có sulfite chỉ từ tên nguyên liệu.",
+                      "noteEn": "Product and concentration evidence is needed; a food name cannot establish sulphite absence.",
+                      "status": "not_indicated",
+                      "requested": false,
+                      "matched": false,
+                      "sources": [
+                        {
+                          "title": "FSA — Food allergen labelling technical guidance",
+                          "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                          "role": "category definitions; species and derivative scope, not allergen absence"
+                        }
+                      ]
+                    }
+                  ],
+                  "classificationScope": "declared_ingredient_sources_not_product_or_cross_contact",
+                  "customAllergyCoverage": "unrecognized_custom_terms_require_evidence",
+                  "explanation": {
+                    "version": "chefkix-evidence-v3.1",
+                    "reviewedAt": "2027-01-01",
+                    "reviewer": "ChefKix · automated source review",
+                    "summary": "Các thành phần đã rà chưa ghi nhận nhóm trùng với hồ sơ.",
+                    "claims": [
+                      {
+                        "id": "scope:ingredient_sources_screened",
+                        "kind": "scope",
+                        "group": "milk",
+                        "path": [
+                          "olive oil"
+                        ],
+                        "statement": "Kết quả dựa trên thành phần ChefKix đã nhận diện. Nguồn dưới đây quy định phạm vi phân nhóm. Nhãn của sản phẩm và điều kiện chế biến vẫn cần đối chiếu riêng.",
+                        "sourceRef": "fsa-14",
+                        "source": {
+                          "title": "FSA — Food allergen labelling technical guidance",
+                          "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                          "locator": "Part 1 · Milk (§§40–42)"
+                        }
+                      },
+                      {
+                        "id": "graph-FOOD00909",
+                        "kind": "identity",
+                        "group": null,
+                        "path": [
+                          "olive oil"
+                        ],
+                        "statement": "Nguồn giúp nhận diện nguyên liệu hoặc thành phần gốc. Không dùng để kết luận không có dị nguyên.",
+                        "sourceRef": "graph-FOOD00909",
+                        "source": {
+                          "title": "FooDB · FOOD00909 — Olive oil",
+                          "url": "https://foodb.ca/foods/FOOD00909",
+                          "locator": "Nhận diện nguyên liệu"
+                        }
+                      }
+                    ],
+                    "scope": "ingredient_source",
+                    "decisionCode": "ingredient_sources_screened",
+                    "catalogEntry": "olive oil",
+                    "productEvidence": "not_verified",
+                    "crossContactEvidence": "unknown"
+                  },
+                  "graphRevision": "0e3cfc6a48ba8d9bac92a5fcc4f66d6d781d7291edf358b00a0565cf611b5232",
+                  "selectionPolicy": {
+                    "mode": "eligible",
+                    "reason": "screened"
+                  },
+                  "pairEvidence": {
+                    "key": "butter → olive oil",
+                    "tier": "example",
+                    "links": [
+                      {
+                        "title": "kingarthurbaking.com · Healthier takes on decadent desserts | King Arthur Baking",
+                        "url": "https://www.kingarthurbaking.com/blog/2015/02/22/let-them-eat-cake"
+                      }
+                    ],
+                    "scopeVi": "Trong biến thể bánh của King Arthur, dầu ô liu thay bơ cùng các thay đổi khác của công thức. Chỉ tham khảo trong phạm vi này.",
+                    "scopeEn": "Only for the reformulated cake in the King Arthur example. Applies only in this context.",
+                    "sourceVersion": "pair-evidence-v1"
+                  }
+                },
+                "guidance": {
+                  "catalogVersion": "chefkix-guidance-v4",
+                  "original": "butter",
+                  "candidate": "olive oil",
+                  "status": "needs_context_or_evidence",
+                  "ratioStatus": "not_established",
+                  "methodStatus": "not_established",
+                  "amountStatus": "needs_quantity",
+                  "amount": "Chưa có hướng dẫn xác minh tỷ lệ cho cặp nguyên liệu ở dạng và công đoạn này.",
+                  "method": "Chưa có hướng dẫn đã xác minh cách dùng olive oil thay butter cho dạng và công đoạn này.",
+                  "sources": [],
+                  "sourceGuides": [],
+                  "amountSourceRefs": [],
+                  "methodSourceRefs": [],
+                  "notes": [],
+                  "missingInputs": [
+                    "step_quantity",
+                    "quantity_unit"
+                  ],
+                  "applicableToCurrentStep": false,
+                  "canAutoApply": false,
+                  "usesLlm": false,
+                  "calculation": null,
+                  "questions": [],
+                  "evidenceGaps": [
+                    "Chưa có hướng dẫn xác minh tỷ lệ cho cặp nguyên liệu ở dạng và công đoạn này."
+                  ],
+                  "inputTrace": {
+                    "originalMeasurement": {
+                      "quantity": null,
+                      "unit": ""
+                    },
+                    "stepSupplied": false,
+                    "confirmed": {},
+                    "effectiveQuantity": null,
+                    "effectiveUnit": "",
+                    "version": "chefkix-guidance-v4"
+                  },
+                  "basis": "insufficient_evidence",
+                  "evidence": [],
+                  "graphRevision": "0e3cfc6a48ba8d9bac92a5fcc4f66d6d781d7291edf358b00a0565cf611b5232"
+                }
+              }
+            }
+          ],
+          "withheldCount": 0,
+          "blockedCount": 1,
+          "graphScope": "ingredient_level",
+          "excludedCandidates": [
+            {
+              "alternative": "Ghee",
+              "allergenAssessment": {
+                "decision": "blocked",
+                "reasonCode": "legacy_positive_source_conflict",
+                "matchedAllergens": [
+                  "milk"
+                ],
+                "requestedGroups": [
+                  "milk"
+                ],
+                "evidence": {
+                  "name": "Ghee",
+                  "canonicalName": "ghee",
+                  "chefkixId": "CKI-0033",
+                  "question": null,
+                  "recognized": true,
+                  "intrinsicGroups": [
+                    "milk"
+                  ],
+                  "uncertainGroups": [],
+                  "sourceRefs": [
+                    "fare-milk",
+                    "fda-groups",
+                    "fsa-14"
+                  ],
+                  "leafIngredients": [
+                    "ghee"
+                  ],
+                  "kind": "single_ingredient_source",
+                  "crossContactStatus": "unknown",
+                  "scope": "ingredient_source_only"
+                },
+                "catalogVersion": "chefkix-ingredient-policy-v3.0",
+                "scope": "ingredient_source_only",
+                "crossContactStatus": "unknown",
+                "sources": [
+                  {
+                    "title": "FARE — Milk Allergy",
+                    "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/milk",
+                    "role": "positive milk ingredient examples"
+                  },
+                  {
+                    "title": "FDA — Food Allergies",
+                    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                    "role": "major source categories and label/cross-contact limitations"
+                  },
+                  {
+                    "title": "FSA — Food allergen labelling technical guidance",
+                    "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                    "role": "category definitions; species and derivative scope, not allergen absence"
+                  }
+                ],
+                "reason": "BLOCKED: 'Ghee' matches the user's allergen profile (dairy)",
+                "assessmentVersion": "chefkix-allergen-assessment-v2",
+                "groupRegistryVersion": "chefkix-allergen-groups-20270101-v1",
+                "presentGroups": [
+                  "milk"
+                ],
+                "uncertainGroups": [],
+                "profileAllergenFlags": [
+                  "milk"
+                ],
+                "profileCustomTerms": [],
+                "matchedCustomTerms": [],
+                "profileMatchStatus": "conflict",
+                "evidenceRecognized": true,
+                "groupEvidence": [
+                  {
+                    "id": "milk",
+                    "labelVi": "Sữa",
+                    "labelEn": "Milk",
+                    "sourceRefs": [
+                      "fda-groups",
+                      "fsa-14",
+                      "fare-milk"
+                    ],
+                    "status": "present",
+                    "requested": true,
+                    "matched": true,
+                    "sources": [
+                      {
+                        "title": "FDA — Food Allergies",
+                        "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                        "role": "major source categories and label/cross-contact limitations"
+                      },
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      },
+                      {
+                        "title": "FARE — Milk Allergy",
+                        "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/milk",
+                        "role": "positive milk ingredient examples"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "eggs",
+                    "labelVi": "Trứng",
+                    "labelEn": "Eggs",
+                    "sourceRefs": [
+                      "fda-groups",
+                      "fsa-14",
+                      "fare-egg"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FDA — Food Allergies",
+                        "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                        "role": "major source categories and label/cross-contact limitations"
+                      },
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      },
+                      {
+                        "title": "FARE — Egg Allergy",
+                        "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/egg",
+                        "role": "egg-source ingredients"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wheat",
+                    "labelVi": "Lúa mì",
+                    "labelEn": "Wheat",
+                    "sourceRefs": [
+                      "fda-groups",
+                      "fare-wheat"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FDA — Food Allergies",
+                        "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                        "role": "major source categories and label/cross-contact limitations"
+                      },
+                      {
+                        "title": "FARE — Wheat Allergy",
+                        "url": "https://www.foodallergy.org/living-food-allergies/food-allergy-essentials/common-allergens/wheat",
+                        "role": "wheat-source ingredients"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "cereals_gluten",
+                    "labelVi": "Ngũ cốc chứa gluten",
+                    "labelEn": "Cereals containing gluten",
+                    "sourceRefs": [
+                      "fsa-14"
+                    ],
+                    "noteVi": "Tách yêu cầu tránh gluten khỏi dị ứng lúa mì; dạng sản phẩm như yến mạch cần bằng chứng riêng.",
+                    "noteEn": "Gluten-related requirements and wheat allergy are distinct; product forms such as oats need specific evidence.",
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "soybeans",
+                    "labelVi": "Đậu nành",
+                    "labelEn": "Soybeans",
+                    "sourceRefs": [
+                      "fda-groups",
+                      "fsa-14",
+                      "fare-soy"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FDA — Food Allergies",
+                        "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                        "role": "major source categories and label/cross-contact limitations"
+                      },
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      },
+                      {
+                        "title": "FARE — Soy Allergy",
+                        "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/soy",
+                        "role": "positive soy ingredient examples and product variation"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "peanuts",
+                    "labelVi": "Đậu phộng",
+                    "labelEn": "Peanuts",
+                    "sourceRefs": [
+                      "fda-groups",
+                      "fsa-14",
+                      "fare-peanut"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FDA — Food Allergies",
+                        "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                        "role": "major source categories and label/cross-contact limitations"
+                      },
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      },
+                      {
+                        "title": "FARE — Peanut Allergy",
+                        "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/peanut",
+                        "role": "peanut-source ingredients"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "tree_nuts",
+                    "labelVi": "Các loại hạt cây",
+                    "labelEn": "Tree nuts",
+                    "sourceRefs": [
+                      "fda-groups",
+                      "fsa-14",
+                      "fare-nuts"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FDA — Food Allergies",
+                        "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                        "role": "major source categories and label/cross-contact limitations"
+                      },
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      },
+                      {
+                        "title": "FARE — Tree Nut Allergy",
+                        "url": "https://www.foodallergy.org/living-food-allergies/food-allergy-essentials/common-allergens/tree-nut",
+                        "role": "positive tree nut sources; coconut not automatically tree nut"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "fish",
+                    "labelVi": "Cá",
+                    "labelEn": "Fish",
+                    "sourceRefs": [
+                      "fda-groups",
+                      "fsa-14",
+                      "fare-fish"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FDA — Food Allergies",
+                        "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                        "role": "major source categories and label/cross-contact limitations"
+                      },
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      },
+                      {
+                        "title": "FARE — Fish Allergy",
+                        "url": "https://www.foodallergy.org/living-food-allergies/food-allergy-essentials/common-allergens/fish",
+                        "role": "fish-source ingredients"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "crustaceans",
+                    "labelVi": "Giáp xác (tôm, cua…)",
+                    "labelEn": "Crustaceans",
+                    "sourceRefs": [
+                      "fda-groups",
+                      "fsa-14",
+                      "fare-shellfish"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FDA — Food Allergies",
+                        "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                        "role": "major source categories and label/cross-contact limitations"
+                      },
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      },
+                      {
+                        "title": "FARE — Shellfish Allergy",
+                        "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/shellfish",
+                        "role": "shellfish sources; crustaceans and molluscs kept separate"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "molluscs",
+                    "labelVi": "Nhuyễn thể (nghêu, mực…)",
+                    "labelEn": "Molluscs",
+                    "sourceRefs": [
+                      "fsa-14"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "sesame",
+                    "labelVi": "Mè / vừng",
+                    "labelEn": "Sesame",
+                    "sourceRefs": [
+                      "fda-groups",
+                      "fsa-14",
+                      "fare-sesame"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FDA — Food Allergies",
+                        "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                        "role": "major source categories and label/cross-contact limitations"
+                      },
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      },
+                      {
+                        "title": "FARE — Sesame Allergy",
+                        "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/sesame",
+                        "role": "sesame-source ingredients"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "mustard",
+                    "labelVi": "Mù tạt",
+                    "labelEn": "Mustard",
+                    "sourceRefs": [
+                      "fsa-14"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "celery",
+                    "labelVi": "Cần tây",
+                    "labelEn": "Celery",
+                    "sourceRefs": [
+                      "fsa-14"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "lupin",
+                    "labelVi": "Đậu lupin",
+                    "labelEn": "Lupin",
+                    "sourceRefs": [
+                      "fsa-14"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "sulphites",
+                    "labelVi": "Sulfite / SO₂",
+                    "labelEn": "Sulphites / sulphur dioxide",
+                    "sourceRefs": [
+                      "fsa-14"
+                    ],
+                    "noteVi": "Cần dữ liệu sản phẩm và nồng độ; không suy ra không có sulfite chỉ từ tên nguyên liệu.",
+                    "noteEn": "Product and concentration evidence is needed; a food name cannot establish sulphite absence.",
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      }
+                    ]
+                  }
+                ],
+                "classificationScope": "declared_ingredient_sources_not_product_or_cross_contact",
+                "customAllergyCoverage": "unrecognized_custom_terms_require_evidence",
+                "explanation": {
+                  "version": "chefkix-evidence-v3.1",
+                  "reviewedAt": "2027-01-01",
+                  "reviewer": "ChefKix · automated source review",
+                  "summary": "Trùng nhóm hoặc nguyên liệu cần tránh trong hồ sơ hay yêu cầu của bạn (Sữa).",
+                  "claims": [
+                    {
+                      "id": "source:milk:1:ghee",
+                      "kind": "named_ingredient",
+                      "group": "milk",
+                      "path": [
+                        "ghee"
+                      ],
+                      "statement": "FSA dùng ghee làm ví dụ về nguyên liệu có tên cần ghi rõ nguồn sữa.",
+                      "sourceRef": "fsa-14",
+                      "source": {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "locator": "Part 1 · Article 21, §64"
+                      },
+                      "statementVi": "FSA dùng ghee làm ví dụ về nguyên liệu có tên cần ghi rõ nguồn sữa.",
+                      "statementEn": "The FSA identifies ghee as an ingredient whose name needs a clear reference to milk."
+                    },
+                    {
+                      "id": "source:milk:2:ghee",
+                      "kind": "named_ingredient",
+                      "group": "milk",
+                      "path": [
+                        "ghee"
+                      ],
+                      "statement": "Nguồn nêu ghee trong hướng dẫn nhận diện nhóm này.",
+                      "sourceRef": "fare-milk",
+                      "source": {
+                        "title": "FARE — Milk Allergy",
+                        "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/milk",
+                        "locator": "Avoiding Milk · ingredient list"
+                      },
+                      "statementVi": "Nguồn nêu ghee trong hướng dẫn nhận diện nhóm này.",
+                      "statementEn": "The source lists ghee in this category."
+                    },
+                    {
+                      "id": "milk:protein",
+                      "kind": "mechanism",
+                      "group": "milk",
+                      "path": [],
+                      "statement": "Với dị ứng sữa qua IgE, hệ miễn dịch nhận diện protein sữa. Tỷ lệ chất béo dùng khi nấu không đánh giá được phản ứng này.",
+                      "sourceRef": "fare-milk",
+                      "source": {
+                        "title": "FARE — Milk Allergy",
+                        "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/milk",
+                        "locator": "What Is Milk Allergy?"
+                      },
+                      "statementVi": "Với dị ứng sữa qua IgE, hệ miễn dịch nhận diện protein sữa. Tỷ lệ chất béo dùng khi nấu không đánh giá được phản ứng này.",
+                      "statementEn": "In IgE-mediated milk allergy, the immune response targets milk proteins. The cooking fat calculation cannot assess this response."
+                    },
+                    {
+                      "id": "graph-al37",
+                      "kind": "identity",
+                      "group": null,
+                      "path": [
+                        "ghee"
+                      ],
+                      "statement": "Nguồn giúp nhận diện nguyên liệu hoặc thành phần gốc. Không dùng để kết luận không có dị nguyên.",
+                      "sourceRef": "graph-al37",
+                      "source": {
+                        "title": "Milk - FoodAllergy.org",
+                        "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/milk",
+                        "locator": "Nhận diện nguyên liệu"
+                      },
+                      "statementVi": "Nguồn giúp nhận diện nguyên liệu hoặc thành phần gốc. Không dùng để kết luận không có dị nguyên.",
+                      "statementEn": "Identifies the food or source ingredient. Does not establish allergen absence."
+                    }
+                  ],
+                  "scope": "ingredient_source",
+                  "decisionCode": "legacy_positive_source_conflict",
+                  "catalogEntry": "ghee",
+                  "productEvidence": "not_verified",
+                  "crossContactEvidence": "unknown",
+                  "summaryVi": "Trùng nhóm hoặc nguyên liệu cần tránh trong hồ sơ hay yêu cầu của bạn (Sữa).",
+                  "summaryEn": "Matches your saved or requested restriction (Milk)."
+                },
+                "graphRevision": "0e3cfc6a48ba8d9bac92a5fcc4f66d6d781d7291edf358b00a0565cf611b5232",
+                "selectionPolicy": {
+                  "mode": "locked",
+                  "reason": "conflict"
+                },
+                "pairEvidence": {
+                  "key": "butter → ghee",
+                  "tier": "example",
+                  "links": [
+                    {
+                      "title": "kingarthurbaking.com · Naan: A guide to this classic flatbread | King Arthur Baking",
+                      "url": "https://www.kingarthurbaking.com/blog/2021/03/23/naan-guide"
+                    }
+                  ],
+                  "scopeVi": "Dùng ghee thay bơ trong bánh naan. Không suy rộng cho mọi loại bánh. Chỉ tham khảo trong phạm vi này.",
+                  "scopeEn": "Ghee in naan only. Other baking applications require a separate check. Applies only in this context.",
+                  "sourceVersion": "pair-evidence-v1"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "cook-policy": {
+    "request": {
+      "path": "/api/v1/knowledge/ingredient-policy/evaluate",
+      "payload": {
+        "original": "butter",
+        "candidates": [
+          "ghee",
+          "coconut oil",
+          "olive oil"
+        ],
+        "additionalAllergens": [
+          "milk"
+        ],
+        "locale": "vi",
+        "step": "Mix melted butter into banana bread batter.",
+        "quantity": "115",
+        "unit": "g"
+      }
+    },
+    "response": {
+      "http": 200,
+      "body": {
+        "success": true,
+        "statusCode": 200,
+        "data": {
+          "catalogVersion": "chefkix-ingredient-policy-v3.0",
+          "results": [
+            {
+              "original": "butter",
+              "candidate": "ghee",
+              "allergenAssessment": {
+                "decision": "blocked",
+                "reasonCode": "legacy_positive_source_conflict",
+                "matchedAllergens": [
+                  "milk"
+                ],
+                "requestedGroups": [
+                  "milk"
+                ],
+                "evidence": {
+                  "name": "ghee",
+                  "canonicalName": "ghee",
+                  "chefkixId": "CKI-0033",
+                  "question": null,
+                  "recognized": true,
+                  "intrinsicGroups": [
+                    "milk"
+                  ],
+                  "uncertainGroups": [],
+                  "sourceRefs": [
+                    "fare-milk",
+                    "fda-groups",
+                    "fsa-14"
+                  ],
+                  "leafIngredients": [
+                    "ghee"
+                  ],
+                  "kind": "single_ingredient_source",
+                  "crossContactStatus": "unknown",
+                  "scope": "ingredient_source_only"
+                },
+                "catalogVersion": "chefkix-ingredient-policy-v3.0",
+                "scope": "ingredient_source_only",
+                "crossContactStatus": "unknown",
+                "sources": [
+                  {
+                    "title": "FARE — Milk Allergy",
+                    "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/milk",
+                    "role": "positive milk ingredient examples"
+                  },
+                  {
+                    "title": "FDA — Food Allergies",
+                    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                    "role": "major source categories and label/cross-contact limitations"
+                  },
+                  {
+                    "title": "FSA — Food allergen labelling technical guidance",
+                    "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                    "role": "category definitions; species and derivative scope, not allergen absence"
+                  }
+                ],
+                "reason": "BLOCKED: 'ghee' matches the user's allergen profile (dairy)",
+                "assessmentVersion": "chefkix-allergen-assessment-v2",
+                "groupRegistryVersion": "chefkix-allergen-groups-20270101-v1",
+                "presentGroups": [
+                  "milk"
+                ],
+                "uncertainGroups": [],
+                "profileAllergenFlags": [
+                  "milk"
+                ],
+                "profileCustomTerms": [],
+                "matchedCustomTerms": [],
+                "profileMatchStatus": "conflict",
+                "evidenceRecognized": true,
+                "groupEvidence": [
+                  {
+                    "id": "milk",
+                    "labelVi": "Sữa",
+                    "labelEn": "Milk",
+                    "sourceRefs": [
+                      "fda-groups",
+                      "fsa-14",
+                      "fare-milk"
+                    ],
+                    "status": "present",
+                    "requested": true,
+                    "matched": true,
+                    "sources": [
+                      {
+                        "title": "FDA — Food Allergies",
+                        "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                        "role": "major source categories and label/cross-contact limitations"
+                      },
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      },
+                      {
+                        "title": "FARE — Milk Allergy",
+                        "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/milk",
+                        "role": "positive milk ingredient examples"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "eggs",
+                    "labelVi": "Trứng",
+                    "labelEn": "Eggs",
+                    "sourceRefs": [
+                      "fda-groups",
+                      "fsa-14",
+                      "fare-egg"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FDA — Food Allergies",
+                        "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                        "role": "major source categories and label/cross-contact limitations"
+                      },
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      },
+                      {
+                        "title": "FARE — Egg Allergy",
+                        "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/egg",
+                        "role": "egg-source ingredients"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wheat",
+                    "labelVi": "Lúa mì",
+                    "labelEn": "Wheat",
+                    "sourceRefs": [
+                      "fda-groups",
+                      "fare-wheat"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FDA — Food Allergies",
+                        "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                        "role": "major source categories and label/cross-contact limitations"
+                      },
+                      {
+                        "title": "FARE — Wheat Allergy",
+                        "url": "https://www.foodallergy.org/living-food-allergies/food-allergy-essentials/common-allergens/wheat",
+                        "role": "wheat-source ingredients"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "cereals_gluten",
+                    "labelVi": "Ngũ cốc chứa gluten",
+                    "labelEn": "Cereals containing gluten",
+                    "sourceRefs": [
+                      "fsa-14"
+                    ],
+                    "noteVi": "Tách yêu cầu tránh gluten khỏi dị ứng lúa mì; dạng sản phẩm như yến mạch cần bằng chứng riêng.",
+                    "noteEn": "Gluten-related requirements and wheat allergy are distinct; product forms such as oats need specific evidence.",
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "soybeans",
+                    "labelVi": "Đậu nành",
+                    "labelEn": "Soybeans",
+                    "sourceRefs": [
+                      "fda-groups",
+                      "fsa-14",
+                      "fare-soy"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FDA — Food Allergies",
+                        "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                        "role": "major source categories and label/cross-contact limitations"
+                      },
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      },
+                      {
+                        "title": "FARE — Soy Allergy",
+                        "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/soy",
+                        "role": "positive soy ingredient examples and product variation"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "peanuts",
+                    "labelVi": "Đậu phộng",
+                    "labelEn": "Peanuts",
+                    "sourceRefs": [
+                      "fda-groups",
+                      "fsa-14",
+                      "fare-peanut"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FDA — Food Allergies",
+                        "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                        "role": "major source categories and label/cross-contact limitations"
+                      },
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      },
+                      {
+                        "title": "FARE — Peanut Allergy",
+                        "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/peanut",
+                        "role": "peanut-source ingredients"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "tree_nuts",
+                    "labelVi": "Các loại hạt cây",
+                    "labelEn": "Tree nuts",
+                    "sourceRefs": [
+                      "fda-groups",
+                      "fsa-14",
+                      "fare-nuts"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FDA — Food Allergies",
+                        "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                        "role": "major source categories and label/cross-contact limitations"
+                      },
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      },
+                      {
+                        "title": "FARE — Tree Nut Allergy",
+                        "url": "https://www.foodallergy.org/living-food-allergies/food-allergy-essentials/common-allergens/tree-nut",
+                        "role": "positive tree nut sources; coconut not automatically tree nut"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "fish",
+                    "labelVi": "Cá",
+                    "labelEn": "Fish",
+                    "sourceRefs": [
+                      "fda-groups",
+                      "fsa-14",
+                      "fare-fish"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FDA — Food Allergies",
+                        "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                        "role": "major source categories and label/cross-contact limitations"
+                      },
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      },
+                      {
+                        "title": "FARE — Fish Allergy",
+                        "url": "https://www.foodallergy.org/living-food-allergies/food-allergy-essentials/common-allergens/fish",
+                        "role": "fish-source ingredients"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "crustaceans",
+                    "labelVi": "Giáp xác (tôm, cua…)",
+                    "labelEn": "Crustaceans",
+                    "sourceRefs": [
+                      "fda-groups",
+                      "fsa-14",
+                      "fare-shellfish"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FDA — Food Allergies",
+                        "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                        "role": "major source categories and label/cross-contact limitations"
+                      },
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      },
+                      {
+                        "title": "FARE — Shellfish Allergy",
+                        "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/shellfish",
+                        "role": "shellfish sources; crustaceans and molluscs kept separate"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "molluscs",
+                    "labelVi": "Nhuyễn thể (nghêu, mực…)",
+                    "labelEn": "Molluscs",
+                    "sourceRefs": [
+                      "fsa-14"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "sesame",
+                    "labelVi": "Mè / vừng",
+                    "labelEn": "Sesame",
+                    "sourceRefs": [
+                      "fda-groups",
+                      "fsa-14",
+                      "fare-sesame"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FDA — Food Allergies",
+                        "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                        "role": "major source categories and label/cross-contact limitations"
+                      },
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      },
+                      {
+                        "title": "FARE — Sesame Allergy",
+                        "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/sesame",
+                        "role": "sesame-source ingredients"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "mustard",
+                    "labelVi": "Mù tạt",
+                    "labelEn": "Mustard",
+                    "sourceRefs": [
+                      "fsa-14"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "celery",
+                    "labelVi": "Cần tây",
+                    "labelEn": "Celery",
+                    "sourceRefs": [
+                      "fsa-14"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "lupin",
+                    "labelVi": "Đậu lupin",
+                    "labelEn": "Lupin",
+                    "sourceRefs": [
+                      "fsa-14"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "sulphites",
+                    "labelVi": "Sulfite / SO₂",
+                    "labelEn": "Sulphites / sulphur dioxide",
+                    "sourceRefs": [
+                      "fsa-14"
+                    ],
+                    "noteVi": "Cần dữ liệu sản phẩm và nồng độ; không suy ra không có sulfite chỉ từ tên nguyên liệu.",
+                    "noteEn": "Product and concentration evidence is needed; a food name cannot establish sulphite absence.",
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      }
+                    ]
+                  }
+                ],
+                "classificationScope": "declared_ingredient_sources_not_product_or_cross_contact",
+                "customAllergyCoverage": "unrecognized_custom_terms_require_evidence",
+                "explanation": {
+                  "version": "chefkix-evidence-v3.1",
+                  "reviewedAt": "2027-01-01",
+                  "reviewer": "ChefKix · automated source review",
+                  "summary": "Trùng nhóm hoặc nguyên liệu cần tránh trong hồ sơ hay yêu cầu của bạn (Sữa).",
+                  "claims": [
+                    {
+                      "id": "source:milk:1:ghee",
+                      "kind": "named_ingredient",
+                      "group": "milk",
+                      "path": [
+                        "ghee"
+                      ],
+                      "statement": "FSA dùng ghee làm ví dụ về nguyên liệu có tên cần ghi rõ nguồn sữa.",
+                      "sourceRef": "fsa-14",
+                      "source": {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "locator": "Part 1 · Article 21, §64"
+                      },
+                      "statementVi": "FSA dùng ghee làm ví dụ về nguyên liệu có tên cần ghi rõ nguồn sữa.",
+                      "statementEn": "The FSA identifies ghee as an ingredient whose name needs a clear reference to milk."
+                    },
+                    {
+                      "id": "source:milk:2:ghee",
+                      "kind": "named_ingredient",
+                      "group": "milk",
+                      "path": [
+                        "ghee"
+                      ],
+                      "statement": "Nguồn nêu ghee trong hướng dẫn nhận diện nhóm này.",
+                      "sourceRef": "fare-milk",
+                      "source": {
+                        "title": "FARE — Milk Allergy",
+                        "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/milk",
+                        "locator": "Avoiding Milk · ingredient list"
+                      },
+                      "statementVi": "Nguồn nêu ghee trong hướng dẫn nhận diện nhóm này.",
+                      "statementEn": "The source lists ghee in this category."
+                    },
+                    {
+                      "id": "milk:protein",
+                      "kind": "mechanism",
+                      "group": "milk",
+                      "path": [],
+                      "statement": "Với dị ứng sữa qua IgE, hệ miễn dịch nhận diện protein sữa. Tỷ lệ chất béo dùng khi nấu không đánh giá được phản ứng này.",
+                      "sourceRef": "fare-milk",
+                      "source": {
+                        "title": "FARE — Milk Allergy",
+                        "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/milk",
+                        "locator": "What Is Milk Allergy?"
+                      },
+                      "statementVi": "Với dị ứng sữa qua IgE, hệ miễn dịch nhận diện protein sữa. Tỷ lệ chất béo dùng khi nấu không đánh giá được phản ứng này.",
+                      "statementEn": "In IgE-mediated milk allergy, the immune response targets milk proteins. The cooking fat calculation cannot assess this response."
+                    },
+                    {
+                      "id": "graph-al37",
+                      "kind": "identity",
+                      "group": null,
+                      "path": [
+                        "ghee"
+                      ],
+                      "statement": "Nguồn giúp nhận diện nguyên liệu hoặc thành phần gốc. Không dùng để kết luận không có dị nguyên.",
+                      "sourceRef": "graph-al37",
+                      "source": {
+                        "title": "Milk - FoodAllergy.org",
+                        "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/milk",
+                        "locator": "Nhận diện nguyên liệu"
+                      },
+                      "statementVi": "Nguồn giúp nhận diện nguyên liệu hoặc thành phần gốc. Không dùng để kết luận không có dị nguyên.",
+                      "statementEn": "Identifies the food or source ingredient. Does not establish allergen absence."
+                    }
+                  ],
+                  "scope": "ingredient_source",
+                  "decisionCode": "legacy_positive_source_conflict",
+                  "catalogEntry": "ghee",
+                  "productEvidence": "not_verified",
+                  "crossContactEvidence": "unknown",
+                  "summaryVi": "Trùng nhóm hoặc nguyên liệu cần tránh trong hồ sơ hay yêu cầu của bạn (Sữa).",
+                  "summaryEn": "Matches your saved or requested restriction (Milk)."
+                },
+                "graphRevision": "0e3cfc6a48ba8d9bac92a5fcc4f66d6d781d7291edf358b00a0565cf611b5232",
+                "selectionPolicy": {
+                  "mode": "locked",
+                  "reason": "conflict"
+                },
+                "pairEvidence": {
+                  "key": "butter → ghee",
+                  "tier": "example",
+                  "links": [
+                    {
+                      "title": "kingarthurbaking.com · Naan: A guide to this classic flatbread | King Arthur Baking",
+                      "url": "https://www.kingarthurbaking.com/blog/2021/03/23/naan-guide"
+                    }
+                  ],
+                  "scopeVi": "Dùng ghee thay bơ trong bánh naan. Không suy rộng cho mọi loại bánh. Chỉ tham khảo trong phạm vi này.",
+                  "scopeEn": "Ghee in naan only. Other baking applications require a separate check. Applies only in this context.",
+                  "sourceVersion": "pair-evidence-v1"
+                }
+              },
+              "guidance": {
+                "catalogVersion": "chefkix-guidance-v4",
+                "original": "butter",
+                "candidate": "ghee",
+                "status": "withheld_by_allergen_policy",
+                "ratioStatus": "not_established",
+                "methodStatus": "system_procedure",
+                "amountStatus": "withheld",
+                "amount": null,
+                "method": "Chưa dùng ứng viên này: cần xử lý kết quả đối chiếu dị ứng trước.",
+                "sources": [],
+                "sourceGuides": [],
+                "amountSourceRefs": [],
+                "methodSourceRefs": [],
+                "notes": [],
+                "missingInputs": [
+                  "compatible_nonstructural_cooking_role"
+                ],
+                "applicableToCurrentStep": false,
+                "canAutoApply": false,
+                "usesLlm": false,
+                "calculation": null,
+                "questions": [],
+                "evidenceGaps": [],
+                "inputTrace": {
+                  "originalMeasurement": {
+                    "quantity": 115.0,
+                    "unit": "g"
+                  },
+                  "stepSupplied": true,
+                  "confirmed": {},
+                  "effectiveQuantity": 115.0,
+                  "effectiveUnit": "g",
+                  "version": "chefkix-guidance-v4"
+                },
+                "basis": "withheld",
+                "evidence": [],
+                "referenceAmount": null,
+                "graphRevision": "0e3cfc6a48ba8d9bac92a5fcc4f66d6d781d7291edf358b00a0565cf611b5232"
+              }
+            },
+            {
+              "original": "butter",
+              "candidate": "coconut oil",
+              "allergenAssessment": {
+                "decision": "allow_bounded",
+                "reasonCode": "ingredient_sources_screened",
+                "matchedAllergens": [],
+                "requestedGroups": [
+                  "milk"
+                ],
+                "evidence": {
+                  "name": "coconut oil",
+                  "canonicalName": "coconut oil",
+                  "chefkixId": "CKI-0020",
+                  "question": null,
+                  "recognized": true,
+                  "intrinsicGroups": [],
+                  "uncertainGroups": [],
+                  "sourceRefs": [
+                    "fda-groups",
+                    "fsa-14"
+                  ],
+                  "leafIngredients": [
+                    "coconut oil"
+                  ],
+                  "kind": "single_ingredient_source",
+                  "crossContactStatus": "unknown",
+                  "scope": "ingredient_source_only"
+                },
+                "catalogVersion": "chefkix-ingredient-policy-v3.0",
+                "scope": "ingredient_source_only",
+                "crossContactStatus": "unknown",
+                "sources": [
+                  {
+                    "title": "FDA — Food Allergies",
+                    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                    "role": "major source categories and label/cross-contact limitations"
+                  },
+                  {
+                    "title": "FSA — Food allergen labelling technical guidance",
+                    "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                    "role": "category definitions; species and derivative scope, not allergen absence"
+                  }
+                ],
+                "reason": "No conflict in the reviewed ingredient-source scope; not a medical or cross-contact guarantee. Verify product labels.",
+                "assessmentVersion": "chefkix-allergen-assessment-v2",
+                "groupRegistryVersion": "chefkix-allergen-groups-20270101-v1",
+                "presentGroups": [],
+                "uncertainGroups": [],
+                "profileAllergenFlags": [
+                  "milk"
+                ],
+                "profileCustomTerms": [],
+                "matchedCustomTerms": [],
+                "profileMatchStatus": "no_conflict_in_reviewed_scope",
+                "evidenceRecognized": true,
+                "groupEvidence": [
+                  {
+                    "id": "milk",
+                    "labelVi": "Sữa",
+                    "labelEn": "Milk",
+                    "sourceRefs": [
+                      "fda-groups",
+                      "fsa-14",
+                      "fare-milk"
+                    ],
+                    "status": "not_indicated",
+                    "requested": true,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FDA — Food Allergies",
+                        "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                        "role": "major source categories and label/cross-contact limitations"
+                      },
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      },
+                      {
+                        "title": "FARE — Milk Allergy",
+                        "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/milk",
+                        "role": "positive milk ingredient examples"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "eggs",
+                    "labelVi": "Trứng",
+                    "labelEn": "Eggs",
+                    "sourceRefs": [
+                      "fda-groups",
+                      "fsa-14",
+                      "fare-egg"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FDA — Food Allergies",
+                        "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                        "role": "major source categories and label/cross-contact limitations"
+                      },
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      },
+                      {
+                        "title": "FARE — Egg Allergy",
+                        "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/egg",
+                        "role": "egg-source ingredients"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wheat",
+                    "labelVi": "Lúa mì",
+                    "labelEn": "Wheat",
+                    "sourceRefs": [
+                      "fda-groups",
+                      "fare-wheat"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FDA — Food Allergies",
+                        "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                        "role": "major source categories and label/cross-contact limitations"
+                      },
+                      {
+                        "title": "FARE — Wheat Allergy",
+                        "url": "https://www.foodallergy.org/living-food-allergies/food-allergy-essentials/common-allergens/wheat",
+                        "role": "wheat-source ingredients"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "cereals_gluten",
+                    "labelVi": "Ngũ cốc chứa gluten",
+                    "labelEn": "Cereals containing gluten",
+                    "sourceRefs": [
+                      "fsa-14"
+                    ],
+                    "noteVi": "Tách yêu cầu tránh gluten khỏi dị ứng lúa mì; dạng sản phẩm như yến mạch cần bằng chứng riêng.",
+                    "noteEn": "Gluten-related requirements and wheat allergy are distinct; product forms such as oats need specific evidence.",
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "soybeans",
+                    "labelVi": "Đậu nành",
+                    "labelEn": "Soybeans",
+                    "sourceRefs": [
+                      "fda-groups",
+                      "fsa-14",
+                      "fare-soy"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FDA — Food Allergies",
+                        "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                        "role": "major source categories and label/cross-contact limitations"
+                      },
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      },
+                      {
+                        "title": "FARE — Soy Allergy",
+                        "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/soy",
+                        "role": "positive soy ingredient examples and product variation"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "peanuts",
+                    "labelVi": "Đậu phộng",
+                    "labelEn": "Peanuts",
+                    "sourceRefs": [
+                      "fda-groups",
+                      "fsa-14",
+                      "fare-peanut"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FDA — Food Allergies",
+                        "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                        "role": "major source categories and label/cross-contact limitations"
+                      },
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      },
+                      {
+                        "title": "FARE — Peanut Allergy",
+                        "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/peanut",
+                        "role": "peanut-source ingredients"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "tree_nuts",
+                    "labelVi": "Các loại hạt cây",
+                    "labelEn": "Tree nuts",
+                    "sourceRefs": [
+                      "fda-groups",
+                      "fsa-14",
+                      "fare-nuts"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FDA — Food Allergies",
+                        "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                        "role": "major source categories and label/cross-contact limitations"
+                      },
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      },
+                      {
+                        "title": "FARE — Tree Nut Allergy",
+                        "url": "https://www.foodallergy.org/living-food-allergies/food-allergy-essentials/common-allergens/tree-nut",
+                        "role": "positive tree nut sources; coconut not automatically tree nut"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "fish",
+                    "labelVi": "Cá",
+                    "labelEn": "Fish",
+                    "sourceRefs": [
+                      "fda-groups",
+                      "fsa-14",
+                      "fare-fish"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FDA — Food Allergies",
+                        "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                        "role": "major source categories and label/cross-contact limitations"
+                      },
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      },
+                      {
+                        "title": "FARE — Fish Allergy",
+                        "url": "https://www.foodallergy.org/living-food-allergies/food-allergy-essentials/common-allergens/fish",
+                        "role": "fish-source ingredients"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "crustaceans",
+                    "labelVi": "Giáp xác (tôm, cua…)",
+                    "labelEn": "Crustaceans",
+                    "sourceRefs": [
+                      "fda-groups",
+                      "fsa-14",
+                      "fare-shellfish"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FDA — Food Allergies",
+                        "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                        "role": "major source categories and label/cross-contact limitations"
+                      },
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      },
+                      {
+                        "title": "FARE — Shellfish Allergy",
+                        "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/shellfish",
+                        "role": "shellfish sources; crustaceans and molluscs kept separate"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "molluscs",
+                    "labelVi": "Nhuyễn thể (nghêu, mực…)",
+                    "labelEn": "Molluscs",
+                    "sourceRefs": [
+                      "fsa-14"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "sesame",
+                    "labelVi": "Mè / vừng",
+                    "labelEn": "Sesame",
+                    "sourceRefs": [
+                      "fda-groups",
+                      "fsa-14",
+                      "fare-sesame"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FDA — Food Allergies",
+                        "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                        "role": "major source categories and label/cross-contact limitations"
+                      },
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      },
+                      {
+                        "title": "FARE — Sesame Allergy",
+                        "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/sesame",
+                        "role": "sesame-source ingredients"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "mustard",
+                    "labelVi": "Mù tạt",
+                    "labelEn": "Mustard",
+                    "sourceRefs": [
+                      "fsa-14"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "celery",
+                    "labelVi": "Cần tây",
+                    "labelEn": "Celery",
+                    "sourceRefs": [
+                      "fsa-14"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "lupin",
+                    "labelVi": "Đậu lupin",
+                    "labelEn": "Lupin",
+                    "sourceRefs": [
+                      "fsa-14"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "sulphites",
+                    "labelVi": "Sulfite / SO₂",
+                    "labelEn": "Sulphites / sulphur dioxide",
+                    "sourceRefs": [
+                      "fsa-14"
+                    ],
+                    "noteVi": "Cần dữ liệu sản phẩm và nồng độ; không suy ra không có sulfite chỉ từ tên nguyên liệu.",
+                    "noteEn": "Product and concentration evidence is needed; a food name cannot establish sulphite absence.",
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      }
+                    ]
+                  }
+                ],
+                "classificationScope": "declared_ingredient_sources_not_product_or_cross_contact",
+                "customAllergyCoverage": "unrecognized_custom_terms_require_evidence",
+                "explanation": {
+                  "version": "chefkix-evidence-v3.1",
+                  "reviewedAt": "2027-01-01",
+                  "reviewer": "ChefKix · automated source review",
+                  "summary": "Các thành phần đã rà chưa ghi nhận nhóm trùng với hồ sơ.",
+                  "claims": [
+                    {
+                      "id": "scope:ingredient_sources_screened",
+                      "kind": "scope",
+                      "group": "milk",
+                      "path": [
+                        "coconut oil"
+                      ],
+                      "statement": "Kết quả dựa trên thành phần ChefKix đã nhận diện. Nguồn dưới đây quy định phạm vi phân nhóm. Nhãn của sản phẩm và điều kiện chế biến vẫn cần đối chiếu riêng.",
+                      "sourceRef": "fsa-14",
+                      "source": {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "locator": "Part 1 · Milk (§§40–42)"
+                      }
+                    },
+                    {
+                      "id": "graph-FOOD00941",
+                      "kind": "identity",
+                      "group": null,
+                      "path": [
+                        "coconut oil"
+                      ],
+                      "statement": "Nguồn giúp nhận diện nguyên liệu hoặc thành phần gốc. Không dùng để kết luận không có dị nguyên.",
+                      "sourceRef": "graph-FOOD00941",
+                      "source": {
+                        "title": "FooDB · FOOD00941 — Coconut oil",
+                        "url": "https://foodb.ca/foods/FOOD00941",
+                        "locator": "Nhận diện nguyên liệu"
+                      }
+                    }
+                  ],
+                  "scope": "ingredient_source",
+                  "decisionCode": "ingredient_sources_screened",
+                  "catalogEntry": "coconut oil",
+                  "productEvidence": "not_verified",
+                  "crossContactEvidence": "unknown"
+                },
+                "graphRevision": "0e3cfc6a48ba8d9bac92a5fcc4f66d6d781d7291edf358b00a0565cf611b5232",
+                "selectionPolicy": {
+                  "mode": "eligible",
+                  "reason": "screened"
+                },
+                "pairEvidence": {
+                  "key": "butter → coconut oil",
+                  "tier": "guide",
+                  "links": [
+                    {
+                      "title": "King Arthur Baking — How to bake dairy-free",
+                      "url": "https://www.kingarthurbaking.com/blog/2018/05/10/how-to-bake-dairy-free"
+                    }
+                  ],
+                  "scopeVi": "Chỉ áp dụng khi đúng dạng nguyên liệu và công đoạn ghi trong hướng dẫn.",
+                  "scopeEn": "Use only for the ingredient form and cooking step described in the guide.",
+                  "sourceVersion": "pair-evidence-v1"
+                }
+              },
+              "guidance": {
+                "catalogVersion": "chefkix-guidance-v4",
+                "original": "butter",
+                "candidate": "coconut oil",
+                "status": "verified_applied",
+                "ratioStatus": "verified_reference",
+                "methodStatus": "verified_reference",
+                "amountStatus": "calculated_from_verified_reference",
+                "amount": "0.509 cup",
+                "method": "Dùng dầu dừa thay phần bơ trong các ứng dụng bánh mì, vỏ bánh hoặc bánh ngọt đã nêu.",
+                "sources": [
+                  {
+                    "title": "King Arthur Baking — How to bake dairy-free",
+                    "url": "https://www.kingarthurbaking.com/blog/2018/05/10/how-to-bake-dairy-free",
+                    "role": "baking-specific substitutions",
+                    "locator": "Substitutions by ingredient · dairy-free baking",
+                    "id": "kab-dairy"
+                  },
+                  {
+                    "title": "King Arthur Baking — Ingredient Weight Chart",
+                    "url": "https://www.kingarthurbaking.com/learn/ingredient-weight-chart",
+                    "role": "Measured ingredient/form household portions; not a substitution ratio.",
+                    "locator": "Ingredient Weight Chart · matching ingredient row",
+                    "id": "kab-weight"
+                  }
+                ],
+                "sourceGuides": [
+                  {
+                    "id": "butter-coconut-baking",
+                    "source": {
+                      "title": "King Arthur Baking — How to bake dairy-free",
+                      "url": "https://www.kingarthurbaking.com/blog/2018/05/10/how-to-bake-dairy-free",
+                      "role": "baking-specific substitutions",
+                      "locator": "Substitutions by ingredient · dairy-free baking"
+                    },
+                    "applicable": true,
+                    "ratioStatus": "verified_reference",
+                    "methodStatus": "verified_reference",
+                    "referenceAmount": "1 cup → 1 cup",
+                    "condition": "Chỉ cho bột bánh, vỏ bánh hoặc bánh mì; khác vị và kết cấu.",
+                    "requiredOriginalTerms": [],
+                    "requiredCandidateTerms": []
+                  }
+                ],
+                "amountSourceRefs": [
+                  "kab-dairy",
+                  "kab-weight"
+                ],
+                "methodSourceRefs": [
+                  "kab-dairy"
+                ],
+                "notes": [
+                  "Chỉ cho bột bánh, vỏ bánh hoặc bánh mì; khác vị và kết cấu."
+                ],
+                "missingInputs": [],
+                "applicableToCurrentStep": true,
+                "canAutoApply": false,
+                "usesLlm": false,
+                "calculation": {
+                  "kind": "source_recipe_scale",
+                  "guideId": "butter-coconut-baking",
+                  "formula": "scale = converted_input / reference_input; output = reference_output × scale",
+                  "input": {
+                    "quantity": 115.0,
+                    "unit": "g"
+                  },
+                  "convertedInput": {
+                    "quantity": 0.5088495575221239,
+                    "unit": "cup"
+                  },
+                  "referenceInput": {
+                    "quantity": 1,
+                    "unit": "cup"
+                  },
+                  "scale": 0.5088495575221239,
+                  "outputs": [
+                    {
+                      "ingredient": "coconut oil",
+                      "quantity": 0.5088495575221239,
+                      "unit": "cup"
+                    }
+                  ],
+                  "approximate": true,
+                  "sourceRefs": [
+                    "kab-dairy",
+                    "kab-weight"
+                  ],
+                  "rounding": "display_only",
+                  "portionRecords": [
+                    {
+                      "names": [
+                        "butter"
+                      ],
+                      "amount": 0.5,
+                      "unit": "cup",
+                      "grams": 113,
+                      "sourceRef": "kab-weight"
+                    }
+                  ]
+                },
+                "methodApplicableToCurrentStep": true,
+                "methodGuideId": "butter-coconut-baking",
+                "referenceAmount": "1 cup → 1 cup",
+                "questions": [],
+                "evidenceGaps": [],
+                "inputTrace": {
+                  "originalMeasurement": {
+                    "quantity": 115.0,
+                    "unit": "g"
+                  },
+                  "stepSupplied": true,
+                  "confirmed": {},
+                  "effectiveQuantity": 115.0,
+                  "effectiveUnit": "g",
+                  "version": "chefkix-guidance-v4"
+                },
+                "basis": "source_guidance",
+                "evidence": [
+                  {
+                    "field": "amount",
+                    "claimId": "butter:coconut oil:amount:kab-dairy",
+                    "sourceRef": "kab-dairy",
+                    "locator": "Substitutions by ingredient · dairy-free baking",
+                    "url": "https://www.kingarthurbaking.com/blog/2018/05/10/how-to-bake-dairy-free",
+                    "scope": "verified_reference",
+                    "reviewedAt": "2027-01-01",
+                    "version": "chefkix-guidance-v4"
+                  },
+                  {
+                    "field": "amount",
+                    "claimId": "butter:coconut oil:amount:kab-weight",
+                    "sourceRef": "kab-weight",
+                    "locator": "Ingredient Weight Chart · matching ingredient row",
+                    "url": "https://www.kingarthurbaking.com/learn/ingredient-weight-chart",
+                    "scope": "verified_reference",
+                    "reviewedAt": "2027-01-01",
+                    "version": "chefkix-guidance-v4"
+                  },
+                  {
+                    "field": "method",
+                    "claimId": "butter:coconut oil:method:kab-dairy",
+                    "sourceRef": "kab-dairy",
+                    "locator": "Substitutions by ingredient · dairy-free baking",
+                    "url": "https://www.kingarthurbaking.com/blog/2018/05/10/how-to-bake-dairy-free",
+                    "scope": "verified_reference",
+                    "reviewedAt": "2027-01-01",
+                    "version": "chefkix-guidance-v4"
+                  }
+                ],
+                "graphRevision": "0e3cfc6a48ba8d9bac92a5fcc4f66d6d781d7291edf358b00a0565cf611b5232"
+              }
+            },
+            {
+              "original": "butter",
+              "candidate": "olive oil",
+              "allergenAssessment": {
+                "decision": "allow_bounded",
+                "reasonCode": "ingredient_sources_screened",
+                "matchedAllergens": [],
+                "requestedGroups": [
+                  "milk"
+                ],
+                "evidence": {
+                  "name": "olive oil",
+                  "canonicalName": "olive oil",
+                  "chefkixId": "CKI-0049",
+                  "question": null,
+                  "recognized": true,
+                  "intrinsicGroups": [],
+                  "uncertainGroups": [],
+                  "sourceRefs": [
+                    "fda-groups",
+                    "fsa-14"
+                  ],
+                  "leafIngredients": [
+                    "olive oil"
+                  ],
+                  "kind": "single_ingredient_source",
+                  "crossContactStatus": "unknown",
+                  "scope": "ingredient_source_only"
+                },
+                "catalogVersion": "chefkix-ingredient-policy-v3.0",
+                "scope": "ingredient_source_only",
+                "crossContactStatus": "unknown",
+                "sources": [
+                  {
+                    "title": "FDA — Food Allergies",
+                    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                    "role": "major source categories and label/cross-contact limitations"
+                  },
+                  {
+                    "title": "FSA — Food allergen labelling technical guidance",
+                    "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                    "role": "category definitions; species and derivative scope, not allergen absence"
+                  }
+                ],
+                "reason": "No conflict in the reviewed ingredient-source scope; not a medical or cross-contact guarantee. Verify product labels.",
+                "assessmentVersion": "chefkix-allergen-assessment-v2",
+                "groupRegistryVersion": "chefkix-allergen-groups-20270101-v1",
+                "presentGroups": [],
+                "uncertainGroups": [],
+                "profileAllergenFlags": [
+                  "milk"
+                ],
+                "profileCustomTerms": [],
+                "matchedCustomTerms": [],
+                "profileMatchStatus": "no_conflict_in_reviewed_scope",
+                "evidenceRecognized": true,
+                "groupEvidence": [
+                  {
+                    "id": "milk",
+                    "labelVi": "Sữa",
+                    "labelEn": "Milk",
+                    "sourceRefs": [
+                      "fda-groups",
+                      "fsa-14",
+                      "fare-milk"
+                    ],
+                    "status": "not_indicated",
+                    "requested": true,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FDA — Food Allergies",
+                        "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                        "role": "major source categories and label/cross-contact limitations"
+                      },
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      },
+                      {
+                        "title": "FARE — Milk Allergy",
+                        "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/milk",
+                        "role": "positive milk ingredient examples"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "eggs",
+                    "labelVi": "Trứng",
+                    "labelEn": "Eggs",
+                    "sourceRefs": [
+                      "fda-groups",
+                      "fsa-14",
+                      "fare-egg"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FDA — Food Allergies",
+                        "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                        "role": "major source categories and label/cross-contact limitations"
+                      },
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      },
+                      {
+                        "title": "FARE — Egg Allergy",
+                        "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/egg",
+                        "role": "egg-source ingredients"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "wheat",
+                    "labelVi": "Lúa mì",
+                    "labelEn": "Wheat",
+                    "sourceRefs": [
+                      "fda-groups",
+                      "fare-wheat"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FDA — Food Allergies",
+                        "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                        "role": "major source categories and label/cross-contact limitations"
+                      },
+                      {
+                        "title": "FARE — Wheat Allergy",
+                        "url": "https://www.foodallergy.org/living-food-allergies/food-allergy-essentials/common-allergens/wheat",
+                        "role": "wheat-source ingredients"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "cereals_gluten",
+                    "labelVi": "Ngũ cốc chứa gluten",
+                    "labelEn": "Cereals containing gluten",
+                    "sourceRefs": [
+                      "fsa-14"
+                    ],
+                    "noteVi": "Tách yêu cầu tránh gluten khỏi dị ứng lúa mì; dạng sản phẩm như yến mạch cần bằng chứng riêng.",
+                    "noteEn": "Gluten-related requirements and wheat allergy are distinct; product forms such as oats need specific evidence.",
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "soybeans",
+                    "labelVi": "Đậu nành",
+                    "labelEn": "Soybeans",
+                    "sourceRefs": [
+                      "fda-groups",
+                      "fsa-14",
+                      "fare-soy"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FDA — Food Allergies",
+                        "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                        "role": "major source categories and label/cross-contact limitations"
+                      },
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      },
+                      {
+                        "title": "FARE — Soy Allergy",
+                        "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/soy",
+                        "role": "positive soy ingredient examples and product variation"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "peanuts",
+                    "labelVi": "Đậu phộng",
+                    "labelEn": "Peanuts",
+                    "sourceRefs": [
+                      "fda-groups",
+                      "fsa-14",
+                      "fare-peanut"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FDA — Food Allergies",
+                        "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                        "role": "major source categories and label/cross-contact limitations"
+                      },
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      },
+                      {
+                        "title": "FARE — Peanut Allergy",
+                        "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/peanut",
+                        "role": "peanut-source ingredients"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "tree_nuts",
+                    "labelVi": "Các loại hạt cây",
+                    "labelEn": "Tree nuts",
+                    "sourceRefs": [
+                      "fda-groups",
+                      "fsa-14",
+                      "fare-nuts"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FDA — Food Allergies",
+                        "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                        "role": "major source categories and label/cross-contact limitations"
+                      },
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      },
+                      {
+                        "title": "FARE — Tree Nut Allergy",
+                        "url": "https://www.foodallergy.org/living-food-allergies/food-allergy-essentials/common-allergens/tree-nut",
+                        "role": "positive tree nut sources; coconut not automatically tree nut"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "fish",
+                    "labelVi": "Cá",
+                    "labelEn": "Fish",
+                    "sourceRefs": [
+                      "fda-groups",
+                      "fsa-14",
+                      "fare-fish"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FDA — Food Allergies",
+                        "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                        "role": "major source categories and label/cross-contact limitations"
+                      },
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      },
+                      {
+                        "title": "FARE — Fish Allergy",
+                        "url": "https://www.foodallergy.org/living-food-allergies/food-allergy-essentials/common-allergens/fish",
+                        "role": "fish-source ingredients"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "crustaceans",
+                    "labelVi": "Giáp xác (tôm, cua…)",
+                    "labelEn": "Crustaceans",
+                    "sourceRefs": [
+                      "fda-groups",
+                      "fsa-14",
+                      "fare-shellfish"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FDA — Food Allergies",
+                        "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                        "role": "major source categories and label/cross-contact limitations"
+                      },
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      },
+                      {
+                        "title": "FARE — Shellfish Allergy",
+                        "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/shellfish",
+                        "role": "shellfish sources; crustaceans and molluscs kept separate"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "molluscs",
+                    "labelVi": "Nhuyễn thể (nghêu, mực…)",
+                    "labelEn": "Molluscs",
+                    "sourceRefs": [
+                      "fsa-14"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "sesame",
+                    "labelVi": "Mè / vừng",
+                    "labelEn": "Sesame",
+                    "sourceRefs": [
+                      "fda-groups",
+                      "fsa-14",
+                      "fare-sesame"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FDA — Food Allergies",
+                        "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+                        "role": "major source categories and label/cross-contact limitations"
+                      },
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      },
+                      {
+                        "title": "FARE — Sesame Allergy",
+                        "url": "https://www.foodallergy.org/living-food-allergy/food-allergy-essentials/common-allergens/sesame",
+                        "role": "sesame-source ingredients"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "mustard",
+                    "labelVi": "Mù tạt",
+                    "labelEn": "Mustard",
+                    "sourceRefs": [
+                      "fsa-14"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "celery",
+                    "labelVi": "Cần tây",
+                    "labelEn": "Celery",
+                    "sourceRefs": [
+                      "fsa-14"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "lupin",
+                    "labelVi": "Đậu lupin",
+                    "labelEn": "Lupin",
+                    "sourceRefs": [
+                      "fsa-14"
+                    ],
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "sulphites",
+                    "labelVi": "Sulfite / SO₂",
+                    "labelEn": "Sulphites / sulphur dioxide",
+                    "sourceRefs": [
+                      "fsa-14"
+                    ],
+                    "noteVi": "Cần dữ liệu sản phẩm và nồng độ; không suy ra không có sulfite chỉ từ tên nguyên liệu.",
+                    "noteEn": "Product and concentration evidence is needed; a food name cannot establish sulphite absence.",
+                    "status": "not_indicated",
+                    "requested": false,
+                    "matched": false,
+                    "sources": [
+                      {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "role": "category definitions; species and derivative scope, not allergen absence"
+                      }
+                    ]
+                  }
+                ],
+                "classificationScope": "declared_ingredient_sources_not_product_or_cross_contact",
+                "customAllergyCoverage": "unrecognized_custom_terms_require_evidence",
+                "explanation": {
+                  "version": "chefkix-evidence-v3.1",
+                  "reviewedAt": "2027-01-01",
+                  "reviewer": "ChefKix · automated source review",
+                  "summary": "Các thành phần đã rà chưa ghi nhận nhóm trùng với hồ sơ.",
+                  "claims": [
+                    {
+                      "id": "scope:ingredient_sources_screened",
+                      "kind": "scope",
+                      "group": "milk",
+                      "path": [
+                        "olive oil"
+                      ],
+                      "statement": "Kết quả dựa trên thành phần ChefKix đã nhận diện. Nguồn dưới đây quy định phạm vi phân nhóm. Nhãn của sản phẩm và điều kiện chế biến vẫn cần đối chiếu riêng.",
+                      "sourceRef": "fsa-14",
+                      "source": {
+                        "title": "FSA — Food allergen labelling technical guidance",
+                        "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+                        "locator": "Part 1 · Milk (§§40–42)"
+                      }
+                    },
+                    {
+                      "id": "graph-FOOD00909",
+                      "kind": "identity",
+                      "group": null,
+                      "path": [
+                        "olive oil"
+                      ],
+                      "statement": "Nguồn giúp nhận diện nguyên liệu hoặc thành phần gốc. Không dùng để kết luận không có dị nguyên.",
+                      "sourceRef": "graph-FOOD00909",
+                      "source": {
+                        "title": "FooDB · FOOD00909 — Olive oil",
+                        "url": "https://foodb.ca/foods/FOOD00909",
+                        "locator": "Nhận diện nguyên liệu"
+                      }
+                    }
+                  ],
+                  "scope": "ingredient_source",
+                  "decisionCode": "ingredient_sources_screened",
+                  "catalogEntry": "olive oil",
+                  "productEvidence": "not_verified",
+                  "crossContactEvidence": "unknown"
+                },
+                "graphRevision": "0e3cfc6a48ba8d9bac92a5fcc4f66d6d781d7291edf358b00a0565cf611b5232",
+                "selectionPolicy": {
+                  "mode": "eligible",
+                  "reason": "screened"
+                },
+                "pairEvidence": {
+                  "key": "butter → olive oil",
+                  "tier": "example",
+                  "links": [
+                    {
+                      "title": "kingarthurbaking.com · Healthier takes on decadent desserts | King Arthur Baking",
+                      "url": "https://www.kingarthurbaking.com/blog/2015/02/22/let-them-eat-cake"
+                    }
+                  ],
+                  "scopeVi": "Trong biến thể bánh của King Arthur, dầu ô liu thay bơ cùng các thay đổi khác của công thức. Chỉ tham khảo trong phạm vi này.",
+                  "scopeEn": "Only for the reformulated cake in the King Arthur example. Applies only in this context.",
+                  "sourceVersion": "pair-evidence-v1"
+                }
+              },
+              "guidance": {
+                "catalogVersion": "chefkix-guidance-v4",
+                "original": "butter",
+                "candidate": "olive oil",
+                "status": "verified_applied",
+                "ratioStatus": "verified_reference",
+                "methodStatus": "verified_reference",
+                "amountStatus": "calculated_from_verified_reference",
+                "amount": "6.11 tbsp",
+                "method": "Trộn dầu ô liu vào phần ướt ở bước dùng bơ đã đun chảy. Vị bánh có thể thay đổi.",
+                "sources": [
+                  {
+                    "id": "cor-oil",
+                    "title": "California Olive Ranch",
+                    "url": "https://www.californiaoliveranch.com/articles/recipe-makeover-how-to-substitute-olive-oil-for-butter-in-baking",
+                    "locator": "Baking with melted butter, 8 tablespoons to 6",
+                    "role": "culinary_reference"
+                  },
+                  {
+                    "id": "kab-weight",
+                    "title": "King Arthur Baking",
+                    "url": "https://www.kingarthurbaking.com/learn/ingredient-weight-chart",
+                    "locator": "Butter, 8 tablespoons = 113 g",
+                    "role": "culinary_reference"
+                  }
+                ],
+                "sourceGuides": [],
+                "amountSourceRefs": [
+                  "cor-oil",
+                  "kab-weight"
+                ],
+                "methodSourceRefs": [
+                  "cor-oil"
+                ],
+                "notes": [],
+                "missingInputs": [],
+                "applicableToCurrentStep": true,
+                "canAutoApply": false,
+                "usesLlm": false,
+                "calculation": {
+                  "kind": "melted_butter_volume",
+                  "formula": "butter tbsp × 6 / 8",
+                  "input": {
+                    "quantity": 115.0,
+                    "unit": "g"
+                  },
+                  "outputs": [
+                    {
+                      "ingredient": "olive oil",
+                      "quantity": 6.106194690265487,
+                      "unit": "tbsp"
+                    }
+                  ],
+                  "rounding": "display_only",
+                  "sourceRefs": [
+                    "cor-oil",
+                    "kab-weight"
+                  ]
+                },
+                "questions": [],
+                "evidenceGaps": [],
+                "inputTrace": {
+                  "originalMeasurement": {
+                    "quantity": 115.0,
+                    "unit": "g"
+                  },
+                  "stepSupplied": true,
+                  "confirmed": {},
+                  "effectiveQuantity": 115.0,
+                  "effectiveUnit": "g",
+                  "version": "chefkix-guidance-v4"
+                },
+                "basis": "source_guidance",
+                "evidence": [
+                  {
+                    "field": "method",
+                    "claimId": "butter:olive oil:method:cor-oil",
+                    "sourceRef": "cor-oil",
+                    "url": "https://www.californiaoliveranch.com/articles/recipe-makeover-how-to-substitute-olive-oil-for-butter-in-baking",
+                    "locator": "Baking with melted butter, 8 tablespoons to 6",
+                    "scope": "verified_reference",
+                    "version": "step-guidance-1",
+                    "reviewedAt": "2027-01-01"
+                  },
+                  {
+                    "field": "amount",
+                    "claimId": "butter:olive oil:amount:cor-oil",
+                    "sourceRef": "cor-oil",
+                    "url": "https://www.californiaoliveranch.com/articles/recipe-makeover-how-to-substitute-olive-oil-for-butter-in-baking",
+                    "locator": "Baking with melted butter, 8 tablespoons to 6",
+                    "scope": "verified_reference",
+                    "version": "step-guidance-1",
+                    "reviewedAt": "2027-01-01"
+                  },
+                  {
+                    "field": "amount",
+                    "claimId": "butter:olive oil:amount:kab-weight",
+                    "sourceRef": "kab-weight",
+                    "url": "https://www.kingarthurbaking.com/learn/ingredient-weight-chart",
+                    "locator": "Butter, 8 tablespoons = 113 g",
+                    "scope": "verified_reference",
+                    "version": "step-guidance-1",
+                    "reviewedAt": "2027-01-01"
+                  }
+                ],
+                "methodApplicableToCurrentStep": true,
+                "graphRevision": "0e3cfc6a48ba8d9bac92a5fcc4f66d6d781d7291edf358b00a0565cf611b5232"
+              }
+            }
+          ],
+          "quantityContext": {
+            "status": "request_step_measurement",
+            "quantity": "115",
+            "unit": "g",
+            "scope": "selected_step_measurement",
+            "hasStepDescription": true
+          }
+        }
+      }
+    }
+  }
+}

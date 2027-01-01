@@ -22,7 +22,15 @@ public class IngredientPolicyGateway {
             List<String> allergens, List<String> dietary, String step, String title,
             Object quantity, String unit, String locale, boolean crossContact,
             Map<String, Map<String, String>> clarifications) {
+        return evaluate(original,candidates,allergens,dietary,step,title,quantity,unit,locale,crossContact,clarifications,null);
+    }
+
+    public Map<String, Object> evaluate(String original, List<String> candidates,
+            List<String> allergens, List<String> dietary, String step, String title,
+            Object quantity, String unit, String locale, boolean crossContact,
+            Map<String, Map<String, String>> clarifications, List<String> recipeIngredients) {
         Map<String, Object> request = new LinkedHashMap<>();
+        if (recipeIngredients != null) request.put("recipe_ingredients", recipeIngredients);
         if (clarifications != null && !clarifications.isEmpty()) request.put("clarifications", clarifications);
         request.put("original", original);
         request.put("candidates", candidates);

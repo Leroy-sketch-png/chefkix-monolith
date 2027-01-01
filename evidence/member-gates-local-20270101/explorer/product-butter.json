@@ -1,0 +1,717 @@
+{
+  "path": "/api/v1/knowledge/product/foods/667/compounds",
+  "http": 200,
+  "body": {
+    "success": true,
+    "statusCode": 200,
+    "data": {
+      "status": "AVAILABLE",
+      "provenance": {
+        "manifestSha256": "a187fe108dc2e716169344f3cb120c881a8e481b923351acfd49881cf5a6a01f",
+        "nodesSha256": "ca26f6001a50c0ebe668019541fe392e6aee87cecd78c89b2429c3090ddbac94",
+        "edgesSha256": "d611e9effb7a0b2b7fd2d5bd9e09d78bb8822681d2955bb1f024cec39a8f403f",
+        "source": "FooDB 1.0",
+        "releaseDate": "2020-04-07",
+        "license": "CC BY-NC 4.0",
+        "scope": "Top-255 profile scope; export-eligible edges only",
+        "interpretation": "Missing relations are unknown; presence is not quantity or substitution evidence."
+      },
+      "food": {
+        "id": "foodb:1.0:food-id:667",
+        "name": "Butter",
+        "type": "Food"
+      },
+      "compounds": [
+        {
+          "id": "foodb:1.0:compound-id:10035",
+          "name": "Pentadecanoic acid",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 4,
+          "exportEligibleSupport": 2
+        },
+        {
+          "id": "foodb:1.0:compound-id:1014",
+          "name": "Nicotinic acid",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 16,
+          "exportEligibleSupport": 5
+        },
+        {
+          "id": "foodb:1.0:compound-id:10326",
+          "name": "Starch, pregelatinized",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 2,
+          "exportEligibleSupport": 2
+        },
+        {
+          "id": "foodb:1.0:compound-id:1131",
+          "name": "Sucrose",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 10,
+          "exportEligibleSupport": 6
+        },
+        {
+          "id": "foodb:1.0:compound-id:11859",
+          "name": "L-Histidine",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 8,
+          "exportEligibleSupport": 3
+        },
+        {
+          "id": "foodb:1.0:compound-id:11875",
+          "name": "Arachidonic acid",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 4,
+          "exportEligibleSupport": 2
+        },
+        {
+          "id": "foodb:1.0:compound-id:12002",
+          "name": "L-Threonine",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 8,
+          "exportEligibleSupport": 3
+        },
+        {
+          "id": "foodb:1.0:compound-id:12022",
+          "name": "beta-Cryptoxanthin",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 6,
+          "exportEligibleSupport": 1
+        },
+        {
+          "id": "foodb:1.0:compound-id:12126",
+          "name": "(±)-erythro-Isoleucine",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 2,
+          "exportEligibleSupport": 2
+        },
+        {
+          "id": "foodb:1.0:compound-id:12163",
+          "name": "Riboflavine",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 9,
+          "exportEligibleSupport": 2
+        },
+        {
+          "id": "foodb:1.0:compound-id:1224",
+          "name": "L-Ascorbic acid",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 14,
+          "exportEligibleSupport": 5
+        },
+        {
+          "id": "foodb:1.0:compound-id:12360",
+          "name": "Phytomenadione",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 9,
+          "exportEligibleSupport": 2
+        },
+        {
+          "id": "foodb:1.0:compound-id:12400",
+          "name": "L-Isoleucine",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 6,
+          "exportEligibleSupport": 1
+        },
+        {
+          "id": "foodb:1.0:compound-id:12465",
+          "name": "alpha-Linolenic acid",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 6,
+          "exportEligibleSupport": 2
+        },
+        {
+          "id": "foodb:1.0:compound-id:12524",
+          "name": "Campesterol",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 3,
+          "exportEligibleSupport": 1
+        },
+        {
+          "id": "foodb:1.0:compound-id:12531",
+          "name": "D-Fructose",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 4,
+          "exportEligibleSupport": 2
+        },
+        {
+          "id": "foodb:1.0:compound-id:12533",
+          "name": "D-Glucose",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 4,
+          "exportEligibleSupport": 2
+        },
+        {
+          "id": "foodb:1.0:compound-id:12566",
+          "name": "L-Cystine",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 8,
+          "exportEligibleSupport": 3
+        },
+        {
+          "id": "foodb:1.0:compound-id:12636",
+          "name": "Myristoleic acid",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 4,
+          "exportEligibleSupport": 2
+        },
+        {
+          "id": "foodb:1.0:compound-id:12686",
+          "name": "L-Methionine",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 8,
+          "exportEligibleSupport": 3
+        },
+        {
+          "id": "foodb:1.0:compound-id:12735",
+          "name": "Vitamin D3",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 10,
+          "exportEligibleSupport": 3
+        },
+        {
+          "id": "foodb:1.0:compound-id:12742",
+          "name": "L-Serine",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 8,
+          "exportEligibleSupport": 3
+        },
+        {
+          "id": "foodb:1.0:compound-id:12814",
+          "name": "Ergocalciferol",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 7,
+          "exportEligibleSupport": 5
+        },
+        {
+          "id": "foodb:1.0:compound-id:12861",
+          "name": "Oleic acid",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 2,
+          "exportEligibleSupport": 2
+        },
+        {
+          "id": "foodb:1.0:compound-id:12890",
+          "name": "epsilon-Polylysine",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 2,
+          "exportEligibleSupport": 2
+        },
+        {
+          "id": "foodb:1.0:compound-id:13272",
+          "name": "Cholesterol",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 10,
+          "exportEligibleSupport": 3
+        },
+        {
+          "id": "foodb:1.0:compound-id:13401",
+          "name": "Nitrogen",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 2,
+          "exportEligibleSupport": 2
+        },
+        {
+          "id": "foodb:1.0:compound-id:13403",
+          "name": "Selenium",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 10,
+          "exportEligibleSupport": 3
+        },
+        {
+          "id": "foodb:1.0:compound-id:13447",
+          "name": "Nickel",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 4,
+          "exportEligibleSupport": 2
+        },
+        {
+          "id": "foodb:1.0:compound-id:13719",
+          "name": "alpha-Carotene",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 6,
+          "exportEligibleSupport": 1
+        },
+        {
+          "id": "foodb:1.0:compound-id:13831",
+          "name": "Retinol",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 26,
+          "exportEligibleSupport": 7
+        },
+        {
+          "id": "foodb:1.0:compound-id:13900",
+          "name": "Hexanoic acid",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 9,
+          "exportEligibleSupport": 2
+        },
+        {
+          "id": "foodb:1.0:compound-id:14507",
+          "name": "Folic acid",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 28,
+          "exportEligibleSupport": 6
+        },
+        {
+          "id": "foodb:1.0:compound-id:14513",
+          "name": "Biotin",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 4,
+          "exportEligibleSupport": 2
+        },
+        {
+          "id": "foodb:1.0:compound-id:14537",
+          "name": "Lycopene",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 6,
+          "exportEligibleSupport": 1
+        },
+        {
+          "id": "foodb:1.0:compound-id:14616",
+          "name": "beta-Carotene",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 10,
+          "exportEligibleSupport": 3
+        },
+        {
+          "id": "foodb:1.0:compound-id:16140",
+          "name": "Maltodextrin",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 2,
+          "exportEligibleSupport": 2
+        },
+        {
+          "id": "foodb:1.0:compound-id:16258",
+          "name": "Iron",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 10,
+          "exportEligibleSupport": 3
+        },
+        {
+          "id": "foodb:1.0:compound-id:16357",
+          "name": "(E)-2-Phenyl-2-butenal",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 2,
+          "exportEligibleSupport": 2
+        },
+        {
+          "id": "foodb:1.0:compound-id:1936",
+          "name": "Stigmasterol",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 3,
+          "exportEligibleSupport": 1
+        },
+        {
+          "id": "foodb:1.0:compound-id:1946",
+          "name": "L-Leucine",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 7,
+          "exportEligibleSupport": 2
+        },
+        {
+          "id": "foodb:1.0:compound-id:2100",
+          "name": "Caffeine",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 6,
+          "exportEligibleSupport": 1
+        },
+        {
+          "id": "foodb:1.0:compound-id:21939",
+          "name": "25-Hydroxycholecalciferol",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 2,
+          "exportEligibleSupport": 2
+        },
+        {
+          "id": "foodb:1.0:compound-id:21947",
+          "name": "beta-Lactose",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 2,
+          "exportEligibleSupport": 2
+        },
+        {
+          "id": "foodb:1.0:compound-id:21950",
+          "name": "24,25-Dihydroxyvitamin D3",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 2,
+          "exportEligibleSupport": 2
+        },
+        {
+          "id": "foodb:1.0:compound-id:21989",
+          "name": "7Z,10Z,13Z,16Z,19Z-Docosapentaenoic acid",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 3,
+          "exportEligibleSupport": 3
+        },
+        {
+          "id": "foodb:1.0:compound-id:2250",
+          "name": "L-Tryptophan",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 6,
+          "exportEligibleSupport": 1
+        },
+        {
+          "id": "foodb:1.0:compound-id:2251",
+          "name": "(±)-Tryptophan",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 4,
+          "exportEligibleSupport": 4
+        },
+        {
+          "id": "foodb:1.0:compound-id:2257",
+          "name": "Arginine",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 8,
+          "exportEligibleSupport": 3
+        },
+        {
+          "id": "foodb:1.0:compound-id:23049",
+          "name": "Cobalamin",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 2,
+          "exportEligibleSupport": 2
+        },
+        {
+          "id": "foodb:1.0:compound-id:24096",
+          "name": "D-Aspartic acid",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 3,
+          "exportEligibleSupport": 3
+        },
+        {
+          "id": "foodb:1.0:compound-id:2431",
+          "name": "gamma-Tocopherol",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 4,
+          "exportEligibleSupport": 2
+        },
+        {
+          "id": "foodb:1.0:compound-id:2432",
+          "name": "d-Tocopherol",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 3,
+          "exportEligibleSupport": 1
+        },
+        {
+          "id": "foodb:1.0:compound-id:2520",
+          "name": "(R)-Oxypeucedanin",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 2,
+          "exportEligibleSupport": 2
+        },
+        {
+          "id": "foodb:1.0:compound-id:2935",
+          "name": "Nervonic acid",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 2,
+          "exportEligibleSupport": 2
+        },
+        {
+          "id": "foodb:1.0:compound-id:2943",
+          "name": "Stearidonic acid",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 4,
+          "exportEligibleSupport": 2
+        },
+        {
+          "id": "foodb:1.0:compound-id:2953",
+          "name": "Vaccenic acid",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 5,
+          "exportEligibleSupport": 3
+        },
+        {
+          "id": "foodb:1.0:compound-id:3004",
+          "name": "Doconexent",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 10,
+          "exportEligibleSupport": 3
+        },
+        {
+          "id": "foodb:1.0:compound-id:3011",
+          "name": "Dodecanoic acid",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 9,
+          "exportEligibleSupport": 2
+        },
+        {
+          "id": "foodb:1.0:compound-id:3103",
+          "name": "Eicosapentaenoic acid",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 10,
+          "exportEligibleSupport": 3
+        },
+        {
+          "id": "foodb:1.0:compound-id:3307",
+          "name": "Nonanoic acid",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 2,
+          "exportEligibleSupport": 2
+        },
+        {
+          "id": "foodb:1.0:compound-id:3337",
+          "name": "Octanoic acid",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 9,
+          "exportEligibleSupport": 2
+        },
+        {
+          "id": "foodb:1.0:compound-id:3514",
+          "name": "Calcium",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 10,
+          "exportEligibleSupport": 3
+        },
+        {
+          "id": "foodb:1.0:compound-id:3517",
+          "name": "Chromium",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 4,
+          "exportEligibleSupport": 2
+        },
+        {
+          "id": "foodb:1.0:compound-id:3521",
+          "name": "Phosphorus",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 8,
+          "exportEligibleSupport": 1
+        },
+        {
+          "id": "foodb:1.0:compound-id:3522",
+          "name": "Potassium",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 10,
+          "exportEligibleSupport": 3
+        },
+        {
+          "id": "foodb:1.0:compound-id:3524",
+          "name": "Sodium",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 10,
+          "exportEligibleSupport": 3
+        },
+        {
+          "id": "foodb:1.0:compound-id:3583",
+          "name": "Copper",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 10,
+          "exportEligibleSupport": 3
+        },
+        {
+          "id": "foodb:1.0:compound-id:3636",
+          "name": "Iodine",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 4,
+          "exportEligibleSupport": 2
+        },
+        {
+          "id": "foodb:1.0:compound-id:3637",
+          "name": "Manganese",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 8,
+          "exportEligibleSupport": 3
+        },
+        {
+          "id": "foodb:1.0:compound-id:3730",
+          "name": "Zinc",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 10,
+          "exportEligibleSupport": 3
+        },
+        {
+          "id": "foodb:1.0:compound-id:3772",
+          "name": "Gadoleic acid",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 4,
+          "exportEligibleSupport": 2
+        },
+        {
+          "id": "foodb:1.0:compound-id:4288",
+          "name": "Erucic acid",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 4,
+          "exportEligibleSupport": 2
+        },
+        {
+          "id": "foodb:1.0:compound-id:446",
+          "name": "L-Tyrosine",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 8,
+          "exportEligibleSupport": 3
+        },
+        {
+          "id": "foodb:1.0:compound-id:455",
+          "name": "Theobromine",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 6,
+          "exportEligibleSupport": 1
+        },
+        {
+          "id": "foodb:1.0:compound-id:4677",
+          "name": "Heptadecanoic acid",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 2,
+          "exportEligibleSupport": 2
+        },
+        {
+          "id": "foodb:1.0:compound-id:474",
+          "name": "L-Lysine",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 6,
+          "exportEligibleSupport": 1
+        },
+        {
+          "id": "foodb:1.0:compound-id:484",
+          "name": "Glycine",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 8,
+          "exportEligibleSupport": 3
+        },
+        {
+          "id": "foodb:1.0:compound-id:556",
+          "name": "L-Alanine",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 8,
+          "exportEligibleSupport": 3
+        },
+        {
+          "id": "foodb:1.0:compound-id:565",
+          "name": "alpha-Tocopherol",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 20,
+          "exportEligibleSupport": 6
+        },
+        {
+          "id": "foodb:1.0:compound-id:570",
+          "name": "L-Proline",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 7,
+          "exportEligibleSupport": 2
+        },
+        {
+          "id": "foodb:1.0:compound-id:574",
+          "name": "Pyridoxine",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 10,
+          "exportEligibleSupport": 3
+        },
+        {
+          "id": "foodb:1.0:compound-id:710",
+          "name": "Choline",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 6,
+          "exportEligibleSupport": 1
+        },
+        {
+          "id": "foodb:1.0:compound-id:753",
+          "name": "Ethanol",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 8,
+          "exportEligibleSupport": 1
+        },
+        {
+          "id": "foodb:1.0:compound-id:8323",
+          "name": "Pantothenic acid",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 6,
+          "exportEligibleSupport": 1
+        },
+        {
+          "id": "foodb:1.0:compound-id:8425",
+          "name": "Thiamine",
+          "predicate": "has_compound",
+          "presence": "PRESENT",
+          "contentRowSupport": 8,
+          "exportEligibleSupport": 3
+        }
+      ],
+      "filteredKnownRelationCount": 13
+    }
+  }
+}

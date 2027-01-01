@@ -1,0 +1,11 @@
+{
+  "readOnlyMount": true,
+  "containerPath": "/opt/chefkix/graph_eval_v4_clean",
+  "files": {
+    "edges.jsonl": "83dab5761ed0746d04c32c6ba6142f77c017208e01e57716dfe02fd15b526275",
+    "edge_evidence.jsonl": "0eeaf9bba87d0c03a80a71528a7f176c49c727636c09b83e5920d9e14c93bdec",
+    "manifest.json": "ade85c3312b8d72c851c525d34869e70d759aec144b0d1c2d6d2be6f114c1ef1",
+    "nodes.jsonl": "c6739326cdba0310f33fdfa61cef6771e36d842517a56ba04ac02654c49014ed",
+    "row_errors.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

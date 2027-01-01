@@ -1,0 +1,72 @@
+{
+  "path": "/api/v1/graph/evidence?sourceIngredientId=726&candidateIngredientId=1351",
+  "http": 200,
+  "body": {
+    "contractVersion": "graph-evidence.v1",
+    "status": "AVAILABLE",
+    "unavailableReason": null,
+    "artifactIntegrity": {
+      "status": "VERIFIED",
+      "expectedSha256": "ade85c3312b8d72c851c525d34869e70d759aec144b0d1c2d6d2be6f114c1ef1",
+      "observedSha256": "ade85c3312b8d72c851c525d34869e70d759aec144b0d1c2d6d2be6f114c1ef1",
+      "verified": true
+    },
+    "identityResolution": {
+      "status": "RESOLVED",
+      "requestedSourceIngredientId": "726",
+      "sourceIngredientId": "726",
+      "sourceCandidates": [],
+      "requestedCandidateIngredientId": "1351",
+      "candidateIngredientId": "1351",
+      "candidateCandidates": []
+    },
+    "evidence": {
+      "identityResolution": {
+        "status": "RESOLVED",
+        "requestedSourceIngredientId": "726",
+        "sourceIngredientId": "726",
+        "sourceCandidates": [],
+        "requestedCandidateIngredientId": "1351",
+        "candidateIngredientId": "1351",
+        "candidateCandidates": []
+      },
+      "trainPairEvidence": {
+        "seenInTrain": true,
+        "trainCount": 106,
+        "unit": "TRAIN_PAIRS"
+      },
+      "provenance": [
+        {
+          "sourceId": "recipe1msubs-train",
+          "licenseStatus": "UNKNOWN_NOT_REVIEWED",
+          "split": "TRAIN",
+          "evidenceTier": "PROVISIONAL_PRIVATE_CANDIDATE_ACCEPTED",
+          "artifactSha256": "b4d58e6c6c6747671e531812393397acf75c02d2a9ce00c2edcc7794bf567c81",
+          "manifestSha256": "ad8c62dee7d1314be6e173c3f3bbde473c2c79352bd6e3ccf656a6ac9a488ed4"
+        }
+      ],
+      "compoundAvailability": {
+        "status": "NOT_IN_ARTIFACT",
+        "recordCount": null
+      },
+      "nutrientAvailability": {
+        "status": "NOT_IN_ARTIFACT",
+        "recordCount": null
+      },
+      "declaredGroupScreening": {
+        "status": "UNAVAILABLE",
+        "caveat": "This graph contains no declared-allergen evidence; it makes no safety or clinical claim."
+      },
+      "calibration": {
+        "armId": null,
+        "alpha": null,
+        "status": "no_guarantee",
+        "cutoff": null
+      },
+      "decision": {
+        "decision": "ABSTAIN",
+        "reason": "Graph pair evidence alone does not establish a substitution recommendation."
+      }
+    }
+  }
+}

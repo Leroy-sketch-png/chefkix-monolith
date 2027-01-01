@@ -1,0 +1,14 @@
+{
+  "chefkix-fe": {
+    "head": "a28c836c9dd451e6a3f766a7c3c9b9ec02231c89",
+    "dirty": true
+  },
+  "chefkix-ai-service": {
+    "head": "f9c04470bc24d5b71f54c8c5302b363bf470d871",
+    "dirty": true
+  },
+  "chefkix-monolith": {
+    "head": "7781b8576022e39487b21f0146d55c2de2acfe96",
+    "dirty": true
+  }
+}

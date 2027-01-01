@@ -1,0 +1,332 @@
+{
+  "atUtc": "2027-01-01T15:55:39.943931+00:00",
+  "databases": {
+    "chefkix": {
+      "achievements": {
+        "count": 41,
+        "sha256": "e683855113b6e532675006ec36c35a4369cc9fa85da257e3ebc151f852283ecf",
+        "indexesSha256": "3946a20356559c1e8ce71a4bc7936bf498b2dca75b37b321d56e07b1343b6e4f"
+      },
+      "appeals": {
+        "count": 3,
+        "sha256": "65b0c010823b453549f0daa4408db5328849d60627903e8d85fd41f502b15a14",
+        "indexesSha256": "517802c9a0886fb9074f27c49589d116a4431f10822f6566df55f007ac2998b8"
+      },
+      "bans": {
+        "count": 4,
+        "sha256": "873d37feddfdabbe543bbc95a0ddd7f11d1caf600d164705138a0c2d311caf10",
+        "indexesSha256": "b1b7df0647eab97761a10d7334048aa7330085c433c2a91b448348062f83210f"
+      },
+      "battle_vote": {
+        "count": 120,
+        "sha256": "387ce76591dffad10280ed5f3d6da97c0791e8e972b19b333196c192053f3e1b",
+        "indexesSha256": "99e4cfea49b4748cb0fbf5a95e6add867e56abf6cbe31319f1e624467f356045"
+      },
+      "blocks": {
+        "count": 2,
+        "sha256": "83c246687d371855534e136c62afa66d11aa8f1555d9576de48fd8a6e823164c",
+        "indexesSha256": "fa119b4301582043271bb437ffe0dbc765829b0646612d66b7ead050f2f43311"
+      },
+      "challenge_logs": {
+        "count": 93,
+        "sha256": "bb6293d52b56586bee54eb9c1cb5d1480c07c3498a953e62571551e536e5f0f3",
+        "indexesSha256": "18d989ed9843e92bfa9de02fc670a032c619ffb9a67d7c459aab0d4d966969fc"
+      },
+      "chat_message": {
+        "count": 97,
+        "sha256": "84a13000fd7ea2d5aa3b038a5fbb1de146a80463fce0c40ad42d1f4c06b99a7e",
+        "indexesSha256": "5d3fb0156266c7f5c775b0784c2733492f31ae8d72a8fd49d760ec62cbcfd2cf"
+      },
+      "checkout_records": {
+        "count": 2,
+        "sha256": "27fc42b3e5450cc23e324cc86d5d8c8e06306949807c092ced27150b80487452",
+        "indexesSha256": "6d6184db9a5e70128bdc05271f013861864c832db8496f7ea4ea833e7e1d02b8"
+      },
+      "collection_progress": {
+        "count": 11,
+        "sha256": "c31afd9b881f017257928ae19bed7dec7871dd93192268fa5796c3d595facf3e",
+        "indexesSha256": "1d51537ffe298e2635750b8950ab80a9eea9325c5537a9a57409bcb564a5d2d6"
+      },
+      "collections": {
+        "count": 11,
+        "sha256": "f1e2e11e16309a39a8f284078302c7fa31050213af9c969f135b2c9a1ee80e36",
+        "indexesSha256": "6ee8a4587aed706f56da22b3b8a272205cef664f37deddec242970a22f86ce0e"
+      },
+      "comment": {
+        "count": 1022,
+        "sha256": "d4b6754b34548454a02b7144ce58068dd40f9c54886fb00c87cb17b349876f8a",
+        "indexesSha256": "b616c04ef986bc74cd656b28df740c5ad48df7e76d32b883df457b8c9234fc97"
+      },
+      "comment_likes": {
+        "count": 2147,
+        "sha256": "091fe079bee5f7c3e1f63ff09d39029184d5169b7a0e6a3c1f56600a9e47d118",
+        "indexesSha256": "b14e9ad2528c2295a651cd93cc5bfd338d9143f8ff7dd371abb68ae62c64c463"
+      },
+      "community_challenges": {
+        "count": 5,
+        "sha256": "14c4f3876bfb498bd4d737799befbe7fff883fda4b53a3cde0f938e02ecd75a6",
+        "indexesSha256": "3c9ff79c521e40fa9635e59b6192666d491c14e50d41e7e4d22167e14fbaf4b6"
+      },
+      "conversation": {
+        "count": 17,
+        "sha256": "838b2c81ba9a43adb10944cc0ad904aa0e8286af0c8458c70062d07943e78228",
+        "indexesSha256": "f4549c10071c9666964fbeba831f14d6e2b5d06f43cedc1b072332e3563fef38"
+      },
+      "cook_plans": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "indexesSha256": "ded8b28dfeef1126c5b31598706a365d00e45e477881368ddc11c4e34c6958a4"
+      },
+      "cooking_duels": {
+        "count": 8,
+        "sha256": "7ff318b89891a213da435a22a533033c6efafdfa4e4bf34e2ddb1b8777628cac",
+        "indexesSha256": "45f2c6d2997e1f7575aa8b2673f7da3942e8a3cace927ec8d3e4d441e202cbb0"
+      },
+      "cooking_sessions": {
+        "count": 296,
+        "sha256": "4c6a61ac7e3a274473326f606468a1e09975dc589ab99f16e9a2eb531c600d6a",
+        "indexesSha256": "284f83d3e95312d674aa13b833158bbe36c3809be4df8023aae0d8eec547ac88"
+      },
+      "creator_tip_settings": {
+        "count": 7,
+        "sha256": "7aeabaf93110c4de485241468fc68e8f98b67844891ba6d512c917991c82dc19",
+        "indexesSha256": "127e5850651c8b39d0421089abcb3266bf7608fec727d48898ed58cae6c8117c"
+      },
+      "follow": {
+        "count": 60,
+        "sha256": "c2157473ff8ce8339f35bb2e4ceb459d116352615bd0b53da8d9052e01f9f1a0",
+        "indexesSha256": "a636ccaa4180324cba00d7e19276e004ffae5bd32696cd2feb993895a75d9618"
+      },
+      "friend_requests": {
+        "count": 19,
+        "sha256": "338592e3f6e30a5cb8a2ad046f4612396b9693fc370e06ea83e5fd856d78526c",
+        "indexesSha256": "a594f813927748c3dec567457c02b2759e5402b0f2666dd5d32f23c089bc643c"
+      },
+      "group_members": {
+        "count": 49,
+        "sha256": "434414ed46235504c348f1d774a0617a0ba429c050338a0fd95e177099243174",
+        "indexesSha256": "6beaab8ef0919053e9d90352e4938dcaef8674c7739974a455bb4698736e7aca"
+      },
+      "groups": {
+        "count": 8,
+        "sha256": "e241ec92119a73df55b2281d36659d5cb812a4b515741d0aac8f6fbd481e2d4d",
+        "indexesSha256": "ad15fdb5559c5a60f7f3b34d20d3ab9e88d50e1325207263c8fc18a0ea3a6541"
+      },
+      "invalidated_token": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "indexesSha256": "1a8e3d3fec93a8ad7a61aace64d8a4d57c053c61e41e63f384c0076263e07599"
+      },
+      "kg_graph_release": {
+        "count": 1,
+        "sha256": "65d12aca51d9b488aa6b82d839b00f9287d304ae909e863f42616c1002d86b90",
+        "indexesSha256": "a0d4ca67103da75e3f0ca3603ac5ea1f1e7be4e7d36043b0814a29ce049573a6"
+      },
+      "kg_graph_sources": {
+        "count": 1097,
+        "sha256": "521c12c44d527d854b36b0bdeff8e2120ab606e33bf558307fca5517c055615a",
+        "indexesSha256": "a0d4ca67103da75e3f0ca3603ac5ea1f1e7be4e7d36043b0814a29ce049573a6"
+      },
+      "kg_graph_terms": {
+        "count": 543,
+        "sha256": "aa0d5ec4d41dc0c29d9370cb928be2679ab31e9f498e3ad307d2dcfd3914a719",
+        "indexesSha256": "a0d4ca67103da75e3f0ca3603ac5ea1f1e7be4e7d36043b0814a29ce049573a6"
+      },
+      "kg_ingredients": {
+        "count": 229,
+        "sha256": "0897f1082fe495889c5b7f7fc752556d26fd1233d07584388402c355ba0c9a2a",
+        "indexesSha256": "9d0919d064050c386c5c2380c09a7bc4a465732445809512b17416d3d3ff84e3"
+      },
+      "kg_techniques": {
+        "count": 25,
+        "sha256": "0454e72580b8f0eddb8556dd735564c7f03729eb7127e1aa061ca71a1dc11485",
+        "indexesSha256": "1b78568e516db75abee0f7454beada5463a2bf2639bf458e2e182332e080c4bd"
+      },
+      "meal_plans": {
+        "count": 6,
+        "sha256": "9fff3c65ecb97cf6fded55910f58287806af750a3887d27c8a726ad9c4c1ccda",
+        "indexesSha256": "b1b7df0647eab97761a10d7334048aa7330085c433c2a91b448348062f83210f"
+      },
+      "notifications": {
+        "count": 149,
+        "sha256": "9c22e563ea290d615952e90cd71f90aec534f5b1be37f5345b022d2bd822af27",
+        "indexesSha256": "41799978e708f64a24ad8cddc3ca0e5e839450c7c718d1e12687196b1fb5dd4b"
+      },
+      "pantry_items": {
+        "count": 332,
+        "sha256": "c067bb34a00e5ae081fc042e65002c156eacf17b5ce29b0c790f574ac2ba7452",
+        "indexesSha256": "af1974c2dab03c6bd68611b9acec182e8fc370bd69b6b3f279c1e9cfcf3dc68a"
+      },
+      "plate_rating": {
+        "count": 350,
+        "sha256": "d55cd461ea12d30ca892afe5cdeb8cf807badd1c5bc29c623714f75852b81b3f",
+        "indexesSha256": "71b50c05054b26be5b73e2ee509e8fe36c230202c6f64c9f9ee0b42417dc9fb0"
+      },
+      "poll_vote": {
+        "count": 180,
+        "sha256": "bc7d39153591c4dfa67d138d867369e78879ceef7d1aa747b66d7f4cdd2d1ee6",
+        "indexesSha256": "99e4cfea49b4748cb0fbf5a95e6add867e56abf6cbe31319f1e624467f356045"
+      },
+      "post": {
+        "count": 208,
+        "sha256": "43b33091ece909c3f8805f7ef5a38ef63917a9af0fb79ecf683dc46be35c60bb",
+        "indexesSha256": "7a4623d73d26ae990a6cc7f5f99dd3fa50718bf02d93ded182cc5a0ce43b4321"
+      },
+      "post_like": {
+        "count": 1925,
+        "sha256": "4752f6643d202de33e30d069f2aa8d10fe8cd5865e5fc9cf4b0f78f69b840bfe",
+        "indexesSha256": "b6534368ec15fd4dfeba7c830214965face5d2ef4768eb94e74afb69ff73059c"
+      },
+      "post_save": {
+        "count": 944,
+        "sha256": "f538a5c706ce0fcb157cdf61953612e198439b4723aa690373be429b5c5489de",
+        "indexesSha256": "dba66381f29b874be683377b3c0a9e7ca9091d7e0caffa3b37b75026045a6f65"
+      },
+      "push_tokens": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "indexesSha256": "c0e7a0a6531f3cfb7417cc328f3bca7a38f7d2cd6dcbea37732a09553b3fff2e"
+      },
+      "recipe_completions": {
+        "count": 94,
+        "sha256": "2bd19a7bb5c271293531101a87a1b2abeed764d73fdb89bd27fee84343abeba7",
+        "indexesSha256": "8ae5437fb8e4a1ea16d2128010be74eae810f0a72c068f5335a250a2530b3fec"
+      },
+      "recipe_likes": {
+        "count": 366,
+        "sha256": "617b4385ec3b8e70b6b67975560785bc37919bc13095d5992e540ea2b63693f3",
+        "indexesSha256": "d918b3c1af9734e3e732239e6604564e665b7d92055c79ad063d121604fb3ddb"
+      },
+      "recipe_saves": {
+        "count": 231,
+        "sha256": "95d6b7ab15f2704b85d4aee2ccf93ac23e6caf27bd1e55076cbd792112873215",
+        "indexesSha256": "821ce1bf1f661bfb7109a3fee64fc323a0415a84519ef2b8475de94df395e296"
+      },
+      "recipes": {
+        "count": 44,
+        "sha256": "12402de17e029058ff3f703c95a3448cf8c8ff34bb96f7f324bf0b96692c8e51",
+        "indexesSha256": "498a6f37d31040a2c8218a940ccb9ad30075640b0a349de7d84a346297c53dc5"
+      },
+      "referral_codes": {
+        "count": 11,
+        "sha256": "99eb0cf8df1affdf3d315f0b088f884ccce7779c200430b03087a6ca9e619e5d",
+        "indexesSha256": "6e8da1000c962dd52107aa3dab14edff9665609272318ce6f1f12e508bf94e06"
+      },
+      "referral_redemptions": {
+        "count": 12,
+        "sha256": "069cf606a1226a6c80ca6ffd7edd5285ff9df7c294fc96610843a4ffd86a9a72",
+        "indexesSha256": "1ecdebb862c68ce24e444927516e694e7332b67c2a294f6cd793bfb7fa96657a"
+      },
+      "reply": {
+        "count": 601,
+        "sha256": "66612dd31319a59ab3ce5adcbbf287644f43b3342eb572ebc83b8767d9dcb1c1",
+        "indexesSha256": "b13af9927fe4b8953c85c84ec9635b0d0982608eb894ea60fc99fada06ca5f12"
+      },
+      "reply_likes": {
+        "count": 436,
+        "sha256": "e13fda79d62d14bddf8bb413705eb5ffad7241bcd4900a46cab7b3089f8f9174",
+        "indexesSha256": "c366ff48455e5c6cb59e405b071b02de5fc595b92534037f1c1f3ada1fafb79d"
+      },
+      "report": {
+        "count": 7,
+        "sha256": "0288c09381e2bf6d018cbe24ff56c2afdd0c47a02e51ea58a5d8f768f280016a",
+        "indexesSha256": "01a6cd936f04e4d9876570f715c9fb45c78dec0ff68dd2611a1d6b7882e2166a"
+      },
+      "reset-password-requests": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "indexesSha256": "15eca980c9da7946297b74f96c2149af496ef1e0a36c5416203ad2418d481bb3"
+      },
+      "role": {
+        "count": 3,
+        "sha256": "6ee0a1789ed9f258e47ec30995f0d6a1e009240c502b0ea349fdf7927b4ac9fc",
+        "indexesSha256": "ed51c1a616f8dbc4d28fc5a8115c5ab3c9068108fdf8812157121463a73a81f4"
+      },
+      "seasonal_challenges": {
+        "count": 4,
+        "sha256": "399c7f996f8f13ab25529cb97253f141863a14866502fd41fd25654013bc761f",
+        "indexesSha256": "3c9ff79c521e40fa9635e59b6192666d491c14e50d41e7e4d22167e14fbaf4b6"
+      },
+      "shopping_lists": {
+        "count": 9,
+        "sha256": "2d4aa46c269304a92c0728a4f5d4f42383e8f5edd460ca816a2799e3dab3eaee",
+        "indexesSha256": "7a086f1e1c8334dc3e602d141f981d89485db437febafdd3a58ed93dae3cb242"
+      },
+      "signup_requests": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "indexesSha256": "372f8720b9b7a0c92b8a90d06224c85ef4820abd14a1ac5faa8f222694f3a027"
+      },
+      "statistics": {
+        "count": 12,
+        "sha256": "9c9c97d82221e5c992b2950cfa544a68d4f3701569a8fc6feb4d5cd62d95f50a",
+        "indexesSha256": "a0d4ca67103da75e3f0ca3603ac5ea1f1e7be4e7d36043b0814a29ce049573a6"
+      },
+      "stories": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "indexesSha256": "415d3a5eabdd6527bf1345f50b3e6c7e3f7fdadae6e75812e61b5553669e1ef5"
+      },
+      "story_highlights": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "indexesSha256": "b1b7df0647eab97761a10d7334048aa7330085c433c2a91b448348062f83210f"
+      },
+      "story_interactions": {
+        "count": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "indexesSha256": "a8c85a08855f9fe570444fa034b292eb60adf723bf9a9bc15a2b98d74ba5c288"
+      },
+      "taste_profiles": {
+        "count": 11,
+        "sha256": "c6c1cafe54f81ae02ebb7d7eed6e051ea2206acaabee33037506b6152b3e9d34",
+        "indexesSha256": "a0d4ca67103da75e3f0ca3603ac5ea1f1e7be4e7d36043b0814a29ce049573a6"
+      },
+      "tips": {
+        "count": 25,
+        "sha256": "931cb44ef3305c24efb1f95efc477a1d0e84b35538d9735ce2e411f13fe62b6a",
+        "indexesSha256": "44bf6c8828c3e532e765ce14574312abac4be96186022429600afedf51baf9cc"
+      },
+      "user_achievements": {
+        "count": 142,
+        "sha256": "e1da3169f4f9a1251c7e473f68fdd63fecc2988413df38ebe167058371923088",
+        "indexesSha256": "ce6d635ac0235d6035fba7330a2d2613402aabecea9837467be41d2efd14a29a"
+      },
+      "user_activity": {
+        "count": 18,
+        "sha256": "4a46dab50d9303ec178ee8ddc494396d247c5bce8cc7c1e3a27ac4d8eb26bc0e",
+        "indexesSha256": "7670e425e77ac174e8a28a171f531e89b3521d9944298933151cf12ef0e372d4"
+      },
+      "user_events": {
+        "count": 2497,
+        "sha256": "fc18ba994386a2e4514d4208cf8650e12b4a1f1453874610c817d77e0817f936",
+        "indexesSha256": "f95c212cfbd83bd9e91f6109af84289b4059e271f119dafea092c2d34a3938f0"
+      },
+      "user_profiles": {
+        "count": 12,
+        "sha256": "c5c85e654855d1f4cb472a9b8e47a2234bc3bb6eea188baa2c8a3afdacb5eab6",
+        "indexesSha256": "40bec915123ee0177fc540f3dd55e7b8db8faf7220a387558674840ef465876c"
+      },
+      "user_settings": {
+        "count": 12,
+        "sha256": "1d6d46ec7dada079d377b4da458442be4502f3473800820e69bb4a53d57b61e1",
+        "indexesSha256": "127e5850651c8b39d0421089abcb3266bf7608fec727d48898ed58cae6c8117c"
+      },
+      "user_subscriptions": {
+        "count": 12,
+        "sha256": "6b42f59ebe592f4f594a49aef4ca64fa5fefebdb14b463cade46e7e6ff93f840",
+        "indexesSha256": "127e5850651c8b39d0421089abcb3266bf7608fec727d48898ed58cae6c8117c"
+      },
+      "users": {
+        "count": 6,
+        "sha256": "10eff8441db66c042d5eceaac2baea9238bb546d8e93dc47014781a2caa7b32e",
+        "indexesSha256": "2c92f46d1d12ce3b98432157c0348b47f8d1f9ec10be80dc170dec43f4f412cc"
+      },
+      "verification_requests": {
+        "count": 9,
+        "sha256": "51f692449c608e6a2f562a7f97f56a2bf9bd912e1da9561dc96cf7dd7ae42514",
+        "indexesSha256": "b1b7df0647eab97761a10d7334048aa7330085c433c2a91b448348062f83210f"
+      }
+    }
+  }
+}

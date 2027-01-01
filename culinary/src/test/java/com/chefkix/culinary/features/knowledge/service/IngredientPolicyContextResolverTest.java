@@ -10,6 +10,18 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 class IngredientPolicyContextResolverTest {
+    @Test void onlyAccessibleSelectedStepMaySupplyPreparationEvidence() {
+        Step selected = step(1, "Mix butter with hummus");
+        selected.setIngredients(List.of(new Ingredient("butter", "2","g")));
+        Recipe r = recipe(List.of(selected,step(2,"Finish with tahini")));
+        r.setFullIngredientList(List.of(new Ingredient("hummus (chickpeas, lemon juice)",null,null),
+                                       new Ingredient("tahini",null,null)));
+        assertEquals(List.of("butter","hummus (chickpeas, lemon juice)"),resolve(r,1).recipeIngredients());
+        assertNull(resolve(r,2).recipeIngredients());
+        assertNull(resolve(r,3).recipeIngredients());
+        r.setRecipeVisibility(RecipeVisibility.PRIVATE);
+        assertNull(resolve(r,1).recipeIngredients());
+    }
     private Step step(int n,String text) { Step s=new Step();s.setStepNumber(n);s.setDescription(text);return s; }
     private Recipe recipe(List<Step> steps) {
         return Recipe.builder().id("recipe").userId("author").title("Sauce")

@@ -8,6 +8,18 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 class IngredientPolicyGatewayTest {
+    @Test void passesBoundIngredientsAndSeparateAnswers() {
+        var client=mock(AIRestClient.class);
+        var answers=Map.of("hummus", Map.of("allergyExtras","tahini"));
+        var named=List.of("hummus (chickpeas, lemon juice)");
+        new IngredientPolicyGateway(client).evaluate("butter",List.of("hummus"),List.of("sesame"),
+            List.of(),"Mix butter with hummus","Sauce",null,"","vi",true,answers,named);
+        @SuppressWarnings("unchecked") ArgumentCaptor<Map<String,Object>> captor=ArgumentCaptor.forClass(Map.class);
+        verify(client).evaluateIngredientPolicy(captor.capture());
+        assertEquals(named,captor.getValue().get("recipe_ingredients"));
+        assertEquals(answers,captor.getValue().get("clarifications"));
+        assertEquals(true,captor.getValue().get("require_cross_contact"));
+    }
     @Test void forwardsProfileAndUsesOnlyPairBoundResults() {
         var client=mock(AIRestClient.class);
         when(client.evaluateIngredientPolicy(anyMap())).thenReturn(Map.of("catalogVersion","test-v1",

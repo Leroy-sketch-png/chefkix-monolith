@@ -1,0 +1,314 @@
+- link "Skip to main content":
+  - /url: "#main-content"
+- main:
+  - region "Khám phá hồ sơ thực phẩm":
+    - link "Quay lại Khám phá":
+      - /url: /explore
+      - text: Quay lại Khám phá
+    - paragraph: FooDB · liên kết được ghi nhận trong nguồn
+    - heading "Khám phá liên kết thực phẩm–hợp chất" [level=1]
+    - paragraph: Đồ thị hiển thị các hợp chất được liệt kê cho một thực phẩm. Quan hệ nguyên liệu là một chế độ nguồn riêng; So sánh vẫn giữ bảng giao nhau của hai thực phẩm.
+    - tablist "Chế độ xem hồ sơ thực phẩm":
+      - tab "Đồ thị" [selected]
+      - tab "So sánh"
+      - tab "Quan hệ nguyên liệu"
+    - tabpanel "Đồ thị":
+      - region "Đồ thị hợp chất được ghi nhận cho một thực phẩm":
+        - paragraph: Thực phẩm nguồn đã chọn
+        - paragraph: Butter
+        - button "Đổi thực phẩm"
+        - generic: FooDB 1.0 · phát hành 2020-04-07 · CC BY-NC 4.0
+        - generic: ·
+        - generic: Quan hệ bị thiếu được xem là chưa biết; sự hiện diện không cho biết số lượng hay khả năng thay thế.
+        - status: Đang hiển thị 40 liên kết đủ điều kiện đầu tiên trong 86 liên kết được trả về. Các liên kết còn lại không được vẽ.
+        - status: Bản xuất báo có thêm 13 quan hệ đã biết bị giữ lại. Đồ thị đang hiển thị chưa đầy đủ.
+        - region "Đồ thị sự hiện diện Food–Compound":
+          - paragraph: Một Food được chọn · liên kết trực tiếp trong nguồn
+          - heading "Sự hiện diện hợp chất được ghi nhận" [level=2]
+          - paragraph: Chọn nút hoặc đường nối để xem ID nguồn. Kéo để sắp xếp hoặc dịch khung; dùng các nút để vừa khung, phóng to, thu nhỏ hoặc đặt lại.
+          - generic: 40 quan hệ đang hiển thị
+          - group "Điều khiển góc nhìn đồ thị":
+            - button "Vừa đồ thị vào khung" [active]:
+            - button "Phóng to":
+            - button "Thu nhỏ":
+            - button "Đặt lại góc nhìn đồ thị":
+          - img "Đồ thị tương tác gồm một Food và các liên kết Compound được ghi nhận":
+            - button "Xem quan hệ được ghi nhận từ Butter đến Pentadecanoic acid"
+            - button "Xem quan hệ được ghi nhận từ Butter đến Nicotinic acid"
+            - button "Xem quan hệ được ghi nhận từ Butter đến Starch, pregelatinized"
+            - button "Xem quan hệ được ghi nhận từ Butter đến Sucrose"
+            - button "Xem quan hệ được ghi nhận từ Butter đến L-Histidine"
+            - button "Xem quan hệ được ghi nhận từ Butter đến Arachidonic acid"
+            - button "Xem quan hệ được ghi nhận từ Butter đến L-Threonine"
+            - button "Xem quan hệ được ghi nhận từ Butter đến beta-Cryptoxanthin"
+            - button "Xem quan hệ được ghi nhận từ Butter đến (±)-erythro-Isoleucine"
+            - button "Xem quan hệ được ghi nhận từ Butter đến Riboflavine"
+            - button "Xem quan hệ được ghi nhận từ Butter đến L-Ascorbic acid"
+            - button "Xem quan hệ được ghi nhận từ Butter đến Phytomenadione"
+            - button "Xem quan hệ được ghi nhận từ Butter đến L-Isoleucine"
+            - button "Xem quan hệ được ghi nhận từ Butter đến alpha-Linolenic acid"
+            - button "Xem quan hệ được ghi nhận từ Butter đến Campesterol"
+            - button "Xem quan hệ được ghi nhận từ Butter đến D-Fructose"
+            - button "Xem quan hệ được ghi nhận từ Butter đến D-Glucose"
+            - button "Xem quan hệ được ghi nhận từ Butter đến L-Cystine"
+            - button "Xem quan hệ được ghi nhận từ Butter đến Myristoleic acid"
+            - button "Xem quan hệ được ghi nhận từ Butter đến L-Methionine"
+            - button "Xem quan hệ được ghi nhận từ Butter đến Vitamin D3"
+            - button "Xem quan hệ được ghi nhận từ Butter đến L-Serine"
+            - button "Xem quan hệ được ghi nhận từ Butter đến Ergocalciferol"
+            - button "Xem quan hệ được ghi nhận từ Butter đến Oleic acid"
+            - button "Xem quan hệ được ghi nhận từ Butter đến epsilon-Polylysine"
+            - button "Xem quan hệ được ghi nhận từ Butter đến Cholesterol"
+            - button "Xem quan hệ được ghi nhận từ Butter đến Nitrogen"
+            - button "Xem quan hệ được ghi nhận từ Butter đến Selenium"
+            - button "Xem quan hệ được ghi nhận từ Butter đến Nickel"
+            - button "Xem quan hệ được ghi nhận từ Butter đến alpha-Carotene"
+            - button "Xem quan hệ được ghi nhận từ Butter đến Retinol"
+            - button "Xem quan hệ được ghi nhận từ Butter đến Hexanoic acid"
+            - button "Xem quan hệ được ghi nhận từ Butter đến Folic acid"
+            - button "Xem quan hệ được ghi nhận từ Butter đến Biotin"
+            - button "Xem quan hệ được ghi nhận từ Butter đến Lycopene"
+            - button "Xem quan hệ được ghi nhận từ Butter đến beta-Carotene"
+            - button "Xem quan hệ được ghi nhận từ Butter đến Maltodextrin"
+            - button "Xem quan hệ được ghi nhận từ Butter đến Iron"
+            - button "Xem quan hệ được ghi nhận từ Butter đến (E)-2-Phenyl-2-butenal"
+            - button "Xem quan hệ được ghi nhận từ Butter đến Stigmasterol"
+            - button "Chọn nút nguồn Butter" [pressed]:
+              - generic: Butter
+            - button "Chọn nút nguồn Pentadecanoic acid":
+              - generic: Pentadecanoic acid
+            - button "Chọn nút nguồn Nicotinic acid":
+              - generic: Nicotinic acid
+            - button "Chọn nút nguồn Starch, pregelatinized":
+              - generic: Starch, pregelatinized
+            - button "Chọn nút nguồn Sucrose":
+              - generic: Sucrose
+            - button "Chọn nút nguồn L-Histidine":
+              - generic: L-Histidine
+            - button "Chọn nút nguồn Arachidonic acid":
+              - generic: Arachidonic acid
+            - button "Chọn nút nguồn L-Threonine":
+              - generic: L-Threonine
+            - button "Chọn nút nguồn beta-Cryptoxanthin":
+              - generic: beta-Cryptoxanthin
+            - button "Chọn nút nguồn (±)-erythro-Isoleucine":
+              - generic: (±)-erythro-Isoleucine
+            - button "Chọn nút nguồn Riboflavine":
+              - generic: Riboflavine
+            - button "Chọn nút nguồn L-Ascorbic acid":
+              - generic: L-Ascorbic acid
+            - button "Chọn nút nguồn Phytomenadione":
+              - generic: Phytomenadione
+            - button "Chọn nút nguồn L-Isoleucine":
+              - generic: L-Isoleucine
+            - button "Chọn nút nguồn alpha-Linolenic acid":
+              - generic: alpha-Linolenic acid
+            - button "Chọn nút nguồn Campesterol":
+              - generic: Campesterol
+            - button "Chọn nút nguồn D-Fructose":
+              - generic: D-Fructose
+            - button "Chọn nút nguồn D-Glucose":
+              - generic: D-Glucose
+            - button "Chọn nút nguồn L-Cystine":
+              - generic: L-Cystine
+            - button "Chọn nút nguồn Myristoleic acid":
+              - generic: Myristoleic acid
+            - button "Chọn nút nguồn L-Methionine":
+              - generic: L-Methionine
+            - button "Chọn nút nguồn Vitamin D3":
+              - generic: Vitamin D3
+            - button "Chọn nút nguồn L-Serine":
+              - generic: L-Serine
+            - button "Chọn nút nguồn Ergocalciferol":
+              - generic: Ergocalciferol
+            - button "Chọn nút nguồn Oleic acid":
+              - generic: Oleic acid
+            - button "Chọn nút nguồn epsilon-Polylysine":
+              - generic: epsilon-Polylysine
+            - button "Chọn nút nguồn Cholesterol":
+              - generic: Cholesterol
+            - button "Chọn nút nguồn Nitrogen":
+              - generic: Nitrogen
+            - button "Chọn nút nguồn Selenium":
+              - generic: Selenium
+            - button "Chọn nút nguồn Nickel":
+              - generic: Nickel
+            - button "Chọn nút nguồn alpha-Carotene":
+              - generic: alpha-Carotene
+            - button "Chọn nút nguồn Retinol":
+              - generic: Retinol
+            - button "Chọn nút nguồn Hexanoic acid":
+              - generic: Hexanoic acid
+            - button "Chọn nút nguồn Folic acid":
+              - generic: Folic acid
+            - button "Chọn nút nguồn Biotin":
+              - generic: Biotin
+            - button "Chọn nút nguồn Lycopene":
+              - generic: Lycopene
+            - button "Chọn nút nguồn beta-Carotene":
+              - generic: beta-Carotene
+            - button "Chọn nút nguồn Maltodextrin":
+              - generic: Maltodextrin
+            - button "Chọn nút nguồn Iron":
+              - generic: Iron
+            - button "Chọn nút nguồn (E)-2-Phenyl-2-butenal":
+              - generic: (E)-2-Phenyl-2-butenal
+            - button "Chọn nút nguồn Stigmasterol":
+              - generic: Stigmasterol
+          - generic: Ý nghĩa đường nối
+          - generic: Chỉ biểu thị sự hiện diện được ghi nhận
+          - generic: Loại nút
+          - generic: Hợp chất
+          - generic: Thực phẩm
+        - complementary "Chi tiết nút được chọn":
+          - paragraph: Kiểm tra hồ sơ nguồn
+          - heading "Nút nguồn" [level=2]
+          - region "Nút nguồn":
+            - paragraph: Butter
+            - paragraph: Đây là định danh Food hoặc Compound trong nguồn; không phải nhãn về tính tương thích hay an toàn.
+            - code: foodb:1.0:food-id:667
+          - paragraph: Danh sách nút hỗ trợ trợ năng
+          - heading "Nút nguồn (41)" [level=2]
+          - paragraph: Danh sách này phản ánh các nút đang có trong đồ thị.
+          - button "Chọn Butter" [pressed]:
+            - generic: Butter
+            - generic: 40 liên kết được ghi nhận
+          - button "Chọn (±)-erythro-Isoleucine":
+            - generic: (±)-erythro-Isoleucine
+            - generic: 1 liên kết được ghi nhận
+          - button "Chọn (E)-2-Phenyl-2-butenal":
+            - generic: (E)-2-Phenyl-2-butenal
+            - generic: 1 liên kết được ghi nhận
+          - button "Chọn alpha-Carotene":
+            - generic: alpha-Carotene
+            - generic: 1 liên kết được ghi nhận
+          - button "Chọn alpha-Linolenic acid":
+            - generic: alpha-Linolenic acid
+            - generic: 1 liên kết được ghi nhận
+          - button "Chọn Arachidonic acid":
+            - generic: Arachidonic acid
+            - generic: 1 liên kết được ghi nhận
+          - button "Chọn beta-Carotene":
+            - generic: beta-Carotene
+            - generic: 1 liên kết được ghi nhận
+          - button "Chọn beta-Cryptoxanthin":
+            - generic: beta-Cryptoxanthin
+            - generic: 1 liên kết được ghi nhận
+          - button "Chọn Biotin":
+            - generic: Biotin
+            - generic: 1 liên kết được ghi nhận
+          - button "Chọn Campesterol":
+            - generic: Campesterol
+            - generic: 1 liên kết được ghi nhận
+          - button "Chọn Cholesterol":
+            - generic: Cholesterol
+            - generic: 1 liên kết được ghi nhận
+          - button "Chọn D-Fructose":
+            - generic: D-Fructose
+            - generic: 1 liên kết được ghi nhận
+          - button "Chọn D-Glucose":
+            - generic: D-Glucose
+            - generic: 1 liên kết được ghi nhận
+          - button "Chọn epsilon-Polylysine":
+            - generic: epsilon-Polylysine
+            - generic: 1 liên kết được ghi nhận
+          - button "Chọn Ergocalciferol":
+            - generic: Ergocalciferol
+            - generic: 1 liên kết được ghi nhận
+          - button "Chọn Folic acid":
+            - generic: Folic acid
+            - generic: 1 liên kết được ghi nhận
+          - button "Chọn Hexanoic acid":
+            - generic: Hexanoic acid
+            - generic: 1 liên kết được ghi nhận
+          - button "Chọn Iron":
+            - generic: Iron
+            - generic: 1 liên kết được ghi nhận
+          - button "Chọn L-Ascorbic acid":
+            - generic: L-Ascorbic acid
+            - generic: 1 liên kết được ghi nhận
+          - button "Chọn L-Cystine":
+            - generic: L-Cystine
+            - generic: 1 liên kết được ghi nhận
+          - button "Chọn L-Histidine":
+            - generic: L-Histidine
+            - generic: 1 liên kết được ghi nhận
+          - button "Chọn L-Isoleucine":
+            - generic: L-Isoleucine
+            - generic: 1 liên kết được ghi nhận
+          - button "Chọn L-Methionine":
+            - generic: L-Methionine
+            - generic: 1 liên kết được ghi nhận
+          - button "Chọn L-Serine":
+            - generic: L-Serine
+            - generic: 1 liên kết được ghi nhận
+          - button "Chọn L-Threonine":
+            - generic: L-Threonine
+            - generic: 1 liên kết được ghi nhận
+          - button "Chọn Lycopene":
+            - generic: Lycopene
+            - generic: 1 liên kết được ghi nhận
+          - button "Chọn Maltodextrin":
+            - generic: Maltodextrin
+            - generic: 1 liên kết được ghi nhận
+          - button "Chọn Myristoleic acid":
+            - generic: Myristoleic acid
+            - generic: 1 liên kết được ghi nhận
+          - button "Chọn Nickel":
+            - generic: Nickel
+            - generic: 1 liên kết được ghi nhận
+          - button "Chọn Nicotinic acid":
+            - generic: Nicotinic acid
+            - generic: 1 liên kết được ghi nhận
+          - button "Chọn Nitrogen":
+            - generic: Nitrogen
+            - generic: 1 liên kết được ghi nhận
+          - button "Chọn Oleic acid":
+            - generic: Oleic acid
+            - generic: 1 liên kết được ghi nhận
+          - button "Chọn Pentadecanoic acid":
+            - generic: Pentadecanoic acid
+            - generic: 1 liên kết được ghi nhận
+          - button "Chọn Phytomenadione":
+            - generic: Phytomenadione
+            - generic: 1 liên kết được ghi nhận
+          - button "Chọn Retinol":
+            - generic: Retinol
+            - generic: 1 liên kết được ghi nhận
+          - button "Chọn Riboflavine":
+            - generic: Riboflavine
+            - generic: 1 liên kết được ghi nhận
+          - button "Chọn Selenium":
+            - generic: Selenium
+            - generic: 1 liên kết được ghi nhận
+          - button "Chọn Starch, pregelatinized":
+            - generic: Starch, pregelatinized
+            - generic: 1 liên kết được ghi nhận
+          - button "Chọn Stigmasterol":
+            - generic: Stigmasterol
+            - generic: 1 liên kết được ghi nhận
+          - button "Chọn Sucrose":
+            - generic: Sucrose
+            - generic: 1 liên kết được ghi nhận
+          - button "Chọn Vitamin D3":
+            - generic: Vitamin D3
+            - generic: 1 liên kết được ghi nhận
+    - generic "Nguồn của các hồ sơ này":
+      - generic: ›
+      - text: Nguồn của các hồ sơ này
+    - paragraph: FooDB 1.0, phát hành ngày 2020-04-07 · tập con hồ sơ Top-255 đã chọn · CC BY-NC 4.0.
+    - paragraph: Chỉ so sánh liên kết hợp chất được liệt kê trong nguồn và đủ điều kiện xuất. Quan hệ thiếu được xem là chưa biết.
+    - paragraph:
+      - text: "Manifest nguồn:"
+      - code: a187fe108dc2e716169344f3cb120c881a8e481b923351acfd49881cf5a6a01f
+    - paragraph:
+      - text: "SHA-256 tệp nút:"
+      - code: ca26f6001a50c0ebe668019541fe392e6aee87cecd78c89b2429c3090ddbac94
+    - paragraph:
+      - text: "SHA-256 tệp cạnh:"
+      - code: d611e9effb7a0b2b7fd2d5bd9e09d78bb8822681d2955bb1f024cec39a8f403f
+- button:
+- status
+- alert
+- region "Notifications alt+T"
+- alert

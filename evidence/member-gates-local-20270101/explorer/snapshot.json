@@ -1,0 +1,1846 @@
+{
+  "path": "/api/v1/graph/evidence/snapshot?centerIngredientId=726&depth=1&limit=100",
+  "http": 200,
+  "body": {
+    "contractVersion": "graph-evidence-snapshot.v1",
+    "status": "AVAILABLE",
+    "unavailableReason": null,
+    "artifactIntegrity": {
+      "status": "VERIFIED",
+      "expectedSha256": "ade85c3312b8d72c851c525d34869e70d759aec144b0d1c2d6d2be6f114c1ef1",
+      "observedSha256": "ade85c3312b8d72c851c525d34869e70d759aec144b0d1c2d6d2be6f114c1ef1",
+      "verified": true
+    },
+    "center": {
+      "status": "RESOLVED",
+      "requestedId": "726",
+      "canonicalId": "726"
+    },
+    "snapshot": {
+      "acceptanceState": "PROVISIONAL_PRIVATE_CANDIDATE_ACCEPTED",
+      "nodes": [
+        {
+          "canonicalId": "74",
+          "displayName": "all_purpose_flour",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "80",
+          "displayName": "almond",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "84",
+          "displayName": "almond_butter",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "89",
+          "displayName": "almond_flavoring",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "163",
+          "displayName": "applesauce",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "194",
+          "displayName": "asiago_cheese",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "208",
+          "displayName": "avocado",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "210",
+          "displayName": "avocado_oil",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "253",
+          "displayName": "bacon_dripping",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "254",
+          "displayName": "bacon_fat",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "255",
+          "displayName": "bacon_grease",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "273",
+          "displayName": "baking_mix",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "283",
+          "displayName": "banana",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "301",
+          "displayName": "barley_flour",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "312",
+          "displayName": "basil_pesto",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "317",
+          "displayName": "batter",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "396",
+          "displayName": "beer",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "423",
+          "displayName": "biscuit",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "466",
+          "displayName": "black_olive",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "535",
+          "displayName": "boiling_water",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "600",
+          "displayName": "bottled_lemon_juice",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "623",
+          "displayName": "bread",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "634",
+          "displayName": "breadcrumb",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "671",
+          "displayName": "broiler",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "696",
+          "displayName": "brown_sugar",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "699",
+          "displayName": "brownie",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "726",
+          "displayName": "butter",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "728",
+          "displayName": "butter_bud",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "730",
+          "displayName": "butter_flavor_crisco",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "733",
+          "displayName": "butter_flavored_cooking_spray",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "741",
+          "displayName": "butter_substitute",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "749",
+          "displayName": "buttermilk",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "757",
+          "displayName": "butternut_squash",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "765",
+          "displayName": "button_mushroom",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "781",
+          "displayName": "cake",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "859",
+          "displayName": "canned_mushroom",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "895",
+          "displayName": "canola_oil",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "939",
+          "displayName": "carrot",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1015",
+          "displayName": "cheddar_cheese_soup",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1018",
+          "displayName": "cheese",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1041",
+          "displayName": "cherry_extract",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1064",
+          "displayName": "chicken",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1074",
+          "displayName": "chicken_breast",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1078",
+          "displayName": "chicken_broth",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1082",
+          "displayName": "chicken_cutlet",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1116",
+          "displayName": "chicken_stock",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1121",
+          "displayName": "chicken_tenderloin",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1228",
+          "displayName": "chocolate_icing",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1236",
+          "displayName": "chocolate_pudding",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1245",
+          "displayName": "chocolate_syrup",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1281",
+          "displayName": "cinnamon_applesauce",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1293",
+          "displayName": "cinnamon_sugar",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1312",
+          "displayName": "clarified_butter",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1333",
+          "displayName": "cocoa",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1337",
+          "displayName": "coconut",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1339",
+          "displayName": "coconut_butter",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1349",
+          "displayName": "coconut_milk",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1351",
+          "displayName": "coconut_oil",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1454",
+          "displayName": "cooked_pumpkin",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1469",
+          "displayName": "cooky",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1472",
+          "displayName": "cookie_dough",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1476",
+          "displayName": "cooking_oil",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1480",
+          "displayName": "cooking_spray",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1494",
+          "displayName": "corn",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1506",
+          "displayName": "corn_oil",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1523",
+          "displayName": "cornstarch",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1556",
+          "displayName": "cracker",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1558",
+          "displayName": "cracker_crumb",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1575",
+          "displayName": "cream",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1576",
+          "displayName": "cream_cheese",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1577",
+          "displayName": "cream_cheese_frosting",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1588",
+          "displayName": "cream_of_chicken_soup",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1589",
+          "displayName": "cream_of_coconut",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1607",
+          "displayName": "creamy_peanut_butter",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1615",
+          "displayName": "creme_fraiche",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1622",
+          "displayName": "crisco",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1624",
+          "displayName": "crisco_shortening",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1637",
+          "displayName": "crumb_topping",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1684",
+          "displayName": "dairy_free_margarine",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1771",
+          "displayName": "dijon_mustard",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1956",
+          "displayName": "dripping",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "1988",
+          "displayName": "dry_parsley_flake",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "2009",
+          "displayName": "dry_white_wine",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "2016",
+          "displayName": "duck_fat",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "2035",
+          "displayName": "earth_balance_margarine",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "2043",
+          "displayName": "egg",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "2047",
+          "displayName": "egg_substitute",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "2048",
+          "displayName": "egg_wash",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "2049",
+          "displayName": "egg_white",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "2101",
+          "displayName": "extra_virgin_olive_oil",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "2113",
+          "displayName": "fat",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "2136",
+          "displayName": "fat_free_margarine",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "2159",
+          "displayName": "feta",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "2202",
+          "displayName": "fish",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "2233",
+          "displayName": "flour",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "2249",
+          "displayName": "frank",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "2282",
+          "displayName": "fresh_basil",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "2325",
+          "displayName": "fresh_garlic_clove",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "2337",
+          "displayName": "fresh_jalapeno",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        },
+        {
+          "canonicalId": "2401",
+          "displayName": "fresh_spinach",
+          "identityStatus": "resolved",
+          "nodeType": "ingredient",
+          "sourceRefs": [
+            "gismo_vocabulary",
+            "gismo_node_catalog"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "sourceId": "74",
+          "targetId": "163",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "74",
+          "targetId": "273",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 3,
+          "distinctContextCount": 3
+        },
+        {
+          "sourceId": "74",
+          "targetId": "301",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "74",
+          "targetId": "634",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 3,
+          "distinctContextCount": 3
+        },
+        {
+          "sourceId": "74",
+          "targetId": "726",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 2,
+          "distinctContextCount": 2
+        },
+        {
+          "sourceId": "74",
+          "targetId": "749",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "74",
+          "targetId": "1333",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 2,
+          "distinctContextCount": 2
+        },
+        {
+          "sourceId": "74",
+          "targetId": "1351",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 2,
+          "distinctContextCount": 2
+        },
+        {
+          "sourceId": "74",
+          "targetId": "1469",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 2,
+          "distinctContextCount": 2
+        },
+        {
+          "sourceId": "74",
+          "targetId": "1523",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 17,
+          "distinctContextCount": 17
+        },
+        {
+          "sourceId": "74",
+          "targetId": "1558",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "74",
+          "targetId": "1637",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "80",
+          "targetId": "84",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "80",
+          "targetId": "1337",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 2,
+          "distinctContextCount": 2
+        },
+        {
+          "sourceId": "80",
+          "targetId": "1556",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "163",
+          "targetId": "283",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 5,
+          "distinctContextCount": 5
+        },
+        {
+          "sourceId": "163",
+          "targetId": "726",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 2,
+          "distinctContextCount": 2
+        },
+        {
+          "sourceId": "163",
+          "targetId": "781",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "163",
+          "targetId": "895",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 2,
+          "distinctContextCount": 2
+        },
+        {
+          "sourceId": "163",
+          "targetId": "2043",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 2,
+          "distinctContextCount": 2
+        },
+        {
+          "sourceId": "208",
+          "targetId": "1018",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 2,
+          "distinctContextCount": 2
+        },
+        {
+          "sourceId": "253",
+          "targetId": "726",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "254",
+          "targetId": "726",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 2,
+          "distinctContextCount": 2
+        },
+        {
+          "sourceId": "254",
+          "targetId": "895",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "254",
+          "targetId": "1351",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "254",
+          "targetId": "2016",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "255",
+          "targetId": "726",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 2,
+          "distinctContextCount": 2
+        },
+        {
+          "sourceId": "283",
+          "targetId": "163",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 11,
+          "distinctContextCount": 11
+        },
+        {
+          "sourceId": "283",
+          "targetId": "317",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "283",
+          "targetId": "726",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "283",
+          "targetId": "749",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 2,
+          "distinctContextCount": 2
+        },
+        {
+          "sourceId": "283",
+          "targetId": "1337",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "283",
+          "targetId": "1575",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "396",
+          "targetId": "623",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "396",
+          "targetId": "1064",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "396",
+          "targetId": "1078",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 4,
+          "distinctContextCount": 4
+        },
+        {
+          "sourceId": "396",
+          "targetId": "1116",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "396",
+          "targetId": "2009",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "423",
+          "targetId": "634",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "466",
+          "targetId": "208",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 2,
+          "distinctContextCount": 2
+        },
+        {
+          "sourceId": "466",
+          "targetId": "1988",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "535",
+          "targetId": "163",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "535",
+          "targetId": "396",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 2,
+          "distinctContextCount": 2
+        },
+        {
+          "sourceId": "535",
+          "targetId": "781",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "535",
+          "targetId": "1078",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 10,
+          "distinctContextCount": 10
+        },
+        {
+          "sourceId": "623",
+          "targetId": "423",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 3,
+          "distinctContextCount": 3
+        },
+        {
+          "sourceId": "623",
+          "targetId": "634",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 7,
+          "distinctContextCount": 7
+        },
+        {
+          "sourceId": "623",
+          "targetId": "726",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "623",
+          "targetId": "1064",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 2,
+          "distinctContextCount": 2
+        },
+        {
+          "sourceId": "623",
+          "targetId": "1556",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "634",
+          "targetId": "726",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "634",
+          "targetId": "1556",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 10,
+          "distinctContextCount": 10
+        },
+        {
+          "sourceId": "634",
+          "targetId": "1558",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 5,
+          "distinctContextCount": 5
+        },
+        {
+          "sourceId": "634",
+          "targetId": "1988",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "634",
+          "targetId": "2233",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 5,
+          "distinctContextCount": 5
+        },
+        {
+          "sourceId": "696",
+          "targetId": "317",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 3,
+          "distinctContextCount": 3
+        },
+        {
+          "sourceId": "696",
+          "targetId": "726",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "696",
+          "targetId": "749",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "696",
+          "targetId": "781",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "696",
+          "targetId": "939",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 2,
+          "distinctContextCount": 2
+        },
+        {
+          "sourceId": "696",
+          "targetId": "1293",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 5,
+          "distinctContextCount": 5
+        },
+        {
+          "sourceId": "696",
+          "targetId": "1337",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 4,
+          "distinctContextCount": 4
+        },
+        {
+          "sourceId": "696",
+          "targetId": "1349",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "696",
+          "targetId": "1637",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 2,
+          "distinctContextCount": 2
+        },
+        {
+          "sourceId": "699",
+          "targetId": "163",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "726",
+          "targetId": "74",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "726",
+          "targetId": "80",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 2,
+          "distinctContextCount": 2
+        },
+        {
+          "sourceId": "726",
+          "targetId": "84",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "726",
+          "targetId": "89",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "726",
+          "targetId": "163",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 86,
+          "distinctContextCount": 86
+        },
+        {
+          "sourceId": "726",
+          "targetId": "194",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "726",
+          "targetId": "208",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "726",
+          "targetId": "210",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "726",
+          "targetId": "253",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 5,
+          "distinctContextCount": 5
+        },
+        {
+          "sourceId": "726",
+          "targetId": "254",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 5,
+          "distinctContextCount": 5
+        },
+        {
+          "sourceId": "726",
+          "targetId": "255",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 16,
+          "distinctContextCount": 16
+        },
+        {
+          "sourceId": "726",
+          "targetId": "273",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "726",
+          "targetId": "283",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 5,
+          "distinctContextCount": 5
+        },
+        {
+          "sourceId": "726",
+          "targetId": "301",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "726",
+          "targetId": "312",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "726",
+          "targetId": "317",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 3,
+          "distinctContextCount": 3
+        },
+        {
+          "sourceId": "726",
+          "targetId": "396",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "726",
+          "targetId": "423",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 3,
+          "distinctContextCount": 3
+        },
+        {
+          "sourceId": "726",
+          "targetId": "466",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "726",
+          "targetId": "535",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "726",
+          "targetId": "600",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 2,
+          "distinctContextCount": 2
+        },
+        {
+          "sourceId": "726",
+          "targetId": "623",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "726",
+          "targetId": "634",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "726",
+          "targetId": "671",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "726",
+          "targetId": "696",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 4,
+          "distinctContextCount": 4
+        },
+        {
+          "sourceId": "726",
+          "targetId": "699",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "726",
+          "targetId": "728",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 5,
+          "distinctContextCount": 5
+        },
+        {
+          "sourceId": "726",
+          "targetId": "730",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 5,
+          "distinctContextCount": 5
+        },
+        {
+          "sourceId": "726",
+          "targetId": "733",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 5,
+          "distinctContextCount": 5
+        },
+        {
+          "sourceId": "726",
+          "targetId": "741",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "726",
+          "targetId": "749",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 2,
+          "distinctContextCount": 2
+        },
+        {
+          "sourceId": "726",
+          "targetId": "757",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "726",
+          "targetId": "765",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        },
+        {
+          "sourceId": "726",
+          "targetId": "781",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 4,
+          "distinctContextCount": 4
+        },
+        {
+          "sourceId": "726",
+          "targetId": "859",
+          "relation": "substitution",
+          "seen": true,
+          "trainPairCount": 1,
+          "distinctContextCount": 1
+        }
+      ],
+      "stats": {
+        "totalNodes": 6633,
+        "totalEdges": 23185,
+        "returnedNodes": 100,
+        "returnedEdges": 100,
+        "depth": 1,
+        "limit": 100,
+        "hasMore": true
+      },
+      "provenance": {
+        "sourceId": "recipe1msubs-train",
+        "licenseStatus": "UNKNOWN_NOT_REVIEWED",
+        "split": "TRAIN",
+        "evidenceTier": "PROVISIONAL_PRIVATE_CANDIDATE_ACCEPTED",
+        "manifestSha256": "ade85c3312b8d72c851c525d34869e70d759aec144b0d1c2d6d2be6f114c1ef1",
+        "sourceManifestSha256": "ad8c62dee7d1314be6e173c3f3bbde473c2c79352bd6e3ccf656a6ac9a488ed4"
+      },
+      "c3CellStatus": "NOT_SEPARATELY_PINNED",
+      "c3CellCaveat": "No separately pinned C3 calibration artifact is attached; graph evidence is not a recommendation or safety claim."
+    }
+  }
+}
