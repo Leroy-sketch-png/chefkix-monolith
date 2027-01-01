@@ -9,8 +9,7 @@ import java.util.Optional;
  *
  * FooDB's numeric Food.id values are used by the pinned product graph namespace. FooDB's public_id
  * is recorded as a cross-check because it is a separate field and must not replace Food.id. Lookup
- * accepts reviewed seed names and the separately pinned exact-name expansion.
- * Graph aliases and forms do not inherit source IDs.
+ * accepts canonical names and source-specific synonyms. Source IDs are not inherited through graph aliases.
  */
 public final class FoodbIngredientIdentityCatalog {
     public static final String RELEASE = "FooDB 1.0 JSON 2020-04-07";
@@ -19,29 +18,20 @@ public final class FoodbIngredientIdentityCatalog {
 
     private FoodbIngredientIdentityCatalog() {}
 
-    /** Exact source-record references; graph aliases and forms do not inherit source IDs. */
+    /** Canonical IDs plus source-specific synonyms checked against the pinned Food records. */
     public static Optional<Identity> resolve(String graphCanonicalName) {
-        var seed = ChefKixIngredientIdentityCatalog.resolveCanonicalName(graphCanonicalName)
-                .filter(identity -> identity.foodb() != null)
-                .map(identity -> new Identity(identity.id(), identity.foodb().foodId(),
-                        identity.foodb().officialName(), identity.foodb().publicId(),
-                        RELEASE, FOOD_JSON_SHA256));
-        if (seed.isPresent()) return seed;
-        // Keep every existing seed, alias and preparation boundary in force.
-        if (graphCanonicalName == null || graphCanonicalName.isBlank()
-                || ChefKixIngredientIdentityCatalog.resolveGraphName(
-                        FoodbExactNameExpansion.normalize(graphCanonicalName)).kind()
-                != ChefKixIngredientIdentityCatalog.ResolutionKind.UNKNOWN) return Optional.empty();
-        return FoodbExactNameExpansion.resolve(graphCanonicalName);
+        // The reviewed source catalog can narrow historical registry mappings.
+        // In particular, FooDB's "Lime" is Key lime, not every possible lime.
+        return IngredientFoodbReferences.resolve(graphCanonicalName);
     }
 
-    /** Resolve both ends only through the reviewed, pinned exact-name crosswalk. */
+    /** Resolve both ends through the pinned canonical and source-synonym catalogs. */
     public static PhotoSubstitutionResponse.ProductGraphPairIdentity resolvePair(
             String originalName, String candidateName) {
         Identity original = resolve(originalName).orElse(null);
         Identity candidate = resolve(candidateName).orElse(null);
-        String originalIdentityId = graphIdentityId(originalName);
-        String candidateIdentityId = graphIdentityId(candidateName);
+        String originalIdentityId = original == null ? graphIdentityId(originalName) : original.chefkixIdentityId();
+        String candidateIdentityId = candidate == null ? graphIdentityId(candidateName) : candidate.chefkixIdentityId();
         return new PhotoSubstitutionResponse.ProductGraphPairIdentity(
                 original != null && candidate != null ? "resolved" : "unresolved",
                 originalIdentityId,

@@ -25,9 +25,9 @@ class FoodbIngredientIdentityCatalogTest {
         assertThat(FoodbIngredientIdentityCatalog.resolve("Lemon"))
                 .get().extracting(FoodbIngredientIdentityCatalog.Identity::foodId)
                 .isEqualTo("54");
-        assertThat(FoodbIngredientIdentityCatalog.resolve("Lime"))
-                .get().extracting(FoodbIngredientIdentityCatalog.Identity::foodId)
-                .isEqualTo("53");
+        assertThat(FoodbIngredientIdentityCatalog.resolve("Lime")).isEmpty();
+        assertThat(FoodbIngredientIdentityCatalog.resolve("key lime"))
+                .get().extracting(FoodbIngredientIdentityCatalog.Identity::foodId).isEqualTo("53");
         assertThat(FoodbIngredientIdentityCatalog.resolve("eggs"))
                 .get().extracting(FoodbIngredientIdentityCatalog.Identity::foodId)
                 .isEqualTo("633");
@@ -89,7 +89,6 @@ class FoodbIngredientIdentityCatalogTest {
                 new ExpectedIdentity("honey", "643", "Honey", "FOOD00626"),
                 new ExpectedIdentity("ketchup", "781", "Ketchup", "FOOD00756"),
                 new ExpectedIdentity("lemon", "54", "Lemon", "FOOD00054"),
-                new ExpectedIdentity("lime", "53", "Lime", "FOOD00053"),
                 new ExpectedIdentity("olive oil", "941", "Olive oil", "FOOD00909"),
                 new ExpectedIdentity("parsley", "131", "Parsley", "FOOD00131"),
                 new ExpectedIdentity("pasta", "274", "Pasta", "FOOD00273"),
@@ -101,7 +100,7 @@ class FoodbIngredientIdentityCatalogTest {
                 new ExpectedIdentity("tofu", "718", "Tofu", "FOOD00696"),
                 new ExpectedIdentity("turkey", "505", "Turkey", "FOOD00494"));
 
-        assertThat(exactNames).hasSize(25);
+        assertThat(exactNames).hasSize(24);
         for (ExpectedIdentity expected : exactNames) {
             var actual = FoodbIngredientIdentityCatalog.resolve(expected.name()).orElseThrow();
             assertThat(actual.foodId()).as(expected.name()).isEqualTo(expected.foodId());
@@ -116,20 +115,44 @@ class FoodbIngredientIdentityCatalogTest {
     @Test
     void keepsEveryNonExactSeedEndpointUnresolvedInsteadOfGuessingARelatedFood() {
         List<String> noExactFooDbFoodName = List.of(
-                "almond flour", "almond meal", "applesauce", "black pepper", "breadcrumbs",
+                "almond flour", "almond meal", "applesauce", "breadcrumbs",
                 "canned tomatoes", "cashew cream", "cauliflower rice", "chia eggs", "cilantro",
                 "coconut aminos", "coconut cream", "coconut flour", "coconut sugar", "crushed crackers",
                 "fish sauce", "flax eggs", "garlic paste", "garlic powder", "ghee",
-                "gluten-free flour blend", "greek yogurt", "ground ginger", "heavy cream", "leeks",
+                "gluten-free flour blend", "greek yogurt", "ground ginger", "heavy cream",
                 "liquid aminos", "maple syrup", "milk", "milk + lemon juice", "milk + vinegar",
-                "nutritional yeast", "oat cream", "oat milk", "onion", "panko", "parmesan",
-                "pecorino romano", "plain yogurt", "rice noodles", "roasted red peppers", "shallots",
-                "soy sauce + lime", "stevia", "sun-dried tomatoes", "tamari", "thai basil", "tomato",
+                "nutritional yeast", "oat cream", "oat milk", "panko",
+                "pecorino romano", "plain yogurt", "rice noodles", "roasted red peppers",
+                "soy sauce + lime", "stevia", "sun-dried tomatoes", "tamari", "thai basil",
                 "tomato paste", "tomato sauce (reduced)", "vegetable oil", "white pepper", "white vinegar",
                 "worcestershire sauce", "zucchini noodles");
 
-        assertThat(noExactFooDbFoodName).hasSize(54);
+        assertThat(noExactFooDbFoodName).hasSize(48);
         for (String name : noExactFooDbFoodName) {
+            assertThat(FoodbIngredientIdentityCatalog.resolve(name)).as(name).isEmpty();
+        }
+    }
+
+    @Test
+    void resolvesSourceSynonymsAndMeasuredPrefixesWithoutChangingFoodForms() {
+        long mapped = ChefKixIngredientIdentityCatalog.identities().stream()
+                .filter(row -> FoodbIngredientIdentityCatalog.resolve(row.canonicalName()).isPresent()).count();
+        assertThat(mapped).isEqualTo(30);
+        assertThat(FoodbIngredientIdentityCatalog.resolve("leeks")).get()
+                .extracting(FoodbIngredientIdentityCatalog.Identity::foodId).isEqualTo("7");
+        assertThat(FoodbIngredientIdentityCatalog.resolve("2 tbsp of black pepper")).get()
+                .extracting(FoodbIngredientIdentityCatalog.Identity::foodId).isEqualTo("139");
+        assertThat(FoodbIngredientIdentityCatalog.resolve("1/2 cup Parmesan cheese")).get()
+                .extracting(FoodbIngredientIdentityCatalog.Identity::foodId).isEqualTo("968");
+        assertThat(FoodbIngredientIdentityCatalog.resolve("½ cup dầu ô liu")).get()
+                .extracting(FoodbIngredientIdentityCatalog.Identity::foodId).isEqualTo("941");
+        assertThat(FoodbIngredientIdentityCatalog.resolve("melted coconut oil")).get()
+                .extracting(FoodbIngredientIdentityCatalog.Identity::foodId).isEqualTo("973");
+        assertThat(FoodbIngredientIdentityCatalog.resolve("sữa bò")).get()
+                .extracting(FoodbIngredientIdentityCatalog.Identity::foodId).isEqualTo("632");
+        for (String name : List.of("milk", "garlic powder", "lemon juice", "roasted tomato",
+                "olive oil + butter", "milk or soy milk", "ghee", "wild leek", "lime", "Persian lime",
+                "all-purpose flour")) {
             assertThat(FoodbIngredientIdentityCatalog.resolve(name)).as(name).isEmpty();
         }
     }

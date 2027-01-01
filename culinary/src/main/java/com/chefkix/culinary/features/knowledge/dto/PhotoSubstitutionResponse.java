@@ -11,11 +11,26 @@ public record PhotoSubstitutionResponse(
         List<Candidate> candidates,
         int withheldCount,
         int blockedCount,
-        String graphScope) {
+        String graphScope,
+        List<ExcludedCandidate> excludedCandidates) {
+
+    public PhotoSubstitutionResponse(String status, String dishName, String sourceIngredient,
+            List<String> allergenConstraints, List<Candidate> candidates, int withheldCount,
+            int blockedCount, String graphScope) {
+        this(status, dishName, sourceIngredient, allergenConstraints, candidates, withheldCount,
+                blockedCount, graphScope, List.of());
+    }
+
+    public record ExcludedCandidate(String alternative, java.util.Map<?, ?> allergenAssessment) {}
 
     public record Candidate(String alternative, String context, Double ratio, boolean targetResolved,
                             ProductGraphPairIdentity productGraphIdentity, List<CulinaryUse> culinaryUses,
-                            List<ContextSource> contextSources) {
+                            List<ContextSource> contextSources, java.util.Map<String, Object> ingredientPolicy) {
+        public Candidate(String alternative, String context, Double ratio, boolean targetResolved,
+                         ProductGraphPairIdentity productGraphIdentity, List<CulinaryUse> culinaryUses,
+                         List<ContextSource> contextSources) {
+            this(alternative, context, ratio, targetResolved, productGraphIdentity, culinaryUses, contextSources, null);
+        }
     }
 
     /** A separately attributed guide or example. Neither establishes recipe fit or safety. */

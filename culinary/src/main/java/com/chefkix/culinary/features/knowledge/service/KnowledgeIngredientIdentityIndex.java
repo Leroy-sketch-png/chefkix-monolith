@@ -19,7 +19,7 @@ final class KnowledgeIngredientIdentityIndex {
             String key=node.getId()==null ? "snapshot:"+(ordinal++) : "id:"+node.getId();
             register(node.getCanonicalName(),key,node);
             register(node.getName(),key,node);
-            if(node.getAliases()!=null) for(var alias:node.getAliases()) register(alias,key,node);
+            if(node.getAliases()!=null) for(var alias:node.getAliases()) if(KnowledgeIngredientAliasPolicy.accepts(node,alias)) register(alias,key,node);
         }
     }
 

@@ -54,6 +54,30 @@ class PhotoSubstitutionAllergenBoundaryTest {
     }
 
     @Test
+    void blockedAlternativesAreReturnedOnlyForExplanation() {
+        var repo = mock(KnowledgeIngredientRepository.class);
+        var edge = KnowledgeIngredient.Substitution.builder().alternative("Ghee").build();
+        var source = KnowledgeIngredient.builder().canonicalName("fixture source").name("Fixture Source")
+                .substitutions(List.of(edge)).build();
+        when(repo.findAll()).thenReturn(List.of(source));
+        var gateway = mock(IngredientPolicyGateway.class);
+        var assessment = java.util.Map.of("decision","blocked","matchedAllergens",List.of("milk"));
+        when(gateway.evaluate(org.mockito.ArgumentMatchers.anyString(),org.mockito.ArgumentMatchers.anyList(),
+                org.mockito.ArgumentMatchers.anyList(),org.mockito.ArgumentMatchers.anyList(),
+                org.mockito.ArgumentMatchers.anyString(),org.mockito.ArgumentMatchers.anyString(),
+                org.mockito.ArgumentMatchers.isNull(),org.mockito.ArgumentMatchers.anyString(),
+                org.mockito.ArgumentMatchers.anyString(),org.mockito.ArgumentMatchers.anyBoolean()))
+            .thenReturn(java.util.Map.of("results",List.of(java.util.Map.of("candidate","Ghee","allergenAssessment",assessment))));
+        var service = new KnowledgeGraphService(repo,mock(KnowledgeTechniqueRepository.class),gateway);
+        var result = service.resolvePhotoSubstitutions(request(),List.of("milk"));
+        assertThat(result.candidates()).isEmpty();
+        assertThat(result.blockedCount()).isEqualTo(1);
+        assertThat(result.excludedCandidates()).hasSize(1);
+        assertThat(result.excludedCandidates().getFirst().alternative()).isEqualTo("Ghee");
+        assertThat(result.excludedCandidates().getFirst().allergenAssessment()).isEqualTo(assessment);
+    }
+
+    @Test
     void noDeclaredConstraintsPreservesGraphCandidates() {
         var response = service(true).resolvePhotoSubstitutions(request(), List.of());
         assertThat(response.status()).isEqualTo("recommendations");

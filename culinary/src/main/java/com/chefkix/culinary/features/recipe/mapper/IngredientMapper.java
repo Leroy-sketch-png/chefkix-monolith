@@ -25,10 +25,10 @@ public interface IngredientMapper {
 
     @AfterMapping
     default void enrichResponse(Ingredient ingredient, @MappingTarget IngredientResponse response) {
-        IngredientIdentity identity = ingredient == null ? null : ingredient.getIdentity();
-        if (identity == null && ingredient != null) {
-            identity = RecipeIngredientIdentityResolver.resolve(ingredient.getName());
-        }
+        // Persisted source IDs can outlive a reviewed mapping correction. Resolve
+        // the current label for the response without mutating the stored entity.
+        IngredientIdentity identity = ingredient == null ? null
+                : RecipeIngredientIdentityResolver.resolve(ingredient.getName());
         if (identity != null) {
             response.setIdentity(new IngredientIdentityResponse(
                     identity.getCatalogId(), identity.getCatalogVersion(), identity.getResolution(),
