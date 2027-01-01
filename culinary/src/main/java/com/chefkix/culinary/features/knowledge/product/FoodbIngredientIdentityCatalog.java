@@ -22,7 +22,13 @@ public final class FoodbIngredientIdentityCatalog {
     public static Optional<Identity> resolve(String graphCanonicalName) {
         // The reviewed source catalog can narrow historical registry mappings.
         // In particular, FooDB's "Lime" is Key lime, not every possible lime.
-        return IngredientFoodbReferences.resolve(graphCanonicalName);
+        var reviewed = IngredientFoodbReferences.resolve(graphCanonicalName);
+        if (graphCanonicalName == null ||
+                ChefKixIngredientIdentityCatalog.resolveGraphName(
+                        FoodbExactNameExpansion.normalize(graphCanonicalName)).kind()
+                        != ChefKixIngredientIdentityCatalog.ResolutionKind.UNKNOWN) return reviewed;
+        // Exact source names do not acquire ChefKix IDs through source synonyms.
+        return FoodbExactNameExpansion.resolve(graphCanonicalName).or(() -> reviewed);
     }
 
     /** Resolve both ends through the pinned canonical and source-synonym catalogs. */
