@@ -1,5 +1,6 @@
 """Read-only acceptance against the live local app using the two existing demo profiles."""
 from collections import Counter
+import os
 from datetime import datetime,timezone
 import importlib.util
 import json
@@ -8,7 +9,7 @@ import sys
 from urllib.parse import quote
 
 ROOT=Path(__file__).resolve().parents[3]
-OUT=ROOT/'output/evidence-rules-v3'
+OUT=ROOT/'output'/os.environ.get('CHEFKIX_AUDIT_RUN', 'evidence-rules-v3')
 spec=importlib.util.spec_from_file_location('demo',Path(__file__).with_name('verify-shared-allergen-live.py'))
 demo=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(demo)
@@ -128,7 +129,7 @@ def check():
                  bananaBread=dict(step=2,source=step['quantityContext'],amount=g['guidance']['amount'],method=g['guidance']['method'],
                  evidence=g['guidance']['evidence'],trace=g['guidance']['calculation']),savedMilkGhee=sub(a['allergenAssessment']),
                  rankerGheeOnly=ranked['discoveryDisposition'],sessionProgressPreserved=True,unauthenticatedRequestDenied=True,
-                 historical624='pending_original_raw_file')
+                 historical624='see separate pinned allergen-v2 replay')
     (OUT/'live-acceptance.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print('Live cases passed, including the saved milk profile, selected Banana Bread step, confirmed garlic product and matched input comparisons.',flush=True)
 
