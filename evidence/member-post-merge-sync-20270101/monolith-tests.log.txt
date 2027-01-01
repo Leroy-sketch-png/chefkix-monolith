@@ -1,0 +1,746 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] ChefKix Monolith                                                   [pom]
+[INFO] ChefKix - Shared                                                   [jar]
+[INFO] ChefKix - Identity API                                             [jar]
+[INFO] ChefKix - Culinary API                                             [jar]
+[INFO] ChefKix - Social API                                               [jar]
+[INFO] ChefKix - Culinary                                                 [jar]
+[INFO] 
+[INFO] --------------------< com.chefkix:chefkix-monolith >--------------------
+[INFO] Building ChefKix Monolith 1.0.0-SNAPSHOT                           [1/6]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] -------------------------< com.chefkix:shared >-------------------------
+[INFO] Building ChefKix - Shared 1.0.0-SNAPSHOT                           [2/6]
+[INFO]   from shared/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ shared ---
+[INFO] skip non existing resourceDirectory /work/shared/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ shared ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 31 source files with javac [debug target 21] to target/classes
+[WARNING] The following options were not recognized by any processor: '[mapstruct.verbose, mapstruct.defaultComponentModel]'
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ shared ---
+[INFO] skip non existing resourceDirectory /work/shared/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ shared ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ shared ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] ----------------------< com.chefkix:identity-api >----------------------
+[INFO] Building ChefKix - Identity API 1.0.0-SNAPSHOT                     [3/6]
+[INFO]   from identity-api/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ identity-api ---
+[INFO] skip non existing resourceDirectory /work/identity-api/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ identity-api ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 10 source files with javac [debug target 21] to target/classes
+[WARNING] The following options were not recognized by any processor: '[mapstruct.verbose, mapstruct.defaultComponentModel]'
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ identity-api ---
+[INFO] skip non existing resourceDirectory /work/identity-api/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ identity-api ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ identity-api ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] ----------------------< com.chefkix:culinary-api >----------------------
+[INFO] Building ChefKix - Culinary API 1.0.0-SNAPSHOT                     [4/6]
+[INFO]   from culinary-api/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ culinary-api ---
+[INFO] skip non existing resourceDirectory /work/culinary-api/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ culinary-api ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 6 source files with javac [debug target 21] to target/classes
+[WARNING] The following options were not recognized by any processor: '[mapstruct.verbose, mapstruct.defaultComponentModel]'
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ culinary-api ---
+[INFO] skip non existing resourceDirectory /work/culinary-api/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ culinary-api ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ culinary-api ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] -----------------------< com.chefkix:social-api >-----------------------
+[INFO] Building ChefKix - Social API 1.0.0-SNAPSHOT                       [5/6]
+[INFO]   from social-api/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ social-api ---
+[INFO] skip non existing resourceDirectory /work/social-api/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ social-api ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 5 source files with javac [debug target 21] to target/classes
+[WARNING] The following options were not recognized by any processor: '[mapstruct.verbose, mapstruct.defaultComponentModel]'
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ social-api ---
+[INFO] skip non existing resourceDirectory /work/social-api/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ social-api ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ social-api ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] ------------------------< com.chefkix:culinary >------------------------
+[INFO] Building ChefKix - Culinary 1.0.0-SNAPSHOT                         [6/6]
+[INFO]   from culinary/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ culinary ---
+[INFO] Copying 10 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ culinary ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 298 source files with javac [debug target 21] to target/classes
+[INFO] MapStruct: Using accessor naming strategy: org.mapstruct.ap.spi.DefaultAccessorNamingStrategy
+[INFO] MapStruct: Using builder provider: org.mapstruct.ap.spi.DefaultBuilderProvider
+[INFO] MapStruct: Using enum naming strategy: org.mapstruct.ap.spi.DefaultEnumMappingStrategy
+[INFO]  MapStruct: processing: com.chefkix.culinary.features.recipe.mapper.StepMapper.
+[INFO] - MapStruct: creating bean mapping method implementation for com.chefkix.culinary.features.recipe.entity.Step toStep(com.chefkix.culinary.features.recipe.dto.request.StepRequest request).
+[INFO] -- MapStruct: mapping property: request.getStepNumber() to: setStepNumber(int).
+[INFO] -- MapStruct: selecting property mapping: request.getStepNumber().
+[INFO] -- MapStruct: mapping property: request.getTitle() to: setTitle(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.getTitle().
+[INFO] -- MapStruct: mapping property: request.getDescription() to: setDescription(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.getDescription().
+[INFO] -- MapStruct: mapping property: request.getAction() to: setAction(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.getAction().
+[INFO] -- MapStruct: mapping property: request.getTimerSeconds() to: setTimerSeconds(java.lang.Integer).
+[INFO] -- MapStruct: selecting property mapping: request.getTimerSeconds().
+[INFO] -- MapStruct: mapping property: request.getImageUrl() to: setImageUrl(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.getImageUrl().
+[INFO] -- MapStruct: mapping property: request.getVideoUrl() to: setVideoUrl(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.getVideoUrl().
+[INFO] -- MapStruct: mapping property: request.getVideoThumbnailUrl() to: setVideoThumbnailUrl(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.getVideoThumbnailUrl().
+[INFO] -- MapStruct: mapping property: request.getVideoDurationSec() to: setVideoDurationSec(java.lang.Integer).
+[INFO] -- MapStruct: selecting property mapping: request.getVideoDurationSec().
+[INFO] -- MapStruct: mapping property: request.getTips() to: setTips(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.getTips().
+[INFO] -- MapStruct: mapping property: request.getIngredients() to: setIngredients(java.util.List<com.chefkix.culinary.features.recipe.entity.Ingredient>).
+[INFO] -- MapStruct: selecting element mapping: com.chefkix.culinary.features.recipe.entity.Ingredient IngredientMapper#toIngredient(ingredientRequest).
+[INFO] -- MapStruct: creating property mapping: java.util.List<com.chefkix.culinary.features.recipe.entity.Ingredient> #ingredientRequestListToIngredientList(request.getIngredients()).
+[INFO] -- MapStruct: selecting property mapping: java.util.List<com.chefkix.culinary.features.recipe.entity.Ingredient> #ingredientRequestListToIngredientList(request.getIngredients()).
+[INFO] -- MapStruct: mapping property: request.getChefTip() to: setChefTip(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.getChefTip().
+[INFO] -- MapStruct: mapping property: request.getTechniqueExplanation() to: setTechniqueExplanation(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.getTechniqueExplanation().
+[INFO] -- MapStruct: mapping property: request.getCommonMistake() to: setCommonMistake(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.getCommonMistake().
+[INFO] -- MapStruct: mapping property: request.getEstimatedHandsOnTime() to: setEstimatedHandsOnTime(java.lang.Integer).
+[INFO] -- MapStruct: selecting property mapping: request.getEstimatedHandsOnTime().
+[INFO] -- MapStruct: mapping property: request.getEquipmentNeeded() to: setEquipmentNeeded(java.util.List<java.lang.String>).
+[INFO] -- MapStruct: selecting property mapping: request.getEquipmentNeeded().
+[INFO] -- MapStruct: mapping property: request.getVisualCues() to: setVisualCues(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.getVisualCues().
+[INFO] -- MapStruct: mapping property: request.getGoal() to: setGoal(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.getGoal().
+[INFO] -- MapStruct: mapping property: request.getMicroSteps() to: setMicroSteps(java.util.List<java.lang.String>).
+[INFO] -- MapStruct: selecting property mapping: request.getMicroSteps().
+[INFO] -- MapStruct: mapping property: request.getVariations() to: setVariations(java.util.List<com.chefkix.culinary.features.recipe.entity.StepVariation>).
+[INFO] -- MapStruct: selecting element mapping: com.chefkix.culinary.features.recipe.entity.StepVariation StepVariationMapper#toStepVariation(stepVariationRequest).
+[INFO] -- MapStruct: creating property mapping: java.util.List<com.chefkix.culinary.features.recipe.entity.StepVariation> #stepVariationRequestListToStepVariationList(request.getVariations()).
+[INFO] -- MapStruct: selecting property mapping: java.util.List<com.chefkix.culinary.features.recipe.entity.StepVariation> #stepVariationRequestListToStepVariationList(request.getVariations()).
+[INFO] - MapStruct: creating bean mapping method implementation for com.chefkix.culinary.features.recipe.dto.response.StepResponse toStepResponse(com.chefkix.culinary.features.recipe.entity.Step step).
+[INFO] -- MapStruct: mapping property: step.getStepNumber() to: stepNumber(int).
+[INFO] -- MapStruct: selecting property mapping: step.getStepNumber().
+[INFO] -- MapStruct: mapping property: step.getTitle() to: title(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: step.getTitle().
+[INFO] -- MapStruct: mapping property: step.getDescription() to: description(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: step.getDescription().
+[INFO] -- MapStruct: mapping property: step.getAction() to: action(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: step.getAction().
+[INFO] -- MapStruct: mapping property: step.getIngredients() to: ingredients(java.util.List<com.chefkix.culinary.features.recipe.dto.response.IngredientResponse>).
+[INFO] -- MapStruct: selecting element mapping: com.chefkix.culinary.features.recipe.dto.response.IngredientResponse IngredientMapper#toIngredientResponse(ingredient).
+[INFO] -- MapStruct: creating property mapping: java.util.List<com.chefkix.culinary.features.recipe.dto.response.IngredientResponse> #ingredientListToIngredientResponseList(step.getIngredients()).
+[INFO] -- MapStruct: selecting property mapping: java.util.List<com.chefkix.culinary.features.recipe.dto.response.IngredientResponse> #ingredientListToIngredientResponseList(step.getIngredients()).
+[INFO] -- MapStruct: mapping property: step.getTimerSeconds() to: timerSeconds(java.lang.Integer).
+[INFO] -- MapStruct: selecting property mapping: step.getTimerSeconds().
+[INFO] -- MapStruct: mapping property: step.getImageUrl() to: imageUrl(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: step.getImageUrl().
+[INFO] -- MapStruct: mapping property: step.getVideoUrl() to: videoUrl(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: step.getVideoUrl().
+[INFO] -- MapStruct: mapping property: step.getVideoThumbnailUrl() to: videoThumbnailUrl(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: step.getVideoThumbnailUrl().
+[INFO] -- MapStruct: mapping property: step.getVideoDurationSec() to: videoDurationSec(java.lang.Integer).
+[INFO] -- MapStruct: selecting property mapping: step.getVideoDurationSec().
+[INFO] -- MapStruct: mapping property: step.getTips() to: tips(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: step.getTips().
+[INFO] -- MapStruct: mapping property: step.getChefTip() to: chefTip(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: step.getChefTip().
+[INFO] -- MapStruct: mapping property: step.getTechniqueExplanation() to: techniqueExplanation(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: step.getTechniqueExplanation().
+[INFO] -- MapStruct: mapping property: step.getCommonMistake() to: commonMistake(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: step.getCommonMistake().
+[INFO] -- MapStruct: mapping property: step.getEstimatedHandsOnTime() to: estimatedHandsOnTime(java.lang.Integer).
+[INFO] -- MapStruct: selecting property mapping: step.getEstimatedHandsOnTime().
+[INFO] -- MapStruct: mapping property: step.getEquipmentNeeded() to: equipmentNeeded(java.util.List<java.lang.String>).
+[INFO] -- MapStruct: selecting property mapping: step.getEquipmentNeeded().
+[INFO] -- MapStruct: mapping property: step.getVisualCues() to: visualCues(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: step.getVisualCues().
+[INFO] -- MapStruct: mapping property: step.getGoal() to: goal(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: step.getGoal().
+[INFO] -- MapStruct: mapping property: step.getMicroSteps() to: microSteps(java.util.List<java.lang.String>).
+[INFO] -- MapStruct: selecting property mapping: step.getMicroSteps().
+[INFO] -- MapStruct: mapping property: step.getVariations() to: variations(java.util.List<com.chefkix.culinary.features.recipe.dto.response.StepVariationResponse>).
+[INFO] -- MapStruct: selecting element mapping: com.chefkix.culinary.features.recipe.dto.response.StepVariationResponse StepVariationMapper#toStepVariationResponse(stepVariation).
+[INFO] -- MapStruct: creating property mapping: java.util.List<com.chefkix.culinary.features.recipe.dto.response.StepVariationResponse> #stepVariationListToStepVariationResponseList(step.getVariations()).
+[INFO] -- MapStruct: selecting property mapping: java.util.List<com.chefkix.culinary.features.recipe.dto.response.StepVariationResponse> #stepVariationListToStepVariationResponseList(step.getVariations()).
+[INFO]  MapStruct: processing: com.chefkix.culinary.features.recipe.mapper.IngredientMapper.
+[INFO] - MapStruct: creating bean mapping method implementation for com.chefkix.culinary.features.recipe.entity.Ingredient toIngredient(com.chefkix.culinary.features.recipe.dto.request.IngredientRequest request).
+[INFO] -- MapStruct: mapping property: request.getName() to: setName(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.getName().
+[INFO] -- MapStruct: mapping property: request.getQuantity() to: setQuantity(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.getQuantity().
+[INFO] -- MapStruct: mapping property: request.getUnit() to: setUnit(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.getUnit().
+[WARNING] /work/culinary/src/main/java/com/chefkix/culinary/features/recipe/mapper/IngredientMapper.java:[15,16] Unmapped target property: "identity".
+[INFO] - MapStruct: creating bean mapping method implementation for com.chefkix.culinary.features.recipe.dto.response.IngredientResponse toIngredientResponse(com.chefkix.culinary.features.recipe.entity.Ingredient ingredient).
+[INFO] -- MapStruct: mapping property: ingredient.getName() to: name(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: ingredient.getName().
+[INFO] -- MapStruct: mapping property: ingredient.getQuantity() to: quantity(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: ingredient.getQuantity().
+[INFO] -- MapStruct: mapping property: ingredient.getUnit() to: unit(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: ingredient.getUnit().
+[INFO] -- MapStruct: mapping property: ingredient.getIdentity() to: identity(com.chefkix.culinary.features.recipe.dto.response.IngredientIdentityResponse).
+[INFO] -- MapStruct: mapping property: ingredientIdentity.getCatalogId() to: catalogId(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: ingredientIdentity.getCatalogId().
+[INFO] -- MapStruct: mapping property: ingredientIdentity.getCatalogVersion() to: catalogVersion(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: ingredientIdentity.getCatalogVersion().
+[INFO] -- MapStruct: mapping property: ingredientIdentity.getResolution() to: resolution(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: ingredientIdentity.getResolution().
+[INFO] -- MapStruct: mapping property: ingredientIdentity.getNativeGraphNodeId() to: nativeGraphNodeId(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: ingredientIdentity.getNativeGraphNodeId().
+[INFO] -- MapStruct: mapping property: ingredientIdentity.getChefkixIdentityId() to: chefkixIdentityId(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: ingredientIdentity.getChefkixIdentityId().
+[INFO] -- MapStruct: mapping property: ingredientIdentity.getFoodbFoodId() to: foodbFoodId(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: ingredientIdentity.getFoodbFoodId().
+[INFO] -- MapStruct: mapping property: ingredientIdentity.getFoodbOfficialName() to: foodbOfficialName(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: ingredientIdentity.getFoodbOfficialName().
+[INFO] -- MapStruct: mapping property: ingredientIdentity.getFoodbPublicId() to: foodbPublicId(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: ingredientIdentity.getFoodbPublicId().
+[INFO] -- MapStruct: creating property mapping: com.chefkix.culinary.features.recipe.dto.response.IngredientIdentityResponse #ingredientIdentityToIngredientIdentityResponse(ingredient.getIdentity()).
+[INFO] -- MapStruct: selecting property mapping: com.chefkix.culinary.features.recipe.dto.response.IngredientIdentityResponse #ingredientIdentityToIngredientIdentityResponse(ingredient.getIdentity()).
+[INFO]  MapStruct: processing: com.chefkix.culinary.features.recipe.mapper.StepVariationMapper.
+[INFO] - MapStruct: creating bean mapping method implementation for com.chefkix.culinary.features.recipe.entity.StepVariation toStepVariation(com.chefkix.culinary.features.recipe.dto.request.StepVariationRequest request).
+[INFO] -- MapStruct: mapping property: request.getId() to: setId(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.getId().
+[INFO] -- MapStruct: mapping property: request.getOriginalForm() to: setOriginalForm(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.getOriginalForm().
+[INFO] -- MapStruct: mapping property: request.getAlternativeForm() to: setAlternativeForm(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.getAlternativeForm().
+[INFO] -- MapStruct: mapping property: request.getInstruction() to: setInstruction(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.getInstruction().
+[INFO] - MapStruct: creating bean mapping method implementation for com.chefkix.culinary.features.recipe.dto.response.StepVariationResponse toStepVariationResponse(com.chefkix.culinary.features.recipe.entity.StepVariation variation).
+[INFO] -- MapStruct: mapping property: variation.getId() to: id(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: variation.getId().
+[INFO] -- MapStruct: mapping property: variation.getOriginalForm() to: originalForm(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: variation.getOriginalForm().
+[INFO] -- MapStruct: mapping property: variation.getAlternativeForm() to: alternativeForm(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: variation.getAlternativeForm().
+[INFO] -- MapStruct: mapping property: variation.getInstruction() to: instruction(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: variation.getInstruction().
+[INFO]  MapStruct: processing: com.chefkix.culinary.features.recipe.mapper.RecipeMapper.
+[INFO] - MapStruct: creating bean mapping method implementation for com.chefkix.culinary.features.recipe.entity.Recipe toRecipe(com.chefkix.culinary.features.recipe.dto.request.RecipeRequest request).
+[INFO] -- MapStruct: mapping property: request.getCoverImageUrl() to: coverImageUrl(java.util.List<java.lang.String>).
+[INFO] -- MapStruct: selecting property mapping: request.getCoverImageUrl().
+[INFO] -- MapStruct: mapping property: request.getVideoUrl() to: videoUrl(java.util.List<java.lang.String>).
+[INFO] -- MapStruct: selecting property mapping: request.getVideoUrl().
+[INFO] -- MapStruct: mapping property: request.getTitle() to: title(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.getTitle().
+[INFO] -- MapStruct: mapping property: request.getDescription() to: description(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.getDescription().
+[INFO] -- MapStruct: mapping property: request.getDifficulty() to: difficulty(com.chefkix.culinary.common.enums.Difficulty).
+[INFO] -- MapStruct: selecting property mapping: request.getDifficulty().
+[INFO] -- MapStruct: mapping property: request.getPrepTimeMinutes() to: prepTimeMinutes(int).
+[INFO] -- MapStruct: selecting property mapping: request.getPrepTimeMinutes().
+[INFO] -- MapStruct: mapping property: request.getCookTimeMinutes() to: cookTimeMinutes(int).
+[INFO] -- MapStruct: selecting property mapping: request.getCookTimeMinutes().
+[INFO] -- MapStruct: mapping property: request.getTotalTimeMinutes() to: totalTimeMinutes(int).
+[INFO] -- MapStruct: selecting property mapping: request.getTotalTimeMinutes().
+[INFO] -- MapStruct: mapping property: request.getServings() to: servings(int).
+[INFO] -- MapStruct: selecting property mapping: request.getServings().
+[INFO] -- MapStruct: mapping property: request.getCuisineType() to: cuisineType(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.getCuisineType().
+[INFO] -- MapStruct: mapping property: request.getDietaryTags() to: dietaryTags(java.util.List<java.lang.String>).
+[INFO] -- MapStruct: selecting property mapping: request.getDietaryTags().
+[INFO] -- MapStruct: mapping property: request.getMealRole() to: mealRole(com.chefkix.culinary.common.enums.MealRole).
+[INFO] -- MapStruct: selecting property mapping: request.getMealRole().
+[INFO] -- MapStruct: mapping property: request.getCaloriesPerServing() to: caloriesPerServing(java.lang.Integer).
+[INFO] -- MapStruct: selecting property mapping: request.getCaloriesPerServing().
+[INFO] -- MapStruct: mapping property: request.getFullIngredientList() to: fullIngredientList(java.util.List<com.chefkix.culinary.features.recipe.entity.Ingredient>).
+[INFO] -- MapStruct: selecting element mapping: com.chefkix.culinary.features.recipe.entity.Ingredient IngredientMapper#toIngredient(ingredientRequest).
+[INFO] -- MapStruct: creating property mapping: java.util.List<com.chefkix.culinary.features.recipe.entity.Ingredient> #ingredientRequestListToIngredientList(request.getFullIngredientList()).
+[INFO] -- MapStruct: selecting property mapping: java.util.List<com.chefkix.culinary.features.recipe.entity.Ingredient> #ingredientRequestListToIngredientList(request.getFullIngredientList()).
+[INFO] -- MapStruct: mapping property: request.getSteps() to: steps(java.util.List<com.chefkix.culinary.features.recipe.entity.Step>).
+[INFO] -- MapStruct: selecting element mapping: com.chefkix.culinary.features.recipe.entity.Step StepMapper#toStep(stepRequest).
+[INFO] -- MapStruct: creating property mapping: java.util.List<com.chefkix.culinary.features.recipe.entity.Step> #stepRequestListToStepList(request.getSteps()).
+[INFO] -- MapStruct: selecting property mapping: java.util.List<com.chefkix.culinary.features.recipe.entity.Step> #stepRequestListToStepList(request.getSteps()).
+[INFO] -- MapStruct: mapping property: request.getXpReward() to: xpReward(int).
+[INFO] -- MapStruct: selecting property mapping: request.getXpReward().
+[INFO] -- MapStruct: mapping property: request.getDifficultyMultiplier() to: difficultyMultiplier(double).
+[INFO] -- MapStruct: selecting property mapping: request.getDifficultyMultiplier().
+[INFO] -- MapStruct: mapping property: request.getRewardBadges() to: rewardBadges(java.util.List<java.lang.String>).
+[INFO] -- MapStruct: selecting property mapping: request.getRewardBadges().
+[INFO] -- MapStruct: mapping property: request.getSkillTags() to: skillTags(java.util.List<java.lang.String>).
+[INFO] -- MapStruct: selecting property mapping: request.getSkillTags().
+[INFO] -- MapStruct: mapping property: request.getXpBreakdown() to: xpBreakdown(com.chefkix.culinary.features.recipe.entity.Recipe.XpBreakdown).
+[INFO] -- MapStruct: mapping property: xpBreakdownDto.getBase() to: base(int).
+[INFO] -- MapStruct: selecting property mapping: xpBreakdownDto.getBase().
+[INFO] -- MapStruct: mapping property: xpBreakdownDto.getBaseReason() to: baseReason(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: xpBreakdownDto.getBaseReason().
+[INFO] -- MapStruct: mapping property: xpBreakdownDto.getSteps() to: steps(int).
+[INFO] -- MapStruct: selecting property mapping: xpBreakdownDto.getSteps().
+[INFO] -- MapStruct: mapping property: xpBreakdownDto.getStepsReason() to: stepsReason(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: xpBreakdownDto.getStepsReason().
+[INFO] -- MapStruct: mapping property: xpBreakdownDto.getTime() to: time(int).
+[INFO] -- MapStruct: selecting property mapping: xpBreakdownDto.getTime().
+[INFO] -- MapStruct: mapping property: xpBreakdownDto.getTimeReason() to: timeReason(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: xpBreakdownDto.getTimeReason().
+[INFO] -- MapStruct: mapping property: xpBreakdownDto.getTechniques() to: techniques(java.lang.Integer).
+[INFO] -- MapStruct: selecting property mapping: xpBreakdownDto.getTechniques().
+[INFO] -- MapStruct: mapping property: xpBreakdownDto.getTechniquesReason() to: techniquesReason(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: xpBreakdownDto.getTechniquesReason().
+[INFO] -- MapStruct: mapping property: xpBreakdownDto.getTotal() to: total(int).
+[INFO] -- MapStruct: selecting property mapping: xpBreakdownDto.getTotal().
+[INFO] -- MapStruct: creating property mapping: com.chefkix.culinary.features.recipe.entity.Recipe.XpBreakdown #xpBreakdownDtoToXpBreakdown(request.getXpBreakdown()).
+[INFO] -- MapStruct: selecting property mapping: com.chefkix.culinary.features.recipe.entity.Recipe.XpBreakdown #xpBreakdownDtoToXpBreakdown(request.getXpBreakdown()).
+[INFO] -- MapStruct: mapping property: request.getValidation() to: validation(com.chefkix.culinary.features.recipe.entity.Recipe.ValidationMetadata).
+[INFO] -- MapStruct: mapping property: validationMetadataDto.isXpValidated() to: xpValidated(boolean).
+[INFO] -- MapStruct: selecting property mapping: validationMetadataDto.isXpValidated().
+[INFO] -- MapStruct: mapping property: validationMetadataDto.getValidationConfidence() to: validationConfidence(double).
+[INFO] -- MapStruct: selecting property mapping: validationMetadataDto.getValidationConfidence().
+[INFO] -- MapStruct: mapping property: validationMetadataDto.getValidationIssues() to: validationIssues(java.util.List<java.lang.String>).
+[INFO] -- MapStruct: selecting property mapping: validationMetadataDto.getValidationIssues().
+[INFO] -- MapStruct: mapping property: validationMetadataDto.isXpAdjusted() to: xpAdjusted(boolean).
+[INFO] -- MapStruct: selecting property mapping: validationMetadataDto.isXpAdjusted().
+[WARNING] /work/culinary/src/main/java/com/chefkix/culinary/features/recipe/mapper/RecipeMapper.java:[28,12] Unmapped target property: "aiUsed". Mapping from property "com.chefkix.culinary.features.recipe.dto.request.RecipeRequest.ValidationMetadataDto validation" to "com.chefkix.culinary.features.recipe.entity.Recipe.ValidationMetadata validation".
+[INFO] -- MapStruct: creating property mapping: com.chefkix.culinary.features.recipe.entity.Recipe.ValidationMetadata #validationMetadataDtoToValidationMetadata(request.getValidation()).
+[INFO] -- MapStruct: selecting property mapping: com.chefkix.culinary.features.recipe.entity.Recipe.ValidationMetadata #validationMetadataDtoToValidationMetadata(request.getValidation()).
+[INFO] -- MapStruct: mapping property: request.getEnrichment() to: enrichment(com.chefkix.culinary.features.recipe.entity.Recipe.EnrichmentMetadata).
+[INFO] -- MapStruct: mapping property: enrichmentMetadataDto.getEquipmentNeeded() to: equipmentNeeded(java.util.List<java.lang.String>).
+[INFO] -- MapStruct: selecting property mapping: enrichmentMetadataDto.getEquipmentNeeded().
+[INFO] -- MapStruct: mapping property: enrichmentMetadataDto.getTechniqueGuides() to: techniqueGuides(java.util.List<java.lang.String>).
+[INFO] -- MapStruct: selecting property mapping: enrichmentMetadataDto.getTechniqueGuides().
+[INFO] -- MapStruct: mapping property: enrichmentMetadataDto.getSeasonalTags() to: seasonalTags(java.util.List<java.lang.String>).
+[INFO] -- MapStruct: selecting property mapping: enrichmentMetadataDto.getSeasonalTags().
+[INFO] -- MapStruct: mapping property: enrichmentMetadataDto.getIngredientSubstitutions() to: ingredientSubstitutions(java.util.Map<java.lang.String,java.util.List<java.lang.String>>).
+[INFO] -- MapStruct: selecting property mapping: enrichmentMetadataDto.getIngredientSubstitutions().
+[INFO] -- MapStruct: mapping property: enrichmentMetadataDto.getCulturalContext() to: culturalContext(com.chefkix.culinary.features.recipe.entity.Recipe.CulturalContext).
+[INFO] -- MapStruct: mapping property: culturalContextDto.getRegion() to: region(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: culturalContextDto.getRegion().
+[INFO] -- MapStruct: mapping property: culturalContextDto.getBackground() to: background(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: culturalContextDto.getBackground().
+[INFO] -- MapStruct: mapping property: culturalContextDto.getSignificance() to: significance(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: culturalContextDto.getSignificance().
+[INFO] -- MapStruct: creating property mapping: com.chefkix.culinary.features.recipe.entity.Recipe.CulturalContext #culturalContextDtoToCulturalContext(enrichmentMetadataDto.getCulturalContext()).
+[INFO] -- MapStruct: selecting property mapping: com.chefkix.culinary.features.recipe.entity.Recipe.CulturalContext #culturalContextDtoToCulturalContext(enrichmentMetadataDto.getCulturalContext()).
+[INFO] -- MapStruct: mapping property: enrichmentMetadataDto.getRecipeStory() to: recipeStory(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: enrichmentMetadataDto.getRecipeStory().
+[INFO] -- MapStruct: mapping property: enrichmentMetadataDto.getChefNotes() to: chefNotes(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: enrichmentMetadataDto.getChefNotes().
+[INFO] -- MapStruct: mapping property: enrichmentMetadataDto.isAiEnriched() to: aiEnriched(boolean).
+[INFO] -- MapStruct: selecting property mapping: enrichmentMetadataDto.isAiEnriched().
+[WARNING] /work/culinary/src/main/java/com/chefkix/culinary/features/recipe/mapper/RecipeMapper.java:[28,12] Unmapped target property: "regionalOrigin". Mapping from property "com.chefkix.culinary.features.recipe.dto.request.RecipeRequest.EnrichmentMetadataDto enrichment" to "com.chefkix.culinary.features.recipe.entity.Recipe.EnrichmentMetadata enrichment".
+[INFO] -- MapStruct: creating property mapping: com.chefkix.culinary.features.recipe.entity.Recipe.EnrichmentMetadata #enrichmentMetadataDtoToEnrichmentMetadata(request.getEnrichment()).
+[INFO] -- MapStruct: selecting property mapping: com.chefkix.culinary.features.recipe.entity.Recipe.EnrichmentMetadata #enrichmentMetadataDtoToEnrichmentMetadata(request.getEnrichment()).
+[WARNING] /work/culinary/src/main/java/com/chefkix/culinary/features/recipe/mapper/RecipeMapper.java:[28,12] Unmapped target properties: "id, version, userId, editorialSourceKey, editorialAuthorKey, editorialPayloadHash, editorialProvenance, createdAt, updatedAt, publishedAt, recipeVisibility, status, trendingScore, qualityScore, qualityTier, likeCount, saveCount, viewCount, cookCount, masteredByCount, averageRating, creatorXpEarned".
+[INFO] - MapStruct: creating bean mapping method implementation for com.chefkix.culinary.features.recipe.dto.response.RecipeDetailResponse toRecipeDetailResponse(com.chefkix.culinary.features.recipe.entity.Recipe recipe).
+[INFO] -- MapStruct: mapping property: recipe.getStatus() to: recipeStatus(com.chefkix.culinary.common.enums.RecipeStatus).
+[INFO] -- MapStruct: selecting property mapping: recipe.getStatus().
+[INFO] -- MapStruct: mapping property: recipe to: qualityScore(java.lang.Integer).
+[INFO] -- MapStruct: selecting property mapping: java.lang.Integer #consistentQualityScore(recipe).
+[INFO] -- MapStruct: mapping property: recipe to: qualityTier(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: java.lang.String #consistentQualityTier(recipe).
+[INFO] -- MapStruct: mapping property: recipe.getId() to: id(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: recipe.getId().
+[INFO] -- MapStruct: mapping property: recipe.getCreatedAt() to: createdAt(java.time.Instant).
+[INFO] -- MapStruct: selecting property mapping: recipe.getCreatedAt().
+[INFO] -- MapStruct: mapping property: recipe.getUpdatedAt() to: updatedAt(java.time.Instant).
+[INFO] -- MapStruct: selecting property mapping: recipe.getUpdatedAt().
+[INFO] -- MapStruct: mapping property: recipe.getTitle() to: title(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: recipe.getTitle().
+[INFO] -- MapStruct: mapping property: recipe.getDescription() to: description(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: recipe.getDescription().
+[INFO] -- MapStruct: mapping property: recipe.getCoverImageUrl() to: coverImageUrl(java.util.List<java.lang.String>).
+[INFO] -- MapStruct: selecting property mapping: recipe.getCoverImageUrl().
+[INFO] -- MapStruct: mapping property: recipe.getVideoUrl() to: videoUrl(java.util.List<java.lang.String>).
+[INFO] -- MapStruct: selecting property mapping: recipe.getVideoUrl().
+[INFO] -- MapStruct: mapping property: recipe.getDifficulty() to: difficulty(com.chefkix.culinary.common.enums.Difficulty).
+[INFO] -- MapStruct: selecting property mapping: recipe.getDifficulty().
+[INFO] -- MapStruct: mapping property: recipe.getPrepTimeMinutes() to: prepTimeMinutes(int).
+[INFO] -- MapStruct: selecting property mapping: recipe.getPrepTimeMinutes().
+[INFO] -- MapStruct: mapping property: recipe.getCookTimeMinutes() to: cookTimeMinutes(int).
+[INFO] -- MapStruct: selecting property mapping: recipe.getCookTimeMinutes().
+[INFO] -- MapStruct: mapping property: recipe.getTotalTimeMinutes() to: totalTimeMinutes(int).
+[INFO] -- MapStruct: selecting property mapping: recipe.getTotalTimeMinutes().
+[INFO] -- MapStruct: mapping property: recipe.getServings() to: servings(int).
+[INFO] -- MapStruct: selecting property mapping: recipe.getServings().
+[INFO] -- MapStruct: mapping property: recipe.getCuisineType() to: cuisineType(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: recipe.getCuisineType().
+[INFO] -- MapStruct: mapping property: recipe.getMealRole() to: mealRole(com.chefkix.culinary.common.enums.MealRole).
+[INFO] -- MapStruct: selecting property mapping: recipe.getMealRole().
+[INFO] -- MapStruct: mapping property: recipe.getDietaryTags() to: dietaryTags(java.util.List<java.lang.String>).
+[INFO] -- MapStruct: selecting property mapping: recipe.getDietaryTags().
+[INFO] -- MapStruct: mapping property: recipe.getCaloriesPerServing() to: caloriesPerServing(java.lang.Integer).
+[INFO] -- MapStruct: selecting property mapping: recipe.getCaloriesPerServing().
+[INFO] -- MapStruct: mapping property: recipe.getFullIngredientList() to: fullIngredientList(java.util.List<com.chefkix.culinary.features.recipe.dto.response.IngredientResponse>).
+[INFO] -- MapStruct: selecting element mapping: com.chefkix.culinary.features.recipe.dto.response.IngredientResponse IngredientMapper#toIngredientResponse(ingredient).
+[INFO] -- MapStruct: creating property mapping: java.util.List<com.chefkix.culinary.features.recipe.dto.response.IngredientResponse> #ingredientListToIngredientResponseList(recipe.getFullIngredientList()).
+[INFO] -- MapStruct: selecting property mapping: java.util.List<com.chefkix.culinary.features.recipe.dto.response.IngredientResponse> #ingredientListToIngredientResponseList(recipe.getFullIngredientList()).
+[INFO] -- MapStruct: mapping property: recipe.getSteps() to: steps(java.util.List<com.chefkix.culinary.features.recipe.dto.response.StepResponse>).
+[INFO] -- MapStruct: selecting element mapping: com.chefkix.culinary.features.recipe.dto.response.StepResponse StepMapper#toStepResponse(step).
+[INFO] -- MapStruct: creating property mapping: java.util.List<com.chefkix.culinary.features.recipe.dto.response.StepResponse> #stepListToStepResponseList(recipe.getSteps()).
+[INFO] -- MapStruct: selecting property mapping: java.util.List<com.chefkix.culinary.features.recipe.dto.response.StepResponse> #stepListToStepResponseList(recipe.getSteps()).
+[INFO] -- MapStruct: mapping property: recipe.getXpReward() to: xpReward(int).
+[INFO] -- MapStruct: selecting property mapping: recipe.getXpReward().
+[INFO] -- MapStruct: mapping property: recipe.getDifficultyMultiplier() to: difficultyMultiplier(double).
+[INFO] -- MapStruct: selecting property mapping: recipe.getDifficultyMultiplier().
+[INFO] -- MapStruct: mapping property: recipe.getRewardBadges() to: rewardBadges(java.util.List<java.lang.String>).
+[INFO] -- MapStruct: selecting property mapping: recipe.getRewardBadges().
+[INFO] -- MapStruct: mapping property: recipe.getSkillTags() to: skillTags(java.util.List<java.lang.String>).
+[INFO] -- MapStruct: selecting property mapping: recipe.getSkillTags().
+[INFO] -- MapStruct: mapping property: recipe.getXpBreakdown() to: xpBreakdown(com.chefkix.culinary.features.recipe.dto.response.RecipeDetailResponse.XpBreakdownResponse).
+[INFO] -- MapStruct: mapping property: xpBreakdown.getBase() to: base(int).
+[INFO] -- MapStruct: selecting property mapping: xpBreakdown.getBase().
+[INFO] -- MapStruct: mapping property: xpBreakdown.getBaseReason() to: baseReason(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: xpBreakdown.getBaseReason().
+[INFO] -- MapStruct: mapping property: xpBreakdown.getSteps() to: steps(int).
+[INFO] -- MapStruct: selecting property mapping: xpBreakdown.getSteps().
+[INFO] -- MapStruct: mapping property: xpBreakdown.getStepsReason() to: stepsReason(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: xpBreakdown.getStepsReason().
+[INFO] -- MapStruct: mapping property: xpBreakdown.getTime() to: time(int).
+[INFO] -- MapStruct: selecting property mapping: xpBreakdown.getTime().
+[INFO] -- MapStruct: mapping property: xpBreakdown.getTimeReason() to: timeReason(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: xpBreakdown.getTimeReason().
+[INFO] -- MapStruct: mapping property: xpBreakdown.getTechniques() to: techniques(java.lang.Integer).
+[INFO] -- MapStruct: selecting property mapping: xpBreakdown.getTechniques().
+[INFO] -- MapStruct: mapping property: xpBreakdown.getTechniquesReason() to: techniquesReason(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: xpBreakdown.getTechniquesReason().
+[INFO] -- MapStruct: mapping property: xpBreakdown.getTotal() to: total(int).
+[INFO] -- MapStruct: selecting property mapping: xpBreakdown.getTotal().
+[INFO] -- MapStruct: creating property mapping: com.chefkix.culinary.features.recipe.dto.response.RecipeDetailResponse.XpBreakdownResponse #xpBreakdownToXpBreakdownResponse(recipe.getXpBreakdown()).
+[INFO] -- MapStruct: selecting property mapping: com.chefkix.culinary.features.recipe.dto.response.RecipeDetailResponse.XpBreakdownResponse #xpBreakdownToXpBreakdownResponse(recipe.getXpBreakdown()).
+[INFO] -- MapStruct: mapping property: recipe.getValidation() to: validation(com.chefkix.culinary.features.recipe.dto.response.RecipeDetailResponse.ValidationMetadataResponse).
+[INFO] -- MapStruct: mapping property: validationMetadata.isXpValidated() to: xpValidated(boolean).
+[INFO] -- MapStruct: selecting property mapping: validationMetadata.isXpValidated().
+[INFO] -- MapStruct: mapping property: validationMetadata.getValidationConfidence() to: validationConfidence(double).
+[INFO] -- MapStruct: selecting property mapping: validationMetadata.getValidationConfidence().
+[INFO] -- MapStruct: mapping property: validationMetadata.getValidationIssues() to: validationIssues(java.util.List<java.lang.String>).
+[INFO] -- MapStruct: selecting property mapping: validationMetadata.getValidationIssues().
+[INFO] -- MapStruct: mapping property: validationMetadata.isXpAdjusted() to: xpAdjusted(boolean).
+[INFO] -- MapStruct: selecting property mapping: validationMetadata.isXpAdjusted().
+[INFO] -- MapStruct: creating property mapping: com.chefkix.culinary.features.recipe.dto.response.RecipeDetailResponse.ValidationMetadataResponse #validationMetadataToValidationMetadataResponse(recipe.getValidation()).
+[INFO] -- MapStruct: selecting property mapping: com.chefkix.culinary.features.recipe.dto.response.RecipeDetailResponse.ValidationMetadataResponse #validationMetadataToValidationMetadataResponse(recipe.getValidation()).
+[INFO] -- MapStruct: mapping property: recipe.getEnrichment() to: enrichment(com.chefkix.culinary.features.recipe.dto.response.RecipeDetailResponse.EnrichmentMetadataResponse).
+[INFO] -- MapStruct: mapping property: enrichmentMetadata.getEquipmentNeeded() to: equipmentNeeded(java.util.List<java.lang.String>).
+[INFO] -- MapStruct: selecting property mapping: enrichmentMetadata.getEquipmentNeeded().
+[INFO] -- MapStruct: mapping property: enrichmentMetadata.getTechniqueGuides() to: techniqueGuides(java.util.List<java.lang.String>).
+[INFO] -- MapStruct: selecting property mapping: enrichmentMetadata.getTechniqueGuides().
+[INFO] -- MapStruct: mapping property: enrichmentMetadata.getSeasonalTags() to: seasonalTags(java.util.List<java.lang.String>).
+[INFO] -- MapStruct: selecting property mapping: enrichmentMetadata.getSeasonalTags().
+[INFO] -- MapStruct: mapping property: enrichmentMetadata.getIngredientSubstitutions() to: ingredientSubstitutions(java.util.Map<java.lang.String,java.util.List<java.lang.String>>).
+[INFO] -- MapStruct: selecting property mapping: enrichmentMetadata.getIngredientSubstitutions().
+[INFO] -- MapStruct: mapping property: enrichmentMetadata.getCulturalContext() to: culturalContext(com.chefkix.culinary.features.recipe.dto.response.RecipeDetailResponse.CulturalContextResponse).
+[INFO] -- MapStruct: mapping property: culturalContext.getRegion() to: region(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: culturalContext.getRegion().
+[INFO] -- MapStruct: mapping property: culturalContext.getBackground() to: background(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: culturalContext.getBackground().
+[INFO] -- MapStruct: mapping property: culturalContext.getSignificance() to: significance(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: culturalContext.getSignificance().
+[INFO] -- MapStruct: creating property mapping: com.chefkix.culinary.features.recipe.dto.response.RecipeDetailResponse.CulturalContextResponse #culturalContextToCulturalContextResponse(enrichmentMetadata.getCulturalContext()).
+[INFO] -- MapStruct: selecting property mapping: com.chefkix.culinary.features.recipe.dto.response.RecipeDetailResponse.CulturalContextResponse #culturalContextToCulturalContextResponse(enrichmentMetadata.getCulturalContext()).
+[INFO] -- MapStruct: mapping property: enrichmentMetadata.getRecipeStory() to: recipeStory(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: enrichmentMetadata.getRecipeStory().
+[INFO] -- MapStruct: mapping property: enrichmentMetadata.getChefNotes() to: chefNotes(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: enrichmentMetadata.getChefNotes().
+[INFO] -- MapStruct: mapping property: enrichmentMetadata.isAiEnriched() to: aiEnriched(boolean).
+[INFO] -- MapStruct: selecting property mapping: enrichmentMetadata.isAiEnriched().
+[INFO] -- MapStruct: creating property mapping: com.chefkix.culinary.features.recipe.dto.response.RecipeDetailResponse.EnrichmentMetadataResponse #enrichmentMetadataToEnrichmentMetadataResponse(recipe.getEnrichment()).
+[INFO] -- MapStruct: selecting property mapping: com.chefkix.culinary.features.recipe.dto.response.RecipeDetailResponse.EnrichmentMetadataResponse #enrichmentMetadataToEnrichmentMetadataResponse(recipe.getEnrichment()).
+[INFO] -- MapStruct: mapping property: recipe.getLikeCount() to: likeCount(long).
+[INFO] -- MapStruct: selecting property mapping: recipe.getLikeCount().
+[INFO] -- MapStruct: mapping property: recipe.getSaveCount() to: saveCount(long).
+[INFO] -- MapStruct: selecting property mapping: recipe.getSaveCount().
+[INFO] -- MapStruct: mapping property: recipe.getViewCount() to: viewCount(long).
+[INFO] -- MapStruct: selecting property mapping: recipe.getViewCount().
+[INFO] -- MapStruct: mapping property: recipe.getCookCount() to: cookCount(long).
+[INFO] -- MapStruct: selecting property mapping: recipe.getCookCount().
+[INFO] -- MapStruct: mapping property: recipe.getMasteredByCount() to: masteredByCount(long).
+[INFO] -- MapStruct: selecting property mapping: recipe.getMasteredByCount().
+[INFO] -- MapStruct: mapping property: recipe.getTrendingScore() to: trendingScore(java.lang.Double).
+[INFO] -- MapStruct: selecting property mapping: recipe.getTrendingScore().
+[INFO] -- MapStruct: mapping property: recipe.getAverageRating() to: averageRating(java.lang.Double).
+[INFO] -- MapStruct: selecting property mapping: recipe.getAverageRating().
+[INFO] -- MapStruct: mapping property: recipe.getCreatorXpEarned() to: creatorXpEarned(java.lang.Integer).
+[INFO] -- MapStruct: selecting property mapping: recipe.getCreatorXpEarned().
+[WARNING] /work/culinary/src/main/java/com/chefkix/culinary/features/recipe/mapper/RecipeMapper.java:[33,26] Unmapped target properties: "isLiked, isSaved, currentUserInteraction".
+[INFO] - MapStruct: creating bean mapping method implementation for com.chefkix.culinary.features.recipe.dto.response.RecipeSummaryResponse toRecipeSummaryResponse(com.chefkix.culinary.features.recipe.entity.Recipe recipe).
+[INFO] -- MapStruct: mapping property: recipe to: qualityScore(java.lang.Integer).
+[INFO] -- MapStruct: selecting property mapping: java.lang.Integer #consistentQualityScore(recipe).
+[INFO] -- MapStruct: mapping property: recipe to: qualityTier(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: java.lang.String #consistentQualityTier(recipe).
+[INFO] -- MapStruct: mapping property: recipe.getId() to: id(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: recipe.getId().
+[INFO] -- MapStruct: mapping property: recipe.getCreatedAt() to: createdAt(java.time.Instant).
+[INFO] -- MapStruct: selecting property mapping: recipe.getCreatedAt().
+[INFO] -- MapStruct: mapping property: recipe.getTitle() to: title(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: recipe.getTitle().
+[INFO] -- MapStruct: mapping property: recipe.getDescription() to: description(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: recipe.getDescription().
+[INFO] -- MapStruct: mapping property: recipe.getCoverImageUrl() to: coverImageUrl(java.util.List<java.lang.String>).
+[INFO] -- MapStruct: selecting property mapping: recipe.getCoverImageUrl().
+[INFO] -- MapStruct: mapping property: recipe.getDifficulty() to: difficulty(com.chefkix.culinary.common.enums.Difficulty).
+[INFO] -- MapStruct: selecting property mapping: recipe.getDifficulty().
+[INFO] -- MapStruct: mapping property: recipe.getTotalTimeMinutes() to: totalTimeMinutes(int).
+[INFO] -- MapStruct: selecting property mapping: recipe.getTotalTimeMinutes().
+[INFO] -- MapStruct: mapping property: recipe.getServings() to: servings(int).
+[INFO] -- MapStruct: selecting property mapping: recipe.getServings().
+[INFO] -- MapStruct: mapping property: recipe.getCuisineType() to: cuisineType(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: recipe.getCuisineType().
+[INFO] -- MapStruct: mapping property: recipe.getXpReward() to: xpReward(int).
+[INFO] -- MapStruct: selecting property mapping: recipe.getXpReward().
+[INFO] -- MapStruct: mapping property: recipe.getLikeCount() to: likeCount(long).
+[INFO] -- MapStruct: selecting property mapping: recipe.getLikeCount().
+[INFO] -- MapStruct: mapping property: recipe.getSaveCount() to: saveCount(long).
+[INFO] -- MapStruct: selecting property mapping: recipe.getSaveCount().
+[INFO] -- MapStruct: mapping property: recipe.getViewCount() to: viewCount(long).
+[INFO] -- MapStruct: selecting property mapping: recipe.getViewCount().
+[WARNING] /work/culinary/src/main/java/com/chefkix/culinary/features/recipe/mapper/RecipeMapper.java:[37,27] Unmapped target properties: "badges, isLiked, isSaved".
+[INFO] - MapStruct: creating bean mapping method implementation for void updateRecipeFromRequest(@MappingTarget com.chefkix.culinary.features.recipe.entity.Recipe recipe, com.chefkix.culinary.features.recipe.dto.request.RecipeRequest request).
+[INFO] -- MapStruct: mapping property: request.getCoverImageUrl() to: setCoverImageUrl(java.util.List<java.lang.String>).
+[INFO] -- MapStruct: selecting property mapping: request.getCoverImageUrl().
+[INFO] -- MapStruct: mapping property: request.getVideoUrl() to: setVideoUrl(java.util.List<java.lang.String>).
+[INFO] -- MapStruct: selecting property mapping: request.getVideoUrl().
+[INFO] -- MapStruct: mapping property: request.getTitle() to: setTitle(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.getTitle().
+[INFO] -- MapStruct: mapping property: request.getDescription() to: setDescription(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.getDescription().
+[INFO] -- MapStruct: mapping property: request.getDifficulty() to: setDifficulty(com.chefkix.culinary.common.enums.Difficulty).
+[INFO] -- MapStruct: selecting property mapping: request.getDifficulty().
+[INFO] -- MapStruct: mapping property: request.getPrepTimeMinutes() to: setPrepTimeMinutes(int).
+[INFO] -- MapStruct: selecting property mapping: request.getPrepTimeMinutes().
+[INFO] -- MapStruct: mapping property: request.getCookTimeMinutes() to: setCookTimeMinutes(int).
+[INFO] -- MapStruct: selecting property mapping: request.getCookTimeMinutes().
+[INFO] -- MapStruct: mapping property: request.getTotalTimeMinutes() to: setTotalTimeMinutes(int).
+[INFO] -- MapStruct: selecting property mapping: request.getTotalTimeMinutes().
+[INFO] -- MapStruct: mapping property: request.getServings() to: setServings(int).
+[INFO] -- MapStruct: selecting property mapping: request.getServings().
+[INFO] -- MapStruct: mapping property: request.getCuisineType() to: setCuisineType(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: request.getCuisineType().
+[INFO] -- MapStruct: mapping property: request.getDietaryTags() to: setDietaryTags(java.util.List<java.lang.String>).
+[INFO] -- MapStruct: selecting property mapping: request.getDietaryTags().
+[INFO] -- MapStruct: mapping property: request.getMealRole() to: setMealRole(com.chefkix.culinary.common.enums.MealRole).
+[INFO] -- MapStruct: selecting property mapping: request.getMealRole().
+[INFO] -- MapStruct: mapping property: request.getCaloriesPerServing() to: setCaloriesPerServing(java.lang.Integer).
+[INFO] -- MapStruct: selecting property mapping: request.getCaloriesPerServing().
+[INFO] -- MapStruct: mapping property: request.getXpReward() to: setXpReward(int).
+[INFO] -- MapStruct: selecting property mapping: request.getXpReward().
+[INFO] -- MapStruct: mapping property: request.getDifficultyMultiplier() to: setDifficultyMultiplier(double).
+[INFO] -- MapStruct: selecting property mapping: request.getDifficultyMultiplier().
+[INFO] -- MapStruct: mapping property: request.getRewardBadges() to: setRewardBadges(java.util.List<java.lang.String>).
+[INFO] -- MapStruct: selecting property mapping: request.getRewardBadges().
+[INFO] -- MapStruct: mapping property: request.getSkillTags() to: setSkillTags(java.util.List<java.lang.String>).
+[INFO] -- MapStruct: selecting property mapping: request.getSkillTags().
+[INFO] -- MapStruct: mapping property: request.getXpBreakdown() to: setXpBreakdown(com.chefkix.culinary.features.recipe.entity.Recipe.XpBreakdown).
+[INFO] -- MapStruct: mapping property: xpBreakdownDto.getBase() to: setBase(int).
+[INFO] -- MapStruct: selecting property mapping: xpBreakdownDto.getBase().
+[INFO] -- MapStruct: mapping property: xpBreakdownDto.getBaseReason() to: setBaseReason(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: xpBreakdownDto.getBaseReason().
+[INFO] -- MapStruct: mapping property: xpBreakdownDto.getSteps() to: setSteps(int).
+[INFO] -- MapStruct: selecting property mapping: xpBreakdownDto.getSteps().
+[INFO] -- MapStruct: mapping property: xpBreakdownDto.getStepsReason() to: setStepsReason(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: xpBreakdownDto.getStepsReason().
+[INFO] -- MapStruct: mapping property: xpBreakdownDto.getTime() to: setTime(int).
+[INFO] -- MapStruct: selecting property mapping: xpBreakdownDto.getTime().
+[INFO] -- MapStruct: mapping property: xpBreakdownDto.getTimeReason() to: setTimeReason(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: xpBreakdownDto.getTimeReason().
+[INFO] -- MapStruct: mapping property: xpBreakdownDto.getTechniques() to: setTechniques(java.lang.Integer).
+[INFO] -- MapStruct: selecting property mapping: xpBreakdownDto.getTechniques().
+[INFO] -- MapStruct: mapping property: xpBreakdownDto.getTechniquesReason() to: setTechniquesReason(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: xpBreakdownDto.getTechniquesReason().
+[INFO] -- MapStruct: mapping property: xpBreakdownDto.getTotal() to: setTotal(int).
+[INFO] -- MapStruct: selecting property mapping: xpBreakdownDto.getTotal().
+[INFO] -- MapStruct: creating property mapping: void #xpBreakdownDtoToXpBreakdown1(request.getXpBreakdown()).
+[INFO] -- MapStruct: selecting property mapping: void #xpBreakdownDtoToXpBreakdown1(request.getXpBreakdown()).
+[INFO] -- MapStruct: mapping property: request.getValidation() to: setValidation(com.chefkix.culinary.features.recipe.entity.Recipe.ValidationMetadata).
+[INFO] -- MapStruct: mapping property: validationMetadataDto.isXpValidated() to: setXpValidated(boolean).
+[INFO] -- MapStruct: selecting property mapping: validationMetadataDto.isXpValidated().
+[INFO] -- MapStruct: mapping property: validationMetadataDto.getValidationConfidence() to: setValidationConfidence(double).
+[INFO] -- MapStruct: selecting property mapping: validationMetadataDto.getValidationConfidence().
+[INFO] -- MapStruct: mapping property: validationMetadataDto.getValidationIssues() to: setValidationIssues(java.util.List<java.lang.String>).
+[INFO] -- MapStruct: selecting property mapping: validationMetadataDto.getValidationIssues().
+[INFO] -- MapStruct: mapping property: validationMetadataDto.isXpAdjusted() to: setXpAdjusted(boolean).
+[INFO] -- MapStruct: selecting property mapping: validationMetadataDto.isXpAdjusted().
+[WARNING] /work/culinary/src/main/java/com/chefkix/culinary/features/recipe/mapper/RecipeMapper.java:[41,10] Unmapped target property: "aiUsed". Mapping from property "com.chefkix.culinary.features.recipe.dto.request.RecipeRequest.ValidationMetadataDto validation" to "com.chefkix.culinary.features.recipe.entity.Recipe.ValidationMetadata validation".
+[INFO] -- MapStruct: creating property mapping: void #validationMetadataDtoToValidationMetadata1(request.getValidation()).
+[INFO] -- MapStruct: selecting property mapping: void #validationMetadataDtoToValidationMetadata1(request.getValidation()).
+[INFO] -- MapStruct: mapping property: request.getEnrichment() to: setEnrichment(com.chefkix.culinary.features.recipe.entity.Recipe.EnrichmentMetadata).
+[INFO] -- MapStruct: mapping property: enrichmentMetadataDto.getEquipmentNeeded() to: setEquipmentNeeded(java.util.List<java.lang.String>).
+[INFO] -- MapStruct: selecting property mapping: enrichmentMetadataDto.getEquipmentNeeded().
+[INFO] -- MapStruct: mapping property: enrichmentMetadataDto.getTechniqueGuides() to: setTechniqueGuides(java.util.List<java.lang.String>).
+[INFO] -- MapStruct: selecting property mapping: enrichmentMetadataDto.getTechniqueGuides().
+[INFO] -- MapStruct: mapping property: enrichmentMetadataDto.getSeasonalTags() to: setSeasonalTags(java.util.List<java.lang.String>).
+[INFO] -- MapStruct: selecting property mapping: enrichmentMetadataDto.getSeasonalTags().
+[INFO] -- MapStruct: mapping property: enrichmentMetadataDto.getIngredientSubstitutions() to: setIngredientSubstitutions(java.util.Map<java.lang.String,java.util.List<java.lang.String>>).
+[INFO] -- MapStruct: selecting property mapping: enrichmentMetadataDto.getIngredientSubstitutions().
+[INFO] -- MapStruct: mapping property: enrichmentMetadataDto.getCulturalContext() to: setCulturalContext(com.chefkix.culinary.features.recipe.entity.Recipe.CulturalContext).
+[INFO] -- MapStruct: mapping property: culturalContextDto.getRegion() to: setRegion(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: culturalContextDto.getRegion().
+[INFO] -- MapStruct: mapping property: culturalContextDto.getBackground() to: setBackground(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: culturalContextDto.getBackground().
+[INFO] -- MapStruct: mapping property: culturalContextDto.getSignificance() to: setSignificance(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: culturalContextDto.getSignificance().
+[INFO] -- MapStruct: creating property mapping: void #culturalContextDtoToCulturalContext1(enrichmentMetadataDto.getCulturalContext()).
+[INFO] -- MapStruct: selecting property mapping: void #culturalContextDtoToCulturalContext1(enrichmentMetadataDto.getCulturalContext()).
+[INFO] -- MapStruct: mapping property: enrichmentMetadataDto.getRecipeStory() to: setRecipeStory(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: enrichmentMetadataDto.getRecipeStory().
+[INFO] -- MapStruct: mapping property: enrichmentMetadataDto.getChefNotes() to: setChefNotes(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: enrichmentMetadataDto.getChefNotes().
+[INFO] -- MapStruct: mapping property: enrichmentMetadataDto.isAiEnriched() to: setAiEnriched(boolean).
+[INFO] -- MapStruct: selecting property mapping: enrichmentMetadataDto.isAiEnriched().
+[WARNING] /work/culinary/src/main/java/com/chefkix/culinary/features/recipe/mapper/RecipeMapper.java:[41,10] Unmapped target property: "regionalOrigin". Mapping from property "com.chefkix.culinary.features.recipe.dto.request.RecipeRequest.EnrichmentMetadataDto enrichment" to "com.chefkix.culinary.features.recipe.entity.Recipe.EnrichmentMetadata enrichment".
+[INFO] -- MapStruct: creating property mapping: void #enrichmentMetadataDtoToEnrichmentMetadata1(request.getEnrichment()).
+[INFO] -- MapStruct: selecting property mapping: void #enrichmentMetadataDtoToEnrichmentMetadata1(request.getEnrichment()).
+[WARNING] /work/culinary/src/main/java/com/chefkix/culinary/features/recipe/mapper/RecipeMapper.java:[41,10] Unmapped target properties: "id, version, userId, editorialSourceKey, editorialAuthorKey, editorialPayloadHash, editorialProvenance, createdAt, updatedAt, publishedAt, recipeVisibility, status, trendingScore, qualityScore, qualityTier, likeCount, saveCount, viewCount, cookCount, masteredByCount, averageRating, creatorXpEarned".
+[INFO] - MapStruct: creating bean mapping method implementation for com.chefkix.culinary.features.report.dto.internal.InternalCreatorInsightsResponse.TopRecipeDto toRecipeDto(com.chefkix.culinary.features.recipe.entity.Recipe recipe).
+[INFO] -- MapStruct: mapping property: recipe.getCreatorXpEarned() to: xpGenerated(double).
+[INFO] -- MapStruct: selecting property mapping: recipe.getCreatorXpEarned().
+[INFO] -- MapStruct: mapping property: recipe.getId() to: id(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: recipe.getId().
+[INFO] -- MapStruct: mapping property: recipe.getTitle() to: title(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: recipe.getTitle().
+[INFO] -- MapStruct: mapping property: recipe.getCookCount() to: cookCount(long).
+[INFO] -- MapStruct: selecting property mapping: recipe.getCookCount().
+[INFO] -- MapStruct: mapping property: recipe.getCookTimeMinutes() to: cookTimeMinutes(int).
+[INFO] -- MapStruct: selecting property mapping: recipe.getCookTimeMinutes().
+[INFO] -- MapStruct: mapping property: recipe.getAverageRating() to: averageRating(double).
+[INFO] -- MapStruct: selecting property mapping: recipe.getAverageRating().
+[INFO]  MapStruct: processing: com.chefkix.culinary.features.session.mapper.CookingSessionMapper.
+[INFO] - MapStruct: creating bean mapping method implementation for com.chefkix.culinary.features.session.dto.response.StartSessionResponse toStartSessionResponse(com.chefkix.culinary.features.session.entity.CookingSession session, com.chefkix.culinary.features.recipe.entity.Recipe recipe).
+[INFO] -- MapStruct: mapping property: session.getId() to: sessionId(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: session.getId().
+[INFO] -- MapStruct: mapping property: session.getStatus() to: status(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: java.lang.String #mapStatusToString(session.getStatus()).
+[INFO] -- MapStruct: mapping property: recipe to: totalSteps(java.lang.Integer).
+[INFO] -- MapStruct: selecting property mapping: java.lang.Integer #mapTotalSteps(recipe).
+[INFO] -- MapStruct: mapping property: session.getActiveTimers() to: activeTimers(java.util.List<java.lang.Object>).
+[INFO] -- MapStruct: selecting property mapping: java.util.List<java.lang.Object> #mapActiveTimers(session.getActiveTimers()).
+[INFO] -- MapStruct: mapping property: recipe to: recipe(com.chefkix.culinary.features.session.dto.response.StartSessionResponse.RecipeInfo).
+[INFO] -- MapStruct: selecting property mapping: com.chefkix.culinary.features.session.dto.response.StartSessionResponse.RecipeInfo #mapRecipeToRecipeInfo(recipe).
+[INFO] -- MapStruct: mapping property: session.getRecipeId() to: recipeId(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: session.getRecipeId().
+[INFO] -- MapStruct: mapping property: session.getStartedAt() to: startedAt(java.time.LocalDateTime).
+[INFO] -- MapStruct: selecting property mapping: session.getStartedAt().
+[INFO] -- MapStruct: mapping property: session.getCurrentStep() to: currentStep(java.lang.Integer).
+[INFO] -- MapStruct: selecting property mapping: session.getCurrentStep().
+[INFO] - MapStruct: creating bean mapping method implementation for com.chefkix.culinary.features.session.dto.response.StartSessionResponse.RecipeInfo mapRecipeToRecipeInfo(com.chefkix.culinary.features.recipe.entity.Recipe recipe).
+[INFO] -- MapStruct: mapping property: recipe.getId() to: id(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: recipe.getId().
+[INFO] -- MapStruct: mapping property: recipe.getTitle() to: title(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: recipe.getTitle().
+[INFO] -- MapStruct: mapping property: recipe.getXpReward() to: xpReward(java.lang.Integer).
+[INFO] -- MapStruct: selecting property mapping: recipe.getXpReward().
+[INFO] -- MapStruct: mapping property: recipe.getCookTimeMinutes() to: cookTimeMinutes(java.lang.Integer).
+[INFO] -- MapStruct: selecting property mapping: recipe.getCookTimeMinutes().
+[INFO] - MapStruct: creating bean mapping method implementation for com.chefkix.culinary.features.session.dto.response.SessionHistoryResponse.SessionItemDto toSessionItemDto(com.chefkix.culinary.features.session.entity.CookingSession session).
+[INFO] -- MapStruct: mapping property: session.getId() to: sessionId(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: session.getId().
+[INFO] -- MapStruct: mapping property: session to: xpEarned(java.lang.Integer).
+[INFO] -- MapStruct: selecting property mapping: java.lang.Integer #calculateXpEarned(session).
+[INFO] -- MapStruct: mapping property: session to: daysRemaining(java.lang.Long).
+[INFO] -- MapStruct: selecting property mapping: java.lang.Long #calculateDaysRemaining(session).
+[INFO] -- MapStruct: mapping property: session to: baseXpAwarded(java.lang.Integer).
+[INFO] -- MapStruct: selecting property mapping: java.lang.Integer #roundBaseXp(session).
+[INFO] -- MapStruct: mapping property: session to: pendingXp(java.lang.Integer).
+[INFO] -- MapStruct: selecting property mapping: java.lang.Integer #roundPendingXp(session).
+[INFO] -- MapStruct: mapping property: session.getRecipeTitle() to: recipeTitle(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: session.getRecipeTitle().
+[INFO] -- MapStruct: mapping property: session.getCoverImageUrl() to: coverImageUrl(java.util.List<java.lang.String>).
+[INFO] -- MapStruct: selecting property mapping: session.getCoverImageUrl().
+[INFO] -- MapStruct: mapping property: session.getRecipeId() to: recipeId(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: session.getRecipeId().
+[INFO] -- MapStruct: mapping property: session.getStatus() to: status(com.chefkix.culinary.common.enums.SessionStatus).
+[INFO] -- MapStruct: selecting property mapping: session.getStatus().
+[INFO] -- MapStruct: mapping property: session.getStartedAt() to: startedAt(java.time.LocalDateTime).
+[INFO] -- MapStruct: selecting property mapping: session.getStartedAt().
+[INFO] -- MapStruct: mapping property: session.getCompletedAt() to: completedAt(java.time.LocalDateTime).
+[INFO] -- MapStruct: selecting property mapping: session.getCompletedAt().
+[INFO] -- MapStruct: mapping property: session.getPostId() to: postId(java.lang.String).
+[INFO] -- MapStruct: selecting property mapping: session.getPostId().
+[INFO] -- MapStruct: mapping property: session.getPostDeadline() to: postDeadline(java.time.LocalDateTime).
+[INFO] -- MapStruct: selecting property mapping: session.getPostDeadline().
+[INFO] /work/culinary/src/main/java/com/chefkix/culinary/common/service/UploadImageFileImpl.java: /work/culinary/src/main/java/com/chefkix/culinary/common/service/UploadImageFileImpl.java uses unchecked or unsafe operations.
+[INFO] /work/culinary/src/main/java/com/chefkix/culinary/common/service/UploadImageFileImpl.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ culinary ---
+[INFO] Copying 2 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ culinary ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 84 source files with javac [debug target 21] to target/test-classes
+[WARNING] The following options were not recognized by any processor: '[mapstruct.verbose, mapstruct.defaultComponentModel]'
+[INFO] /work/culinary/src/test/java/com/chefkix/culinary/common/scheduled/PostDeadlineSchedulerTest.java: Some input files use unchecked or unsafe operations.
+[INFO] /work/culinary/src/test/java/com/chefkix/culinary/common/scheduled/PostDeadlineSchedulerTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ culinary ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.chefkix.culinary.features.knowledge.controller.IngredientPolicyControllerTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/root/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.8/byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.345 s -- in com.chefkix.culinary.features.knowledge.controller.IngredientPolicyControllerTest
+[INFO] Running com.chefkix.culinary.features.knowledge.product.FoodbIngredientIdentityCatalogTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.272 s -- in com.chefkix.culinary.features.knowledge.product.FoodbIngredientIdentityCatalogTest
+[INFO] Running com.chefkix.culinary.features.knowledge.service.IngredientPolicyContextResolverTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.314 s -- in com.chefkix.culinary.features.knowledge.service.IngredientPolicyContextResolverTest
+[INFO] Running com.chefkix.culinary.features.knowledge.service.IngredientPolicyGatewayTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.927 s -- in com.chefkix.culinary.features.knowledge.service.IngredientPolicyGatewayTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 31, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for ChefKix Monolith 1.0.0-SNAPSHOT:
+[INFO] 
+[INFO] ChefKix Monolith ................................... SUCCESS [  0.009 s]
+[INFO] ChefKix - Shared ................................... SUCCESS [ 17.702 s]
+[INFO] ChefKix - Identity API ............................. SUCCESS [  2.840 s]
+[INFO] ChefKix - Culinary API ............................. SUCCESS [  2.218 s]
+[INFO] ChefKix - Social API ............................... SUCCESS [  1.766 s]
+[INFO] ChefKix - Culinary ................................. SUCCESS [01:55 min]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  02:21 min
+[INFO] Finished at: 2027-01-01T16:59:18Z
+[INFO] ------------------------------------------------------------------------

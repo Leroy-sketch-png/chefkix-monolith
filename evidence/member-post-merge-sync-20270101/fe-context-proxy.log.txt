@@ -1,0 +1,8 @@
+PASS src/lib/__tests__/usda-foundation-boundaries.test.ts (12.469 s)
+PASS src/components/cooking/__tests__/cook-now-graph-first.test.tsx (5.739 s)
+PASS src/app/api/v1/[...aiPath]/__tests__/route.test.ts
+
+Test Suites: 3 passed, 3 total
+Tests:       4 skipped, 75 passed, 79 total
+Snapshots:   0 total
+Time:        24.437 s

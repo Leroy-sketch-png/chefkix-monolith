@@ -1,0 +1,8 @@
+PASS src/components/recipe/__tests__/usda-reference-integrity.test.tsx
+PASS src/components/recipe/__tests__/usda-foundation-inline-difference.test.tsx
+PASS src/components/recipe/__tests__/usda-acceptance-boundaries.test.tsx
+
+Test Suites: 3 passed, 3 total
+Tests:       21 passed, 21 total
+Snapshots:   0 total
+Time:        11.408 s, estimated 12 s

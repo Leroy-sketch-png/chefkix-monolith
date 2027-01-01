@@ -1,0 +1,105 @@
+{
+  "recordedAtUtc": "2027-01-01T17:14:41.635230+00:00",
+  "scope": "Post-merge code verification; not a browser acceptance or deployment run",
+  "codeRevisions": [
+    {
+      "repo": "chefkix-ai-service",
+      "branch": "main",
+      "commit": "429a771797c46c10bd83cccd3f8ff2e3e3df6b92",
+      "remoteMatches": true,
+      "clean": true
+    },
+    {
+      "repo": "chefkix-monolith",
+      "branch": "master",
+      "commit": "97885e4466cacd98c2836b2ea69f15c1c0f6a92c",
+      "remoteMatches": true,
+      "clean": true
+    },
+    {
+      "repo": "chefkix-fe",
+      "branch": "main",
+      "commit": "a0bd2bfd504e0116f839d4ac9ae4c9b8d7c841d4",
+      "remoteMatches": true,
+      "clean": true
+    },
+    {
+      "repo": "chefkix-infrastructure",
+      "branch": "master",
+      "commit": "8c550b68f6b177073a872b1c4c3f8148d11d5652",
+      "remoteMatches": true,
+      "clean": true
+    }
+  ],
+  "tests": {
+    "typescript": {
+      "exitCode": 0,
+      "diagnostics": 0
+    },
+    "frontendBroadBeforeExpectationUpdate": {
+      "exitCode": 1,
+      "suitesPassed": 82,
+      "suitesFailed": 1,
+      "suitesSkipped": 1,
+      "passed": 756,
+      "failed": 1,
+      "skipped": 7,
+      "failedCase": "usda-reference-integrity: old whole-table withholding expectation"
+    },
+    "frontendUsdaAfterExpectationUpdate": {
+      "exitCode": 0,
+      "suitesPassed": 3,
+      "passed": 21
+    },
+    "frontendContextProxyAndBoundaries": {
+      "exitCode": 0,
+      "suitesPassed": 3,
+      "passed": 75,
+      "skipped": 4
+    },
+    "aiRegression": {
+      "exitCode": 0,
+      "passed": 376
+    },
+    "javaKnowledge": {
+      "exitCode": 0,
+      "passed": 31,
+      "build": "SUCCESS"
+    }
+  },
+  "historicalLocalGatePacket": {
+    "path": "../member-gates-local-20270101/SHA256SUMS.json",
+    "checkedHashes": 41,
+    "mismatches": 0,
+    "rerunByThisMerge": false
+  },
+  "deploymentChanged": false,
+  "databaseChanged": false,
+  "compactDialogDefaultEnabled": false,
+  "logs": {
+    "fe-regression.log.txt": {
+      "sha256": "f748279a1b11d39b9bb5e0cf041ef768b1c8ebc498c3637cd65d3ccc4f34585a",
+      "bytes": 24123
+    },
+    "fe-usda-integrity.log.txt": {
+      "sha256": "fe9c09cc93c9c5f07bc1d7ddf1e62fe491034cc8d1fa892f7ee3c819e87faac3",
+      "bytes": 356
+    },
+    "fe-context-proxy.log.txt": {
+      "sha256": "ad0c0457bc35cbb955a958186f2f4b378f48907e48883912a16f66e989d99282",
+      "bytes": 330
+    },
+    "fe-typecheck.log.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "ai-regression.log.txt": {
+      "sha256": "de99fd046012406594ce8ae9de46e8adf8a1ab9ed73704b658a8eec33cb4207c",
+      "bytes": 3754
+    },
+    "monolith-tests.log.txt": {
+      "sha256": "3a028d2e687c8a88d3019e99cd78b7db1eae0a295e4054782b7aa4a472407d07",
+      "bytes": 73737
+    }
+  }
+}

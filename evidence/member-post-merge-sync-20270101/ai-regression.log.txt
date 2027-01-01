@@ -1,0 +1,51 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.17, pytest-9.2.0, pluggy-1.7.0
+cachedir: /qa/pytest-cache
+rootdir: /work
+configfile: pyproject.toml
+plugins: cov-7.1.0, asyncio-1.5.0, anyio-4.14.2
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 376 items
+
+tests/test_cook_context_suggestions.py ..........................        [  6%]
+tests/test_ingredient_policy.py .........................                [ 13%]
+tests/test_allergen_clarification.py ..........                          [ 16%]
+tests/test_graph_preflight_app_composition.py .................          [ 20%]
+tests/test_allergen_assessment_contract.py ........                      [ 22%]
+tests/test_allergen_ingredients.py .........                             [ 25%]
+tests/test_allergen_safety.py ...                                        [ 26%]
+tests/test_allergen_safety_unit.py .............................         [ 33%]
+tests/test_allergen_jurisdiction_matrix.py ........................      [ 40%]
+tests/test_deterministic_guidance.py ................................... [ 49%]
+                                                                         [ 49%]
+tests/test_evidence_guidance_v3.py ..............                        [ 53%]
+tests/test_confirmed_food_roles.py .                                     [ 53%]
+tests/test_ingredient_graph_store.py .....                               [ 54%]
+tests/test_source_identity_resolution.py ................                [ 59%]
+tests/test_substitution_calibration_receipt_v2.py ..............         [ 62%]
+tests/test_substitution_calibration_bundle_v2.py ...................     [ 67%]
+tests/test_pantry_graph_preflight_route.py ............................. [ 75%]
+.....                                                                    [ 76%]
+tests/test_pantry_log_privacy.py ...                                     [ 77%]
+tests/test_cook_substitution_failover.py ..............                  [ 81%]
+tests/test_screened_pantry_fallback.py ................................. [ 90%]
+.....................................                                    [100%]
+
+=============================== warnings summary ===============================
+../usr/local/lib/python3.11/site-packages/anyio/pytest_plugin.py:14
+  /usr/local/lib/python3.11/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+../usr/local/lib/python3.11/site-packages/google/api_core/_python_version_support.py:273
+  /usr/local/lib/python3.11/site-packages/google/api_core/_python_version_support.py:273: FutureWarning: You are using a Python version (3.11.17) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.api_core past that date.
+    warnings.warn(message, FutureWarning)
+
+../usr/local/lib/python3.11/site-packages/fastapi/testclient.py:1
+  /usr/local/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================== 376 passed, 3 warnings in 83.61s (0:01:23) ==================

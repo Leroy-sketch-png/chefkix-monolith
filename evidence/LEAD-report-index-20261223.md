@@ -1,6 +1,6 @@
 # Bàn giao LEAD — các báo cáo quan trọng
 
-Đọc theo thứ tự dưới đây. Báo cáo đầu tiên là trạng thái sau sửa; các báo cáo còn lại giữ kết quả lịch sử và nguồn gốc bằng chứng.
+Đọc [trạng thái sau merge 01/01/2027](member-post-merge-sync-20270101/README.md) và [MEMBER backlog hiện hành](../BACKLOG_MEMBER.md) trước. Các báo cáo trong bảng dưới giữ pin, kết quả lịch sử và nguồn gốc bằng chứng của ngày được ghi; không coi chúng là nghiệm thu release sau merge.
 
 | Thứ tự | Báo cáo | Nội dung và cách sử dụng |
 | --- | --- | --- |

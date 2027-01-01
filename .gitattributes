@@ -20,3 +20,6 @@
 
 # Preserve byte-level hashes in the local acceptance evidence packet.
 /evidence/member-gates-local-20270101/** -text whitespace=cr-at-eol
+
+# Preserve original diagnostic bytes referenced by the post-merge verification receipt.
+/evidence/member-post-merge-sync-20270101/*.log.txt -text whitespace=-blank-at-eol,cr-at-eol
