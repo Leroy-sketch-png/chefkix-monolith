@@ -1,9 +1,9 @@
 package com.chefkix.culinary.features.recipe.service;
 
 import com.chefkix.culinary.features.knowledge.product.ChefKixIngredientIdentityCatalog;
+import com.chefkix.culinary.features.knowledge.product.FoodbIngredientIdentityCatalog;
 import com.chefkix.culinary.features.knowledge.product.NativeIngredientIdentityCatalog;
 import com.chefkix.culinary.features.knowledge.product.LocalCulinaryVocabulary;
-import com.chefkix.culinary.features.knowledge.product.FoodbIngredientIdentityCatalog;
 import com.chefkix.culinary.features.recipe.entity.IngredientIdentity;
 
 import java.util.Locale;
@@ -19,7 +19,8 @@ public final class RecipeIngredientIdentityResolver {
         var resolution = ChefKixIngredientIdentityCatalog.resolveGraphName(name);
         var identity = resolution.identity();
         var form = resolution.form();
-        var source = FoodbIngredientIdentityCatalog.resolve(name).orElse(null);
+        var source = resolution.kind() == ChefKixIngredientIdentityCatalog.ResolutionKind.CANONICAL
+                ? FoodbIngredientIdentityCatalog.resolve(name).orElse(null) : null;
         var nativeIdentity = NativeIngredientIdentityCatalog.resolve(name).orElse(null);
         var localIdentity = LocalCulinaryVocabulary.resolve(name).orElse(null);
         return IngredientIdentity.builder()
@@ -33,9 +34,12 @@ public final class RecipeIngredientIdentityResolver {
                 .nativeGraphNodeId(nativeIdentity == null ? null : nativeIdentity.canonicalId())
                 .chefkixIdentityId(identity != null ? identity.id()
                         : form != null ? form.parentIngredientId() : null)
-                .foodbFoodId(source != null ? source.foodId() : null)
-                .foodbOfficialName(source != null ? source.officialName() : null)
-                .foodbPublicId(source != null ? source.publicId() : null)
+                .foodbFoodId(resolution.kind() == ChefKixIngredientIdentityCatalog.ResolutionKind.CANONICAL
+                        && source != null ? source.foodId() : null)
+                .foodbOfficialName(resolution.kind() == ChefKixIngredientIdentityCatalog.ResolutionKind.CANONICAL
+                        && source != null ? source.officialName() : null)
+                .foodbPublicId(resolution.kind() == ChefKixIngredientIdentityCatalog.ResolutionKind.CANONICAL
+                        && source != null ? source.publicId() : null)
                 .build();
     }
 }

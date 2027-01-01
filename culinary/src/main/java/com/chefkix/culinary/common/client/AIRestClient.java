@@ -29,6 +29,7 @@ import java.util.Map;
 public class AIRestClient {
 
     private final WebClient webClient;
+    private final WebClient ingredientPolicyClient;
 
     public AIRestClient(
             @Value("${app.services.ai-url:http://localhost:8000}") String aiUrl,
@@ -45,8 +46,24 @@ public class AIRestClient {
             builder.defaultHeader("X-AI-Service-Key", aiApiKey);
         }
         this.webClient = builder.build();
+        // Up to 100 bounded candidates include source-backed group details.
+        // Keep this larger response allowance confined to the policy endpoint.
+        this.ingredientPolicyClient = this.webClient.mutate()
+                .codecs(codecs -> codecs.defaultCodecs().maxInMemorySize(4 * 1024 * 1024))
+                .build();
     }
 
+
+    public Map<String, Object> evaluateIngredientPolicy(Map<String, Object> request) {
+        AIServiceResponse<Map<String, Object>> wrapper = ingredientPolicyClient.post()
+                .uri("/api/v1/ingredient-policy/evaluate")
+                .contentType(MediaType.APPLICATION_JSON).bodyValue(request).retrieve()
+                .bodyToMono(new ParameterizedTypeReference<AIServiceResponse<Map<String, Object>>>() {})
+                .block(Duration.ofSeconds(20));
+        if (wrapper == null || !wrapper.isSuccess() || wrapper.getData() == null)
+            throw new AppException(ErrorCode.AI_SERVICE_UNAVAILABLE);
+        return wrapper.getData();
+    }
 
     public AIProcessResponse processRecipe(AIProcessRequest request) {
         log.debug("Calling AI service: POST /api/v1/process_recipe");

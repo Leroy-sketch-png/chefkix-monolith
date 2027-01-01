@@ -1,0 +1,3167 @@
+{
+  "version": 3,
+  "aliases": {
+    "butter": [
+      "butter",
+      "bơ sữa"
+    ],
+    "coconut oil": [
+      "coconut oil",
+      "dầu dừa",
+      "melted coconut oil",
+      "coconut oil, melted"
+    ],
+    "olive oil": [
+      "olive oil",
+      "dầu ô liu"
+    ],
+    "leeks": [
+      "leeks",
+      "leek",
+      "tỏi tây"
+    ],
+    "shallots": [
+      "shallots",
+      "shallot",
+      "hành tím"
+    ],
+    "parmesan": [
+      "parmesan",
+      "parmesan cheese"
+    ],
+    "black pepper": [
+      "black pepper",
+      "tiêu đen"
+    ],
+    "white pepper": [
+      "white pepper",
+      "tiêu trắng"
+    ],
+    "onion": [
+      "onion",
+      "onions",
+      "garden onion",
+      "hành tây"
+    ],
+    "tomato": [
+      "tomato",
+      "tomatoes",
+      "garden tomato",
+      "cà chua"
+    ],
+    "garlic": [
+      "garlic",
+      "tỏi",
+      "garlic clove",
+      "garlic cloves",
+      "fresh garlic",
+      "minced garlic"
+    ],
+    "garlic powder": [
+      "garlic powder",
+      "powdered garlic",
+      "bột tỏi"
+    ],
+    "ginger": [
+      "ginger",
+      "ginger root",
+      "gừng"
+    ],
+    "ground ginger": [
+      "ground ginger",
+      "ginger powder",
+      "bột gừng"
+    ],
+    "eggs": [
+      "eggs",
+      "egg",
+      "trứng"
+    ],
+    "flour": [
+      "flour",
+      "all-purpose flour",
+      "all purpose flour"
+    ],
+    "breadcrumbs": [
+      "breadcrumbs",
+      "bread crumbs"
+    ],
+    "heavy cream": [
+      "heavy cream",
+      "heavy whipping cream"
+    ],
+    "maple syrup": [
+      "maple syrup",
+      "syrup, maple"
+    ],
+    "ghee": [
+      "ghee",
+      "clarified butter"
+    ],
+    "cilantro": [
+      "cilantro",
+      "coriander leaves",
+      "lá ngò"
+    ],
+    "soy sauce": [
+      "soy sauce",
+      "soya sauce",
+      "nước tương"
+    ],
+    "rice noodles": [
+      "rice noodles",
+      "rice noodle",
+      "bún gạo"
+    ],
+    "worcestershire sauce": [
+      "worcestershire sauce",
+      "worcestershire"
+    ],
+    "honey": [
+      "honey",
+      "mật ong"
+    ],
+    "milk": [
+      "milk",
+      "sữa"
+    ],
+    "sugar": [
+      "sugar",
+      "đường"
+    ],
+    "salt": [
+      "salt",
+      "muối"
+    ],
+    "quinoa": [
+      "quinoa",
+      "hạt quinoa"
+    ],
+    "white vinegar": [
+      "white vinegar",
+      "distilled vinegar"
+    ],
+    "fish sauce": [
+      "fish sauce",
+      "nước mắm"
+    ],
+    "canned tomatoes": [
+      "canned tomatoes",
+      "canned tomato"
+    ],
+    "plain yogurt": [
+      "plain yogurt",
+      "plain yoghurt"
+    ],
+    "greek yogurt": [
+      "greek yogurt",
+      "greek yoghurt"
+    ],
+    "sun-dried tomatoes": [
+      "sun-dried tomatoes",
+      "sun dried tomatoes",
+      "sun-dried tomato"
+    ],
+    "coconut flour": [
+      "coconut flour",
+      "bột dừa"
+    ],
+    "almond flour": [
+      "almond flour",
+      "bột hạnh nhân"
+    ]
+  },
+  "foodb": {
+    "leeks": {
+      "id": 7,
+      "basis": "Leeks is the plural of source Leek; Allium porrum.",
+      "aliases": [
+        "leeks",
+        "leek",
+        "tỏi tây"
+      ]
+    },
+    "shallots": {
+      "id": 243,
+      "basis": "Shallots is the plural of source Shallot; Allium ascalonicum.",
+      "aliases": [
+        "shallots",
+        "shallot",
+        "hành tím"
+      ]
+    },
+    "parmesan": {
+      "id": 968,
+      "basis": "Source name Parmesan cheese explicitly identifies Parmesan.",
+      "aliases": [
+        "parmesan",
+        "parmesan cheese"
+      ]
+    },
+    "black pepper": {
+      "id": 139,
+      "basis": "Source Pepper (Spice), Piper nigrum; source description explicitly identifies Black pepper.",
+      "aliases": [
+        "black pepper",
+        "tiêu đen"
+      ]
+    },
+    "onion": {
+      "id": 6,
+      "basis": "Source Garden onion is Allium cepa; source description also names common/bulb onion.",
+      "aliases": [
+        "onion",
+        "onions",
+        "garden onion",
+        "hành tây"
+      ]
+    },
+    "tomato": {
+      "id": 171,
+      "basis": "Source Garden tomato is Solanum lycopersicum; source description explicitly identifies tomato.",
+      "aliases": [
+        "tomato",
+        "tomatoes",
+        "garden tomato",
+        "cà chua"
+      ]
+    },
+    "milk": {
+      "id": 632,
+      "acceptCanonical": false,
+      "aliases": [
+        "cow milk",
+        "cow's milk",
+        "sữa bò"
+      ],
+      "basis": "Cow origin must be explicit; generic milk stays unresolved."
+    },
+    "lime": {
+      "id": 53,
+      "acceptCanonical": false,
+      "aliases": [
+        "key lime",
+        "mexican lime",
+        "west indian lime"
+      ],
+      "basis": "Food 53 describes Key lime (Citrus aurantiifolia), not every lime. Generic lime and Persian lime must not inherit this ID."
+    },
+    "flour": {
+      "id": 825,
+      "aliases": [
+        "flour"
+      ],
+      "basis": "Category-level Flour identity only. All-purpose flour must use a reviewed exact original form; it does not inherit this broad Food ID."
+    }
+  },
+  "usda": {
+    "almond flour": {
+      "references": [
+        {
+          "source": "foundation",
+          "id": 2261420
+        }
+      ],
+      "automaticId": 2261420,
+      "chefkixId": "CKI-0001",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "almond meal": {
+      "references": [
+        {
+          "source": "branded",
+          "id": 2608915,
+          "requiresConfirmation": true
+        },
+        {
+          "source": "branded",
+          "id": 384829,
+          "requiresConfirmation": true
+        }
+      ],
+      "chefkixId": "CKI-0002",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g. Có thêm almond meal nguyên vỏ FDC 2608915, rõ hơn tham chiếu almond flour.",
+      "resolution": "reference"
+    },
+    "almond milk": {
+      "references": [
+        {
+          "source": "foundation",
+          "id": 2257045
+        },
+        {
+          "source": "foundation",
+          "id": 1999631
+        }
+      ],
+      "chefkixId": "CKI-0003",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "applesauce": {
+      "references": [
+        {
+          "source": "foundation",
+          "id": 2346414
+        }
+      ],
+      "chefkixId": "CKI-0004",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "avocado oil": {
+      "references": [
+        {
+          "source": "srLegacy",
+          "id": 173573
+        }
+      ],
+      "automaticId": 173573,
+      "chefkixId": "CKI-0005",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "black pepper": {
+      "references": [
+        {
+          "source": "srLegacy",
+          "id": 170931
+        }
+      ],
+      "automaticId": 170931,
+      "chefkixId": "CKI-0006",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "butter": {
+      "references": [
+        {
+          "source": "foundation",
+          "id": 789828
+        },
+        {
+          "source": "srLegacy",
+          "id": 173410
+        },
+        {
+          "source": "srLegacy",
+          "id": 173430
+        }
+      ],
+      "qualifiedReferences": [
+        {
+          "qualifiers": [
+            "unsalted"
+          ],
+          "id": 173430
+        }
+      ],
+      "chefkixId": "CKI-0008",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "buttermilk": {
+      "references": [
+        {
+          "source": "foundation",
+          "id": 2259792
+        },
+        {
+          "source": "srLegacy",
+          "id": 172225
+        }
+      ],
+      "chefkixId": "CKI-0009",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "canned tomatoes": {
+      "references": [
+        {
+          "source": "foundation",
+          "id": 2685581
+        },
+        {
+          "source": "foundation",
+          "id": 2685582
+        },
+        {
+          "source": "srLegacy",
+          "id": 170138
+        }
+      ],
+      "chefkixId": "CKI-0010",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "chicken": {
+      "references": [
+        {
+          "source": "foundation",
+          "id": 2646170
+        },
+        {
+          "source": "foundation",
+          "id": 2646171
+        },
+        {
+          "source": "srLegacy",
+          "id": 171052
+        }
+      ],
+      "chefkixId": "CKI-0014",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "cilantro": {
+      "references": [
+        {
+          "source": "srLegacy",
+          "id": 169997
+        }
+      ],
+      "chefkixId": "CKI-0015",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "coconut cream": {
+      "references": [
+        {
+          "source": "srLegacy",
+          "id": 170580
+        },
+        {
+          "source": "srLegacy",
+          "id": 170171
+        }
+      ],
+      "chefkixId": "CKI-0017",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "coconut flour": {
+      "references": [
+        {
+          "source": "foundation",
+          "id": 2515382
+        }
+      ],
+      "automaticId": 2515382,
+      "chefkixId": "CKI-0018",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "coconut milk": {
+      "references": [
+        {
+          "source": "srLegacy",
+          "id": 170172
+        },
+        {
+          "source": "srLegacy",
+          "id": 170173
+        },
+        {
+          "source": "srLegacy",
+          "id": 174116
+        }
+      ],
+      "chefkixId": "CKI-0019",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "coconut oil": {
+      "references": [
+        {
+          "source": "foundation",
+          "id": 330458
+        }
+      ],
+      "automaticId": 330458,
+      "chefkixId": "CKI-0020",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "eggs": {
+      "references": [
+        {
+          "source": "srLegacy",
+          "id": 171287
+        },
+        {
+          "source": "srLegacy",
+          "id": 173423
+        }
+      ],
+      "chefkixId": "CKI-0023",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "fish sauce": {
+      "references": [
+        {
+          "source": "srLegacy",
+          "id": 174531
+        }
+      ],
+      "automaticId": 174531,
+      "chefkixId": "CKI-0024",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "flour": {
+      "references": [
+        {
+          "source": "srLegacy",
+          "id": 168894
+        },
+        {
+          "source": "srLegacy",
+          "id": 168893
+        }
+      ],
+      "chefkixId": "CKI-0026",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "garlic": {
+      "references": [
+        {
+          "source": "foundation",
+          "id": 1104647
+        },
+        {
+          "source": "srLegacy",
+          "id": 169230
+        }
+      ],
+      "qualifiedReferences": [
+        {
+          "qualifiers": [
+            "raw"
+          ],
+          "id": 169230
+        }
+      ],
+      "chefkixId": "CKI-0027",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "garlic powder": {
+      "references": [
+        {
+          "source": "srLegacy",
+          "id": 171325
+        }
+      ],
+      "automaticId": 171325,
+      "chefkixId": "CKI-0029",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "ghee": {
+      "references": [
+        {
+          "source": "srLegacy",
+          "id": 171314
+        }
+      ],
+      "automaticId": 171314,
+      "chefkixId": "CKI-0033",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "ginger": {
+      "references": [
+        {
+          "source": "srLegacy",
+          "id": 169231
+        }
+      ],
+      "chefkixId": "CKI-0030",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "greek yogurt": {
+      "references": [
+        {
+          "source": "foundation",
+          "id": 330137
+        },
+        {
+          "source": "srLegacy",
+          "id": 170903
+        }
+      ],
+      "chefkixId": "CKI-0032",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "ground ginger": {
+      "references": [
+        {
+          "source": "srLegacy",
+          "id": 170926
+        }
+      ],
+      "automaticId": 170926,
+      "chefkixId": "CKI-0034",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "heavy cream": {
+      "references": [
+        {
+          "source": "foundation",
+          "id": 2346386
+        },
+        {
+          "source": "srLegacy",
+          "id": 170859
+        }
+      ],
+      "automaticId": 2346386,
+      "chefkixId": "CKI-0035",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "honey": {
+      "references": [
+        {
+          "source": "srLegacy",
+          "id": 169640
+        }
+      ],
+      "automaticId": 169640,
+      "chefkixId": "CKI-0036",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "ketchup": {
+      "references": [
+        {
+          "source": "srLegacy",
+          "id": 168556
+        },
+        {
+          "source": "srLegacy",
+          "id": 169381
+        }
+      ],
+      "chefkixId": "CKI-0037",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "leeks": {
+      "references": [
+        {
+          "source": "foundation",
+          "id": 2727584
+        },
+        {
+          "source": "srLegacy",
+          "id": 169246
+        }
+      ],
+      "chefkixId": "CKI-0038",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "lemon": {
+      "references": [
+        {
+          "source": "srLegacy",
+          "id": 167746
+        }
+      ],
+      "chefkixId": "CKI-0039",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "lemon juice": {
+      "references": [
+        {
+          "source": "srLegacy",
+          "id": 167747
+        },
+        {
+          "source": "srLegacy",
+          "id": 167748
+        }
+      ]
+    },
+    "lime": {
+      "references": [
+        {
+          "source": "srLegacy",
+          "id": 168155
+        }
+      ],
+      "chefkixId": "CKI-0040",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "maple syrup": {
+      "references": [
+        {
+          "source": "srLegacy",
+          "id": 169661
+        }
+      ],
+      "automaticId": 169661,
+      "chefkixId": "CKI-0042",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "milk": {
+      "references": [
+        {
+          "source": "srLegacy",
+          "id": 171265
+        },
+        {
+          "source": "srLegacy",
+          "id": 172217
+        }
+      ],
+      "chefkixId": "CKI-0043",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "oat milk": {
+      "references": [
+        {
+          "source": "foundation",
+          "id": 2257046
+        },
+        {
+          "source": "fndds",
+          "id": 2705412
+        }
+      ],
+      "chefkixId": "CKI-0048",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "olive oil": {
+      "references": [
+        {
+          "source": "foundation",
+          "id": 748608
+        },
+        {
+          "source": "foundation",
+          "id": 1750351
+        },
+        {
+          "source": "srLegacy",
+          "id": 171413
+        }
+      ],
+      "chefkixId": "CKI-0049",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "onion": {
+      "references": [
+        {
+          "source": "srLegacy",
+          "id": 170000
+        },
+        {
+          "source": "foundation",
+          "id": 790577
+        },
+        {
+          "source": "foundation",
+          "id": 1104962
+        }
+      ],
+      "chefkixId": "CKI-0050",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "parmesan": {
+      "references": [
+        {
+          "source": "foundation",
+          "id": 325036
+        },
+        {
+          "source": "srLegacy",
+          "id": 170848
+        }
+      ],
+      "chefkixId": "CKI-0052",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "parsley": {
+      "references": [
+        {
+          "source": "srLegacy",
+          "id": 170416
+        },
+        {
+          "source": "srLegacy",
+          "id": 170486
+        }
+      ],
+      "chefkixId": "CKI-0053",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "pasta": {
+      "references": [
+        {
+          "source": "srLegacy",
+          "id": 169736
+        },
+        {
+          "source": "srLegacy",
+          "id": 168927
+        }
+      ],
+      "chefkixId": "CKI-0054",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "plain yogurt": {
+      "references": [
+        {
+          "source": "foundation",
+          "id": 2647437
+        },
+        {
+          "source": "foundation",
+          "id": 2259793
+        },
+        {
+          "source": "srLegacy",
+          "id": 170886
+        }
+      ],
+      "chefkixId": "CKI-0056",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "quinoa": {
+      "references": [
+        {
+          "source": "srLegacy",
+          "id": 168874
+        },
+        {
+          "source": "srLegacy",
+          "id": 168917
+        }
+      ],
+      "chefkixId": "CKI-0057",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "rice": {
+      "references": [
+        {
+          "source": "srLegacy",
+          "id": 168877
+        },
+        {
+          "source": "srLegacy",
+          "id": 168878
+        }
+      ],
+      "chefkixId": "CKI-0058",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "rice noodles": {
+      "references": [
+        {
+          "source": "srLegacy",
+          "id": 169742
+        },
+        {
+          "source": "srLegacy",
+          "id": 168914
+        }
+      ],
+      "qualifiedReferences": [
+        {
+          "qualifiers": [
+            "dry"
+          ],
+          "id": 169742
+        },
+        {
+          "qualifiers": [
+            "cooked"
+          ],
+          "id": 168914
+        }
+      ],
+      "chefkixId": "CKI-0059",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "salt": {
+      "references": [
+        {
+          "source": "srLegacy",
+          "id": 173468
+        },
+        {
+          "source": "foundation",
+          "id": 746775
+        }
+      ],
+      "chefkixId": "CKI-0061",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "shallots": {
+      "references": [
+        {
+          "source": "foundation",
+          "id": 2727586
+        },
+        {
+          "source": "srLegacy",
+          "id": 170499
+        }
+      ],
+      "chefkixId": "CKI-0062",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "soy sauce": {
+      "references": [
+        {
+          "source": "srLegacy",
+          "id": 174277
+        },
+        {
+          "source": "srLegacy",
+          "id": 174278
+        },
+        {
+          "source": "srLegacy",
+          "id": 172473
+        }
+      ],
+      "chefkixId": "CKI-0063",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "stevia": {
+      "references": [
+        {
+          "source": "srLegacy",
+          "id": 170679
+        }
+      ],
+      "chefkixId": "CKI-0065",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "sugar": {
+      "references": [
+        {
+          "source": "foundation",
+          "id": 746784
+        },
+        {
+          "source": "srLegacy",
+          "id": 169656
+        },
+        {
+          "source": "srLegacy",
+          "id": 168833
+        }
+      ],
+      "chefkixId": "CKI-0066",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "sun-dried tomatoes": {
+      "references": [
+        {
+          "source": "srLegacy",
+          "id": 168567
+        },
+        {
+          "source": "srLegacy",
+          "id": 169384
+        }
+      ],
+      "chefkixId": "CKI-0067",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "tamari": {
+      "references": [
+        {
+          "source": "srLegacy",
+          "id": 174278
+        }
+      ],
+      "automaticId": 174278,
+      "chefkixId": "CKI-0068",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "tofu": {
+      "references": [
+        {
+          "source": "srLegacy",
+          "id": 172475
+        },
+        {
+          "source": "srLegacy",
+          "id": 172476
+        }
+      ],
+      "chefkixId": "CKI-0073",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "tomato": {
+      "references": [
+        {
+          "source": "srLegacy",
+          "id": 170457
+        },
+        {
+          "source": "srLegacy",
+          "id": 170050
+        }
+      ],
+      "chefkixId": "CKI-0070",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "tomato paste": {
+      "references": [
+        {
+          "source": "foundation",
+          "id": 2685580
+        },
+        {
+          "source": "srLegacy",
+          "id": 170459
+        }
+      ],
+      "chefkixId": "CKI-0071",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "turkey": {
+      "references": [
+        {
+          "source": "srLegacy",
+          "id": 171081
+        }
+      ],
+      "chefkixId": "CKI-0074",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "vegetable oil": {
+      "references": [
+        {
+          "source": "srLegacy",
+          "id": 172370
+        },
+        {
+          "source": "srLegacy",
+          "id": 171422
+        }
+      ],
+      "chefkixId": "CKI-0075",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "white pepper": {
+      "references": [
+        {
+          "source": "srLegacy",
+          "id": 170933
+        }
+      ],
+      "automaticId": 170933,
+      "chefkixId": "CKI-0076",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "white vinegar": {
+      "references": [
+        {
+          "source": "srLegacy",
+          "id": 172237
+        }
+      ],
+      "automaticId": 172237,
+      "chefkixId": "CKI-0077",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "worcestershire sauce": {
+      "references": [
+        {
+          "source": "srLegacy",
+          "id": 171610
+        }
+      ],
+      "automaticId": 171610,
+      "chefkixId": "CKI-0078",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "breadcrumbs": {
+      "references": [
+        {
+          "source": "srLegacy",
+          "id": 174928
+        },
+        {
+          "source": "srLegacy",
+          "id": 172806
+        },
+        {
+          "source": "srLegacy",
+          "id": 174924
+        }
+      ],
+      "chefkixId": "CKI-0007",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "crushed crackers": {
+      "references": [
+        {
+          "source": "srLegacy",
+          "id": 172746
+        },
+        {
+          "source": "srLegacy",
+          "id": 175057
+        }
+      ],
+      "chefkixId": "CKI-0022",
+      "coverageNote": "Đã đối chiếu các ID nguồn hiện có. Chọn đúng dạng và cơ sở 100 g.",
+      "resolution": "reference"
+    },
+    "cauliflower rice": {
+      "references": [
+        {
+          "source": "branded",
+          "id": 2664193,
+          "requiresConfirmation": true
+        },
+        {
+          "source": "branded",
+          "id": 2638637,
+          "requiresConfirmation": true
+        }
+      ],
+      "chefkixId": "CKI-0012",
+      "coverageNote": "Có bản ghi sản phẩm phù hợp về loại. Cần chọn đúng công thức/sản phẩm dùng thực tế.",
+      "resolution": "reference"
+    },
+    "coconut aminos": {
+      "references": [
+        {
+          "source": "branded",
+          "id": 2606604,
+          "requiresConfirmation": true
+        },
+        {
+          "source": "branded",
+          "id": 2412517,
+          "requiresConfirmation": true
+        }
+      ],
+      "chefkixId": "CKI-0016",
+      "coverageNote": "Có bản ghi sản phẩm phù hợp về loại. Cần chọn đúng công thức/sản phẩm dùng thực tế.",
+      "resolution": "reference"
+    },
+    "coconut sugar": {
+      "references": [
+        {
+          "source": "branded",
+          "id": 2673988,
+          "requiresConfirmation": true
+        },
+        {
+          "source": "branded",
+          "id": 2476717,
+          "requiresConfirmation": true
+        }
+      ],
+      "chefkixId": "CKI-0021",
+      "coverageNote": "Có bản ghi sản phẩm phù hợp về loại. Cần chọn đúng công thức/sản phẩm dùng thực tế.",
+      "resolution": "reference"
+    },
+    "garlic paste": {
+      "references": [
+        {
+          "source": "branded",
+          "id": 2603033,
+          "requiresConfirmation": true
+        },
+        {
+          "source": "branded",
+          "id": 2390188,
+          "requiresConfirmation": true
+        }
+      ],
+      "chefkixId": "CKI-0028",
+      "coverageNote": "Có bản ghi sản phẩm phù hợp về loại. Cần chọn đúng công thức/sản phẩm dùng thực tế.",
+      "resolution": "reference"
+    },
+    "gluten-free flour blend": {
+      "references": [
+        {
+          "source": "branded",
+          "id": 2636514,
+          "requiresConfirmation": true
+        },
+        {
+          "source": "branded",
+          "id": 2680656,
+          "requiresConfirmation": true
+        }
+      ],
+      "chefkixId": "CKI-0031",
+      "coverageNote": "Có bản ghi sản phẩm phù hợp về loại. Cần chọn đúng công thức/sản phẩm dùng thực tế.",
+      "resolution": "reference"
+    },
+    "liquid aminos": {
+      "references": [
+        {
+          "source": "branded",
+          "id": 2422263,
+          "requiresConfirmation": true
+        }
+      ],
+      "chefkixId": "CKI-0041",
+      "coverageNote": "Có bản ghi sản phẩm phù hợp về loại. Cần chọn đúng công thức/sản phẩm dùng thực tế. Bản ghi này thiếu sắt trong sáu trường đang xét.",
+      "resolution": "reference"
+    },
+    "nutritional yeast": {
+      "references": [
+        {
+          "source": "branded",
+          "id": 2553098,
+          "requiresConfirmation": true
+        },
+        {
+          "source": "branded",
+          "id": 2486564,
+          "requiresConfirmation": true
+        }
+      ],
+      "chefkixId": "CKI-0046",
+      "coverageNote": "Có bản ghi sản phẩm phù hợp về loại. Cần chọn đúng công thức/sản phẩm dùng thực tế.",
+      "resolution": "reference"
+    },
+    "panko": {
+      "references": [
+        {
+          "source": "branded",
+          "id": 1862715,
+          "requiresConfirmation": true
+        },
+        {
+          "source": "branded",
+          "id": 2670128,
+          "requiresConfirmation": true
+        }
+      ],
+      "chefkixId": "CKI-0051",
+      "coverageNote": "Có bản ghi sản phẩm phù hợp về loại. Cần chọn đúng công thức/sản phẩm dùng thực tế.",
+      "resolution": "reference"
+    },
+    "pecorino romano": {
+      "references": [
+        {
+          "source": "branded",
+          "id": 362372,
+          "requiresConfirmation": true
+        },
+        {
+          "source": "branded",
+          "id": 2673188,
+          "requiresConfirmation": true
+        }
+      ],
+      "chefkixId": "CKI-0055",
+      "coverageNote": "Có bản ghi sản phẩm phù hợp về loại. Cần chọn đúng công thức/sản phẩm dùng thực tế.",
+      "resolution": "reference"
+    },
+    "roasted red peppers": {
+      "references": [
+        {
+          "source": "branded",
+          "id": 2642498,
+          "requiresConfirmation": true
+        },
+        {
+          "source": "branded",
+          "id": 2622845,
+          "requiresConfirmation": true
+        }
+      ],
+      "chefkixId": "CKI-0060",
+      "coverageNote": "Có bản ghi sản phẩm phù hợp về loại. Cần chọn đúng công thức/sản phẩm dùng thực tế.",
+      "resolution": "reference"
+    },
+    "zucchini noodles": {
+      "references": [
+        {
+          "source": "branded",
+          "id": 2437190,
+          "requiresConfirmation": true
+        },
+        {
+          "source": "branded",
+          "id": 2605226,
+          "requiresConfirmation": true
+        }
+      ],
+      "chefkixId": "CKI-0079",
+      "coverageNote": "Có bản ghi sản phẩm phù hợp về loại. Cần chọn đúng công thức/sản phẩm dùng thực tế.",
+      "resolution": "reference"
+    },
+    "cashew cream": {
+      "references": [],
+      "chefkixId": "CKI-0011",
+      "coverageNote": "Có dữ liệu hạt điều. Seed chưa có tỷ lệ nước và khối lượng sau ngâm/xay.",
+      "resolution": "recipe"
+    },
+    "chia eggs": {
+      "references": [],
+      "chefkixId": "CKI-0013",
+      "coverageNote": "Seed có 1 tbsp chia + 3 tbsp nước. Cần quy đổi đúng gram và khối lượng mẻ.",
+      "resolution": "recipe"
+    },
+    "flax eggs": {
+      "references": [],
+      "chefkixId": "CKI-0025",
+      "coverageNote": "Seed có 1 tbsp flax + 3 tbsp nước. Cần xác nhận dạng hạt và khối lượng gram.",
+      "resolution": "recipe"
+    },
+    "milk + lemon juice": {
+      "references": [],
+      "chefkixId": "CKI-0044",
+      "coverageNote": "Seed có 1 cup sữa + 1 tbsp chanh. Cần chọn loại sữa và dạng nước chanh.",
+      "resolution": "recipe"
+    },
+    "milk + vinegar": {
+      "references": [],
+      "chefkixId": "CKI-0045",
+      "coverageNote": "Seed có 1 cup sữa + 1 tbsp giấm trắng. Cần chọn loại sữa và dạng giấm.",
+      "resolution": "recipe"
+    },
+    "oat cream": {
+      "references": [],
+      "chefkixId": "CKI-0047",
+      "coverageNote": "Có dữ liệu yến mạch; oat creamer là sản phẩm liên quan. Seed chưa có công thức cụ thể.",
+      "resolution": "recipe"
+    },
+    "soy sauce + lime": {
+      "references": [],
+      "chefkixId": "CKI-0064",
+      "coverageNote": "Có dữ liệu hai thành phần. Seed chưa ghi tỷ lệ phối trộn.",
+      "resolution": "recipe"
+    },
+    "thai basil": {
+      "references": [],
+      "chefkixId": "CKI-0069",
+      "coverageNote": "Đã thấy món có Thai basil, chưa thấy hồ sơ riêng của rau Thai basil. Basil chung là tham chiếu họ hàng.",
+      "resolution": "related_only",
+      "baseReferences": [
+        {
+          "source": "srLegacy",
+          "id": 172232
+        }
+      ]
+    },
+    "tomato sauce (reduced)": {
+      "references": [],
+      "chefkixId": "CKI-0072",
+      "coverageNote": "Có sốt cà chua nền, cần mức mất nước/khối lượng sau cô. Reduced sodium là nghĩa khác.",
+      "resolution": "requires_yield",
+      "baseReferences": [
+        {
+          "source": "srLegacy",
+          "id": 170054
+        }
+      ]
+    }
+  },
+  "mixtures": {
+    "flax eggs": [
+      "flaxseed",
+      "water"
+    ],
+    "chia eggs": [
+      "chia seeds",
+      "water"
+    ],
+    "milk + lemon juice": [
+      "milk",
+      "lemon juice"
+    ],
+    "milk + vinegar": [
+      "milk",
+      "vinegar"
+    ],
+    "soy sauce + lime": [
+      "soy sauce",
+      "lime juice"
+    ],
+    "cashew cream": [
+      "cashews",
+      "water"
+    ],
+    "oat cream": [
+      "oats",
+      "water"
+    ]
+  },
+  "recipes": {
+    "flax eggs": {
+      "quantitySource": "KnowledgeGraphSeeder.java",
+      "components": [
+        {
+          "name": "flaxseed",
+          "quantity": {
+            "amount": 1,
+            "unit": "tbsp"
+          },
+          "references": [
+            {
+              "source": "srLegacy",
+              "id": 169414
+            }
+          ]
+        },
+        {
+          "name": "water",
+          "quantity": {
+            "amount": 3,
+            "unit": "tbsp"
+          },
+          "references": [
+            {
+              "source": "srLegacy",
+              "id": 173647
+            }
+          ]
+        }
+      ]
+    },
+    "chia eggs": {
+      "quantitySource": "KnowledgeGraphSeeder.java",
+      "components": [
+        {
+          "name": "chia seeds",
+          "quantity": {
+            "amount": 1,
+            "unit": "tbsp"
+          },
+          "references": [
+            {
+              "source": "srLegacy",
+              "id": 170554
+            }
+          ]
+        },
+        {
+          "name": "water",
+          "quantity": {
+            "amount": 3,
+            "unit": "tbsp"
+          },
+          "references": [
+            {
+              "source": "srLegacy",
+              "id": 173647
+            }
+          ]
+        }
+      ]
+    },
+    "milk + lemon juice": {
+      "quantitySource": "KnowledgeGraphSeeder.java",
+      "components": [
+        {
+          "name": "milk",
+          "quantity": {
+            "amount": 1,
+            "unit": "cup"
+          },
+          "references": [
+            {
+              "source": "srLegacy",
+              "id": 171265
+            },
+            {
+              "source": "srLegacy",
+              "id": 172217
+            }
+          ]
+        },
+        {
+          "name": "lemon juice",
+          "quantity": {
+            "amount": 1,
+            "unit": "tbsp"
+          },
+          "references": [
+            {
+              "source": "srLegacy",
+              "id": 167747
+            }
+          ]
+        }
+      ]
+    },
+    "milk + vinegar": {
+      "quantitySource": "KnowledgeGraphSeeder.java",
+      "components": [
+        {
+          "name": "milk",
+          "quantity": {
+            "amount": 1,
+            "unit": "cup"
+          },
+          "references": [
+            {
+              "source": "srLegacy",
+              "id": 171265
+            },
+            {
+              "source": "srLegacy",
+              "id": 172217
+            }
+          ]
+        },
+        {
+          "name": "vinegar",
+          "quantity": {
+            "amount": 1,
+            "unit": "tbsp"
+          },
+          "references": [
+            {
+              "source": "srLegacy",
+              "id": 172237
+            }
+          ]
+        }
+      ]
+    },
+    "cashew cream": {
+      "quantitySource": null,
+      "components": [
+        {
+          "name": "cashews",
+          "quantity": null,
+          "references": [
+            {
+              "source": "srLegacy",
+              "id": 170162
+            }
+          ]
+        },
+        {
+          "name": "water",
+          "quantity": null,
+          "references": [
+            {
+              "source": "srLegacy",
+              "id": 173647
+            }
+          ]
+        }
+      ]
+    },
+    "oat cream": {
+      "quantitySource": null,
+      "components": [
+        {
+          "name": "oats",
+          "quantity": null,
+          "references": [
+            {
+              "source": "srLegacy",
+              "id": 169705
+            }
+          ]
+        },
+        {
+          "name": "water",
+          "quantity": null,
+          "references": [
+            {
+              "source": "srLegacy",
+              "id": 173647
+            }
+          ]
+        }
+      ]
+    },
+    "soy sauce + lime": {
+      "quantitySource": null,
+      "components": [
+        {
+          "name": "soy sauce",
+          "quantity": null,
+          "references": [
+            {
+              "source": "srLegacy",
+              "id": 174277
+            },
+            {
+              "source": "srLegacy",
+              "id": 174278
+            }
+          ]
+        },
+        {
+          "name": "lime juice",
+          "quantity": null,
+          "references": [
+            {
+              "source": "srLegacy",
+              "id": 168156
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "foodbForms": [
+    {
+      "ingredient": "applesauce",
+      "foodId": 105,
+      "originalName": "Applesauce, canned, sweetened, with salt",
+      "part": null,
+      "preparation": null
+    },
+    {
+      "ingredient": "breadcrumbs",
+      "foodId": 832,
+      "originalName": "Bread crumbs, dry, grated, plain",
+      "part": null,
+      "preparation": "dried or powder"
+    },
+    {
+      "ingredient": "breadcrumbs",
+      "foodId": 832,
+      "originalName": "Bread crumbs, dry, grated, seasoned",
+      "part": null,
+      "preparation": "dried or powder"
+    },
+    {
+      "ingredient": "canned tomatoes",
+      "foodId": 171,
+      "originalName": "Tomato, peeled, canned",
+      "part": null,
+      "preparation": null
+    },
+    {
+      "ingredient": "canned tomatoes",
+      "foodId": 171,
+      "originalName": "Tomatoes, crushed, canned",
+      "part": null,
+      "preparation": null
+    },
+    {
+      "ingredient": "cilantro",
+      "foodId": 61,
+      "originalName": "Coriander (cilantro) leaves, raw",
+      "part": null,
+      "preparation": "raw"
+    },
+    {
+      "ingredient": "coconut cream",
+      "foodId": 341,
+      "originalName": "Nuts, coconut cream, raw (liquid expressed from grated meat)",
+      "part": null,
+      "preparation": "raw"
+    },
+    {
+      "ingredient": "coconut cream",
+      "foodId": 341,
+      "originalName": "Nuts, coconut cream, canned, sweetened",
+      "part": null,
+      "preparation": null
+    },
+    {
+      "ingredient": "fish sauce",
+      "foodId": 665,
+      "originalName": "Sauce, fish, ready-to-serve",
+      "part": null,
+      "preparation": null
+    },
+    {
+      "ingredient": "garlic powder",
+      "foodId": 8,
+      "originalName": "Garlic, dried, powder",
+      "part": null,
+      "preparation": "dried or powder"
+    },
+    {
+      "ingredient": "garlic powder",
+      "foodId": 8,
+      "originalName": "Spices, garlic powder",
+      "part": null,
+      "preparation": "dried or powder"
+    },
+    {
+      "ingredient": "garlic powder",
+      "foodId": 8,
+      "originalName": "Garlic, dried, powder",
+      "part": null,
+      "preparation": "raw, powder"
+    },
+    {
+      "ingredient": "ground ginger",
+      "foodId": 206,
+      "originalName": "Spices, ginger, ground",
+      "part": null,
+      "preparation": "dried or powder"
+    },
+    {
+      "ingredient": "heavy cream",
+      "foodId": 669,
+      "originalName": "Cream, fluid, heavy whipping",
+      "part": null,
+      "preparation": "other"
+    },
+    {
+      "ingredient": "heavy cream",
+      "foodId": 669,
+      "originalName": "Cream, fluid, heavy whipping",
+      "part": null,
+      "preparation": "raw"
+    },
+    {
+      "ingredient": "maple syrup",
+      "foodId": 695,
+      "originalName": "Syrups, maple",
+      "part": null,
+      "preparation": "other"
+    },
+    {
+      "ingredient": "milk",
+      "foodId": 632,
+      "originalName": "Milk",
+      "part": null,
+      "preparation": "Dairy product"
+    },
+    {
+      "ingredient": "milk",
+      "foodId": 632,
+      "originalName": "Raw milk",
+      "part": null,
+      "preparation": "Dairy product"
+    },
+    {
+      "ingredient": "milk",
+      "foodId": 632,
+      "originalName": "Milk",
+      "part": null,
+      "preparation": "raw, liquid"
+    },
+    {
+      "ingredient": "milk",
+      "foodId": 632,
+      "originalName": "Raw milk",
+      "part": null,
+      "preparation": "raw, liquid"
+    },
+    {
+      "ingredient": "plain yogurt",
+      "foodId": 634,
+      "originalName": "Yogurt, plain, whole milk, 8 grams protein per 8 ounce",
+      "part": null,
+      "preparation": "Dairy product"
+    },
+    {
+      "ingredient": "plain yogurt",
+      "foodId": 634,
+      "originalName": "Yogurt, plain, low fat, 12 grams protein per 8 ounce",
+      "part": null,
+      "preparation": "Dairy product"
+    },
+    {
+      "ingredient": "plain yogurt",
+      "foodId": 634,
+      "originalName": "Yogurt, plain, skim milk, 13 grams protein per 8 ounce",
+      "part": null,
+      "preparation": "Dairy product"
+    },
+    {
+      "ingredient": "rice noodles",
+      "foodId": 274,
+      "originalName": "Rice noodles, dry",
+      "part": null,
+      "preparation": null
+    },
+    {
+      "ingredient": "rice noodles",
+      "foodId": 274,
+      "originalName": "Rice noodles, cooked",
+      "part": null,
+      "preparation": null
+    },
+    {
+      "ingredient": "sun-dried tomatoes",
+      "foodId": 171,
+      "originalName": "Tomatoes, sun-dried",
+      "part": null,
+      "preparation": "dried or powder"
+    },
+    {
+      "ingredient": "tamari",
+      "foodId": 716,
+      "originalName": "Soy sauce made from soy (tamari)",
+      "part": null,
+      "preparation": null
+    },
+    {
+      "ingredient": "tamari",
+      "foodId": 716,
+      "originalName": "Soy sauce made from soy (tamari)",
+      "part": null,
+      "preparation": "raw"
+    },
+    {
+      "ingredient": "tomato paste",
+      "foodId": 171,
+      "originalName": "Tomato paste, concentrated",
+      "part": null,
+      "preparation": null
+    },
+    {
+      "ingredient": "tomato paste",
+      "foodId": 171,
+      "originalName": "Tomato products, canned, paste, without salt added",
+      "part": null,
+      "preparation": null
+    },
+    {
+      "ingredient": "tomato paste",
+      "foodId": 171,
+      "originalName": "Tomato products, canned, paste, with salt added",
+      "part": null,
+      "preparation": null
+    },
+    {
+      "ingredient": "vegetable oil",
+      "foodId": 605,
+      "originalName": "Vegetable oil, palm kernel",
+      "part": null,
+      "preparation": "other"
+    },
+    {
+      "ingredient": "white pepper",
+      "foodId": 139,
+      "originalName": "Spices, pepper, white",
+      "part": null,
+      "preparation": "dried or powder"
+    },
+    {
+      "ingredient": "white pepper",
+      "foodId": 139,
+      "originalName": "Pepper spice [White]",
+      "part": null,
+      "preparation": "other"
+    },
+    {
+      "ingredient": "white vinegar",
+      "foodId": 645,
+      "originalName": "Vinegar, distilled",
+      "part": null,
+      "preparation": "other"
+    },
+    {
+      "ingredient": "white vinegar",
+      "foodId": 645,
+      "originalName": "Vinegar, distilled",
+      "part": null,
+      "preparation": "raw"
+    },
+    {
+      "ingredient": "worcestershire sauce",
+      "foodId": 665,
+      "originalName": "Sauce, worcestershire",
+      "part": null,
+      "preparation": null
+    },
+    {
+      "ingredient": "avocado oil",
+      "foodId": 977,
+      "originalName": "Oil, avocado",
+      "part": null,
+      "preparation": "raw"
+    },
+    {
+      "ingredient": "black pepper",
+      "foodId": 139,
+      "originalName": "Spices, pepper, black",
+      "part": null,
+      "preparation": "dried or powder"
+    },
+    {
+      "ingredient": "black pepper",
+      "foodId": 139,
+      "originalName": "Spices, pepper, black",
+      "part": null,
+      "preparation": "raw"
+    },
+    {
+      "ingredient": "butter",
+      "foodId": 667,
+      "originalName": "Butter, salted",
+      "part": null,
+      "preparation": null
+    },
+    {
+      "ingredient": "butter",
+      "foodId": 971,
+      "originalName": "Butter, salted",
+      "part": null,
+      "preparation": "raw"
+    },
+    {
+      "ingredient": "butter",
+      "foodId": 667,
+      "originalName": "Butter, without salt",
+      "part": null,
+      "preparation": "Dairy product"
+    },
+    {
+      "ingredient": "butter",
+      "foodId": 667,
+      "originalName": "Butter, without salt",
+      "part": null,
+      "preparation": "raw"
+    },
+    {
+      "ingredient": "buttermilk",
+      "foodId": 714,
+      "originalName": "Milk, buttermilk, fluid, whole",
+      "part": null,
+      "preparation": null
+    },
+    {
+      "ingredient": "buttermilk",
+      "foodId": 714,
+      "originalName": "Milk, buttermilk, fluid, whole",
+      "part": null,
+      "preparation": "raw"
+    },
+    {
+      "ingredient": "canned tomatoes",
+      "foodId": 171,
+      "originalName": "Tomatoes, red, ripe, canned, packed in tomato juice, no salt added",
+      "part": null,
+      "preparation": null
+    },
+    {
+      "ingredient": "coconut milk",
+      "foodId": 341,
+      "originalName": "Nuts, coconut milk, raw (liquid expressed from grated meat and water)",
+      "part": null,
+      "preparation": "raw"
+    },
+    {
+      "ingredient": "coconut milk",
+      "foodId": 341,
+      "originalName": "Nuts, coconut milk, canned (liquid expressed from grated meat and water)",
+      "part": null,
+      "preparation": null
+    },
+    {
+      "ingredient": "coconut milk",
+      "foodId": 970,
+      "originalName": "Beverages, coconut milk, sweetened, fortified with calcium, vitamins A, B12, D2",
+      "part": null,
+      "preparation": "raw"
+    },
+    {
+      "ingredient": "coconut oil",
+      "foodId": 341,
+      "originalName": "Oil, coconut",
+      "part": null,
+      "preparation": "Oil"
+    },
+    {
+      "ingredient": "coconut oil",
+      "foodId": 341,
+      "originalName": "Oil, coconut",
+      "part": null,
+      "preparation": "oil/fat"
+    },
+    {
+      "ingredient": "coconut oil",
+      "foodId": 973,
+      "originalName": "Oil, coconut",
+      "part": null,
+      "preparation": "raw"
+    },
+    {
+      "ingredient": "eggs",
+      "foodId": 633,
+      "originalName": "Egg, whole, raw, fresh",
+      "part": null,
+      "preparation": "raw"
+    },
+    {
+      "ingredient": "eggs",
+      "foodId": 633,
+      "originalName": "Egg, whole, cooked, fried",
+      "part": null,
+      "preparation": "cooked"
+    },
+    {
+      "ingredient": "flour",
+      "foodId": 575,
+      "originalName": "Wheat flour, white, all-purpose, enriched, bleached",
+      "part": null,
+      "preparation": null
+    },
+    {
+      "ingredient": "garlic",
+      "foodId": 8,
+      "originalName": "Garlic, raw",
+      "part": null,
+      "preparation": "raw"
+    },
+    {
+      "ingredient": "garlic",
+      "foodId": 880,
+      "originalName": "Garlic, raw",
+      "part": null,
+      "preparation": "raw"
+    },
+    {
+      "ingredient": "ginger",
+      "foodId": 206,
+      "originalName": "Ginger root, raw",
+      "part": null,
+      "preparation": "raw"
+    },
+    {
+      "ingredient": "honey",
+      "foodId": 643,
+      "originalName": "Honey",
+      "part": null,
+      "preparation": "other"
+    },
+    {
+      "ingredient": "honey",
+      "foodId": 643,
+      "originalName": "Honey",
+      "part": null,
+      "preparation": "raw"
+    },
+    {
+      "ingredient": "ketchup",
+      "foodId": 781,
+      "originalName": "Catsup",
+      "part": null,
+      "preparation": "other"
+    },
+    {
+      "ingredient": "ketchup",
+      "foodId": 781,
+      "originalName": "Catsup, low sodium",
+      "part": null,
+      "preparation": "other"
+    },
+    {
+      "ingredient": "leeks",
+      "foodId": 7,
+      "originalName": "Leeks, (bulb and lower leaf-portion), raw",
+      "part": null,
+      "preparation": "raw"
+    },
+    {
+      "ingredient": "lemon",
+      "foodId": 54,
+      "originalName": "Lemons, raw, without peel",
+      "part": null,
+      "preparation": "raw"
+    },
+    {
+      "ingredient": "lime",
+      "foodId": 53,
+      "originalName": "Limes, raw",
+      "part": null,
+      "preparation": "raw"
+    },
+    {
+      "ingredient": "milk",
+      "foodId": 632,
+      "originalName": "Milk, whole, 3.25% milkfat, with added vitamin D",
+      "part": null,
+      "preparation": null
+    },
+    {
+      "ingredient": "milk",
+      "foodId": 632,
+      "originalName": "Milk, whole, 3.25% milkfat, with added vitamin D",
+      "part": null,
+      "preparation": "Dairy product"
+    },
+    {
+      "ingredient": "milk",
+      "foodId": 632,
+      "originalName": "Milk, whole, 3.25% milkfat, with added vitamin D",
+      "part": null,
+      "preparation": "raw, liquid"
+    },
+    {
+      "ingredient": "milk",
+      "foodId": 632,
+      "originalName": "Milk, whole, 3.25% milkfat, without added vitamin A and vitamin D",
+      "part": null,
+      "preparation": "raw, liquid"
+    },
+    {
+      "ingredient": "milk",
+      "foodId": 632,
+      "originalName": "Milk, whole, 3.25% milkfat, without added vitamin A and vitamin D",
+      "part": null,
+      "preparation": "Dairy product"
+    },
+    {
+      "ingredient": "olive oil",
+      "foodId": 941,
+      "originalName": "Oil, olive, extra virgin",
+      "part": null,
+      "preparation": "raw"
+    },
+    {
+      "ingredient": "olive oil",
+      "foodId": 121,
+      "originalName": "Oil, olive, salad or cooking",
+      "part": null,
+      "preparation": "Oil"
+    },
+    {
+      "ingredient": "olive oil",
+      "foodId": 121,
+      "originalName": "Oil, olive, salad or cooking",
+      "part": null,
+      "preparation": "oil/fat"
+    },
+    {
+      "ingredient": "onion",
+      "foodId": 6,
+      "originalName": "Onions, raw",
+      "part": null,
+      "preparation": "raw"
+    },
+    {
+      "ingredient": "onion",
+      "foodId": 226,
+      "originalName": "Onions, raw",
+      "part": null,
+      "preparation": "raw"
+    },
+    {
+      "ingredient": "onion",
+      "foodId": 226,
+      "originalName": "Onions, red, raw",
+      "part": null,
+      "preparation": null
+    },
+    {
+      "ingredient": "onion",
+      "foodId": 226,
+      "originalName": "Onions, white, raw",
+      "part": null,
+      "preparation": null
+    },
+    {
+      "ingredient": "parmesan",
+      "foodId": 631,
+      "originalName": "Cheese, parmesan, grated",
+      "part": null,
+      "preparation": "dairy product"
+    },
+    {
+      "ingredient": "parmesan",
+      "foodId": 968,
+      "originalName": "Cheese, parmesan, grated",
+      "part": null,
+      "preparation": "raw"
+    },
+    {
+      "ingredient": "parmesan",
+      "foodId": 631,
+      "originalName": "Cheese, parmesan, hard",
+      "part": null,
+      "preparation": "dairy product"
+    },
+    {
+      "ingredient": "parsley",
+      "foodId": 131,
+      "originalName": "Parsley, fresh",
+      "part": null,
+      "preparation": "raw"
+    },
+    {
+      "ingredient": "quinoa",
+      "foodId": 450,
+      "originalName": "Quinoa, uncooked",
+      "part": null,
+      "preparation": "raw"
+    },
+    {
+      "ingredient": "quinoa",
+      "foodId": 450,
+      "originalName": "Quinoa, cooked",
+      "part": null,
+      "preparation": "cooked"
+    },
+    {
+      "ingredient": "rice",
+      "foodId": 125,
+      "originalName": "Rice, white, long-grain, regular, raw, enriched",
+      "part": null,
+      "preparation": null
+    },
+    {
+      "ingredient": "salt",
+      "foodId": 666,
+      "originalName": "Salt, table",
+      "part": null,
+      "preparation": "other"
+    },
+    {
+      "ingredient": "salt",
+      "foodId": 666,
+      "originalName": "Salt, table, iodized",
+      "part": null,
+      "preparation": "raw"
+    },
+    {
+      "ingredient": "shallots",
+      "foodId": 243,
+      "originalName": "Shallots, raw",
+      "part": null,
+      "preparation": "raw"
+    },
+    {
+      "ingredient": "soy sauce",
+      "foodId": 716,
+      "originalName": "Soy sauce made from soy and wheat (shoyu)",
+      "part": null,
+      "preparation": null
+    },
+    {
+      "ingredient": "soy sauce",
+      "foodId": 716,
+      "originalName": "Soy sauce made from soy (tamari)",
+      "part": null,
+      "preparation": null
+    },
+    {
+      "ingredient": "soy sauce",
+      "foodId": 716,
+      "originalName": "Soy sauce made from soy (tamari)",
+      "part": null,
+      "preparation": "raw"
+    },
+    {
+      "ingredient": "soy sauce",
+      "foodId": 716,
+      "originalName": "Soy sauce made from soy and wheat (shoyu), low sodium",
+      "part": null,
+      "preparation": null
+    },
+    {
+      "ingredient": "sugar",
+      "foodId": 670,
+      "originalName": "Sugars, granulated",
+      "part": null,
+      "preparation": "other"
+    },
+    {
+      "ingredient": "sugar",
+      "foodId": 670,
+      "originalName": "Sugars, powdered",
+      "part": null,
+      "preparation": "dried or powder"
+    },
+    {
+      "ingredient": "sugar",
+      "foodId": 670,
+      "originalName": "Sugars, brown",
+      "part": null,
+      "preparation": "other"
+    },
+    {
+      "ingredient": "sun-dried tomatoes",
+      "foodId": 171,
+      "originalName": "Tomatoes, sun-dried, packed in oil, drained",
+      "part": null,
+      "preparation": "other"
+    },
+    {
+      "ingredient": "tofu",
+      "foodId": 718,
+      "originalName": "Tofu, raw, firm, prepared with calcium sulfate",
+      "part": null,
+      "preparation": "raw"
+    },
+    {
+      "ingredient": "tofu",
+      "foodId": 718,
+      "originalName": "Tofu, raw, regular, prepared with calcium sulfate",
+      "part": null,
+      "preparation": "raw"
+    },
+    {
+      "ingredient": "tomato",
+      "foodId": 171,
+      "originalName": "Tomatoes, red, ripe, raw, year round average",
+      "part": null,
+      "preparation": "raw"
+    },
+    {
+      "ingredient": "tomato",
+      "foodId": 171,
+      "originalName": "Tomatoes, red, ripe, cooked",
+      "part": null,
+      "preparation": "cooked"
+    },
+    {
+      "ingredient": "crushed crackers",
+      "foodId": 812,
+      "originalName": "Crackers, saltines (includes oyster, soda, soup)",
+      "part": null,
+      "preparation": null
+    },
+    {
+      "ingredient": "crushed crackers",
+      "foodId": 812,
+      "originalName": "Crackers, saltines, unsalted tops (includes oyster, soda, soup)",
+      "part": null,
+      "preparation": null
+    },
+    {
+      "ingredient": "almond milk",
+      "foodId": 969,
+      "originalName": "Beverages, almond milk, unsweetened, shelf stable",
+      "part": null,
+      "preparation": "raw"
+    },
+    {
+      "ingredient": "chicken",
+      "foodId": 334,
+      "originalName": "Chicken, breast, flesh and skin, raw",
+      "part": null,
+      "preparation": null
+    },
+    {
+      "ingredient": "chicken",
+      "foodId": 334,
+      "originalName": "Chicken, flesh only, raw",
+      "part": null,
+      "preparation": null
+    },
+    {
+      "ingredient": "chicken",
+      "foodId": 334,
+      "originalName": "Chicken, breast, boiled, sliced",
+      "part": null,
+      "preparation": null
+    },
+    {
+      "ingredient": "turkey",
+      "foodId": 505,
+      "originalName": "Turkey, minced, raw",
+      "part": null,
+      "preparation": null
+    },
+    {
+      "ingredient": "turkey",
+      "foodId": 505,
+      "originalName": "Turkey, flesh only, raw",
+      "part": null,
+      "preparation": null
+    },
+    {
+      "ingredient": "turkey",
+      "foodId": 505,
+      "originalName": "Turkey, whole, meat only, raw",
+      "part": null,
+      "preparation": "raw"
+    },
+    {
+      "ingredient": "pasta",
+      "foodId": 274,
+      "originalName": "Spaghetti, dry, enriched",
+      "part": null,
+      "preparation": null
+    },
+    {
+      "ingredient": "pasta",
+      "foodId": 274,
+      "originalName": "Spaghetti, cooked, enriched, without added salt",
+      "part": null,
+      "preparation": null
+    },
+    {
+      "ingredient": "pasta",
+      "foodId": 274,
+      "originalName": "Macaroni, whole-wheat, dry",
+      "part": null,
+      "preparation": "raw, dried"
+    },
+    {
+      "ingredient": "pasta",
+      "foodId": 274,
+      "originalName": "Macaroni, whole-wheat, cooked",
+      "part": null,
+      "preparation": "cooked"
+    },
+    {
+      "ingredient": "pasta",
+      "foodId": 274,
+      "originalName": "Pasta, fresh-refrigerated, plain, as purchased",
+      "part": null,
+      "preparation": "raw"
+    },
+    {
+      "ingredient": "pasta",
+      "foodId": 274,
+      "originalName": "Pasta, fresh-refrigerated, plain, cooked",
+      "part": null,
+      "preparation": "cooked"
+    }
+  ],
+  "coverage": [
+    {
+      "chefkixId": "CKI-0001",
+      "name": "almond flour",
+      "foodbStatus": "NO_VERIFIED_FOOD_OR_FORM",
+      "foodbNote": "Chưa xác minh được đúng thực phẩm hoặc dạng trong bản FooDB đang kiểm tra.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 0,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0002",
+      "name": "almond meal",
+      "foodbStatus": "NO_VERIFIED_FOOD_OR_FORM",
+      "foodbNote": "Chưa xác minh được đúng thực phẩm hoặc dạng trong bản FooDB đang kiểm tra.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 0,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0003",
+      "name": "almond milk",
+      "foodbStatus": "CURRENT_FOOD_ID",
+      "foodbNote": "Đã có ID thực phẩm. Dữ liệu của từng dạng vẫn phải được phân biệt.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 1,
+      "foodbPositiveFormCount": 1
+    },
+    {
+      "chefkixId": "CKI-0004",
+      "name": "applesauce",
+      "foodbStatus": "ORIGINAL_FORM_RECORDS",
+      "foodbNote": "Có bản ghi dạng thực phẩm trong Content. Cần truy xuất đúng tên gốc, phần dùng và chế biến.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 1,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0005",
+      "name": "avocado oil",
+      "foodbStatus": "CURRENT_FOOD_ID",
+      "foodbNote": "Đã có ID thực phẩm. Dữ liệu của từng dạng vẫn phải được phân biệt.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 1,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0006",
+      "name": "black pepper",
+      "foodbStatus": "CURRENT_FOOD_ID",
+      "foodbNote": "Đã có ID thực phẩm. Dữ liệu của từng dạng vẫn phải được phân biệt.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 2,
+      "foodbPositiveFormCount": 1
+    },
+    {
+      "chefkixId": "CKI-0007",
+      "name": "breadcrumbs",
+      "foodbStatus": "ORIGINAL_FORM_RECORDS",
+      "foodbNote": "Có bản ghi dạng thực phẩm trong Content. Cần truy xuất đúng tên gốc, phần dùng và chế biến.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 2,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0008",
+      "name": "butter",
+      "foodbStatus": "CURRENT_FOOD_ID",
+      "foodbNote": "Đã có ID thực phẩm. Dữ liệu của từng dạng vẫn phải được phân biệt.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 4,
+      "foodbPositiveFormCount": 2
+    },
+    {
+      "chefkixId": "CKI-0009",
+      "name": "buttermilk",
+      "foodbStatus": "CURRENT_FOOD_ID",
+      "foodbNote": "Đã có ID thực phẩm. Dữ liệu của từng dạng vẫn phải được phân biệt.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 2,
+      "foodbPositiveFormCount": 1
+    },
+    {
+      "chefkixId": "CKI-0010",
+      "name": "canned tomatoes",
+      "foodbStatus": "ORIGINAL_FORM_RECORDS",
+      "foodbNote": "Có bản ghi dạng thực phẩm trong Content. Cần truy xuất đúng tên gốc, phần dùng và chế biến.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 3,
+      "foodbPositiveFormCount": 1
+    },
+    {
+      "chefkixId": "CKI-0011",
+      "name": "cashew cream",
+      "foodbStatus": "COMPONENT_OR_PARENT_ONLY",
+      "foodbNote": "Có dữ liệu thành phần hoặc thực phẩm gốc. Cần mô hình hóa quan hệ dẫn xuất, giống hoặc phối trộn.",
+      "usdaStatus": "recipe",
+      "foodbFormReferenceCount": 0,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0012",
+      "name": "cauliflower rice",
+      "foodbStatus": "COMPONENT_OR_PARENT_ONLY",
+      "foodbNote": "Có dữ liệu thành phần hoặc thực phẩm gốc. Cần mô hình hóa quan hệ dẫn xuất, giống hoặc phối trộn.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 0,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0013",
+      "name": "chia eggs",
+      "foodbStatus": "COMPONENT_OR_PARENT_ONLY",
+      "foodbNote": "Có dữ liệu thành phần hoặc thực phẩm gốc. Cần mô hình hóa quan hệ dẫn xuất, giống hoặc phối trộn.",
+      "usdaStatus": "recipe",
+      "foodbFormReferenceCount": 0,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0014",
+      "name": "chicken",
+      "foodbStatus": "CURRENT_FOOD_ID",
+      "foodbNote": "Đã có ID thực phẩm. Dữ liệu của từng dạng vẫn phải được phân biệt.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 3,
+      "foodbPositiveFormCount": 3
+    },
+    {
+      "chefkixId": "CKI-0015",
+      "name": "cilantro",
+      "foodbStatus": "ORIGINAL_FORM_RECORDS",
+      "foodbNote": "Có bản ghi dạng thực phẩm trong Content. Cần truy xuất đúng tên gốc, phần dùng và chế biến.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 1,
+      "foodbPositiveFormCount": 1
+    },
+    {
+      "chefkixId": "CKI-0016",
+      "name": "coconut aminos",
+      "foodbStatus": "NO_VERIFIED_FOOD_OR_FORM",
+      "foodbNote": "Chưa xác minh được đúng thực phẩm hoặc dạng trong bản FooDB đang kiểm tra.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 0,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0017",
+      "name": "coconut cream",
+      "foodbStatus": "ORIGINAL_FORM_RECORDS",
+      "foodbNote": "Có bản ghi dạng thực phẩm trong Content. Cần truy xuất đúng tên gốc, phần dùng và chế biến.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 2,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0018",
+      "name": "coconut flour",
+      "foodbStatus": "NO_VERIFIED_FOOD_OR_FORM",
+      "foodbNote": "Chưa xác minh được đúng thực phẩm hoặc dạng trong bản FooDB đang kiểm tra.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 0,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0019",
+      "name": "coconut milk",
+      "foodbStatus": "CURRENT_FOOD_ID",
+      "foodbNote": "Đã có ID thực phẩm. Dữ liệu của từng dạng vẫn phải được phân biệt.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 3,
+      "foodbPositiveFormCount": 1
+    },
+    {
+      "chefkixId": "CKI-0020",
+      "name": "coconut oil",
+      "foodbStatus": "CURRENT_FOOD_ID",
+      "foodbNote": "Đã có ID thực phẩm. Dữ liệu của từng dạng vẫn phải được phân biệt.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 3,
+      "foodbPositiveFormCount": 2
+    },
+    {
+      "chefkixId": "CKI-0021",
+      "name": "coconut sugar",
+      "foodbStatus": "NO_VERIFIED_FOOD_OR_FORM",
+      "foodbNote": "Chưa xác minh được đúng thực phẩm hoặc dạng trong bản FooDB đang kiểm tra.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 0,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0022",
+      "name": "crushed crackers",
+      "foodbStatus": "NO_VERIFIED_FOOD_OR_FORM",
+      "foodbNote": "Chưa xác minh được đúng thực phẩm hoặc dạng trong bản FooDB đang kiểm tra.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 2,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0023",
+      "name": "eggs",
+      "foodbStatus": "CURRENT_FOOD_ID",
+      "foodbNote": "Đã có ID thực phẩm. Dữ liệu của từng dạng vẫn phải được phân biệt.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 2,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0024",
+      "name": "fish sauce",
+      "foodbStatus": "ORIGINAL_FORM_RECORDS",
+      "foodbNote": "Có bản ghi dạng thực phẩm trong Content. Cần truy xuất đúng tên gốc, phần dùng và chế biến.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 1,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0025",
+      "name": "flax eggs",
+      "foodbStatus": "COMPONENT_OR_PARENT_ONLY",
+      "foodbNote": "Có dữ liệu thành phần hoặc thực phẩm gốc. Cần mô hình hóa quan hệ dẫn xuất, giống hoặc phối trộn.",
+      "usdaStatus": "recipe",
+      "foodbFormReferenceCount": 0,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0026",
+      "name": "flour",
+      "foodbStatus": "CURRENT_FOOD_ID",
+      "foodbNote": "Đã có ID thực phẩm. Dữ liệu của từng dạng vẫn phải được phân biệt.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 1,
+      "foodbPositiveFormCount": 1
+    },
+    {
+      "chefkixId": "CKI-0027",
+      "name": "garlic",
+      "foodbStatus": "CURRENT_FOOD_ID",
+      "foodbNote": "Đã có ID thực phẩm. Dữ liệu của từng dạng vẫn phải được phân biệt.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 2,
+      "foodbPositiveFormCount": 2
+    },
+    {
+      "chefkixId": "CKI-0028",
+      "name": "garlic paste",
+      "foodbStatus": "NO_VERIFIED_FOOD_OR_FORM",
+      "foodbNote": "Chưa xác minh được đúng thực phẩm hoặc dạng trong bản FooDB đang kiểm tra.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 0,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0029",
+      "name": "garlic powder",
+      "foodbStatus": "ORIGINAL_FORM_RECORDS",
+      "foodbNote": "Có bản ghi dạng thực phẩm trong Content. Cần truy xuất đúng tên gốc, phần dùng và chế biến.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 3,
+      "foodbPositiveFormCount": 1
+    },
+    {
+      "chefkixId": "CKI-0030",
+      "name": "ginger",
+      "foodbStatus": "CURRENT_FOOD_ID",
+      "foodbNote": "Đã có ID thực phẩm. Dữ liệu của từng dạng vẫn phải được phân biệt.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 1,
+      "foodbPositiveFormCount": 1
+    },
+    {
+      "chefkixId": "CKI-0031",
+      "name": "gluten-free flour blend",
+      "foodbStatus": "NO_VERIFIED_FOOD_OR_FORM",
+      "foodbNote": "Chưa xác minh được đúng thực phẩm hoặc dạng trong bản FooDB đang kiểm tra.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 0,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0032",
+      "name": "greek yogurt",
+      "foodbStatus": "NO_VERIFIED_FOOD_OR_FORM",
+      "foodbNote": "Chưa xác minh được đúng thực phẩm hoặc dạng trong bản FooDB đang kiểm tra.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 0,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0033",
+      "name": "ghee",
+      "foodbStatus": "RELATED_OR_BASE_FOOD_ONLY",
+      "foodbNote": "Bơ khan là tham chiếu liên quan. Chưa chứng minh cùng bản ghi ghee.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 0,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0034",
+      "name": "ground ginger",
+      "foodbStatus": "ORIGINAL_FORM_RECORDS",
+      "foodbNote": "Có bản ghi dạng thực phẩm trong Content. Cần truy xuất đúng tên gốc, phần dùng và chế biến.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 1,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0035",
+      "name": "heavy cream",
+      "foodbStatus": "ORIGINAL_FORM_RECORDS",
+      "foodbNote": "Có bản ghi dạng thực phẩm trong Content. Cần truy xuất đúng tên gốc, phần dùng và chế biến.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 2,
+      "foodbPositiveFormCount": 1
+    },
+    {
+      "chefkixId": "CKI-0036",
+      "name": "honey",
+      "foodbStatus": "CURRENT_FOOD_ID",
+      "foodbNote": "Đã có ID thực phẩm. Dữ liệu của từng dạng vẫn phải được phân biệt.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 2,
+      "foodbPositiveFormCount": 2
+    },
+    {
+      "chefkixId": "CKI-0037",
+      "name": "ketchup",
+      "foodbStatus": "CURRENT_FOOD_ID",
+      "foodbNote": "Đã có ID thực phẩm. Dữ liệu của từng dạng vẫn phải được phân biệt.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 2,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0038",
+      "name": "leeks",
+      "foodbStatus": "CURRENT_FOOD_ID",
+      "foodbNote": "Đã có ID thực phẩm. Dữ liệu của từng dạng vẫn phải được phân biệt.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 1,
+      "foodbPositiveFormCount": 1
+    },
+    {
+      "chefkixId": "CKI-0039",
+      "name": "lemon",
+      "foodbStatus": "CURRENT_FOOD_ID",
+      "foodbNote": "Đã có ID thực phẩm. Dữ liệu của từng dạng vẫn phải được phân biệt.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 1,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0040",
+      "name": "lime",
+      "foodbStatus": "SPECIES_CONFIRMATION_REQUIRED",
+      "foodbNote": "Food 53 mô tả Key lime (Citrus aurantiifolia). Không gán tự động cho lime chung hoặc Persian lime; chỉ giữ lựa chọn có điều kiện theo loài.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 1,
+      "foodbPositiveFormCount": 1
+    },
+    {
+      "chefkixId": "CKI-0041",
+      "name": "liquid aminos",
+      "foodbStatus": "NO_VERIFIED_FOOD_OR_FORM",
+      "foodbNote": "Chưa xác minh được đúng thực phẩm hoặc dạng trong bản FooDB đang kiểm tra.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 0,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0042",
+      "name": "maple syrup",
+      "foodbStatus": "ORIGINAL_FORM_RECORDS",
+      "foodbNote": "Có bản ghi dạng thực phẩm trong Content. Cần truy xuất đúng tên gốc, phần dùng và chế biến.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 1,
+      "foodbPositiveFormCount": 1
+    },
+    {
+      "chefkixId": "CKI-0043",
+      "name": "milk",
+      "foodbStatus": "ORIGINAL_FORM_RECORDS",
+      "foodbNote": "Có bản ghi dạng thực phẩm trong Content. Cần truy xuất đúng tên gốc, phần dùng và chế biến.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 9,
+      "foodbPositiveFormCount": 4
+    },
+    {
+      "chefkixId": "CKI-0044",
+      "name": "milk + lemon juice",
+      "foodbStatus": "COMPONENT_OR_PARENT_ONLY",
+      "foodbNote": "Có dữ liệu thành phần hoặc thực phẩm gốc. Cần mô hình hóa quan hệ dẫn xuất, giống hoặc phối trộn.",
+      "usdaStatus": "recipe",
+      "foodbFormReferenceCount": 0,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0045",
+      "name": "milk + vinegar",
+      "foodbStatus": "COMPONENT_OR_PARENT_ONLY",
+      "foodbNote": "Có dữ liệu thành phần hoặc thực phẩm gốc. Cần mô hình hóa quan hệ dẫn xuất, giống hoặc phối trộn.",
+      "usdaStatus": "recipe",
+      "foodbFormReferenceCount": 0,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0046",
+      "name": "nutritional yeast",
+      "foodbStatus": "NO_VERIFIED_FOOD_OR_FORM",
+      "foodbNote": "Chưa xác minh được đúng thực phẩm hoặc dạng trong bản FooDB đang kiểm tra.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 0,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0047",
+      "name": "oat cream",
+      "foodbStatus": "COMPONENT_OR_PARENT_ONLY",
+      "foodbNote": "Có dữ liệu thành phần hoặc thực phẩm gốc. Cần mô hình hóa quan hệ dẫn xuất, giống hoặc phối trộn.",
+      "usdaStatus": "recipe",
+      "foodbFormReferenceCount": 0,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0048",
+      "name": "oat milk",
+      "foodbStatus": "NO_VERIFIED_FOOD_OR_FORM",
+      "foodbNote": "Chưa xác minh được đúng thực phẩm hoặc dạng trong bản FooDB đang kiểm tra.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 0,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0049",
+      "name": "olive oil",
+      "foodbStatus": "CURRENT_FOOD_ID",
+      "foodbNote": "Đã có ID thực phẩm. Dữ liệu của từng dạng vẫn phải được phân biệt.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 3,
+      "foodbPositiveFormCount": 2
+    },
+    {
+      "chefkixId": "CKI-0050",
+      "name": "onion",
+      "foodbStatus": "CURRENT_FOOD_ID",
+      "foodbNote": "Đã có ID thực phẩm. Dữ liệu của từng dạng vẫn phải được phân biệt.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 4,
+      "foodbPositiveFormCount": 3
+    },
+    {
+      "chefkixId": "CKI-0051",
+      "name": "panko",
+      "foodbStatus": "NO_VERIFIED_FOOD_OR_FORM",
+      "foodbNote": "Chưa xác minh được đúng thực phẩm hoặc dạng trong bản FooDB đang kiểm tra.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 0,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0052",
+      "name": "parmesan",
+      "foodbStatus": "CURRENT_FOOD_ID",
+      "foodbNote": "Đã có ID thực phẩm. Dữ liệu của từng dạng vẫn phải được phân biệt.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 3,
+      "foodbPositiveFormCount": 1
+    },
+    {
+      "chefkixId": "CKI-0053",
+      "name": "parsley",
+      "foodbStatus": "CURRENT_FOOD_ID",
+      "foodbNote": "Đã có ID thực phẩm. Dữ liệu của từng dạng vẫn phải được phân biệt.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 1,
+      "foodbPositiveFormCount": 1
+    },
+    {
+      "chefkixId": "CKI-0054",
+      "name": "pasta",
+      "foodbStatus": "CURRENT_FOOD_ID",
+      "foodbNote": "Đã có ID thực phẩm. Dữ liệu của từng dạng vẫn phải được phân biệt.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 6,
+      "foodbPositiveFormCount": 6
+    },
+    {
+      "chefkixId": "CKI-0055",
+      "name": "pecorino romano",
+      "foodbStatus": "RELATED_OR_BASE_FOOD_ONLY",
+      "foodbNote": "Romano chung chưa xác nhận Pecorino từ sữa cừu.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 0,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0056",
+      "name": "plain yogurt",
+      "foodbStatus": "ORIGINAL_FORM_RECORDS",
+      "foodbNote": "Có bản ghi dạng thực phẩm trong Content. Cần truy xuất đúng tên gốc, phần dùng và chế biến.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 3,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0057",
+      "name": "quinoa",
+      "foodbStatus": "CURRENT_FOOD_ID",
+      "foodbNote": "Đã có ID thực phẩm. Dữ liệu của từng dạng vẫn phải được phân biệt.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 2,
+      "foodbPositiveFormCount": 2
+    },
+    {
+      "chefkixId": "CKI-0058",
+      "name": "rice",
+      "foodbStatus": "CURRENT_FOOD_ID",
+      "foodbNote": "Đã có ID thực phẩm. Dữ liệu của từng dạng vẫn phải được phân biệt.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 1,
+      "foodbPositiveFormCount": 1
+    },
+    {
+      "chefkixId": "CKI-0059",
+      "name": "rice noodles",
+      "foodbStatus": "ORIGINAL_FORM_RECORDS",
+      "foodbNote": "Có bản ghi dạng thực phẩm trong Content. Cần truy xuất đúng tên gốc, phần dùng và chế biến.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 2,
+      "foodbPositiveFormCount": 2
+    },
+    {
+      "chefkixId": "CKI-0060",
+      "name": "roasted red peppers",
+      "foodbStatus": "NO_VERIFIED_FOOD_OR_FORM",
+      "foodbNote": "Chưa xác minh được đúng thực phẩm hoặc dạng trong bản FooDB đang kiểm tra.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 0,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0061",
+      "name": "salt",
+      "foodbStatus": "CURRENT_FOOD_ID",
+      "foodbNote": "Đã có ID thực phẩm. Dữ liệu của từng dạng vẫn phải được phân biệt.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 2,
+      "foodbPositiveFormCount": 2
+    },
+    {
+      "chefkixId": "CKI-0062",
+      "name": "shallots",
+      "foodbStatus": "CURRENT_FOOD_ID",
+      "foodbNote": "Đã có ID thực phẩm. Dữ liệu của từng dạng vẫn phải được phân biệt.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 1,
+      "foodbPositiveFormCount": 1
+    },
+    {
+      "chefkixId": "CKI-0063",
+      "name": "soy sauce",
+      "foodbStatus": "CURRENT_FOOD_ID",
+      "foodbNote": "Đã có ID thực phẩm. Dữ liệu của từng dạng vẫn phải được phân biệt.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 4,
+      "foodbPositiveFormCount": 4
+    },
+    {
+      "chefkixId": "CKI-0064",
+      "name": "soy sauce + lime",
+      "foodbStatus": "COMPONENT_OR_PARENT_ONLY",
+      "foodbNote": "Có dữ liệu thành phần hoặc thực phẩm gốc. Cần mô hình hóa quan hệ dẫn xuất, giống hoặc phối trộn.",
+      "usdaStatus": "recipe",
+      "foodbFormReferenceCount": 0,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0065",
+      "name": "stevia",
+      "foodbStatus": "NO_VERIFIED_FOOD_OR_FORM",
+      "foodbNote": "Chưa xác minh được đúng thực phẩm hoặc dạng trong bản FooDB đang kiểm tra.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 0,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0066",
+      "name": "sugar",
+      "foodbStatus": "CURRENT_FOOD_ID",
+      "foodbNote": "Đã có ID thực phẩm. Dữ liệu của từng dạng vẫn phải được phân biệt.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 3,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0067",
+      "name": "sun-dried tomatoes",
+      "foodbStatus": "ORIGINAL_FORM_RECORDS",
+      "foodbNote": "Có bản ghi dạng thực phẩm trong Content. Cần truy xuất đúng tên gốc, phần dùng và chế biến.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 2,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0068",
+      "name": "tamari",
+      "foodbStatus": "ORIGINAL_FORM_RECORDS",
+      "foodbNote": "Có bản ghi dạng thực phẩm trong Content. Cần truy xuất đúng tên gốc, phần dùng và chế biến.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 2,
+      "foodbPositiveFormCount": 2
+    },
+    {
+      "chefkixId": "CKI-0069",
+      "name": "thai basil",
+      "foodbStatus": "COMPONENT_OR_PARENT_ONLY",
+      "foodbNote": "Có dữ liệu thành phần hoặc thực phẩm gốc. Cần mô hình hóa quan hệ dẫn xuất, giống hoặc phối trộn.",
+      "usdaStatus": "related_only",
+      "foodbFormReferenceCount": 0,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0070",
+      "name": "tomato",
+      "foodbStatus": "CURRENT_FOOD_ID",
+      "foodbNote": "Đã có ID thực phẩm. Dữ liệu của từng dạng vẫn phải được phân biệt.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 2,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0071",
+      "name": "tomato paste",
+      "foodbStatus": "ORIGINAL_FORM_RECORDS",
+      "foodbNote": "Có bản ghi dạng thực phẩm trong Content. Cần truy xuất đúng tên gốc, phần dùng và chế biến.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 3,
+      "foodbPositiveFormCount": 1
+    },
+    {
+      "chefkixId": "CKI-0072",
+      "name": "tomato sauce (reduced)",
+      "foodbStatus": "RELATED_OR_BASE_FOOD_ONLY",
+      "foodbNote": "Chỉ có sốt nền. Cần khối lượng sau cô đặc.",
+      "usdaStatus": "requires_yield",
+      "foodbFormReferenceCount": 0,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0073",
+      "name": "tofu",
+      "foodbStatus": "CURRENT_FOOD_ID",
+      "foodbNote": "Đã có ID thực phẩm. Dữ liệu của từng dạng vẫn phải được phân biệt.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 2,
+      "foodbPositiveFormCount": 2
+    },
+    {
+      "chefkixId": "CKI-0074",
+      "name": "turkey",
+      "foodbStatus": "CURRENT_FOOD_ID",
+      "foodbNote": "Đã có ID thực phẩm. Dữ liệu của từng dạng vẫn phải được phân biệt.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 3,
+      "foodbPositiveFormCount": 3
+    },
+    {
+      "chefkixId": "CKI-0075",
+      "name": "vegetable oil",
+      "foodbStatus": "ORIGINAL_FORM_RECORDS",
+      "foodbNote": "Có bản ghi dạng thực phẩm trong Content. Cần truy xuất đúng tên gốc, phần dùng và chế biến.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 1,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0076",
+      "name": "white pepper",
+      "foodbStatus": "ORIGINAL_FORM_RECORDS",
+      "foodbNote": "Có bản ghi dạng thực phẩm trong Content. Cần truy xuất đúng tên gốc, phần dùng và chế biến.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 2,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0077",
+      "name": "white vinegar",
+      "foodbStatus": "ORIGINAL_FORM_RECORDS",
+      "foodbNote": "Có bản ghi dạng thực phẩm trong Content. Cần truy xuất đúng tên gốc, phần dùng và chế biến.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 2,
+      "foodbPositiveFormCount": 1
+    },
+    {
+      "chefkixId": "CKI-0078",
+      "name": "worcestershire sauce",
+      "foodbStatus": "ORIGINAL_FORM_RECORDS",
+      "foodbNote": "Có bản ghi dạng thực phẩm trong Content. Cần truy xuất đúng tên gốc, phần dùng và chế biến.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 1,
+      "foodbPositiveFormCount": 0
+    },
+    {
+      "chefkixId": "CKI-0079",
+      "name": "zucchini noodles",
+      "foodbStatus": "COMPONENT_OR_PARENT_ONLY",
+      "foodbNote": "Có dữ liệu thành phần hoặc thực phẩm gốc. Cần mô hình hóa quan hệ dẫn xuất, giống hoặc phối trộn.",
+      "usdaStatus": "reference",
+      "foodbFormReferenceCount": 0,
+      "foodbPositiveFormCount": 0
+    }
+  ]
+}

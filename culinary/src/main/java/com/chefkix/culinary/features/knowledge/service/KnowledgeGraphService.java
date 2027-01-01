@@ -33,12 +33,26 @@ import java.util.Map;
 
 @Slf4j
 @Service
-@RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class KnowledgeGraphService {
 
     KnowledgeIngredientRepository ingredientRepo;
     KnowledgeTechniqueRepository techniqueRepo;
+    IngredientPolicyGateway policyGateway;
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public KnowledgeGraphService(KnowledgeIngredientRepository ingredientRepo,
+            KnowledgeTechniqueRepository techniqueRepo, IngredientPolicyGateway policyGateway) {
+        this.ingredientRepo = ingredientRepo; this.techniqueRepo = techniqueRepo;
+        this.policyGateway = policyGateway;
+    }
+
+    /** Compatibility for isolated legacy repository tests; production injects the shared gateway. */
+    public KnowledgeGraphService(KnowledgeIngredientRepository ingredientRepo,
+            KnowledgeTechniqueRepository techniqueRepo) {
+        this(ingredientRepo, techniqueRepo, null);
+    }
+
 
 
     public List<KnowledgeIngredient> searchIngredients(String query) {
@@ -76,6 +90,7 @@ public class KnowledgeGraphService {
         return !target.isEmpty() && (target.equals(normalizeIdentity(source.getCanonicalName()))
                 || target.equals(normalizeIdentity(source.getName()))
                 || (source.getAliases() != null && source.getAliases().stream()
+                        .filter(alias -> KnowledgeIngredientAliasPolicy.accepts(source, alias))
                         .anyMatch(alias -> target.equals(normalizeIdentity(alias)))));
     }
 
@@ -132,6 +147,43 @@ public class KnowledgeGraphService {
         if (edges.isEmpty()) {
             return photoSubstitutionResult("no_graph_edges", dishName,
                     source.ingredient().getCanonicalName(), allergens, List.of(), 0, 0);
+        }
+
+        if (policyGateway != null) {
+            List<String> names = edges.stream().map(KnowledgeIngredient.Substitution::getAlternative)
+                    .filter(name -> name != null && !name.isBlank()).toList();
+            if (names.isEmpty()) return photoSubstitutionResult("no_graph_edges", dishName,
+                    source.ingredient().getCanonicalName(), allergens, List.of(), 0, 0);
+            Map<String, Object> evaluated = policyGateway.evaluate(sourceText, names, allergens,
+                    dietaryConstraints, "", dishName, null, "", "vi", false);
+            @SuppressWarnings("unchecked")
+            List<Map<String, Object>> rows = (List<Map<String, Object>>) evaluated.get("results");
+            Map<String, Map<String, Object>> byName = new LinkedHashMap<>();
+            rows.forEach(row -> byName.put((String) row.get("candidate"), row));
+            List<PhotoSubstitutionResponse.Candidate> accepted = new ArrayList<>();
+            List<PhotoSubstitutionResponse.ExcludedCandidate> excluded = new ArrayList<>();
+            int blocked = 0, withheld = 0;
+            for (KnowledgeIngredient.Substitution edge : edges) {
+                if (edge.getAlternative() == null || edge.getAlternative().isBlank()) continue;
+                Map<String, Object> row = byName.get(edge.getAlternative());
+                Map<?, ?> assessment = row == null ? Map.of() : (Map<?, ?>) row.get("allergenAssessment");
+                if (!"allow_bounded".equals(assessment.get("decision"))) {
+                    if ("blocked".equals(assessment.get("decision"))) blocked++;
+                    else withheld++;
+                    excluded.add(new PhotoSubstitutionResponse.ExcludedCandidate(edge.getAlternative(), assessment));
+                    continue;
+                }
+                var target = identities.resolve(edge.getAlternative());
+                accepted.add(new PhotoSubstitutionResponse.Candidate(edge.getAlternative(), edge.getContext(),
+                        edge.getRatio(), target.ingredient() != null,
+                        FoodbIngredientIdentityCatalog.resolvePair(sourceText, edge.getAlternative()),
+                        MemberPhotoGraphCatalog.culinaryUses(source.ingredient(), edge),
+                        PhotoSubstitutionContextSources.forRelation(source.ingredient(), edge), row));
+            }
+            String outcome = !accepted.isEmpty() ? "recommendations"
+                    : withheld > 0 ? "constraint_evidence_incomplete" : "no_candidates_after_filter";
+            return new PhotoSubstitutionResponse(outcome, dishName, source.ingredient().getCanonicalName(),
+                    allergens, accepted, withheld, blocked, "ingredient_level", List.copyOf(excluded));
         }
 
         if (allergens.isEmpty() && dietaryConstraints.isEmpty()) {
