@@ -68,8 +68,24 @@ class KnowledgeGraphReconciliationMongoTest {
                 var reference=ingredients.findByCanonicalName("cauliflower rice").orElseThrow();
                 assertThat(reference.getCategory()).isEqualTo("reference");
                 assertThat(reference.getAllergenFlags()).isNull();
-                assertThat(reference.getSubstitutions()).isEmpty();
                 writeAudit("after",ingredients,service);
+                var tomato=ingredients.findByCanonicalName("tomato").orElseThrow();
+                var canned=ingredients.findByCanonicalName("canned tomatoes").orElseThrow();
+                assertThat(canned.getId()).isNotEqualTo(tomato.getId());
+                assertThat(canned.getAliases()).contains("canned tomato");
+                // Simulate an older startup that attached processed names to the fresh node.
+                ingredients.addReviewedAliasesById(tomato.getId(),List.of("Canned  Tomato","canned tomatoes","custom fresh alias"));
+                seeder.seed();
+                var repaired=ingredients.findById(tomato.getId()).orElseThrow();
+                assertThat(repaired.getAliases()).contains("custom fresh alias").doesNotContain("Canned  Tomato","canned tomatoes","canned tomato");
+                assertThat(repaired.getSubstitutions()).isEqualTo(tomato.getSubstitutions());
+                for(String form:List.of("canned tomato","CANNED  TOMATOES")){
+                    var result=service.resolvePhotoSubstitutions(new PhotoSubstitutionRequest(form,"",List.of(form),List.of(),List.of()));
+                    assertThat(result.sourceIngredient()).isEqualTo("canned tomatoes");
+                    assertThat(result.status()).isEqualTo("no_graph_edges");
+                    assertThat(result.candidates()).isEmpty();
+                }
+                assertThat(reference.getSubstitutions()).isEmpty();
                 var once=collection.find().sort(new Document("_id",1)).into(new ArrayList<>());
                 seeder.seed();
                 assertThat(collection.find().sort(new Document("_id",1)).into(new ArrayList<>())).isEqualTo(once);

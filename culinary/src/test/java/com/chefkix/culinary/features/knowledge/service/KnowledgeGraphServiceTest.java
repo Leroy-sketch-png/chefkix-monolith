@@ -35,6 +35,20 @@ class KnowledgeGraphServiceTest {
     @InjectMocks KnowledgeGraphService service;
 
     @Test
+    void authoredAliasLoopIsNotOfferedAsAReplacement() {
+        var node = ingredient("fixture", "Alias  Name", 1.0);
+        node.setAliases(List.of("alias name"));
+        when(ingredientRepo.findAll()).thenReturn(List.of(node));
+        when(ingredientRepo.findByCanonicalName("fixture")).thenReturn(Optional.of(node));
+        assertThat(service.getSubstitutions("fixture")).isEmpty();
+        var response = service.resolvePhotoSubstitutions(new PhotoSubstitutionRequest(
+                "alias name", "", List.of("fixture"), List.of(), List.of()));
+        assertThat(response.status()).isEqualTo("no_graph_edges");
+        assertThat(response.candidates()).isEmpty();
+        assertThat(node.getSubstitutions()).hasSize(1);
+    }
+
+    @Test
     void photoGraphCandidateCarriesExactFooDbCrosswalkForBothResolvedNodes() {
         var butter = ingredient("butter", "coconut oil", 1.0);
         var coconutOil = ingredient("coconut oil", null, null);

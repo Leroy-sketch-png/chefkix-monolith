@@ -1,0 +1,948 @@
+{
+  "recordedUtc": "2026-12-26T08:29:10.680487+00:00",
+  "scope": "Actual candidate source vs PR baseline in an isolated CPU image. Synthetic reference bank and two-second private proposal; not production or web latency.",
+  "checkpointSha256": "06e0965c4ab1530a3e2e82914c204556f4e3f9ad653775874e1e46344272311f",
+  "baselineVisionSha256": "ef9680d0766b84ca9b49441710046d3dfd51b43508c679d6cc41e2775d7d81d7",
+  "candidateVisionSha256": "e92afdc05453e108dd751b9cb599a2d3dc4ce2dde1795f07fec0dc537871e3ac",
+  "candidateSemanticsSha256": "2a630abef3ab3dc540825b1b818c63b45641cb242c23268a76f1762bbcea091c",
+  "cases": [
+    {
+      "id": "garlic-01",
+      "target": "garlic",
+      "timingsMs": {
+        "baseline": [
+          851.49,
+          839.52
+        ],
+        "candidate": [
+          716.19,
+          759.98
+        ]
+      },
+      "sameStructure": true,
+      "maxAbsEmbeddingDifference": 0.0,
+      "decisionDifferences": []
+    },
+    {
+      "id": "garlic-02",
+      "target": "garlic",
+      "timingsMs": {
+        "baseline": [
+          616.72,
+          634.5
+        ],
+        "candidate": [
+          568.0,
+          523.18
+        ]
+      },
+      "sameStructure": true,
+      "maxAbsEmbeddingDifference": 0.0,
+      "decisionDifferences": []
+    },
+    {
+      "id": "garlic-03",
+      "target": "garlic",
+      "timingsMs": {
+        "baseline": [
+          657.38,
+          655.52
+        ],
+        "candidate": [
+          535.89,
+          510.26
+        ]
+      },
+      "sameStructure": true,
+      "maxAbsEmbeddingDifference": 0.0,
+      "decisionDifferences": []
+    },
+    {
+      "id": "carrot-01",
+      "target": "carrot",
+      "timingsMs": {
+        "baseline": [
+          606.64,
+          600.3
+        ],
+        "candidate": [
+          497.49,
+          579.73
+        ]
+      },
+      "sameStructure": true,
+      "maxAbsEmbeddingDifference": 0.0,
+      "decisionDifferences": []
+    },
+    {
+      "id": "carrot-02",
+      "target": "carrot",
+      "timingsMs": {
+        "baseline": [
+          639.6,
+          636.35
+        ],
+        "candidate": [
+          469.69,
+          468.55
+        ]
+      },
+      "sameStructure": true,
+      "maxAbsEmbeddingDifference": 0.0,
+      "decisionDifferences": []
+    },
+    {
+      "id": "carrot-03",
+      "target": "carrot",
+      "timingsMs": {
+        "baseline": [
+          686.82,
+          651.77
+        ],
+        "candidate": [
+          532.37,
+          519.99
+        ]
+      },
+      "sameStructure": true,
+      "maxAbsEmbeddingDifference": 0.0,
+      "decisionDifferences": []
+    },
+    {
+      "id": "tomato-01",
+      "target": "tomato",
+      "timingsMs": {
+        "baseline": [
+          718.48,
+          644.01
+        ],
+        "candidate": [
+          443.71,
+          507.24
+        ]
+      },
+      "sameStructure": true,
+      "maxAbsEmbeddingDifference": 0.0,
+      "decisionDifferences": []
+    },
+    {
+      "id": "tomato-02",
+      "target": "tomato",
+      "timingsMs": {
+        "baseline": [
+          676.8,
+          716.55
+        ],
+        "candidate": [
+          530.86,
+          488.68
+        ]
+      },
+      "sameStructure": true,
+      "maxAbsEmbeddingDifference": 0.0,
+      "decisionDifferences": []
+    },
+    {
+      "id": "tomato-03",
+      "target": "tomato",
+      "timingsMs": {
+        "baseline": [
+          633.09,
+          608.94
+        ],
+        "candidate": [
+          491.08,
+          479.36
+        ]
+      },
+      "sameStructure": true,
+      "maxAbsEmbeddingDifference": 0.0,
+      "decisionDifferences": []
+    },
+    {
+      "id": "potato-01",
+      "target": "potato",
+      "timingsMs": {
+        "baseline": [
+          691.6,
+          678.13
+        ],
+        "candidate": [
+          547.6,
+          595.09
+        ]
+      },
+      "sameStructure": true,
+      "maxAbsEmbeddingDifference": 0.0,
+      "decisionDifferences": []
+    },
+    {
+      "id": "potato-03",
+      "target": "potato",
+      "timingsMs": {
+        "baseline": [
+          1037.8,
+          1039.49
+        ],
+        "candidate": [
+          886.18,
+          852.61
+        ]
+      },
+      "sameStructure": true,
+      "maxAbsEmbeddingDifference": 0.0,
+      "decisionDifferences": []
+    },
+    {
+      "id": "banana-01",
+      "target": "banana",
+      "timingsMs": {
+        "baseline": [
+          919.39,
+          899.67
+        ],
+        "candidate": [
+          730.63,
+          820.04
+        ]
+      },
+      "sameStructure": true,
+      "maxAbsEmbeddingDifference": 0.0,
+      "decisionDifferences": []
+    },
+    {
+      "id": "banana-02",
+      "target": "banana",
+      "timingsMs": {
+        "baseline": [
+          616.02,
+          603.58
+        ],
+        "candidate": [
+          496.69,
+          475.88
+        ]
+      },
+      "sameStructure": true,
+      "maxAbsEmbeddingDifference": 0.0,
+      "decisionDifferences": []
+    },
+    {
+      "id": "banana-03",
+      "target": "banana",
+      "timingsMs": {
+        "baseline": [
+          846.43,
+          918.29
+        ],
+        "candidate": [
+          780.85,
+          735.82
+        ]
+      },
+      "sameStructure": true,
+      "maxAbsEmbeddingDifference": 0.0,
+      "decisionDifferences": []
+    },
+    {
+      "id": "apple-01",
+      "target": "apple",
+      "timingsMs": {
+        "baseline": [
+          913.69,
+          885.48
+        ],
+        "candidate": [
+          764.16,
+          777.83
+        ]
+      },
+      "sameStructure": true,
+      "maxAbsEmbeddingDifference": 0.0,
+      "decisionDifferences": []
+    },
+    {
+      "id": "apple-03",
+      "target": "apple",
+      "timingsMs": {
+        "baseline": [
+          861.02,
+          926.33
+        ],
+        "candidate": [
+          698.93,
+          779.26
+        ]
+      },
+      "sameStructure": true,
+      "maxAbsEmbeddingDifference": 0.0,
+      "decisionDifferences": []
+    },
+    {
+      "id": "LEMON-01",
+      "target": "lemon",
+      "timingsMs": {
+        "baseline": [
+          586.44,
+          573.42
+        ],
+        "candidate": [
+          429.49,
+          424.68
+        ]
+      },
+      "sameStructure": true,
+      "maxAbsEmbeddingDifference": 0.0,
+      "decisionDifferences": []
+    },
+    {
+      "id": "CHICKEN-01",
+      "target": "chicken",
+      "timingsMs": {
+        "baseline": [
+          830.0,
+          874.18
+        ],
+        "candidate": [
+          727.75,
+          735.0
+        ]
+      },
+      "sameStructure": true,
+      "maxAbsEmbeddingDifference": 0.0,
+      "decisionDifferences": []
+    },
+    {
+      "id": "RICE-01",
+      "target": "rice",
+      "timingsMs": {
+        "baseline": [
+          968.33,
+          927.52
+        ],
+        "candidate": [
+          824.03,
+          715.45
+        ]
+      },
+      "sameStructure": true,
+      "maxAbsEmbeddingDifference": 0.0,
+      "decisionDifferences": []
+    },
+    {
+      "id": "OOS-BUTTER-01",
+      "target": "ALL_THREE",
+      "timingsMs": {
+        "baseline": [
+          845.89,
+          869.98
+        ],
+        "candidate": [
+          771.98,
+          719.31
+        ]
+      },
+      "sameStructure": true,
+      "maxAbsEmbeddingDifference": 0.0,
+      "decisionDifferences": []
+    },
+    {
+      "id": "RF-RICE-01",
+      "target": "rice",
+      "timingsMs": {
+        "baseline": [
+          628.36,
+          576.86
+        ],
+        "candidate": [
+          449.87,
+          443.5
+        ]
+      },
+      "sameStructure": true,
+      "maxAbsEmbeddingDifference": 0.0,
+      "decisionDifferences": []
+    },
+    {
+      "id": "RF-RICE-02",
+      "target": "rice",
+      "timingsMs": {
+        "baseline": [
+          650.69,
+          659.79
+        ],
+        "candidate": [
+          472.17,
+          466.81
+        ]
+      },
+      "sameStructure": true,
+      "maxAbsEmbeddingDifference": 0.0,
+      "decisionDifferences": []
+    },
+    {
+      "id": "RF-RICE-03",
+      "target": "rice",
+      "timingsMs": {
+        "baseline": [
+          691.97,
+          608.58
+        ],
+        "candidate": [
+          494.78,
+          436.77
+        ]
+      },
+      "sameStructure": true,
+      "maxAbsEmbeddingDifference": 0.0,
+      "decisionDifferences": []
+    },
+    {
+      "id": "RF-RICE-04",
+      "target": "rice",
+      "timingsMs": {
+        "baseline": [
+          629.26,
+          623.95
+        ],
+        "candidate": [
+          490.86,
+          464.64
+        ]
+      },
+      "sameStructure": true,
+      "maxAbsEmbeddingDifference": 0.0,
+      "decisionDifferences": []
+    }
+  ],
+  "scheduling": [
+    {
+      "id": "LEMON-01",
+      "pairs": [
+        {
+          "baseline": {
+            "wallMs": 2004.04,
+            "identity": "lemon",
+            "boxes": [
+              {
+                "id": "detection-1",
+                "name": "lemon",
+                "confidence": 0.9701,
+                "boundingBox": {
+                  "x": 0.013,
+                  "y": 0.0203,
+                  "width": 0.987,
+                  "height": 0.9508
+                }
+              }
+            ],
+            "stagesMs": {
+              "vision_reference_ms": 0.0,
+              "detector_ms": 533.29,
+              "vision_proposal_ms": 2000.17,
+              "vision_evidence_ms": 580.64
+            }
+          },
+          "candidate": {
+            "wallMs": 2011.06,
+            "identity": "lemon",
+            "boxes": [
+              {
+                "id": "detection-1",
+                "name": "lemon",
+                "confidence": 0.9701,
+                "boundingBox": {
+                  "x": 0.013,
+                  "y": 0.0203,
+                  "width": 0.987,
+                  "height": 0.9508
+                }
+              }
+            ],
+            "stagesMs": {
+              "vision_reference_ms": 0.0,
+              "detector_ms": 534.75,
+              "vision_proposal_ms": 2000.26,
+              "vision_evidence_ms": 423.74
+            }
+          }
+        },
+        {
+          "candidate": {
+            "wallMs": 2005.21,
+            "identity": "lemon",
+            "boxes": [
+              {
+                "id": "detection-1",
+                "name": "lemon",
+                "confidence": 0.9701,
+                "boundingBox": {
+                  "x": 0.013,
+                  "y": 0.0203,
+                  "width": 0.987,
+                  "height": 0.9508
+                }
+              }
+            ],
+            "stagesMs": {
+              "vision_reference_ms": 0.0,
+              "detector_ms": 515.78,
+              "vision_proposal_ms": 2000.23,
+              "vision_evidence_ms": 445.14
+            }
+          },
+          "baseline": {
+            "wallMs": 2004.11,
+            "identity": "lemon",
+            "boxes": [
+              {
+                "id": "detection-1",
+                "name": "lemon",
+                "confidence": 0.9701,
+                "boundingBox": {
+                  "x": 0.013,
+                  "y": 0.0203,
+                  "width": 0.987,
+                  "height": 0.9508
+                }
+              }
+            ],
+            "stagesMs": {
+              "vision_reference_ms": 0.0,
+              "detector_ms": 533.47,
+              "vision_proposal_ms": 2000.31,
+              "vision_evidence_ms": 527.8
+            }
+          }
+        },
+        {
+          "baseline": {
+            "wallMs": 2004.91,
+            "identity": "lemon",
+            "boxes": [
+              {
+                "id": "detection-1",
+                "name": "lemon",
+                "confidence": 0.9701,
+                "boundingBox": {
+                  "x": 0.013,
+                  "y": 0.0203,
+                  "width": 0.987,
+                  "height": 0.9508
+                }
+              }
+            ],
+            "stagesMs": {
+              "vision_reference_ms": 0.0,
+              "detector_ms": 569.64,
+              "vision_proposal_ms": 2000.24,
+              "vision_evidence_ms": 576.27
+            }
+          },
+          "candidate": {
+            "wallMs": 2004.43,
+            "identity": "lemon",
+            "boxes": [
+              {
+                "id": "detection-1",
+                "name": "lemon",
+                "confidence": 0.9701,
+                "boundingBox": {
+                  "x": 0.013,
+                  "y": 0.0203,
+                  "width": 0.987,
+                  "height": 0.9508
+                }
+              }
+            ],
+            "stagesMs": {
+              "vision_reference_ms": 0.0,
+              "detector_ms": 591.89,
+              "vision_proposal_ms": 2000.13,
+              "vision_evidence_ms": 445.25
+            }
+          }
+        }
+      ],
+      "parity": true,
+      "medianWallMs": {
+        "baseline": 2004.11,
+        "candidate": 2005.21
+      }
+    },
+    {
+      "id": "CHICKEN-01",
+      "pairs": [
+        {
+          "baseline": {
+            "wallMs": 2006.25,
+            "identity": "chicken",
+            "boxes": [
+              {
+                "id": "detection-1",
+                "name": "chicken",
+                "confidence": 0.8678,
+                "boundingBox": {
+                  "x": 0.1826,
+                  "y": 0.1787,
+                  "width": 0.6352,
+                  "height": 0.7514
+                }
+              }
+            ],
+            "stagesMs": {
+              "vision_reference_ms": 0.0,
+              "detector_ms": 403.86,
+              "vision_proposal_ms": 2000.25,
+              "vision_evidence_ms": 859.51
+            }
+          },
+          "candidate": {
+            "wallMs": 2010.47,
+            "identity": "chicken",
+            "boxes": [
+              {
+                "id": "detection-1",
+                "name": "chicken",
+                "confidence": 0.8678,
+                "boundingBox": {
+                  "x": 0.1826,
+                  "y": 0.1787,
+                  "width": 0.6352,
+                  "height": 0.7514
+                }
+              }
+            ],
+            "stagesMs": {
+              "vision_reference_ms": 0.0,
+              "detector_ms": 429.0,
+              "vision_proposal_ms": 2000.43,
+              "vision_evidence_ms": 831.87
+            }
+          }
+        },
+        {
+          "candidate": {
+            "wallMs": 2005.3,
+            "identity": "chicken",
+            "boxes": [
+              {
+                "id": "detection-1",
+                "name": "chicken",
+                "confidence": 0.8678,
+                "boundingBox": {
+                  "x": 0.1826,
+                  "y": 0.1787,
+                  "width": 0.6352,
+                  "height": 0.7514
+                }
+              }
+            ],
+            "stagesMs": {
+              "vision_reference_ms": 0.0,
+              "detector_ms": 447.18,
+              "vision_proposal_ms": 2000.23,
+              "vision_evidence_ms": 715.39
+            }
+          },
+          "baseline": {
+            "wallMs": 2003.57,
+            "identity": "chicken",
+            "boxes": [
+              {
+                "id": "detection-1",
+                "name": "chicken",
+                "confidence": 0.8678,
+                "boundingBox": {
+                  "x": 0.1826,
+                  "y": 0.1787,
+                  "width": 0.6352,
+                  "height": 0.7514
+                }
+              }
+            ],
+            "stagesMs": {
+              "vision_reference_ms": 0.0,
+              "detector_ms": 494.75,
+              "vision_proposal_ms": 2000.16,
+              "vision_evidence_ms": 916.3
+            }
+          }
+        },
+        {
+          "baseline": {
+            "wallMs": 2004.92,
+            "identity": "chicken",
+            "boxes": [
+              {
+                "id": "detection-1",
+                "name": "chicken",
+                "confidence": 0.8678,
+                "boundingBox": {
+                  "x": 0.1826,
+                  "y": 0.1787,
+                  "width": 0.6352,
+                  "height": 0.7514
+                }
+              }
+            ],
+            "stagesMs": {
+              "vision_reference_ms": 0.0,
+              "detector_ms": 437.3,
+              "vision_proposal_ms": 2000.36,
+              "vision_evidence_ms": 868.31
+            }
+          },
+          "candidate": {
+            "wallMs": 2005.53,
+            "identity": "chicken",
+            "boxes": [
+              {
+                "id": "detection-1",
+                "name": "chicken",
+                "confidence": 0.8678,
+                "boundingBox": {
+                  "x": 0.1826,
+                  "y": 0.1787,
+                  "width": 0.6352,
+                  "height": 0.7514
+                }
+              }
+            ],
+            "stagesMs": {
+              "vision_reference_ms": 0.0,
+              "detector_ms": 519.63,
+              "vision_proposal_ms": 2000.54,
+              "vision_evidence_ms": 704.6
+            }
+          }
+        }
+      ],
+      "parity": true,
+      "medianWallMs": {
+        "baseline": 2004.92,
+        "candidate": 2005.53
+      }
+    },
+    {
+      "id": "RICE-01",
+      "pairs": [
+        {
+          "baseline": {
+            "wallMs": 2009.82,
+            "identity": "rice",
+            "boxes": [
+              {
+                "id": "detection-1",
+                "name": "lemon",
+                "confidence": 0.7051,
+                "boundingBox": {
+                  "x": 0.035,
+                  "y": 0.0,
+                  "width": 0.781,
+                  "height": 1.0
+                }
+              },
+              {
+                "id": "detection-2",
+                "name": "kiwi",
+                "confidence": 0.212,
+                "boundingBox": {
+                  "x": 0.0378,
+                  "y": 0.0,
+                  "width": 0.7761,
+                  "height": 1.0
+                }
+              }
+            ],
+            "stagesMs": {
+              "vision_reference_ms": 0.0,
+              "detector_ms": 467.39,
+              "vision_proposal_ms": 2000.18,
+              "vision_evidence_ms": 966.02
+            }
+          },
+          "candidate": {
+            "wallMs": 2006.28,
+            "identity": "rice",
+            "boxes": [
+              {
+                "id": "detection-1",
+                "name": "lemon",
+                "confidence": 0.7051,
+                "boundingBox": {
+                  "x": 0.035,
+                  "y": 0.0,
+                  "width": 0.781,
+                  "height": 1.0
+                }
+              },
+              {
+                "id": "detection-2",
+                "name": "kiwi",
+                "confidence": 0.212,
+                "boundingBox": {
+                  "x": 0.0378,
+                  "y": 0.0,
+                  "width": 0.7761,
+                  "height": 1.0
+                }
+              }
+            ],
+            "stagesMs": {
+              "vision_reference_ms": 0.0,
+              "detector_ms": 460.95,
+              "vision_proposal_ms": 2000.13,
+              "vision_evidence_ms": 788.79
+            }
+          }
+        },
+        {
+          "candidate": {
+            "wallMs": 2010.42,
+            "identity": "rice",
+            "boxes": [
+              {
+                "id": "detection-1",
+                "name": "lemon",
+                "confidence": 0.7051,
+                "boundingBox": {
+                  "x": 0.035,
+                  "y": 0.0,
+                  "width": 0.781,
+                  "height": 1.0
+                }
+              },
+              {
+                "id": "detection-2",
+                "name": "kiwi",
+                "confidence": 0.212,
+                "boundingBox": {
+                  "x": 0.0378,
+                  "y": 0.0,
+                  "width": 0.7761,
+                  "height": 1.0
+                }
+              }
+            ],
+            "stagesMs": {
+              "vision_reference_ms": 0.0,
+              "detector_ms": 450.63,
+              "vision_proposal_ms": 2000.21,
+              "vision_evidence_ms": 823.96
+            }
+          },
+          "baseline": {
+            "wallMs": 2005.05,
+            "identity": "rice",
+            "boxes": [
+              {
+                "id": "detection-1",
+                "name": "lemon",
+                "confidence": 0.7051,
+                "boundingBox": {
+                  "x": 0.035,
+                  "y": 0.0,
+                  "width": 0.781,
+                  "height": 1.0
+                }
+              },
+              {
+                "id": "detection-2",
+                "name": "kiwi",
+                "confidence": 0.212,
+                "boundingBox": {
+                  "x": 0.0378,
+                  "y": 0.0,
+                  "width": 0.7761,
+                  "height": 1.0
+                }
+              }
+            ],
+            "stagesMs": {
+              "vision_reference_ms": 0.0,
+              "detector_ms": 465.81,
+              "vision_proposal_ms": 2000.25,
+              "vision_evidence_ms": 888.05
+            }
+          }
+        },
+        {
+          "baseline": {
+            "wallMs": 2005.58,
+            "identity": "rice",
+            "boxes": [
+              {
+                "id": "detection-1",
+                "name": "lemon",
+                "confidence": 0.7051,
+                "boundingBox": {
+                  "x": 0.035,
+                  "y": 0.0,
+                  "width": 0.781,
+                  "height": 1.0
+                }
+              },
+              {
+                "id": "detection-2",
+                "name": "kiwi",
+                "confidence": 0.212,
+                "boundingBox": {
+                  "x": 0.0378,
+                  "y": 0.0,
+                  "width": 0.7761,
+                  "height": 1.0
+                }
+              }
+            ],
+            "stagesMs": {
+              "vision_reference_ms": 0.0,
+              "detector_ms": 500.18,
+              "vision_proposal_ms": 2000.25,
+              "vision_evidence_ms": 976.03
+            }
+          },
+          "candidate": {
+            "wallMs": 2008.67,
+            "identity": "rice",
+            "boxes": [
+              {
+                "id": "detection-1",
+                "name": "lemon",
+                "confidence": 0.7051,
+                "boundingBox": {
+                  "x": 0.035,
+                  "y": 0.0,
+                  "width": 0.781,
+                  "height": 1.0
+                }
+              },
+              {
+                "id": "detection-2",
+                "name": "kiwi",
+                "confidence": 0.212,
+                "boundingBox": {
+                  "x": 0.0378,
+                  "y": 0.0,
+                  "width": 0.7761,
+                  "height": 1.0
+                }
+              }
+            ],
+            "stagesMs": {
+              "vision_reference_ms": 0.0,
+              "detector_ms": 463.53,
+              "vision_proposal_ms": 2000.64,
+              "vision_evidence_ms": 756.07
+            }
+          }
+        }
+      ],
+      "parity": true,
+      "medianWallMs": {
+        "baseline": 2005.58,
+        "candidate": 2008.67
+      }
+    }
+  ]
+}

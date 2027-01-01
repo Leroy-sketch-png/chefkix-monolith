@@ -1,0 +1,368 @@
+name,food_id,public_id,source_name,decision,in_maintained_recipes
+abalone,280,FOOD00279,Abalone,added_exact_source_reference,False
+acorn,283,FOOD00282,Acorn,added_exact_source_reference,False
+acorn squash,1004,FOOD00972,Acorn squash,added_exact_source_reference,False
+adzuki bean,198,FOOD00198,Adzuki bean,added_exact_source_reference,False
+agar,285,FOOD00284,Agar,added_exact_source_reference,False
+agave,577,FOOD00563,Agave,added_exact_source_reference,False
+albacore tuna,525,FOOD00514,Albacore tuna,added_exact_source_reference,False
+alfalfa,287,FOOD00286,Alfalfa,added_exact_source_reference,False
+allspice,288,FOOD00287,Allspice,added_exact_source_reference,True
+almond,148,FOOD00148,Almond,added_exact_source_reference,False
+almond milk,969,FOOD00937,Almond milk,existing_seed_mapping,False
+amaranth,289,FOOD00288,Amaranth,added_exact_source_reference,False
+anchovy,580,FOOD00566,Anchovy,added_exact_source_reference,False
+angelica,1,FOOD00001,Angelica,added_exact_source_reference,False
+anise,137,FOOD00137,Anise,added_exact_source_reference,False
+apple,105,FOOD00105,Apple,added_exact_source_reference,False
+apple cider,629,FOOD00615,Apple cider,added_exact_source_reference,False
+apricot,144,FOOD00144,Apricot,added_exact_source_reference,False
+arrowroot,291,FOOD00290,Arrowroot,added_exact_source_reference,False
+asian pear,292,FOOD00291,Asian pear,added_exact_source_reference,False
+asparagus,21,FOOD00021,Asparagus,added_exact_source_reference,False
+avocado,130,FOOD00130,Avocado,added_exact_source_reference,True
+avocado oil,977,FOOD00945,Avocado oil,existing_seed_mapping,False
+baby food,690,FOOD00668,Baby food,added_exact_source_reference,False
+bagel,831,FOOD00804,Bagel,added_exact_source_reference,False
+banana,208,FOOD00208,Banana,added_exact_source_reference,False
+barley,88,FOOD00088,Barley,added_exact_source_reference,False
+bean,638,FOOD00621,Bean,added_exact_source_reference,False
+beer,268,FOOD00268,Beer,added_exact_source_reference,False
+biscuit,275,FOOD00274,Biscuit,added_exact_source_reference,False
+black plum,998,FOOD00966,Black plum,added_exact_source_reference,False
+black raspberry,163,FOOD00163,Black raspberry,added_exact_source_reference,False
+black tea,939,FOOD00907,Black tea,added_exact_source_reference,False
+black walnut,93,FOOD00093,Black walnut,added_exact_source_reference,False
+blackberry,938,FOOD00906,Blackberry,added_exact_source_reference,False
+blue cheese,983,FOOD00951,Blue cheese,added_exact_source_reference,False
+blue crab,306,FOOD00303,Blue crab,added_exact_source_reference,False
+bluefish,309,FOOD00306,Bluefish,added_exact_source_reference,False
+boysenberry,556,FOOD00542,Boysenberry,added_exact_source_reference,False
+brazil nut,24,FOOD00024,Brazil nut,added_exact_source_reference,False
+breadfruit,312,FOOD00309,Breadfruit,added_exact_source_reference,False
+breakfast cereal,270,FOOD00270,Breakfast cereal,added_exact_source_reference,False
+broad bean,197,FOOD00197,Broad bean,added_exact_source_reference,False
+broccoli,34,FOOD00034,Broccoli,added_exact_source_reference,False
+buffalo,316,FOOD00312,Buffalo,added_exact_source_reference,False
+bulgur,766,FOOD00741,Bulgur,added_exact_source_reference,False
+burrito,728,FOOD00704,Burrito,added_exact_source_reference,False
+butter,667,FOOD00648,Butter,existing_seed_mapping,True
+butter substitute,668,FOOD00649,Butter substitute,added_exact_source_reference,False
+buttermilk,714,FOOD00692,Buttermilk,existing_seed_mapping,False
+butternut squash,321,FOOD00317,Butternut squash,added_exact_source_reference,False
+cabbage,881,FOOD00851,Cabbage,added_exact_source_reference,True
+cake,654,FOOD00636,Cake,added_exact_source_reference,False
+candy bar,870,FOOD00841,Candy bar,added_exact_source_reference,False
+cannellini bean,1001,FOOD00969,Cannellini bean,added_exact_source_reference,False
+canola oil,954,FOOD00922,Canola oil,added_exact_source_reference,False
+cardamom,74,FOOD00074,Cardamom,added_exact_source_reference,False
+cardoon,323,FOOD00319,Cardoon,added_exact_source_reference,False
+carrot,245,FOOD00245,Carrot,added_exact_source_reference,True
+cashew nut,11,FOOD00011,Cashew nut,added_exact_source_reference,False
+cassava,328,FOOD00323,Cassava,added_exact_source_reference,False
+catfish,619,FOOD00605,Catfish,added_exact_source_reference,False
+cauliflower,31,FOOD00031,Cauliflower,added_exact_source_reference,False
+celeriac,214,FOOD00214,Celeriac,added_exact_source_reference,False
+cheddar cheese,967,FOOD00935,Cheddar Cheese,added_exact_source_reference,False
+cheese,631,FOOD00617,Cheese,added_exact_source_reference,False
+cherry tomato,172,FOOD00172,Cherry tomato,withheld_seed_alias_or_form_collision,False
+chervil,332,FOOD00327,Chervil,added_exact_source_reference,False
+chestnut,45,FOOD00045,Chestnut,added_exact_source_reference,False
+chicken,334,FOOD00329,Chicken,existing_seed_mapping,True
+chickpea,47,FOOD00047,Chickpea,added_exact_source_reference,False
+chinese cabbage,35,FOOD00035,Chinese cabbage,added_exact_source_reference,False
+chinese mustard,27,FOOD00027,Chinese mustard,added_exact_source_reference,False
+chocolate,709,FOOD00687,Chocolate,added_exact_source_reference,False
+chocolate spread,698,FOOD00676,Chocolate spread,added_exact_source_reference,False
+cinnamon,586,FOOD00572,Cinnamon,added_exact_source_reference,False
+clam,984,FOOD00952,Clam,added_exact_source_reference,False
+clementine,991,FOOD00959,Clementine,added_exact_source_reference,False
+cocoa butter,706,FOOD00684,Cocoa butter,added_exact_source_reference,False
+cocoa powder,707,FOOD00685,Cocoa powder,added_exact_source_reference,False
+coconut,341,FOOD00336,Coconut,added_exact_source_reference,False
+coconut milk,970,FOOD00938,Coconut milk,existing_seed_mapping,True
+coconut oil,973,FOOD00941,Coconut oil,existing_seed_mapping,False
+coffee,58,FOOD00058,Coffee,added_exact_source_reference,False
+conch,625,FOOD00611,Conch,added_exact_source_reference,False
+condensed milk,871,FOOD00842,Condensed milk,added_exact_source_reference,False
+cooking oil,804,FOOD00779,Cooking oil,added_exact_source_reference,False
+coriander,61,FOOD00061,Coriander,withheld_seed_alias_or_form_collision,False
+corn,205,FOOD00205,Corn,added_exact_source_reference,False
+corn chip,747,FOOD00722,Corn chip,added_exact_source_reference,False
+corn oil,976,FOOD00944,Corn oil,added_exact_source_reference,False
+cornbread,840,FOOD00812,Cornbread,added_exact_source_reference,False
+cottage cheese,982,FOOD00950,Cottage cheese,added_exact_source_reference,False
+couscous,765,FOOD00740,Couscous,added_exact_source_reference,False
+crab,587,FOOD00573,Crab,added_exact_source_reference,False
+cracker,812,FOOD00787,Cracker,added_exact_source_reference,False
+crayfish,547,FOOD00534,Crayfish,added_exact_source_reference,False
+cream,669,FOOD00650,Cream,added_exact_source_reference,True
+cubanelle pepper,1003,FOOD00971,Cubanelle pepper,added_exact_source_reference,False
+cucumber,65,FOOD00065,Cucumber,added_exact_source_reference,True
+cumin,67,FOOD00067,Cumin,added_exact_source_reference,True
+curry powder,700,FOOD00678,Curry powder,added_exact_source_reference,False
+cuttlefish,352,FOOD00347,Cuttlefish,added_exact_source_reference,False
+daikon radish,261,FOOD00261,Daikon radish,added_exact_source_reference,False
+date,135,FOOD00135,Date,added_exact_source_reference,False
+deer,535,FOOD00524,Deer,added_exact_source_reference,False
+dill,13,FOOD00013,Dill,added_exact_source_reference,False
+dripping,857,FOOD00828,Dripping,added_exact_source_reference,False
+dulce de leche,738,FOOD00714,Dulce de leche,added_exact_source_reference,False
+dumpling,691,FOOD00669,Dumpling,added_exact_source_reference,False
+dungeness crab,359,FOOD00354,Dungeness crab,added_exact_source_reference,False
+egg substitute,778,FOOD00753,Egg substitute,added_exact_source_reference,False
+egg yolk,951,FOOD00919,Egg yolk,added_exact_source_reference,False
+eggplant,174,FOOD00174,Eggplant,added_exact_source_reference,True
+eggs,633,FOOD00619,Eggs,existing_seed_mapping,True
+elderberry,363,FOOD00358,Elderberry,added_exact_source_reference,False
+endive,48,FOOD00048,Endive,added_exact_source_reference,False
+epazote,566,FOOD00552,Epazote,added_exact_source_reference,False
+evaporated milk,824,FOOD00798,Evaporated milk,added_exact_source_reference,False
+fennel,82,FOOD00082,Fennel,added_exact_source_reference,False
+fig,81,FOOD00081,Fig,added_exact_source_reference,False
+flour,825,FOOD00799,Flour,existing_seed_mapping,True
+frozen yogurt,854,FOOD00825,Frozen yogurt,added_exact_source_reference,False
+fruit juice,788,FOOD00763,Fruit juice,added_exact_source_reference,False
+fruit preserve,681,FOOD00660,Fruit preserve,added_exact_source_reference,False
+fruit salad,791,FOOD00766,Fruit salad,added_exact_source_reference,False
+fudge,869,FOOD00840,Fudge,added_exact_source_reference,False
+garlic,8,FOOD00008,Garlic,existing_seed_mapping,True
+gelatin,684,FOOD00663,Gelatin,added_exact_source_reference,False
+gin,642,FOOD00625,Gin,added_exact_source_reference,False
+ginger,206,FOOD00206,Ginger,existing_seed_mapping,True
+gooseberry,157,FOOD00157,Gooseberry,added_exact_source_reference,False
+grape,374,FOOD00369,Grape,added_exact_source_reference,False
+grapefruit,256,FOOD00256,Grapefruit,added_exact_source_reference,False
+grapeseed oil,978,FOOD00946,Grapeseed oil,added_exact_source_reference,False
+greek feta cheese,988,FOOD00956,Greek feta cheese,added_exact_source_reference,False
+green apple,992,FOOD00960,Green apple,added_exact_source_reference,False
+green bean,915,FOOD00883,Green bean,added_exact_source_reference,False
+green bell pepper,909,FOOD00877,Green bell pepper,added_exact_source_reference,False
+green cabbage,999,FOOD00967,Green cabbage,added_exact_source_reference,False
+green grape,996,FOOD00964,Green grape,added_exact_source_reference,False
+green lentil,1002,FOOD00970,Green lentil,added_exact_source_reference,False
+green onion,995,FOOD00963,Green onion,added_exact_source_reference,True
+green tea,940,FOOD00908,Green tea,added_exact_source_reference,False
+green zucchini,907,FOOD00875,Green zucchini,added_exact_source_reference,False
+grouper,377,FOOD00372,Grouper,added_exact_source_reference,False
+guava,150,FOOD00150,Guava,added_exact_source_reference,False
+haddock,379,FOOD00374,Haddock,added_exact_source_reference,False
+hamburger,729,FOOD00705,Hamburger,added_exact_source_reference,False
+hazelnut,381,FOOD00376,Hazelnut,added_exact_source_reference,False
+honey,643,FOOD00626,Honey,existing_seed_mapping,True
+horseradish,18,FOOD00018,Horseradish,added_exact_source_reference,False
+hot dog,775,FOOD00750,Hot dog,added_exact_source_reference,False
+hummus,874,FOOD00845,Hummus,added_exact_source_reference,False
+ice cream,641,FOOD00624,Ice cream,added_exact_source_reference,False
+ice cream cone,810,FOOD00785,Ice cream cone,added_exact_source_reference,False
+iceberg lettuce,1005,FOOD00973,Iceberg lettuce,added_exact_source_reference,False
+icing,724,FOOD00700,Icing,added_exact_source_reference,False
+irish moss,387,FOOD00382,Irish moss,added_exact_source_reference,False
+jackfruit,389,FOOD00384,Jackfruit,added_exact_source_reference,False
+jalapeno pepper,987,FOOD00955,Jalapeno pepper,added_exact_source_reference,False
+jerusalem artichoke,392,FOOD00387,Jerusalem artichoke,added_exact_source_reference,False
+jicama,520,FOOD00509,Jicama,added_exact_source_reference,False
+kale,395,FOOD00390,Kale,added_exact_source_reference,True
+kefir,713,FOOD00691,Kefir,added_exact_source_reference,False
+kelp,396,FOOD00391,Kelp,added_exact_source_reference,False
+ketchup,781,FOOD00756,Ketchup,existing_seed_mapping,False
+kiwi,4,FOOD00004,Kiwi,added_exact_source_reference,False
+kohlrabi,33,FOOD00033,Kohlrabi,added_exact_source_reference,False
+kombu,616,FOOD00602,Kombu,added_exact_source_reference,False
+kumquat,398,FOOD00393,Kumquat,added_exact_source_reference,False
+lard,703,FOOD00681,Lard,added_exact_source_reference,True
+leek,7,FOOD00007,Leek,added_exact_source_reference,False
+lemon,54,FOOD00054,Lemon,existing_seed_mapping,True
+lemon balm,108,FOOD00108,Lemon balm,added_exact_source_reference,False
+lemon thyme,238,FOOD00238,Lemon thyme,added_exact_source_reference,False
+lemon verbena,10,FOOD00010,Lemon verbena,added_exact_source_reference,False
+lettuce,95,FOOD00095,Lettuce,added_exact_source_reference,False
+lima bean,133,FOOD00133,Lima bean,added_exact_source_reference,False
+lime,53,FOOD00053,Lime,existing_seed_mapping,True
+lingonberry,194,FOOD00194,Lingonberry,added_exact_source_reference,False
+liquor,630,FOOD00616,Liquor,added_exact_source_reference,False
+lovage,100,FOOD00100,Lovage,added_exact_source_reference,False
+macadamia nut,536,FOOD00525,Macadamia nut,added_exact_source_reference,False
+madeira wine,650,FOOD00633,Madeira wine,added_exact_source_reference,False
+mango,106,FOOD00106,Mango,added_exact_source_reference,False
+margarine,872,FOOD00843,Margarine,added_exact_source_reference,False
+marshmallow,683,FOOD00662,Marshmallow,added_exact_source_reference,False
+marzipan,663,FOOD00644,Marzipan,added_exact_source_reference,False
+meatball,672,FOOD00653,Meatball,added_exact_source_reference,False
+meatloaf,762,FOOD00737,Meatloaf,added_exact_source_reference,False
+meringue,702,FOOD00680,Meringue,added_exact_source_reference,False
+mexican oregano,102,FOOD00102,Mexican oregano,added_exact_source_reference,False
+millet,126,FOOD00126,Millet,added_exact_source_reference,False
+miso,717,FOOD00695,Miso,added_exact_source_reference,False
+molasses,811,FOOD00786,Molasses,added_exact_source_reference,False
+monterey jack cheese,980,FOOD00948,Monterey Jack cheese,added_exact_source_reference,False
+mozzarella cheese,965,FOOD00933,Mozzarella cheese,added_exact_source_reference,False
+mulberry,116,FOOD00116,Mulberry,added_exact_source_reference,False
+multigrain bread,842,FOOD00814,Multigrain bread,added_exact_source_reference,False
+mung bean,200,FOOD00200,Mung bean,added_exact_source_reference,False
+mushrooms,883,FOOD00853,Mushrooms,added_exact_source_reference,True
+mustard,673,FOOD00654,Mustard,added_exact_source_reference,False
+napa cabbage,253,FOOD00253,Napa cabbage,added_exact_source_reference,True
+nectarine,229,FOOD00229,Nectarine,added_exact_source_reference,False
+nutmeg,118,FOOD00118,Nutmeg,added_exact_source_reference,True
+oat,22,FOOD00022,Oat,added_exact_source_reference,False
+okra,427,FOOD00420,Okra,added_exact_source_reference,False
+olive,121,FOOD00121,Olive,added_exact_source_reference,False
+olive oil,941,FOOD00909,Olive oil,existing_seed_mapping,True
+orange bell pepper,911,FOOD00879,Orange bell pepper,added_exact_source_reference,False
+orange roughy,458,FOOD00448,Orange roughy,added_exact_source_reference,False
+oyster mushroom,567,FOOD00553,Oyster mushroom,added_exact_source_reference,False
+pancake,757,FOOD00732,Pancake,added_exact_source_reference,False
+papaya,41,FOOD00041,Papaya,added_exact_source_reference,False
+parmesan cheese,968,FOOD00936,Parmesan cheese,withheld_seed_alias_or_form_collision,False
+parsley,131,FOOD00131,Parsley,existing_seed_mapping,True
+parsnip,129,FOOD00129,Parsnip,added_exact_source_reference,False
+passion fruit,128,FOOD00128,Passion fruit,added_exact_source_reference,False
+pasta,274,FOOD00273,Pasta,existing_seed_mapping,False
+pate,674,FOOD00655,Pate,added_exact_source_reference,True
+peach,149,FOOD00149,Peach,added_exact_source_reference,False
+peanut,16,FOOD00016,Peanut,added_exact_source_reference,False
+peanut oil,974,FOOD00942,Peanut oil,added_exact_source_reference,False
+pear,152,FOOD00152,Pear,added_exact_source_reference,False
+pecan nut,44,FOOD00044,Pecan nut,added_exact_source_reference,False
+pectin,758,FOOD00733,Pectin,added_exact_source_reference,False
+pepper,40,FOOD00040,Pepper,withheld_seed_alias_or_form_collision,False
+peppermint,113,FOOD00113,Peppermint,added_exact_source_reference,False
+persimmon,608,FOOD00594,Persimmon,added_exact_source_reference,False
+pheasant,438,FOOD00430,Pheasant,added_exact_source_reference,False
+phyllo dough,803,FOOD00778,Phyllo dough,added_exact_source_reference,False
+pie crust,805,FOOD00780,Pie crust,added_exact_source_reference,False
+pie filling,806,FOOD00781,Pie filling,added_exact_source_reference,False
+pigeon pea,37,FOOD00037,Pigeon pea,added_exact_source_reference,False
+pine nut,138,FOOD00138,Pine nut,added_exact_source_reference,False
+pineapple,12,FOOD00012,Pineapple,added_exact_source_reference,True
+pink salmon,460,FOOD00450,Pink salmon,added_exact_source_reference,False
+pistachio,140,FOOD00140,Pistachio,added_exact_source_reference,False
+pita bread,829,FOOD00802,Pita bread,added_exact_source_reference,False
+plantain,990,FOOD00958,Plantain,added_exact_source_reference,False
+pomegranate,151,FOOD00151,Pomegranate,added_exact_source_reference,False
+popcorn,744,FOOD00719,Popcorn,added_exact_source_reference,False
+port wine,647,FOOD00630,Port wine,added_exact_source_reference,False
+potato,175,FOOD00175,Potato,added_exact_source_reference,True
+potato bread,839,FOOD00811,Potato bread,added_exact_source_reference,False
+potato chip,745,FOOD00720,Potato chip,added_exact_source_reference,False
+prickly pear,449,FOOD00440,Prickly pear,added_exact_source_reference,False
+processed cheese,735,FOOD00711,Processed cheese,added_exact_source_reference,False
+pudding,759,FOOD00734,Pudding,added_exact_source_reference,False
+purslane,142,FOOD00142,Purslane,added_exact_source_reference,False
+quail,555,FOOD00541,Quail,added_exact_source_reference,False
+quince,69,FOOD00069,Quince,added_exact_source_reference,False
+quinoa,450,FOOD00441,Quinoa,existing_seed_mapping,True
+rabbit,540,FOOD00528,Rabbit,added_exact_source_reference,False
+radish,153,FOOD00153,Radish,added_exact_source_reference,False
+rainbow trout,454,FOOD00444,Rainbow trout,added_exact_source_reference,False
+raisin bread,845,FOOD00817,Raisin bread,added_exact_source_reference,False
+rapeseed oil,945,FOOD00913,Rapeseed oil,added_exact_source_reference,False
+rapini,314,FOOD00311,Rapini,added_exact_source_reference,False
+ravioli,816,FOOD00791,Ravioli,added_exact_source_reference,False
+red bell pepper,912,FOOD00880,Red bell pepper,added_exact_source_reference,False
+red grape,997,FOOD00965,Red grape,added_exact_source_reference,False
+red onion,994,FOOD00962,Red onion,withheld_seed_alias_or_form_collision,False
+red raspberry,162,FOOD00162,Red raspberry,added_exact_source_reference,False
+red rice,235,FOOD00235,Red rice,added_exact_source_reference,False
+red wine,943,FOOD00911,Red wine,added_exact_source_reference,False
+relish,789,FOOD00764,Relish,added_exact_source_reference,False
+rice,125,FOOD00125,Rice,existing_seed_mapping,False
+rice cake,822,FOOD00796,Rice cake,added_exact_source_reference,False
+romaine lettuce,920,FOOD00888,Romaine lettuce,added_exact_source_reference,False
+rosemary,159,FOOD00159,Rosemary,added_exact_source_reference,False
+rum,646,FOOD00629,Rum,added_exact_source_reference,False
+rye bread,837,FOOD00809,Rye bread,added_exact_source_reference,False
+saffron,63,FOOD00063,Saffron,added_exact_source_reference,True
+sake,763,FOOD00738,Sake,added_exact_source_reference,True
+salad dressing,664,FOOD00645,Salad dressing,added_exact_source_reference,False
+salt,666,FOOD00647,Salt,existing_seed_mapping,True
+salted butter,971,FOOD00939,Salted butter,withheld_seed_alias_or_form_collision,False
+saskatoon berry,916,FOOD00884,Saskatoon berry,added_exact_source_reference,False
+sausage,671,FOOD00652,Sausage,added_exact_source_reference,False
+savoy cabbage,2,FOOD00002,Savoy cabbage,added_exact_source_reference,False
+scallop,472,FOOD00462,Scallop,added_exact_source_reference,False
+semolina,770,FOOD00745,Semolina,added_exact_source_reference,False
+sesame,170,FOOD00170,Sesame,added_exact_source_reference,False
+sesame oil,979,FOOD00947,Sesame oil,added_exact_source_reference,True
+shallot,243,FOOD00243,Shallot,added_exact_source_reference,False
+shortening,808,FOOD00783,Shortening,added_exact_source_reference,False
+shrimp,546,FOOD00533,Shrimp,added_exact_source_reference,True
+smelt,530,FOOD00519,Smelt,added_exact_source_reference,False
+snail,617,FOOD00603,Snail,added_exact_source_reference,False
+sockeye salmon,463,FOOD00453,Sockeye salmon,added_exact_source_reference,False
+sorghum,177,FOOD00177,Sorghum,added_exact_source_reference,False
+sorrel,164,FOOD00164,Sorrel,added_exact_source_reference,False
+soup,692,FOOD00670,Soup,added_exact_source_reference,False
+sour cherry,146,FOOD00146,Sour cherry,added_exact_source_reference,False
+sour cream,985,FOOD00953,Sour cream,added_exact_source_reference,False
+soy sauce,716,FOOD00694,Soy sauce,existing_seed_mapping,True
+soy yogurt,792,FOOD00767,Soy yogurt,added_exact_source_reference,False
+soybean oil,946,FOOD00914,Soybean oil,added_exact_source_reference,False
+spearmint,112,FOOD00112,Spearmint,added_exact_source_reference,False
+spelt,489,FOOD00479,Spelt,added_exact_source_reference,False
+spinach,178,FOOD00178,Spinach,added_exact_source_reference,True
+spirulina,490,FOOD00480,Spirulina,added_exact_source_reference,False
+squab,491,FOOD00481,Squab,added_exact_source_reference,False
+squid,545,FOOD00532,Squid,added_exact_source_reference,False
+star anise,90,FOOD00090,Star anise,added_exact_source_reference,True
+star fruit,23,FOOD00023,Star fruit,added_exact_source_reference,False
+strawberry,83,FOOD00083,Strawberry,added_exact_source_reference,False
+striped bass,299,FOOD00298,Striped bass,added_exact_source_reference,False
+sugar,670,FOOD00651,Sugar,existing_seed_mapping,True
+sugar substitute,676,FOOD00656,Sugar substitute,added_exact_source_reference,False
+summer savory,167,FOOD00167,Summer savory,added_exact_source_reference,False
+sunflower oil,972,FOOD00940,Sunflower oil,added_exact_source_reference,False
+swede,28,FOOD00028,Swede,added_exact_source_reference,False
+sweet basil,119,FOOD00119,Sweet basil,added_exact_source_reference,False
+sweet cherry,145,FOOD00145,Sweet cherry,added_exact_source_reference,False
+sweet marjoram,122,FOOD00122,Sweet marjoram,added_exact_source_reference,False
+sweet potato,92,FOOD00092,Sweet potato,added_exact_source_reference,True
+swiss chard,237,FOOD00237,Swiss chard,added_exact_source_reference,False
+swiss cheese,981,FOOD00949,Swiss cheese,added_exact_source_reference,False
+swordfish,498,FOOD00487,Swordfish,added_exact_source_reference,False
+syrup,695,FOOD00673,Syrup,added_exact_source_reference,False
+taco shell,1023,FOOD00991,Taco shell,added_exact_source_reference,False
+tamale,820,FOOD00795,Tamale,added_exact_source_reference,False
+tarragon,19,FOOD00019,Tarragon,added_exact_source_reference,False
+tea,38,FOOD00038,Tea,added_exact_source_reference,False
+teff,500,FOOD00489,Teff,added_exact_source_reference,False
+tofu,718,FOOD00696,Tofu,existing_seed_mapping,False
+tortilla,733,FOOD00709,Tortilla,added_exact_source_reference,False
+tortilla chip,746,FOOD00721,Tortilla chip,added_exact_source_reference,False
+tostada,772,FOOD00747,Tostada,added_exact_source_reference,False
+trail mix,848,FOOD00819,Trail mix,added_exact_source_reference,False
+turbot,369,FOOD00364,Turbot,added_exact_source_reference,False
+turkey,505,FOOD00494,Turkey,existing_seed_mapping,False
+turmeric,68,FOOD00068,Turmeric,added_exact_source_reference,True
+turnip,36,FOOD00036,Turnip,added_exact_source_reference,False
+vanilla,195,FOOD00195,Vanilla,added_exact_source_reference,False
+vegetable juice,851,FOOD00822,Vegetable juice,added_exact_source_reference,False
+veggie burger,794,FOOD00769,Veggie burger,added_exact_source_reference,False
+vermouth,648,FOOD00631,Vermouth,added_exact_source_reference,False
+vinegar,645,FOOD00628,Vinegar,added_exact_source_reference,False
+vodka,639,FOOD00622,Vodka,added_exact_source_reference,False
+waffle,760,FOOD00735,Waffle,added_exact_source_reference,False
+walleye,507,FOOD00496,Walleye,added_exact_source_reference,False
+walnut,622,FOOD00608,Walnut,added_exact_source_reference,False
+wasabi,509,FOOD00498,Wasabi,added_exact_source_reference,False
+water,685,FOOD00664,Water,added_exact_source_reference,True
+watercress,158,FOOD00158,Watercress,added_exact_source_reference,False
+watermelon,52,FOOD00052,Watermelon,added_exact_source_reference,False
+wheat,575,FOOD00561,Wheat,added_exact_source_reference,False
+whey,679,FOOD00658,Whey,added_exact_source_reference,False
+white bread,1019,FOOD00987,White bread,added_exact_source_reference,False
+white cabbage,919,FOOD00887,White cabbage,added_exact_source_reference,False
+white grape juice,960,FOOD00928,White grape juice,added_exact_source_reference,False
+white onion,993,FOOD00961,White onion,withheld_seed_alias_or_form_collision,False
+white wine,949,FOOD00917,White wine,added_exact_source_reference,True
+whole wheat bread,986,FOOD00954,Whole wheat bread,added_exact_source_reference,False
+wild rice,516,FOOD00505,Wild rice,added_exact_source_reference,False
+winter savory,168,FOOD00168,Winter savory,added_exact_source_reference,False
+winter squash,284,FOOD00283,Winter squash,added_exact_source_reference,False
+wonton wrapper,846,FOOD00818,Wonton wrapper,added_exact_source_reference,False
+yam,519,FOOD00508,Yam,added_exact_source_reference,False
+yellow bell pepper,910,FOOD00878,Yellow bell pepper,added_exact_source_reference,False
+yellow wax bean,914,FOOD00882,Yellow wax bean,added_exact_source_reference,False
+yellow zucchini,908,FOOD00876,Yellow zucchini,added_exact_source_reference,False
+yogurt,634,FOOD00620,Yogurt,added_exact_source_reference,True

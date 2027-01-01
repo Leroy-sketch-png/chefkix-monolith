@@ -1,0 +1,22 @@
+{
+  "evidence/member-graph-root-cause-20261225/backend-tests.json": "f5d0f9d17cba2cbbc92c3b098f38d9fe437ad393803f1d4becbd1afd99f2796c",
+  "evidence/member-graph-root-cause-20261225/current-ui-results.json": "19d69dfd2d413ab51cdb43a3a81fac64c87904a7ff0129ae2b73f141ba627187",
+  "evidence/member-graph-root-cause-20261225/frontend-selected-tests.json": "45419985a2a6ea95a1b3cfa904762a08c987253c68c46aab8ab9a112be21947e",
+  "evidence/member-graph-root-cause-20261225/images/local-chicken-fixed.jpg": "29ba9722364e29fb9a9ac32ffdd4dfe10eebe49d28969869a995b1c2c1113f25",
+  "evidence/member-graph-root-cause-20261225/images/local-rice-corrected-fixed.jpg": "a8f74d4cf230cce0bed636f025f40fec2b592aec174f890aa6d61ec2592214e8",
+  "evidence/member-graph-root-cause-20261225/images/local-rice-manual-vietnamese.jpg": "8620ad7d48cb9dbb5012aa2b791ba5f968b901a2e6572267afa13747f226de01",
+  "evidence/member-graph-root-cause-20261225/images/web-chicken-still-missing.jpg": "b868f3e19387d7271777d6b881012171ff9e5906b4e9a4207ea30e7b9c5fc367",
+  "evidence/member-graph-root-cause-20261225/images/web-rice-still-missing.jpg": "7f2d801ea101f33be2c5a1c0ebb5d531449407e516245bf7ecde2b3f52f54948",
+  "evidence/member-graph-root-cause-20261225/line-ending-receipt.json": "8535f315e0134d51fc6a0fd8de334fdf1d1a70faf7955c45b010bfa9e4f3d71c",
+  "evidence/member-graph-root-cause-20261225/local-detector-results.json": "ee7aa974f6f2e74efa8bd5c1dc569e6e0936174c40c5e8a5390c66583e25cc84",
+  "evidence/member-graph-root-cause-20261225/local-vision-diagnostic.json": "44cfd8c3b69103024c47ff38d1b5c3e7a6cd50ebb6e54c23307bc8c59e45a68d",
+  "evidence/member-graph-root-cause-20261225/photo-protocol.json": "820002978f1d2720584604fa2dde767e33a0df28f2d120ceaaba8a318b709a53",
+  "evidence/member-graph-root-cause-20261225/README.md": "1f5dd610d4c10deb3ab48e8121d813d1c77e367568bc5d1d040a6c728f8a3215",
+  "evidence/member-graph-root-cause-20261225/reproducible-api-audit.json": "f71f84d9d2409d6cfbe62c587ea93a0a9c33ca1a2f9f8fdab7cc1a396bdaca88",
+  "evidence/member-graph-root-cause-20261225/source-attribution.csv": "aa183b9a65ecd758275cf2875bd70be784d8a3262212d9ffe70fa9255b6912b9",
+  "evidence/member-graph-root-cause-20261225/source-revisions.json": "51200bcdc2ff96b4fab8bcdcff022754258b478759540ab690ae7a940d80cf8c",
+  "output/pdf/ChefKix_KhacPhucAnhXa_GaGao_Local_Web.pdf": "37770c795c9d5d19b4209edff358cd734420c27287a3dde1899e8bc015e1a6c3",
+  "output/pdf/ChefKix_NghiemThuWeb_TheoGopYGVHD_AnhWeb.pdf": "4bc02b7bdf5481abe1f0430a60bc1740e2dac13bef7872bcc7a1ee752ead96da",
+  "output/pdf/PhanPhuTho_VoTrungTin_KLTN_ChefKix_CapNhatGVHD.pdf": "cc77450dea0ba90bd2cb2da588dbdf01113c6cc843a94c9a517d0434a859982d",
+  "output/PhanPhuTho_VoTrungTin_KLTN_ChefKix_CapNhatGVHD.docx": "b27160ab74966c81c5a34e9d861756c9c449ba8343a58d9b600cf7fad5f7c510"
+}

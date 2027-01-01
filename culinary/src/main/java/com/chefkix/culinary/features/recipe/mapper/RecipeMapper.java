@@ -16,7 +16,9 @@ public interface RecipeMapper {
 
     Recipe toRecipe(RecipeRequest request);
     @Mapping(target = "recipeStatus", source = "status")
+    @Mapping(target = "author", expression = "java(com.chefkix.culinary.features.recipe.service.PlatformEditorialAuthor.response(recipe))")
     RecipeDetailResponse toRecipeDetailResponse(Recipe recipe);
+    @Mapping(target = "author", expression = "java(com.chefkix.culinary.features.recipe.service.PlatformEditorialAuthor.response(recipe))")
     RecipeSummaryResponse toRecipeSummaryResponse(Recipe recipe);
 
     @Mapping(target = "steps", ignore = true)

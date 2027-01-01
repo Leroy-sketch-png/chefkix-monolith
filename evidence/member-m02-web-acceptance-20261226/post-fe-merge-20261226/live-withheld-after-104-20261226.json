@@ -1,0 +1,37 @@
+{
+  "recordedUtc": "2026-12-26T07:20:22.249Z",
+  "origin": "https://desktop-buiavs5.tail3c6ec8.ts.net",
+  "scope": "Unmocked browser session. Images are supplied by the operator. No server revision attestation.",
+  "cases": [
+    {
+      "id": "LEMON-01",
+      "label": "lemon",
+      "expectation": "withheld",
+      "failures": [
+        "A card was displayed for a withheld case"
+      ],
+      "imageSha256": "96db18d709412be732c6b8d815ccddc5feb554ece27a4b9aa7f4e47c2809a751",
+      "detectionHttp": 200,
+      "detectorSource": "real",
+      "matchingYoloBox": true,
+      "graphRequestsBeforeConfirmation": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "graphCandidates": [
+        {
+          "alternative": "Lime",
+          "resolved": true,
+          "sourceCount": 0
+        },
+        {
+          "alternative": "Rice vinegar",
+          "resolved": true,
+          "sourceCount": 0
+        }
+      ],
+      "unconfirmClearedGraph": true,
+      "passed": false
+    }
+  ],
+  "passed": false
+}

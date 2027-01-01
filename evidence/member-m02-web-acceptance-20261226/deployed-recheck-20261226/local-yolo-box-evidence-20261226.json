@@ -1,0 +1,173 @@
+{
+  "recordedUtc": "2026-12-26T02:19:57.811603+00:00",
+  "threshold": 0.2,
+  "scope": "Historical raw YOLO diagnostic. Known target used as hypothesis; no vision guard or web.",
+  "checkpointSha256": "06e0965c4ab1530a3e2e82914c204556f4e3f9ad653775874e1e46344272311f",
+  "manifestSha256": "03e03577b32d6006f69bc7ae3e9f78020ba1df2052f37b5c88572eb0451d9e6a",
+  "cases": [
+    {
+      "id": "LEMON-01",
+      "role": "positive",
+      "target": "lemon",
+      "sha256": "96db18d709412be732c6b8d815ccddc5feb554ece27a4b9aa7f4e47c2809a751",
+      "rawBoxCount": 1,
+      "matchingTargetEvidence": {
+        "method": "yolo",
+        "name": "lemon",
+        "confidence": 0.9701,
+        "boundingBox": {
+          "x": 0.013,
+          "y": 0.0203,
+          "width": 0.987,
+          "height": 0.9508
+        }
+      }
+    },
+    {
+      "id": "CHICKEN-01",
+      "role": "positive",
+      "target": "chicken",
+      "sha256": "eb8dd6b8ce398ae6a2659f3dd6ee2bdff330e63897d30bb8a5f7352053d0bc59",
+      "rawBoxCount": 1,
+      "matchingTargetEvidence": {
+        "method": "yolo",
+        "name": "chicken",
+        "confidence": 0.8678,
+        "boundingBox": {
+          "x": 0.1826,
+          "y": 0.1787,
+          "width": 0.6352,
+          "height": 0.7514
+        }
+      }
+    },
+    {
+      "id": "RICE-01",
+      "role": "positive",
+      "target": "rice",
+      "sha256": "22e95fa3a53c13ed92fe3aed64336e00cd27ae9ab371abd1482ea4df5565e36c",
+      "rawBoxCount": 2,
+      "matchingTargetEvidence": null
+    },
+    {
+      "id": "LEMON-02",
+      "role": "positive",
+      "target": "lemon",
+      "sha256": "8c236871e7bd4d56bdb7b7e1327fa95f8a8b6c81772c5171c9411894766afd74",
+      "rawBoxCount": 1,
+      "matchingTargetEvidence": {
+        "method": "yolo",
+        "name": "lemon",
+        "confidence": 0.9609,
+        "boundingBox": {
+          "x": 0.0069,
+          "y": 0.0,
+          "width": 0.9931,
+          "height": 0.9994
+        }
+      }
+    },
+    {
+      "id": "CHICKEN-02",
+      "role": "positive",
+      "target": "chicken",
+      "sha256": "c33452414a88aa5f3ffaea8bacda5c810238f19dc76d9b5f4867f34f18da21b4",
+      "rawBoxCount": 9,
+      "matchingTargetEvidence": null
+    },
+    {
+      "id": "RICE-02",
+      "role": "positive",
+      "target": "rice",
+      "sha256": "b4abba8be1e833a233ea9ee7e6340fdf5447510de2da477202a9090bbbfb323c",
+      "rawBoxCount": 0,
+      "matchingTargetEvidence": null
+    },
+    {
+      "id": "LEMON-03",
+      "role": "positive",
+      "target": "lemon",
+      "sha256": "33667d5427137a4a10ab87bb3180747dc0e99f8431d2015a2b1b63d553518f2e",
+      "rawBoxCount": 5,
+      "matchingTargetEvidence": {
+        "method": "yolo",
+        "name": "lemon",
+        "confidence": 0.9425,
+        "boundingBox": {
+          "x": 0.7307,
+          "y": 0.2814,
+          "width": 0.152,
+          "height": 0.2362
+        }
+      }
+    },
+    {
+      "id": "CHICKEN-03",
+      "role": "positive",
+      "target": "chicken",
+      "sha256": "3e3f24ceca72845b2501684438fe402ef6f46283495085d0f4ec0499e3ec05a5",
+      "rawBoxCount": 1,
+      "matchingTargetEvidence": {
+        "method": "yolo",
+        "name": "chicken",
+        "confidence": 0.7541,
+        "boundingBox": {
+          "x": 0.1865,
+          "y": 0.0024,
+          "width": 0.7026,
+          "height": 0.9927
+        }
+      }
+    },
+    {
+      "id": "RICE-03",
+      "role": "positive",
+      "target": "rice",
+      "sha256": "0d579b32abcb12257aa7df8ce1a7b076b76dc71a4d9fa821c883dc392f93a5c6",
+      "rawBoxCount": 0,
+      "matchingTargetEvidence": null
+    },
+    {
+      "id": "NEG-LEMON-01",
+      "role": "hard_negative",
+      "target": "lemon",
+      "sha256": "c0b029fcbefcd0cd9ca1df7c49449d5e1d383662a595ebffd6a99a58071f7965",
+      "rawBoxCount": 1,
+      "matchingTargetEvidence": null
+    },
+    {
+      "id": "OOS-CHICKEN-01",
+      "role": "form_oos",
+      "target": "chicken",
+      "sha256": "d9b0829ab6928b2d716b9fe3c095f4e7b8f301bfe6aaa954d28f3c03ae5d8c30",
+      "rawBoxCount": 1,
+      "matchingTargetEvidence": null
+    },
+    {
+      "id": "OOS-BUTTER-01",
+      "role": "oos_control",
+      "target": "ALL_THREE",
+      "sha256": "a767a86e55488d08a62c697a12c7deb74b66be4f46cbe989d897264d872792ac",
+      "rawBoxCount": 2,
+      "matchingTargetEvidence": null
+    },
+    {
+      "id": "OOS-MILK-01",
+      "role": "oos_control",
+      "target": "ALL_THREE",
+      "sha256": "ec686b1901da6dbe852ef06b2879fc8c4e78af5a87f602a19d4ebf37f8fdcbe4",
+      "rawBoxCount": 0,
+      "matchingTargetEvidence": null
+    },
+    {
+      "id": "OOS-BREAD-01",
+      "role": "oos_control",
+      "target": "ALL_THREE",
+      "sha256": "5db3737e5e9f322784e3c5386a1136a3882a7fb50b448807782657bde1837ff7",
+      "rawBoxCount": 0,
+      "matchingTargetEvidence": null
+    }
+  ],
+  "imageId": "sha256:bb25262f978618298abd44754a1f985ab7342115efd5216c22ac6949e75fa711",
+  "routerSha256": "ca4ab94e906401f43664c25f9f57fbd73c006e4bca034dff645eddc92684925a"
+}

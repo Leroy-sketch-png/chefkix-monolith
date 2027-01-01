@@ -1,0 +1,671 @@
+{
+  "recordedUtc": "2026-12-26T05:11:45.056230+00:00",
+  "base": "https://desktop-buiavs5.tail3c6ec8.ts.net",
+  "scope": "Authenticated read-only graph API diagnostic. One class per request, no photo or UI; empty requested constraints, saved profile may still apply. Source gate models FE PR #104. No deployment revision attestation or proof of recipe fit, safety, or latency.",
+  "summary": {
+    "plannedClasses": 30,
+    "queriedClasses": 30,
+    "statusCounts": {
+      "recommendations": 30
+    },
+    "classesWithResolvedCandidate": 30,
+    "classesWithSourceGateCandidate": 20,
+    "resolvedCandidates": 41,
+    "sourceGateCandidates": 22
+  },
+  "classes": [
+    {
+      "class": "apple",
+      "success": true,
+      "status": "recommendations",
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "candidates": [
+        {
+          "alternative": "pear",
+          "targetResolved": true,
+          "sourceGateEligible": true,
+          "sources": [
+            {
+              "kind": "RECIPE_EXAMPLE",
+              "title": "Massachusetts Good Food Project — Apple Crisp",
+              "url": "https://www.mass.gov/doc/apple-crisp-0/download#page=2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "banana",
+      "success": true,
+      "status": "recommendations",
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "candidates": [
+        {
+          "alternative": "apple",
+          "targetResolved": true,
+          "sourceGateEligible": true,
+          "sources": [
+            {
+              "kind": "RECIPE_EXAMPLE",
+              "title": "University of Minnesota — Banana Pancakes",
+              "url": "https://reallifegoodfood.umn.edu/print/pdf/node/1246#page=2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "beef",
+      "success": true,
+      "status": "recommendations",
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "candidates": [
+        {
+          "alternative": "mushrooms",
+          "targetResolved": true,
+          "sourceGateEligible": true,
+          "sources": [
+            {
+              "kind": "RECIPE_EXAMPLE",
+              "title": "Bree’s Vegan Life: mushroom stroganoff",
+              "url": "https://www.breesveganlife.com/vegan-mushroom-stroganoff/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "bell pepper",
+      "success": true,
+      "status": "recommendations",
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "candidates": [
+        {
+          "alternative": "Poblano pepper",
+          "targetResolved": true,
+          "sourceGateEligible": false,
+          "sources": []
+        }
+      ]
+    },
+    {
+      "class": "cabbage",
+      "success": true,
+      "status": "recommendations",
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "candidates": [
+        {
+          "alternative": "broccoli slaw",
+          "targetResolved": true,
+          "sourceGateEligible": true,
+          "sources": [
+            {
+              "kind": "RECIPE_EXAMPLE",
+              "title": "Go Dairy Free: honey mustard slaw",
+              "url": "https://godairyfree.org/recipes/classic-coleslaw-broccoli-slaw"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "carrot",
+      "success": true,
+      "status": "recommendations",
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "candidates": [
+        {
+          "alternative": "zucchini",
+          "targetResolved": true,
+          "sourceGateEligible": true,
+          "sources": [
+            {
+              "kind": "RECIPE_EXAMPLE",
+              "title": "University of Kentucky Cooperative Extension — Carrot or Zucchini Cake",
+              "url": "https://allen.ca.uky.edu/sites/allen.ca.uky.edu/files/2025%20Fair%20Showcase%20book%20FINAL.pdf#page=67"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "chicken",
+      "success": true,
+      "status": "recommendations",
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "candidates": [
+        {
+          "alternative": "tofu",
+          "targetResolved": true,
+          "sourceGateEligible": true,
+          "sources": [
+            {
+              "kind": "RECIPE_EXAMPLE",
+              "title": "MIT Dining — Chicken Cutlets + Tofu",
+              "url": "https://dh.mit.edu/recipes/868/"
+            }
+          ]
+        },
+        {
+          "alternative": "turkey",
+          "targetResolved": true,
+          "sourceGateEligible": true,
+          "sources": [
+            {
+              "kind": "RECIPE_EXAMPLE",
+              "title": "U.S. Department of Veterans Affairs — Rosemary Chicken Salad Sandwiches",
+              "url": "https://www.nutrition.va.gov/NUTRITION/docs/Recipes/MainDishes/Rosemary-Chicken-Salad-Sandwiches2020.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "chili",
+      "success": true,
+      "status": "recommendations",
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "candidates": [
+        {
+          "alternative": "dried bird eye chillies",
+          "targetResolved": true,
+          "sourceGateEligible": true,
+          "sources": [
+            {
+              "kind": "RECIPE_EXAMPLE",
+              "title": "Natco dried chillies: Asian Dukan",
+              "url": "https://www.asiandukan.co.uk/natco-dried-chillies-50g-jar.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "crab",
+      "success": true,
+      "status": "recommendations",
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "candidates": [
+        {
+          "alternative": "shrimp",
+          "targetResolved": true,
+          "sourceGateEligible": true,
+          "sources": [
+            {
+              "kind": "RECIPE_EXAMPLE",
+              "title": "RVP News: Chunky Crab Dip, p. 8",
+              "url": "https://rvpnews.com/wp-content/uploads/2022/06/SG-6.1.22.pdf#page=8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "egg",
+      "success": true,
+      "status": "recommendations",
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "candidates": [
+        {
+          "alternative": "Flax egg (1 tbsp ground flax + 3 tbsp water)",
+          "targetResolved": true,
+          "sourceGateEligible": false,
+          "sources": []
+        },
+        {
+          "alternative": "Aquafaba (3 tbsp)",
+          "targetResolved": true,
+          "sourceGateEligible": false,
+          "sources": []
+        }
+      ]
+    },
+    {
+      "class": "eggplant",
+      "success": true,
+      "status": "recommendations",
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "candidates": [
+        {
+          "alternative": "zucchini",
+          "targetResolved": true,
+          "sourceGateEligible": true,
+          "sources": [
+            {
+              "kind": "RECIPE_EXAMPLE",
+              "title": "Peaches to Apples: zucchini Parmesan",
+              "url": "https://peachestoapples.com/2017/08/08/zucchini-parmesan/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "garlic",
+      "success": true,
+      "status": "recommendations",
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "candidates": [
+        {
+          "alternative": "Garlic powder",
+          "targetResolved": true,
+          "sourceGateEligible": true,
+          "sources": [
+            {
+              "kind": "SUBSTITUTION_GUIDE",
+              "title": "NDSU Extension — Ingredient Substitutions",
+              "url": "https://www.ndsu.edu/agriculture/extension/publications/ingredient-substitutions"
+            },
+            {
+              "kind": "RECIPE_EXAMPLE",
+              "title": "N.C. Cooperative Extension — CALS Tailgate Dry Rub",
+              "url": "https://brunswick.ces.ncsu.edu/news/homegrown-features-bbq/"
+            }
+          ]
+        },
+        {
+          "alternative": "Shallot",
+          "targetResolved": true,
+          "sourceGateEligible": false,
+          "sources": []
+        }
+      ]
+    },
+    {
+      "class": "ginger",
+      "success": true,
+      "status": "recommendations",
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "candidates": [
+        {
+          "alternative": "Ground ginger",
+          "targetResolved": true,
+          "sourceGateEligible": false,
+          "sources": []
+        },
+        {
+          "alternative": "Galangal",
+          "targetResolved": true,
+          "sourceGateEligible": false,
+          "sources": []
+        }
+      ]
+    },
+    {
+      "class": "jalapeno",
+      "success": true,
+      "status": "recommendations",
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "candidates": [
+        {
+          "alternative": "serrano pepper",
+          "targetResolved": true,
+          "sourceGateEligible": true,
+          "sources": [
+            {
+              "kind": "RECIPE_EXAMPLE",
+              "title": "Pepper Geek: serrano vs jalapeño",
+              "url": "https://peppergeek.com/serrano-vs-jalapeno-peppers/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "kiwi",
+      "success": true,
+      "status": "recommendations",
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "candidates": [
+        {
+          "alternative": "granny smith apple",
+          "targetResolved": true,
+          "sourceGateEligible": true,
+          "sources": [
+            {
+              "kind": "RECIPE_EXAMPLE",
+              "title": "Lancewood: fruity cheese salad, FAQ 4",
+              "url": "https://lancewood.co.za/recipes/fruity-cheese-salad-with-strawberry-vinaigrette/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "lemon",
+      "success": true,
+      "status": "recommendations",
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "candidates": [
+        {
+          "alternative": "Lime",
+          "targetResolved": true,
+          "sourceGateEligible": false,
+          "sources": []
+        },
+        {
+          "alternative": "Rice vinegar",
+          "targetResolved": true,
+          "sourceGateEligible": false,
+          "sources": []
+        }
+      ]
+    },
+    {
+      "class": "lettuce",
+      "success": true,
+      "status": "recommendations",
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "candidates": [
+        {
+          "alternative": "baby spinach",
+          "targetResolved": true,
+          "sourceGateEligible": true,
+          "sources": [
+            {
+              "kind": "RECIPE_EXAMPLE",
+              "title": "ACT Health: Crunchy Green Salad, p. 19",
+              "url": "https://www.act.gov.au/__data/assets/pdf_file/0005/2163389/The-Mixing-Bowl-Healthy-Recipes-for-10-or-More....pdf#page=19"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "mango",
+      "success": true,
+      "status": "recommendations",
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "candidates": [
+        {
+          "alternative": "peach",
+          "targetResolved": true,
+          "sourceGateEligible": true,
+          "sources": [
+            {
+              "kind": "RECIPE_EXAMPLE",
+              "title": "Family Balance Sheet: peach mango salsa",
+              "url": "https://www.familybalancesheet.org/2010/07/grilled-salmon-with-peach-mango-salsa.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "mushroom",
+      "success": true,
+      "status": "recommendations",
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "candidates": [
+        {
+          "alternative": "Shiitake mushrooms",
+          "targetResolved": true,
+          "sourceGateEligible": false,
+          "sources": []
+        },
+        {
+          "alternative": "Eggplant",
+          "targetResolved": true,
+          "sourceGateEligible": false,
+          "sources": []
+        }
+      ]
+    },
+    {
+      "class": "onion",
+      "success": true,
+      "status": "recommendations",
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "candidates": [
+        {
+          "alternative": "Shallot",
+          "targetResolved": true,
+          "sourceGateEligible": false,
+          "sources": []
+        },
+        {
+          "alternative": "Leek",
+          "targetResolved": true,
+          "sourceGateEligible": false,
+          "sources": []
+        }
+      ]
+    },
+    {
+      "class": "oyster",
+      "success": true,
+      "status": "recommendations",
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "candidates": [
+        {
+          "alternative": "mushrooms",
+          "targetResolved": true,
+          "sourceGateEligible": true,
+          "sources": [
+            {
+              "kind": "RECIPE_EXAMPLE",
+              "title": "National Library of Scotland: Oyster Soufflé, p. 36",
+              "url": "https://deriv.nls.uk/dcn23/1262/7738/126277384.23.pdf#page=36"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "pea",
+      "success": true,
+      "status": "recommendations",
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "candidates": [
+        {
+          "alternative": "mushrooms",
+          "targetResolved": true,
+          "sourceGateEligible": true,
+          "sources": [
+            {
+              "kind": "RECIPE_EXAMPLE",
+              "title": "Forketti: fried rice variation",
+              "url": "https://forketti.com/fried-rice/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "pork",
+      "success": true,
+      "status": "recommendations",
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "candidates": [
+        {
+          "alternative": "chicken",
+          "targetResolved": true,
+          "sourceGateEligible": true,
+          "sources": [
+            {
+              "kind": "RECIPE_EXAMPLE",
+              "title": "Kitchen Misadventures: Yu Shiang chicken",
+              "url": "https://kitchenmisadventures.com/yu-shiang-chicken"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "potato",
+      "success": true,
+      "status": "recommendations",
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "candidates": [
+        {
+          "alternative": "sweet potato",
+          "targetResolved": true,
+          "sourceGateEligible": true,
+          "sources": [
+            {
+              "kind": "RECIPE_EXAMPLE",
+              "title": "Virginia Cooperative Extension — Sweet Potatoes",
+              "url": "https://ext.vt.edu/content/pubs_ext_vt_edu/en/HNFE/HNFE-320/HNFE-320-6/HNFE-320-6.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "rice",
+      "success": true,
+      "status": "recommendations",
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "candidates": [
+        {
+          "alternative": "cauliflower rice",
+          "targetResolved": true,
+          "sourceGateEligible": true,
+          "sources": [
+            {
+              "kind": "RECIPE_EXAMPLE",
+              "title": "Oregon State University Extension — Sautéed Cauliflower Rice",
+              "url": "https://extension.oregonstate.edu/imported-publication/sauteed-cauliflower-rice"
+            }
+          ]
+        },
+        {
+          "alternative": "quinoa",
+          "targetResolved": true,
+          "sourceGateEligible": true,
+          "sources": [
+            {
+              "kind": "SUBSTITUTION_GUIDE",
+              "title": "Harvard T.H. Chan School of Public Health — Quinoa",
+              "url": "https://nutritionsource.hsph.harvard.edu/food-features/quinoa/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "salmon",
+      "success": true,
+      "status": "recommendations",
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "candidates": [
+        {
+          "alternative": "Trout",
+          "targetResolved": true,
+          "sourceGateEligible": false,
+          "sources": []
+        },
+        {
+          "alternative": "Arctic char",
+          "targetResolved": true,
+          "sourceGateEligible": false,
+          "sources": []
+        }
+      ]
+    },
+    {
+      "class": "shrimp",
+      "success": true,
+      "status": "recommendations",
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "candidates": [
+        {
+          "alternative": "Scallops",
+          "targetResolved": true,
+          "sourceGateEligible": false,
+          "sources": []
+        }
+      ]
+    },
+    {
+      "class": "spinach",
+      "success": true,
+      "status": "recommendations",
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "candidates": [
+        {
+          "alternative": "Kale",
+          "targetResolved": true,
+          "sourceGateEligible": false,
+          "sources": []
+        },
+        {
+          "alternative": "Swiss chard",
+          "targetResolved": true,
+          "sourceGateEligible": false,
+          "sources": []
+        }
+      ]
+    },
+    {
+      "class": "tofu",
+      "success": true,
+      "status": "recommendations",
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "candidates": [
+        {
+          "alternative": "Tempeh",
+          "targetResolved": true,
+          "sourceGateEligible": false,
+          "sources": []
+        },
+        {
+          "alternative": "Paneer",
+          "targetResolved": true,
+          "sourceGateEligible": false,
+          "sources": []
+        }
+      ]
+    },
+    {
+      "class": "tomato",
+      "success": true,
+      "status": "recommendations",
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "candidates": [
+        {
+          "alternative": "Canned tomatoes",
+          "targetResolved": true,
+          "sourceGateEligible": true,
+          "sources": [
+            {
+              "kind": "RECIPE_EXAMPLE",
+              "title": "Colorado State University Extension — How to Use Tomatoes",
+              "url": "https://extension.colostate.edu/resource/how-to-use-tomatoes/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

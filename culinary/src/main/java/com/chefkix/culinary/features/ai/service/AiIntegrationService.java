@@ -280,6 +280,10 @@ public class AiIntegrationService {
      *
      */
     public AIValidationResponse validateRecipeForPublish(Recipe recipe) {
+        return validateRecipeForPublish(recipe, false);
+    }
+
+    public AIValidationResponse validateRecipeForPublish(Recipe recipe, boolean rulesOnly) {
         log.info("Validating recipe for publish: id={}", recipe.getId());
 
         List<String> ingredientNames = recipe.getFullIngredientList() != null
@@ -305,6 +309,7 @@ public class AiIntegrationService {
                 .ingredients(ingredientNames)
                 .steps(stepDescriptions)
                 .checkSafety(true)
+                .rulesOnly(rulesOnly)
                 .build();
 
         AIValidationResponse response = aiRestClient.validateRecipe(request);
@@ -325,6 +330,10 @@ public class AiIntegrationService {
      *
      */
     public AIModerationResponse moderateRecipeContent(Recipe recipe) {
+        return moderateRecipeContent(recipe, false);
+    }
+
+    public AIModerationResponse moderateRecipeContent(Recipe recipe, boolean rulesOnly) {
         log.info("Moderating recipe content: id={}", recipe.getId());
 
         StringBuilder textBuilder = new StringBuilder();
@@ -351,7 +360,9 @@ public class AiIntegrationService {
                 .contentType("recipe")
                 .build();
 
-        AIModerationResponse response = aiRestClient.moderateContent(request);
+        AIModerationResponse response = rulesOnly
+                ? aiRestClient.moderateContent(request, true)
+                : aiRestClient.moderateContent(request);
 
         if (response == null || !response.isApproved()) {
             String action = response == null ? "missing" : response.getAction();

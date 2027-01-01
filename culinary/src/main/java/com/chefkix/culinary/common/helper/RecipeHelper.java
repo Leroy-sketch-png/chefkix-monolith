@@ -138,18 +138,6 @@ public class RecipeHelper {
     }
 
     public void handleTimerStop(CookingSession session, int stepNumber) {
-        if (session.getActiveTimers() == null) {
-            session.setActiveTimers(new ArrayList<>());
-        }
-        if (session.getCompletedSteps() == null) {
-            session.setCompletedSteps(new ArrayList<>());
-        }
-
-        session.getActiveTimers().removeIf(t -> t.getStepNumber() == stepNumber);
-        if (!session.getCompletedSteps().contains(stepNumber)) {
-            session.getCompletedSteps().add(stepNumber);
-        }
-
         Recipe recipe = recipeRepository.findById(session.getRecipeId())
                 .orElseThrow(() -> new AppException(ErrorCode.RECIPE_NOT_FOUND));
 
@@ -160,6 +148,10 @@ public class RecipeHelper {
         // Timer completion is an observation, not navigation. The cook may be
         // reviewing a substitution or another step when the timer expires;
         // only the explicit step-navigation command may change currentStep.
+        if (session.getActiveTimers() == null) {
+            session.setActiveTimers(new ArrayList<>());
+        }
+        session.getActiveTimers().removeIf(t -> t.getStepNumber() == stepNumber);
     }
 
     public TimerEventType validateAndParseTimerEvent(String userId, CookingSession session, TimerEventRequest request) {
@@ -284,7 +276,8 @@ throw e;
     }
 
     public boolean processCreatorBonus(Recipe recipe, String cookerId, String sessionId) {
-        if (recipe.getUserId().equals(cookerId)) return false;
+        // Platform editorial recipes have no user to receive a creator bonus.
+        if (recipe.getUserId() == null || recipe.getUserId().equals(cookerId)) return false;
 
         int bonusAmount = (int) (recipe.getXpReward() * 0.04);
         if (bonusAmount > 0) {
@@ -370,6 +363,12 @@ throw e;
                 .baseXpAwarded(session.getBaseXpAwarded() != null ? session.getBaseXpAwarded().intValue() : null)
                 .pendingXp(session.getPendingXp() != null ? session.getPendingXp().intValue() : null)
                 .remainingXpAwarded(session.getRemainingXpAwarded() != null ? session.getRemainingXpAwarded().intValue() : null)
+                .recoveryRevision(session.getRecoveryRevision())
+                .recoveryDecision(session.getRecoveryDecision() != null
+                        && (session.getStatus() == com.chefkix.culinary.common.enums.SessionStatus.IN_PROGRESS
+                            || session.getStatus() == com.chefkix.culinary.common.enums.SessionStatus.PAUSED)
+                        && com.chefkix.culinary.features.session.entity.RecoveryRecipe.from(recipe).revision()
+                            .equals(session.getRecoveryDecision().getRecipeRevision()) ? session.getRecoveryDecision() : null)
                 .postId(session.getPostId())
                 .postDeadline(session.getPostDeadline())
                 .daysRemaining(daysRemaining)

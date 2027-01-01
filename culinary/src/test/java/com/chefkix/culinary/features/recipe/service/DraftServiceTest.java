@@ -57,6 +57,38 @@ class DraftServiceTest {
     }
 
     @Test
+    void reviewedKitchenDraftsPassThePublicationBoundary() {
+        for (String key : List.of("thit-kho-trung", "che-chuoi-bot-bang")) {
+            String id = EditorialRecipeImportService.catalogId(key);
+            Recipe draft = Recipe.builder().id(id).editorialAuthorKey(PlatformEditorialAuthor.KEY)
+                    .editorialSourceKey(key).editorialPayloadHash("reviewed-hash")
+                    .status(RecipeStatus.DRAFT).title("Reviewed recipe")
+                    .coverImageUrl(List.of("/cover.webp"))
+                    .fullIngredientList(List.of(new Ingredient("pork", "300", "g")))
+                    .steps(List.of(new Step())).servings(2).build();
+            when(recipeRepository.findById(id)).thenReturn(Optional.of(draft));
+            when(recipeRepository.save(draft)).thenReturn(draft);
+            assertThat(service().publishEditorialRecipe(id).getIsPublished()).isTrue();
+            verify(aiIntegrationService).validateRecipeForPublish(draft, true);
+            verify(aiIntegrationService).moderateRecipeContent(draft, true);
+            verify(recipeRepository).save(draft);
+        }
+    }
+
+    @Test
+    void editorialPublicationRejectsUnreviewedKeyAndMismatchedId() {
+        String id = "wrong-id";
+        Recipe draft = Recipe.builder().id(id).editorialAuthorKey(PlatformEditorialAuthor.KEY)
+                .editorialSourceKey("thit-kho-trung").editorialPayloadHash("reviewed-hash")
+                .status(RecipeStatus.DRAFT).build();
+        when(recipeRepository.findById(id)).thenReturn(Optional.of(draft));
+        assertThatThrownBy(() -> service().publishEditorialRecipe(id))
+                .isInstanceOfSatisfying(AppException.class, e -> assertThat(e.getErrorCode()).isEqualTo(ErrorCode.INVALID_ACTION));
+        assertThat(EditorialRecipeImportService.isReviewedSourceKey("unreviewed")).isFalse();
+        verifyNoInteractions(aiIntegrationService, eventPublisher);
+    }
+
+    @Test
     void preservesVerifiedAuthorInDraftSummaries() {
         SecurityContextHolder.getContext().setAuthentication(
                 new TestingAuthenticationToken("creator-1", null));

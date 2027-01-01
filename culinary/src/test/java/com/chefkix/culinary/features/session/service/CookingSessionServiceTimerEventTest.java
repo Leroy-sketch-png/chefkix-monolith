@@ -28,6 +28,8 @@ import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.mongodb.core.MongoTemplate;
@@ -132,8 +134,9 @@ class CookingSessionServiceTimerEventTest {
     verify(sessionRepository).save(session);
   }
 
-  @Test
-  void logTimerEventCompleteInitializesCompletedStepsWithoutAdvancingStep() {
+  @ParameterizedTest
+  @EnumSource(value = TimerEventType.class, names = {"COMPLETE", "SKIP"})
+  void logTimerEventStopOnlyRemovesTimerWithoutCompletingOrAdvancingStep(TimerEventType eventType) {
     String userId = "user-1";
     String sessionId = "session-1";
     String recipeId = "recipe-1";
@@ -153,39 +156,6 @@ class CookingSessionServiceTimerEventTest {
         .status(SessionStatus.IN_PROGRESS)
         .currentStep(2)
         .activeTimers(new ArrayList<>(List.of(activeTimer)))
-        .completedSteps(null)
-        .timerEvents(new ArrayList<>())
-        .build();
-
-    when(sessionRepository.findById(sessionId)).thenReturn(Optional.of(session));
-    when(recipeRepository.findById(recipeId)).thenReturn(Optional.of(recipeWithSteps(recipeId, 3, 2, 900)));
-
-    TimerEventRequest request = new TimerEventRequest();
-    request.setStepNumber(2);
-    request.setEvent(TimerEventType.COMPLETE);
-    request.setClientTimestamp(now);
-
-    cookingSessionService.logTimerEvent(userId, sessionId, request);
-
-    assertThat(session.getTimerEvents()).hasSize(1);
-    assertThat(session.getActiveTimers()).isEmpty();
-    assertThat(session.getCompletedSteps()).containsExactly(2);
-    assertThat(session.getCurrentStep()).isEqualTo(2);
-    verify(sessionRepository).save(session);
-  }
-
-  @Test
-  void logTimerEventSkipMarksTheTimerWithoutAdvancingStep() {
-    String userId = "user-1";
-    String sessionId = "session-skip-1";
-    String recipeId = "recipe-skip-1";
-    CookingSession session = CookingSession.builder()
-        .id(sessionId)
-        .userId(userId)
-        .recipeId(recipeId)
-        .status(SessionStatus.IN_PROGRESS)
-        .currentStep(2)
-        .activeTimers(new ArrayList<>())
         .completedSteps(new ArrayList<>())
         .timerEvents(new ArrayList<>())
         .build();
@@ -195,14 +165,21 @@ class CookingSessionServiceTimerEventTest {
 
     TimerEventRequest request = new TimerEventRequest();
     request.setStepNumber(2);
-    request.setEvent(TimerEventType.SKIP);
-    request.setClientTimestamp(LocalDateTime.now(ZoneOffset.UTC));
+    request.setEvent(eventType);
+    request.setClientTimestamp(now);
 
     cookingSessionService.logTimerEvent(userId, sessionId, request);
 
-    assertThat(session.getCompletedSteps()).containsExactly(2);
+    assertThat(session.getTimerEvents()).hasSize(1);
+    assertThat(session.getActiveTimers()).isEmpty();
+    assertThat(session.getCompletedSteps()).isEmpty();
     assertThat(session.getCurrentStep()).isEqualTo(2);
     verify(sessionRepository).save(session);
+
+    var refreshed = cookingSessionService.getBySessionId(sessionId, userId);
+    assertThat(refreshed.getCompletedSteps()).isEmpty();
+    assertThat(refreshed.getCurrentStep()).isEqualTo(2);
+    assertThat(refreshed.getActiveTimers()).isEmpty();
   }
 
   private Recipe recipeWithSteps(String recipeId, int totalSteps, int timerStepNumber, int timerSeconds) {

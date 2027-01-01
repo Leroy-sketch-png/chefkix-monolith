@@ -19,6 +19,27 @@ import static org.springframework.http.MediaType.APPLICATION_JSON;
 
 class FoodbProductGraphControllerTest {
     @Test
+    void resolvesExpandedSameProposalPairsAndKeepsUnknownCandidatesUnresolved() throws Exception {
+        var mvc = MockMvcBuilders.standaloneSetup(
+                new FoodbProductGraphController(mock(FoodbProductGraphService.class))).build();
+        mvc.perform(post("/knowledge/product/pair-identities")
+                        .contentType(APPLICATION_JSON)
+                        .content("""
+                                {"originalIngredient":"cucumber","candidateIngredients":["Jicama","Daikon radish","Green apple","applesauce"]}
+                                """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.candidates[0].productGraphIdentity.status").value("resolved"))
+                .andExpect(jsonPath("$.data.candidates[0].productGraphIdentity.originalFoodId").value("65"))
+                .andExpect(jsonPath("$.data.candidates[0].productGraphIdentity.candidateFoodId").value("520"))
+                .andExpect(jsonPath("$.data.candidates[0].productGraphIdentity.candidateFoodPublicId").value("FOOD00509"))
+                .andExpect(jsonPath("$.data.candidates[0].productGraphIdentity.candidateChefKixIdentityId").value(nullValue()))
+                .andExpect(jsonPath("$.data.candidates[1].productGraphIdentity.candidateFoodId").value("261"))
+                .andExpect(jsonPath("$.data.candidates[2].productGraphIdentity.candidateFoodId").value("992"))
+                .andExpect(jsonPath("$.data.candidates[3].productGraphIdentity.status").value("unresolved"))
+                .andExpect(jsonPath("$.data.candidates[3].productGraphIdentity.candidateFoodId").value(nullValue()));
+    }
+
+    @Test
     void resolvesCookingProposalPairsOnlyThroughTheExactPinnedCrosswalk() throws Exception {
         var service = mock(FoodbProductGraphService.class);
         var mvc = MockMvcBuilders.standaloneSetup(new FoodbProductGraphController(service)).build();

@@ -24,11 +24,25 @@ final class PhotoSubstitutionContextSources {
         var catalogReferences = MemberPhotoGraphCatalog.references(source, edge);
         if (!catalogReferences.isEmpty()) return catalogReferences;
 
-        if (matchesLemon(source, edge)) {
-            return List.of(new ContextSource("RECIPE_EXAMPLE", "Utah State University Extension — Canned Lemon Curd",
-                    "https://extension.usu.edu/utah/files/recipes-cooking-canning/FruitSaucesSyrups.pdf",
-                    "The guide gives a lime-curd variation using bottled lime juice and zest. For canning, follow the full source recipe; the graph ratio is unverified.",
-                    "Tài liệu có biến thể lime curd dùng nước cốt và vỏ chanh xanh. Khi đóng hộp, làm đúng toàn bộ công thức nguồn. Tỉ lệ graph chưa được xác minh."));
+        // The guide describes the fruits as flavorings. Its scope does not validate
+        // the graph's ratio or an arbitrary scanned dish.
+        if (matchesLemonToLime(source, edge)) {
+            return List.of(new ContextSource("SUBSTITUTION_GUIDE", "University of Hawaiʻi at Mānoa — Citrus fruits",
+                    "https://manoa.hawaii.edu/ctahr/pacificfoodguide/index.php/grown-from-the-ground/citrus-fruits/",
+                    "The guide describes lemon and lime as alternatives for flavoring fish and other foods. The graph ratio and scanned dish are unverified.",
+                    "Hướng dẫn nêu chanh vàng và chanh xanh có thể thay nhau khi tạo vị cho cá và thực phẩm khác. Tỉ lệ đồ thị và món trong ảnh chưa được xác minh."));
+        }
+        if (matchesRice(source, edge)) {
+            if ("cauliflower rice".equals(edge.getAlternative())) {
+                return List.of(new ContextSource("RECIPE_EXAMPLE", "Oregon State University Extension — Sautéed Cauliflower Rice",
+                        "https://extension.oregonstate.edu/imported-publication/sauteed-cauliflower-rice",
+                        "The recipe presents grated cauliflower as a rice alternative for sides and stir-fries. The graph ratio and scanned dish are unverified.",
+                        "Công thức dùng súp lơ nghiền thay cơm cho món ăn kèm và món xào. Tỉ lệ đồ thị và món trong ảnh chưa được xác minh."));
+            }
+            return List.of(new ContextSource("SUBSTITUTION_GUIDE", "Harvard T.H. Chan School of Public Health — Quinoa",
+                    "https://nutritionsource.hsph.harvard.edu/food-features/quinoa/",
+                    "The guide suggests quinoa in place of rice in stir-fries and sushi. The graph ratio and scanned dish are unverified.",
+                    "Hướng dẫn gợi ý dùng quinoa thay cơm trong món xào và sushi. Tỉ lệ đồ thị và món trong ảnh chưa được xác minh."));
         }
         if (matchesTomato(source, edge)) {
             return List.of(new ContextSource("RECIPE_EXAMPLE", "Colorado State University Extension — How to Use Tomatoes",
@@ -68,6 +82,16 @@ final class PhotoSubstitutionContextSources {
                         "Một công thức dry rub khác dùng bột tỏi. Nguồn chưa thử thay tỏi tươi trong món này."));
     }
 
+    private static boolean matchesLemonToLime(KnowledgeIngredient source, KnowledgeIngredient.Substitution edge) {
+        return "lemon".equals(source.getCanonicalName()) && "Lemon".equals(source.getName())
+                && "produce".equals(source.getCategory())
+                && List.of("fresh lemon", "lemon juice", "lemon zest").equals(source.getAliases())
+                && List.of("whole", "tbsp juice", "tsp zest").equals(source.getCommonUnits())
+                && List.of().equals(source.getAllergenFlags()) && Boolean.TRUE.equals(source.getIsCommon())
+                && "Lime".equalsIgnoreCase(edge.getAlternative()) && "general".equals(edge.getContext())
+                && Objects.equals(1.0, edge.getRatio());
+    }
+
     private static boolean matchesTomato(KnowledgeIngredient source, KnowledgeIngredient.Substitution edge) {
         return "tomato".equals(source.getCanonicalName()) && "Tomato".equals(source.getName())
                 && "produce".equals(source.getCategory())
@@ -86,12 +110,12 @@ final class PhotoSubstitutionContextSources {
                     || ("turkey".equals(edge.getAlternative()) && "leaner, similar cooking times".equals(edge.getContext())));
     }
 
-    private static boolean matchesLemon(KnowledgeIngredient source, KnowledgeIngredient.Substitution edge) {
-        return "lemon".equals(source.getCanonicalName()) && "Lemon".equals(source.getName())
-                && "produce".equals(source.getCategory())
-                && List.of("whole", "tbsp juice", "tsp zest").equals(source.getCommonUnits())
+    private static boolean matchesRice(KnowledgeIngredient source, KnowledgeIngredient.Substitution edge) {
+        return "rice".equals(source.getCanonicalName()) && "Rice".equals(source.getName())
+                && "grain".equals(source.getCategory()) && List.of("cup", "g", "oz").equals(source.getCommonUnits())
                 && List.of().equals(source.getAllergenFlags()) && Boolean.TRUE.equals(source.getIsCommon())
-                && "Lime".equals(edge.getAlternative()) && "general".equals(edge.getContext())
-                && Objects.equals(1.0, edge.getRatio());
+                && Objects.equals(1.0, edge.getRatio())
+                && (("cauliflower rice".equals(edge.getAlternative()) && "low-carb alternative".equals(edge.getContext()))
+                    || ("quinoa".equals(edge.getAlternative()) && "higher protein, similar cooking method".equals(edge.getContext())));
     }
 }

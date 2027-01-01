@@ -39,6 +39,9 @@ def main():
                 key=unicodedata.normalize('NFC',' '.join(name.split()).lower())
                 index[key][node.get('id') or str(i)]=node
     checks=[]
+    # Independently require both spellings, even if one disappears from inventory.
+    for form in ('canned tomato','canned tomatoes'):
+        index.setdefault(form,{})
     for key,matches in sorted(index.items()):
         row={'query':key,'expected_canonical':None,'passed':False}
         try:
@@ -47,8 +50,20 @@ def main():
             if len(matches)>1:row['passed']=data.get('status')=='ambiguous_source'
             else:
                 node=next(iter(matches.values()));row['expected_canonical']=node['canonicalName']
-                expected='recommendations' if node.get('substitutions') else 'no_graph_edges'
+                labels={unicodedata.normalize('NFC',' '.join(label.split()).lower())
+                        for label in [node['canonicalName'],node.get('name'),*(node.get('aliases') or [])] if label}
+                eligible=[edge for edge in (node.get('substitutions') or [])
+                          if unicodedata.normalize('NFC',' '.join(edge['alternative'].split()).lower()) not in labels]
+                expected='recommendations' if eligible else 'no_graph_edges'
                 row['passed']=data.get('status')==expected and data.get('sourceIngredient')==node['canonicalName']
+            if key in ('canned tomato','canned tomatoes'):
+                row['expected_canonical']='canned tomatoes'
+                row['passed']=row['passed'] and len(matches)==1 and data.get('sourceIngredient')=='canned tomatoes' and not data.get('candidates')
+            for candidate in data.get('candidates') or []:
+                target=unicodedata.normalize('NFC',' '.join(candidate['alternative'].split()).lower())
+                if target==key or set(index.get(target,{})).intersection(matches):
+                    row['passed']=False
+                    row['error_type']='self_substitution'
         except Exception as exc:row['error_type']=type(exc).__name__
         checks.append(row)
     receipt={'scope':'Read-only comparison with stored identities; requires an explicitly empty saved restriction profile. Not semantic adjudication or detector evaluation.',

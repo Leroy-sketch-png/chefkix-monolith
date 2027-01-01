@@ -1,0 +1,27 @@
+{
+  "date_local": "2026-12-26",
+  "site": "https://desktop-buiavs5.tail3c6ec8.ts.net/scan",
+  "method": "Signed-in in-app browser, historical local test images uploaded through the scan UI.",
+  "cases": [
+    {
+      "image": "chicken_raw_broiler.jpg",
+      "ui_result": "Unable to connect to the server. Please try again later.",
+      "confirmation_reached": false,
+      "suggestion_visible": false,
+      "visible_latency_ms": null
+    },
+    {
+      "image": "rice_uncooked.jpg",
+      "ui_result": "Unable to connect to the server. Please try again later.",
+      "confirmation_reached": false,
+      "suggestion_visible": false,
+      "visible_latency_ms": null
+    }
+  ],
+  "limitations": [
+    "The browser observation does not expose an HTTP status, server trace, or deployed revision.",
+    "The local concurrent refresh defect is reproducible in unit tests; it is not established as the cause of the deployed error.",
+    "Allergy, unconfirmation, and missing-evidence cases were not reached on the deployed site.",
+    "These historical images do not qualify for the prospective fresh-photo cohort."
+  ]
+}

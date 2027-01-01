@@ -1,0 +1,238 @@
+{
+  "recordedUtc": "2026-12-26T00:10:24.183Z",
+  "scope": "Local production FE with standard and single timing, private Docker network, real AI and Mongo-backed API, test issuer, historical photos",
+  "images": {
+    "frontend": "sha256:a5e03ebb1b5ac477d7c094cdeb11fbb745a7a5f3346b71f03ddb983d2bd3acca",
+    "ai": "sha256:0c7e4370d290f119967c37b9432172d3cea0692a3b92463ef1cc39f9b307b79f",
+    "backend": "sha256:0c9d285b83bd627d9da2e8c35642499a9a305adcea693b705d858a670dbed8c6",
+    "backendJarSha256": "eb4ddbfaf2506f0bfb52badc196aad8da2258ab94addd78db3281ab7a7d8b660"
+  },
+  "detectorEndpoint": "http://ai-service:8000/api/v1/ingredient-detection",
+  "timingMethod": "Application User Timing measures and independent browser event/viewport measurements. Active time subtracts confirmation and graph-open waits from scan to visible. Independent timing includes automation scroll time.",
+  "cases": [
+    {
+      "name": "chicken",
+      "imageSha256": "3e3f24ceca72845b2501684438fe402ef6f46283495085d0f4ec0499e3ec05a5",
+      "detection": {
+        "http": 200,
+        "model": "yolov8_food_ingredients+siglip2-grain-v2",
+        "labels": [
+          {
+            "name": "chicken",
+            "confidence": 0.7571
+          }
+        ]
+      },
+      "graph": {
+        "http": 200,
+        "status": "recommendations",
+        "candidates": [
+          {
+            "alternative": "tofu",
+            "resolved": true,
+            "sourceCount": 1,
+            "usableSourceCount": 1
+          },
+          {
+            "alternative": "turkey",
+            "resolved": true,
+            "sourceCount": 1,
+            "usableSourceCount": 1
+          }
+        ]
+      },
+      "timingMs": {
+        "total": 2581,
+        "detectionToReady": 2143,
+        "confirmationWait": 65,
+        "graphOpenWait": 0,
+        "active": 2515,
+        "afterConfirm": 372
+      },
+      "appTimingMs": {
+        "m02.scan_to_detection": 2149,
+        "m02.scan_to_visible": 2481,
+        "m02.confirmation_wait": 60,
+        "m02.confirm_to_visible": 272,
+        "m02.graph_open_wait": 9,
+        "m02.request_to_visible": 263,
+        "active": 2412
+      },
+      "firstVisibleCandidate": "tofu",
+      "unconfirmCleared": true,
+      "passed": true
+    },
+    {
+      "name": "chicken-standard",
+      "imageSha256": "3e3f24ceca72845b2501684438fe402ef6f46283495085d0f4ec0499e3ec05a5",
+      "detection": {
+        "http": 200,
+        "model": "yolov8_food_ingredients",
+        "labels": [
+          {
+            "name": "chicken",
+            "confidence": 0.7541
+          }
+        ]
+      },
+      "graph": {
+        "http": 200,
+        "status": "recommendations",
+        "candidates": [
+          {
+            "alternative": "tofu",
+            "resolved": true,
+            "sourceCount": 1,
+            "usableSourceCount": 1
+          },
+          {
+            "alternative": "turkey",
+            "resolved": true,
+            "sourceCount": 1,
+            "usableSourceCount": 1
+          }
+        ]
+      },
+      "timingMs": {
+        "total": 1229,
+        "detectionToReady": 913,
+        "confirmationWait": 69,
+        "graphOpenWait": 76,
+        "active": 1085,
+        "afterConfirm": 247
+      },
+      "appTimingMs": {
+        "m02.scan_to_detection": 896,
+        "m02.scan_to_visible": 1146,
+        "m02.confirmation_wait": 77,
+        "m02.confirm_to_visible": 173,
+        "m02.graph_open_wait": 84,
+        "m02.request_to_visible": 89,
+        "active": 985
+      },
+      "firstVisibleCandidate": "tofu",
+      "unconfirmCleared": true,
+      "passed": true
+    },
+    {
+      "name": "rice",
+      "imageSha256": "b4abba8be1e833a233ea9ee7e6340fdf5447510de2da477202a9090bbbfb323c",
+      "detection": {
+        "http": 200,
+        "model": "yolov8_food_ingredients+siglip2-grain-v2",
+        "labels": [
+          {
+            "name": "rice",
+            "confidence": 1
+          }
+        ]
+      },
+      "graph": {
+        "http": 200,
+        "status": "recommendations",
+        "candidates": [
+          {
+            "alternative": "cauliflower rice",
+            "resolved": true,
+            "sourceCount": 1,
+            "usableSourceCount": 1
+          },
+          {
+            "alternative": "quinoa",
+            "resolved": true,
+            "sourceCount": 1,
+            "usableSourceCount": 1
+          }
+        ]
+      },
+      "timingMs": {
+        "total": 1154,
+        "detectionToReady": 874,
+        "confirmationWait": 57,
+        "graphOpenWait": 0,
+        "active": 1097,
+        "afterConfirm": 223
+      },
+      "appTimingMs": {
+        "m02.scan_to_detection": 879,
+        "m02.scan_to_visible": 1073,
+        "m02.confirmation_wait": 53,
+        "m02.confirm_to_visible": 142,
+        "m02.graph_open_wait": 9,
+        "m02.request_to_visible": 133,
+        "active": 1011
+      },
+      "firstVisibleCandidate": "cauliflower rice",
+      "unconfirmCleared": true,
+      "passed": true
+    },
+    {
+      "name": "soy-allergy",
+      "imageSha256": "3e3f24ceca72845b2501684438fe402ef6f46283495085d0f4ec0499e3ec05a5",
+      "detection": {
+        "http": 200,
+        "model": "yolov8_food_ingredients+siglip2-grain-v2",
+        "labels": [
+          {
+            "name": "chicken",
+            "confidence": 0.7571
+          }
+        ]
+      },
+      "graph": {
+        "http": 200,
+        "status": "constraint_evidence_incomplete",
+        "candidates": []
+      },
+      "withheld": true,
+      "unconfirmCleared": true,
+      "passed": true
+    },
+    {
+      "name": "corrected-butter",
+      "imageSha256": "a767a86e55488d08a62c697a12c7deb74b66be4f46cbe989d897264d872792ac",
+      "detection": {
+        "http": 200,
+        "model": "yolov8_food_ingredients+siglip2-grain-v2",
+        "labels": [
+          {
+            "name": "tofu",
+            "confidence": 0.8066
+          },
+          {
+            "name": "tofu",
+            "confidence": 0.2128
+          }
+        ]
+      },
+      "graph": {
+        "http": 200,
+        "status": "recommendations",
+        "candidates": [
+          {
+            "alternative": "olive oil",
+            "resolved": true,
+            "sourceCount": 0,
+            "usableSourceCount": 0
+          },
+          {
+            "alternative": "coconut oil",
+            "resolved": true,
+            "sourceCount": 0,
+            "usableSourceCount": 0
+          },
+          {
+            "alternative": "ghee",
+            "resolved": true,
+            "sourceCount": 0,
+            "usableSourceCount": 0
+          }
+        ]
+      },
+      "renderedCardCount": 0,
+      "correctionHandled": true,
+      "unconfirmCleared": true,
+      "passed": true
+    }
+  ]
+}

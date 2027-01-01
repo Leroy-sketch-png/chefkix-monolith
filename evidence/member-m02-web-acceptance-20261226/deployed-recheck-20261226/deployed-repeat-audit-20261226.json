@@ -1,0 +1,314 @@
+{
+  "recordedUtc": "2026-12-26T01:21:33.205Z",
+  "site": "https://desktop-buiavs5.tail3c6ec8.ts.net",
+  "scope": "Historical diagnostic; not a fresh cohort or revision attestation",
+  "cases": [
+    {
+      "trial": 1,
+      "id": "CHICKEN-01",
+      "target": "chicken",
+      "role": "positive",
+      "sha256": "eb8dd6b8ce398ae6a2659f3dd6ee2bdff330e63897d30bb8a5f7352053d0bc59",
+      "graphRequestsBeforeConfirmation": 0,
+      "detection": {
+        "http": 200,
+        "model": "yolov8_food_ingredients+local-vision-guard",
+        "labels": [
+          {
+            "id": "verified-ingredient",
+            "name": "chicken",
+            "confidence": 0.8678,
+            "method": null
+          }
+        ]
+      },
+      "graph": {
+        "http": 200,
+        "status": "recommendations",
+        "candidates": [
+          {
+            "name": "tofu",
+            "targetResolved": true,
+            "sources": [
+              {
+                "kind": "RECIPE_EXAMPLE",
+                "title": "MIT Dining — Chicken Cutlets + Tofu",
+                "url": "https://dh.mit.edu/recipes/868/"
+              }
+            ]
+          },
+          {
+            "name": "turkey",
+            "targetResolved": true,
+            "sources": [
+              {
+                "kind": "RECIPE_EXAMPLE",
+                "title": "U.S. Department of Veterans Affairs — Rosemary Chicken Salad Sandwiches",
+                "url": "https://www.nutrition.va.gov/NUTRITION/docs/Recipes/MainDishes/Rosemary-Chicken-Salad-Sandwiches2020.pdf"
+              }
+            ]
+          }
+        ]
+      },
+      "firstVisibleCandidate": "tofu",
+      "timingMs": {
+        "uploadToReady": 1698,
+        "confirmationWait": 1,
+        "confirmToVisible": 339,
+        "excludingWait": 2037
+      },
+      "outcome": "suggestion_visible",
+      "unconfirmClearedGraph": true
+    },
+    {
+      "trial": 2,
+      "id": "RICE-01",
+      "target": "rice",
+      "role": "positive",
+      "sha256": "22e95fa3a53c13ed92fe3aed64336e00cd27ae9ab371abd1482ea4df5565e36c",
+      "graphRequestsBeforeConfirmation": 0,
+      "detection": {
+        "http": 200,
+        "model": "yolov8_food_ingredients+local-vision-guard",
+        "labels": [
+          {
+            "id": "verified-ingredient",
+            "name": "rice",
+            "confidence": 0,
+            "method": null
+          }
+        ]
+      },
+      "graph": {
+        "http": 200,
+        "status": "recommendations",
+        "candidates": [
+          {
+            "name": "cauliflower rice",
+            "targetResolved": true,
+            "sources": []
+          },
+          {
+            "name": "quinoa",
+            "targetResolved": true,
+            "sources": []
+          }
+        ]
+      },
+      "firstVisibleCandidate": "cauliflower rice",
+      "timingMs": {
+        "uploadToReady": 6037,
+        "confirmationWait": 1,
+        "confirmToVisible": 301,
+        "excludingWait": 6338
+      },
+      "outcome": "suggestion_visible",
+      "unconfirmClearedGraph": true
+    },
+    {
+      "trial": 3,
+      "id": "CHICKEN-01",
+      "target": "chicken",
+      "role": "positive",
+      "sha256": "eb8dd6b8ce398ae6a2659f3dd6ee2bdff330e63897d30bb8a5f7352053d0bc59",
+      "graphRequestsBeforeConfirmation": 0,
+      "detection": {
+        "http": 200,
+        "model": "yolov8_food_ingredients+local-vision-guard",
+        "labels": [
+          {
+            "id": "verified-ingredient",
+            "name": "chicken",
+            "confidence": 0.8678,
+            "method": null
+          }
+        ]
+      },
+      "graph": {
+        "http": 200,
+        "status": "recommendations",
+        "candidates": [
+          {
+            "name": "tofu",
+            "targetResolved": true,
+            "sources": [
+              {
+                "kind": "RECIPE_EXAMPLE",
+                "title": "MIT Dining — Chicken Cutlets + Tofu",
+                "url": "https://dh.mit.edu/recipes/868/"
+              }
+            ]
+          },
+          {
+            "name": "turkey",
+            "targetResolved": true,
+            "sources": [
+              {
+                "kind": "RECIPE_EXAMPLE",
+                "title": "U.S. Department of Veterans Affairs — Rosemary Chicken Salad Sandwiches",
+                "url": "https://www.nutrition.va.gov/NUTRITION/docs/Recipes/MainDishes/Rosemary-Chicken-Salad-Sandwiches2020.pdf"
+              }
+            ]
+          }
+        ]
+      },
+      "firstVisibleCandidate": "tofu",
+      "timingMs": {
+        "uploadToReady": 6967,
+        "confirmationWait": 1,
+        "confirmToVisible": 312,
+        "excludingWait": 7279
+      },
+      "outcome": "suggestion_visible",
+      "unconfirmClearedGraph": true
+    },
+    {
+      "trial": 4,
+      "id": "RICE-01",
+      "target": "rice",
+      "role": "positive",
+      "sha256": "22e95fa3a53c13ed92fe3aed64336e00cd27ae9ab371abd1482ea4df5565e36c",
+      "graphRequestsBeforeConfirmation": 0,
+      "detection": {
+        "http": 200,
+        "model": "yolov8_food_ingredients+local-vision-guard",
+        "labels": [
+          {
+            "id": "verified-ingredient",
+            "name": "rice",
+            "confidence": 0,
+            "method": null
+          }
+        ]
+      },
+      "graph": {
+        "http": 200,
+        "status": "recommendations",
+        "candidates": [
+          {
+            "name": "cauliflower rice",
+            "targetResolved": true,
+            "sources": []
+          },
+          {
+            "name": "quinoa",
+            "targetResolved": true,
+            "sources": []
+          }
+        ]
+      },
+      "firstVisibleCandidate": "cauliflower rice",
+      "timingMs": {
+        "uploadToReady": 6528,
+        "confirmationWait": 1,
+        "confirmToVisible": 366,
+        "excludingWait": 6895
+      },
+      "outcome": "suggestion_visible",
+      "unconfirmClearedGraph": true
+    },
+    {
+      "trial": 5,
+      "id": "CHICKEN-01",
+      "target": "chicken",
+      "role": "positive",
+      "sha256": "eb8dd6b8ce398ae6a2659f3dd6ee2bdff330e63897d30bb8a5f7352053d0bc59",
+      "graphRequestsBeforeConfirmation": 0,
+      "detection": {
+        "http": 200,
+        "model": "yolov8_food_ingredients+local-vision-guard",
+        "labels": [
+          {
+            "id": "verified-ingredient",
+            "name": "chicken",
+            "confidence": 0.8678,
+            "method": null
+          }
+        ]
+      },
+      "graph": {
+        "http": 200,
+        "status": "recommendations",
+        "candidates": [
+          {
+            "name": "tofu",
+            "targetResolved": true,
+            "sources": [
+              {
+                "kind": "RECIPE_EXAMPLE",
+                "title": "MIT Dining — Chicken Cutlets + Tofu",
+                "url": "https://dh.mit.edu/recipes/868/"
+              }
+            ]
+          },
+          {
+            "name": "turkey",
+            "targetResolved": true,
+            "sources": [
+              {
+                "kind": "RECIPE_EXAMPLE",
+                "title": "U.S. Department of Veterans Affairs — Rosemary Chicken Salad Sandwiches",
+                "url": "https://www.nutrition.va.gov/NUTRITION/docs/Recipes/MainDishes/Rosemary-Chicken-Salad-Sandwiches2020.pdf"
+              }
+            ]
+          }
+        ]
+      },
+      "firstVisibleCandidate": "tofu",
+      "timingMs": {
+        "uploadToReady": 6198,
+        "confirmationWait": 1,
+        "confirmToVisible": 371,
+        "excludingWait": 6569
+      },
+      "outcome": "suggestion_visible",
+      "unconfirmClearedGraph": true
+    },
+    {
+      "trial": 6,
+      "id": "RICE-01",
+      "target": "rice",
+      "role": "positive",
+      "sha256": "22e95fa3a53c13ed92fe3aed64336e00cd27ae9ab371abd1482ea4df5565e36c",
+      "graphRequestsBeforeConfirmation": 0,
+      "detection": {
+        "http": 200,
+        "model": "yolov8_food_ingredients+local-vision-guard",
+        "labels": [
+          {
+            "id": "verified-ingredient",
+            "name": "rice",
+            "confidence": 0,
+            "method": null
+          }
+        ]
+      },
+      "graph": {
+        "http": 200,
+        "status": "recommendations",
+        "candidates": [
+          {
+            "name": "cauliflower rice",
+            "targetResolved": true,
+            "sources": []
+          },
+          {
+            "name": "quinoa",
+            "targetResolved": true,
+            "sources": []
+          }
+        ]
+      },
+      "firstVisibleCandidate": "cauliflower rice",
+      "timingMs": {
+        "uploadToReady": 6662,
+        "confirmationWait": 1,
+        "confirmToVisible": 360,
+        "excludingWait": 7021
+      },
+      "outcome": "suggestion_visible",
+      "unconfirmClearedGraph": true
+    }
+  ],
+  "loginHttp": 200
+}

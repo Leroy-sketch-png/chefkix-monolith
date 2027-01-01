@@ -1,0 +1,13 @@
+{
+  "recordedUtc": "2026-12-26T00:51:37.907885+00:00",
+  "scope": "Local images only, no web deployment",
+  "frontendCommit": "d23fb3d85539f6985ab3c6afc44327f3c49a81d4",
+  "aiCommit": "38256a82b8d8908bfbbb7a58ddb9e7f036823df3",
+  "frontendImage": "sha256:fd90c2539571d7cd25d988a2488434ef9c47e273f474ed5f05949d5cd3810a3b",
+  "aiImage": "sha256:bb25262f978618298abd44754a1f985ab7342115efd5216c22ac6949e75fa711",
+  "frontendTimingEnabled": true,
+  "frontendDockerfileSha256": "c17d1ce8049f2ba4a2c8f0f9597fa0dffcb72e1374117d8ee7f050e00eea3c9f",
+  "aiDetectionSourceSha256": "d69eb52e0f606508a64c8923ff9624e24b3eda6361f24bfc23b0c4f4ece8ded2",
+  "aiImageSourceMatches": true,
+  "backendJarSha256": "eb4ddbfaf2506f0bfb52badc196aad8da2258ab94addd78db3281ab7a7d8b660"
+}

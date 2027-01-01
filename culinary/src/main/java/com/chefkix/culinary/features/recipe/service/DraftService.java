@@ -14,6 +14,8 @@ import com.chefkix.culinary.common.enums.RecipeStatus;
 import com.chefkix.culinary.features.ai.service.AiIntegrationService;
 import com.chefkix.shared.exception.AppException;
 import com.chefkix.shared.exception.ErrorCode;
+import org.springframework.security.access.prepost.PreAuthorize;
+import com.chefkix.culinary.common.enums.RecipeVisibility;
 import com.chefkix.culinary.common.helper.AsyncHelper;
 import com.chefkix.culinary.features.recipe.events.RecipeIndexEvent;
 import com.chefkix.culinary.features.recipe.mapper.IngredientMapper;
@@ -47,7 +49,6 @@ public class DraftService {
     private final AsyncHelper asyncHelper;
     private final AiIntegrationService aiIntegrationService;
     private final ApplicationEventPublisher eventPublisher;
-
     @Transactional
     public RecipeDetailResponse createDraft() {
         String userId = SecurityContextHolder.getContext().getAuthentication().getName();
@@ -87,7 +88,7 @@ public class DraftService {
                 .orElseThrow(() -> new AppException(ErrorCode.RECIPE_NOT_FOUND));
 
         String currentUserId = SecurityContextHolder.getContext().getAuthentication().getName();
-        if (!recipe.getUserId().equals(currentUserId)) {
+        if (currentUserId == null || !currentUserId.equals(recipe.getUserId())) {
             throw new AppException(ErrorCode.UNAUTHORIZED);
         }
 
@@ -171,7 +172,7 @@ public class DraftService {
 
         String currentUserId = SecurityContextHolder.getContext().getAuthentication().getName();
 
-        if (!recipe.getUserId().equals(currentUserId)) {
+        if (currentUserId == null || !currentUserId.equals(recipe.getUserId())) {
             throw new AppException(ErrorCode.UNAUTHORIZED);
         }
 
@@ -189,15 +190,49 @@ public class DraftService {
         Recipe recipe = recipeRepository.findById(id)
                 .orElseThrow(() -> new AppException(ErrorCode.RECIPE_NOT_FOUND));
 
-        if (!recipe.getUserId().equals(currentUserId)) {
+        if (currentUserId == null || !currentUserId.equals(recipe.getUserId())) {
             throw new AppException(ErrorCode.UNAUTHORIZED);
         }
 
+        return publishValidated(recipe, request, false);
+    }
+
+    /** Administrative first-party publication. Never impersonates the editorial author. */
+    @Transactional
+    @PreAuthorize("@localEditorialAccess.isAuthorized(authentication)")
+    public RecipePublishResponse publishEditorialRecipe(String id) {
+        Recipe recipe = recipeRepository.findById(id)
+                .orElseThrow(() -> new AppException(ErrorCode.RECIPE_NOT_FOUND));
+        if (!PlatformEditorialAuthor.matches(recipe)
+                || !EditorialRecipeImportService.isReviewedSourceKey(recipe.getEditorialSourceKey())
+                || !id.equals(EditorialRecipeImportService.catalogId(recipe.getEditorialSourceKey()))
+                || recipe.getEditorialPayloadHash() == null || recipe.getStatus() != RecipeStatus.DRAFT) {
+            throw new AppException(ErrorCode.INVALID_ACTION);
+        }
+        RecipePublishRequest request = new RecipePublishRequest();
+        request.setVisibility(RecipeVisibility.PUBLIC);
+        return publishValidated(recipe, request, true);
+    }
+
+    /** Read-only preflight using the publication safety gates without provider fallback. */
+    @PreAuthorize("@localEditorialAccess.isAuthorized(authentication)")
+    public void checkEditorialRecipe(Recipe recipe) {
+        validateMandatoryFields(recipe);
+        aiIntegrationService.validateRecipeForPublish(recipe, true);
+        aiIntegrationService.moderateRecipeContent(recipe, true);
+    }
+
+    private RecipePublishResponse publishValidated(Recipe recipe, RecipePublishRequest request, boolean rulesOnly) {
+
         validateMandatoryFields(recipe);
 
-        aiIntegrationService.validateRecipeForPublish(recipe);
-
-        aiIntegrationService.moderateRecipeContent(recipe);
+        if (rulesOnly) {
+            aiIntegrationService.validateRecipeForPublish(recipe, true);
+            aiIntegrationService.moderateRecipeContent(recipe, true);
+        } else {
+            aiIntegrationService.validateRecipeForPublish(recipe);
+            aiIntegrationService.moderateRecipeContent(recipe);
+        }
 
         aiIntegrationService.scoreRecipeQuality(recipe);
 
@@ -212,7 +247,7 @@ public class DraftService {
 
         eventPublisher.publishEvent(RecipeIndexEvent.index(savedRecipe));
 
-        log.info("Recipe {} published successfully by user {}", id, currentUserId);
+        log.info("Recipe {} published successfully", recipe.getId());
 
         return RecipePublishResponse.builder()
                 .moderationStatus(savedRecipe.getStatus())
@@ -231,7 +266,7 @@ public class DraftService {
         Recipe source = recipeRepository.findById(sourceId)
                 .orElseThrow(() -> new AppException(ErrorCode.RECIPE_NOT_FOUND));
 
-        if (!source.getUserId().equals(userId)) {
+        if (userId == null || !userId.equals(source.getUserId())) {
             throw new AppException(ErrorCode.UNAUTHORIZED);
         }
 

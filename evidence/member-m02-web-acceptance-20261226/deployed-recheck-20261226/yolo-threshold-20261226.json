@@ -1,0 +1,1747 @@
+{
+  "scope": "Historical image-level labels only. Thresholds filtered after NMS at 0.05. No box ground truth, fresh images, deployment or product latency measurement.",
+  "confidence": 0.05,
+  "imgsz": 640,
+  "cropFractionPerAxis": 0.6,
+  "medianWallMs": {
+    "full": 1988.0,
+    "center": 1964.33
+  },
+  "summary": {
+    "0.05": {
+      "full": {
+        "positiveTargetImages": 7,
+        "positiveAbsentPairs": 12,
+        "controlAbsentPairs": 10
+      },
+      "center": {
+        "positiveTargetImages": 6,
+        "positiveAbsentPairs": 8,
+        "controlAbsentPairs": 7
+      },
+      "union": {
+        "positiveTargetImages": 7,
+        "positiveAbsentPairs": 17,
+        "controlAbsentPairs": 12
+      }
+    },
+    "0.1": {
+      "full": {
+        "positiveTargetImages": 7,
+        "positiveAbsentPairs": 9,
+        "controlAbsentPairs": 6
+      },
+      "center": {
+        "positiveTargetImages": 6,
+        "positiveAbsentPairs": 8,
+        "controlAbsentPairs": 4
+      },
+      "union": {
+        "positiveTargetImages": 7,
+        "positiveAbsentPairs": 14,
+        "controlAbsentPairs": 8
+      }
+    },
+    "0.15": {
+      "full": {
+        "positiveTargetImages": 5,
+        "positiveAbsentPairs": 7,
+        "controlAbsentPairs": 3
+      },
+      "center": {
+        "positiveTargetImages": 6,
+        "positiveAbsentPairs": 7,
+        "controlAbsentPairs": 4
+      },
+      "union": {
+        "positiveTargetImages": 7,
+        "positiveAbsentPairs": 12,
+        "controlAbsentPairs": 5
+      }
+    },
+    "0.2": {
+      "full": {
+        "positiveTargetImages": 5,
+        "positiveAbsentPairs": 5,
+        "controlAbsentPairs": 3
+      },
+      "center": {
+        "positiveTargetImages": 6,
+        "positiveAbsentPairs": 7,
+        "controlAbsentPairs": 4
+      },
+      "union": {
+        "positiveTargetImages": 7,
+        "positiveAbsentPairs": 10,
+        "controlAbsentPairs": 5
+      }
+    },
+    "0.25": {
+      "full": {
+        "positiveTargetImages": 5,
+        "positiveAbsentPairs": 4,
+        "controlAbsentPairs": 3
+      },
+      "center": {
+        "positiveTargetImages": 5,
+        "positiveAbsentPairs": 5,
+        "controlAbsentPairs": 3
+      },
+      "union": {
+        "positiveTargetImages": 7,
+        "positiveAbsentPairs": 8,
+        "controlAbsentPairs": 4
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "LEMON-01",
+      "role": "positive",
+      "target": "lemon",
+      "views": {
+        "full": {
+          "wallMs": 8198.34,
+          "predictions": [
+            {
+              "name": "lemon",
+              "confidence": 0.970064
+            }
+          ],
+          "thresholds": {
+            "0.05": {
+              "targetDetected": true,
+              "knownAbsentPredicted": []
+            },
+            "0.1": {
+              "targetDetected": true,
+              "knownAbsentPredicted": []
+            },
+            "0.15": {
+              "targetDetected": true,
+              "knownAbsentPredicted": []
+            },
+            "0.2": {
+              "targetDetected": true,
+              "knownAbsentPredicted": []
+            },
+            "0.25": {
+              "targetDetected": true,
+              "knownAbsentPredicted": []
+            }
+          }
+        },
+        "center": {
+          "wallMs": 2281.53,
+          "predictions": [
+            {
+              "name": "mango",
+              "confidence": 0.23129
+            }
+          ],
+          "thresholds": {
+            "0.05": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "mango"
+              ]
+            },
+            "0.1": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "mango"
+              ]
+            },
+            "0.15": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "mango"
+              ]
+            },
+            "0.2": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "mango"
+              ]
+            },
+            "0.25": {
+              "targetDetected": false,
+              "knownAbsentPredicted": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "CHICKEN-01",
+      "role": "positive",
+      "target": "chicken",
+      "views": {
+        "center": {
+          "wallMs": 2797.09,
+          "predictions": [
+            {
+              "name": "pork",
+              "confidence": 0.658884
+            },
+            {
+              "name": "chicken",
+              "confidence": 0.639692
+            }
+          ],
+          "thresholds": {
+            "0.05": {
+              "targetDetected": true,
+              "knownAbsentPredicted": [
+                "pork"
+              ]
+            },
+            "0.1": {
+              "targetDetected": true,
+              "knownAbsentPredicted": [
+                "pork"
+              ]
+            },
+            "0.15": {
+              "targetDetected": true,
+              "knownAbsentPredicted": [
+                "pork"
+              ]
+            },
+            "0.2": {
+              "targetDetected": true,
+              "knownAbsentPredicted": [
+                "pork"
+              ]
+            },
+            "0.25": {
+              "targetDetected": true,
+              "knownAbsentPredicted": [
+                "pork"
+              ]
+            }
+          }
+        },
+        "full": {
+          "wallMs": 1996.22,
+          "predictions": [
+            {
+              "name": "chicken",
+              "confidence": 0.867794
+            }
+          ],
+          "thresholds": {
+            "0.05": {
+              "targetDetected": true,
+              "knownAbsentPredicted": []
+            },
+            "0.1": {
+              "targetDetected": true,
+              "knownAbsentPredicted": []
+            },
+            "0.15": {
+              "targetDetected": true,
+              "knownAbsentPredicted": []
+            },
+            "0.2": {
+              "targetDetected": true,
+              "knownAbsentPredicted": []
+            },
+            "0.25": {
+              "targetDetected": true,
+              "knownAbsentPredicted": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "RICE-01",
+      "role": "positive",
+      "target": "rice",
+      "views": {
+        "full": {
+          "wallMs": 2099.45,
+          "predictions": [
+            {
+              "name": "lemon",
+              "confidence": 0.705126
+            },
+            {
+              "name": "kiwi",
+              "confidence": 0.211995
+            }
+          ],
+          "thresholds": {
+            "0.05": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "kiwi",
+                "lemon"
+              ]
+            },
+            "0.1": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "kiwi",
+                "lemon"
+              ]
+            },
+            "0.15": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "kiwi",
+                "lemon"
+              ]
+            },
+            "0.2": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "kiwi",
+                "lemon"
+              ]
+            },
+            "0.25": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "lemon"
+              ]
+            }
+          }
+        },
+        "center": {
+          "wallMs": 1980.51,
+          "predictions": [
+            {
+              "name": "lemon",
+              "confidence": 0.472291
+            }
+          ],
+          "thresholds": {
+            "0.05": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "lemon"
+              ]
+            },
+            "0.1": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "lemon"
+              ]
+            },
+            "0.15": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "lemon"
+              ]
+            },
+            "0.2": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "lemon"
+              ]
+            },
+            "0.25": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "lemon"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "LEMON-02",
+      "role": "positive",
+      "target": "lemon",
+      "views": {
+        "center": {
+          "wallMs": 3389.75,
+          "predictions": [
+            {
+              "name": "lemon",
+              "confidence": 0.834255
+            },
+            {
+              "name": "lemon",
+              "confidence": 0.120083
+            },
+            {
+              "name": "lemon",
+              "confidence": 0.078122
+            }
+          ],
+          "thresholds": {
+            "0.05": {
+              "targetDetected": true,
+              "knownAbsentPredicted": []
+            },
+            "0.1": {
+              "targetDetected": true,
+              "knownAbsentPredicted": []
+            },
+            "0.15": {
+              "targetDetected": true,
+              "knownAbsentPredicted": []
+            },
+            "0.2": {
+              "targetDetected": true,
+              "knownAbsentPredicted": []
+            },
+            "0.25": {
+              "targetDetected": true,
+              "knownAbsentPredicted": []
+            }
+          }
+        },
+        "full": {
+          "wallMs": 2703.47,
+          "predictions": [
+            {
+              "name": "lemon",
+              "confidence": 0.960917
+            }
+          ],
+          "thresholds": {
+            "0.05": {
+              "targetDetected": true,
+              "knownAbsentPredicted": []
+            },
+            "0.1": {
+              "targetDetected": true,
+              "knownAbsentPredicted": []
+            },
+            "0.15": {
+              "targetDetected": true,
+              "knownAbsentPredicted": []
+            },
+            "0.2": {
+              "targetDetected": true,
+              "knownAbsentPredicted": []
+            },
+            "0.25": {
+              "targetDetected": true,
+              "knownAbsentPredicted": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "CHICKEN-02",
+      "role": "positive",
+      "target": "chicken",
+      "views": {
+        "full": {
+          "wallMs": 1705.16,
+          "predictions": [
+            {
+              "name": "beef",
+              "confidence": 0.405953
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.359031
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.357128
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.27329
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.247456
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.226617
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.217142
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.214956
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.20124
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.192933
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.187343
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.179694
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.153813
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.151811
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.149346
+            },
+            {
+              "name": "chicken",
+              "confidence": 0.136515
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.133867
+            },
+            {
+              "name": "chicken",
+              "confidence": 0.123845
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.120096
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.119351
+            },
+            {
+              "name": "chicken",
+              "confidence": 0.11573
+            },
+            {
+              "name": "pork",
+              "confidence": 0.112586
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.104356
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.103324
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.09058
+            },
+            {
+              "name": "chicken",
+              "confidence": 0.089744
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.085614
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.084376
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.0838
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.081416
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.08056
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.079742
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.077941
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.073298
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.070216
+            },
+            {
+              "name": "beef",
+              "confidence": 0.06754
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.064606
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.058622
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.054596
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.054272
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.0539
+            },
+            {
+              "name": "garlic",
+              "confidence": 0.050456
+            },
+            {
+              "name": "chicken",
+              "confidence": 0.050184
+            }
+          ],
+          "thresholds": {
+            "0.05": {
+              "targetDetected": true,
+              "knownAbsentPredicted": [
+                "beef",
+                "garlic",
+                "pork"
+              ]
+            },
+            "0.1": {
+              "targetDetected": true,
+              "knownAbsentPredicted": [
+                "beef",
+                "garlic",
+                "pork"
+              ]
+            },
+            "0.15": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "beef",
+                "garlic"
+              ]
+            },
+            "0.2": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "beef",
+                "garlic"
+              ]
+            },
+            "0.25": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "beef",
+                "garlic"
+              ]
+            }
+          }
+        },
+        "center": {
+          "wallMs": 1909.33,
+          "predictions": [
+            {
+              "name": "chicken",
+              "confidence": 0.491732
+            },
+            {
+              "name": "chicken",
+              "confidence": 0.269472
+            },
+            {
+              "name": "chicken",
+              "confidence": 0.212446
+            },
+            {
+              "name": "chicken",
+              "confidence": 0.198777
+            },
+            {
+              "name": "salmon",
+              "confidence": 0.124626
+            },
+            {
+              "name": "chicken",
+              "confidence": 0.062222
+            }
+          ],
+          "thresholds": {
+            "0.05": {
+              "targetDetected": true,
+              "knownAbsentPredicted": [
+                "salmon"
+              ]
+            },
+            "0.1": {
+              "targetDetected": true,
+              "knownAbsentPredicted": [
+                "salmon"
+              ]
+            },
+            "0.15": {
+              "targetDetected": true,
+              "knownAbsentPredicted": []
+            },
+            "0.2": {
+              "targetDetected": true,
+              "knownAbsentPredicted": []
+            },
+            "0.25": {
+              "targetDetected": true,
+              "knownAbsentPredicted": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "RICE-02",
+      "role": "positive",
+      "target": "rice",
+      "views": {
+        "center": {
+          "wallMs": 2281.8,
+          "predictions": [
+            {
+              "name": "tofu",
+              "confidence": 0.574899
+            }
+          ],
+          "thresholds": {
+            "0.05": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "tofu"
+              ]
+            },
+            "0.1": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "tofu"
+              ]
+            },
+            "0.15": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "tofu"
+              ]
+            },
+            "0.2": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "tofu"
+              ]
+            },
+            "0.25": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "tofu"
+              ]
+            }
+          }
+        },
+        "full": {
+          "wallMs": 1911.72,
+          "predictions": [
+            {
+              "name": "mushroom",
+              "confidence": 0.152988
+            },
+            {
+              "name": "potato",
+              "confidence": 0.099997
+            },
+            {
+              "name": "egg",
+              "confidence": 0.070275
+            }
+          ],
+          "thresholds": {
+            "0.05": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "egg",
+                "mushroom",
+                "potato"
+              ]
+            },
+            "0.1": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "mushroom"
+              ]
+            },
+            "0.15": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "mushroom"
+              ]
+            },
+            "0.2": {
+              "targetDetected": false,
+              "knownAbsentPredicted": []
+            },
+            "0.25": {
+              "targetDetected": false,
+              "knownAbsentPredicted": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "LEMON-03",
+      "role": "positive",
+      "target": "lemon",
+      "views": {
+        "full": {
+          "wallMs": 1697.58,
+          "predictions": [
+            {
+              "name": "lemon",
+              "confidence": 0.94253
+            },
+            {
+              "name": "lemon",
+              "confidence": 0.93047
+            },
+            {
+              "name": "lemon",
+              "confidence": 0.353673
+            },
+            {
+              "name": "mango",
+              "confidence": 0.263157
+            },
+            {
+              "name": "mango",
+              "confidence": 0.211329
+            },
+            {
+              "name": "mango",
+              "confidence": 0.159281
+            },
+            {
+              "name": "mango",
+              "confidence": 0.153537
+            },
+            {
+              "name": "mango",
+              "confidence": 0.135515
+            },
+            {
+              "name": "mango",
+              "confidence": 0.131131
+            },
+            {
+              "name": "lemon",
+              "confidence": 0.116256
+            },
+            {
+              "name": "lemon",
+              "confidence": 0.0987
+            },
+            {
+              "name": "lemon",
+              "confidence": 0.095475
+            },
+            {
+              "name": "pea",
+              "confidence": 0.089503
+            },
+            {
+              "name": "lemon",
+              "confidence": 0.088365
+            },
+            {
+              "name": "lemon",
+              "confidence": 0.085121
+            },
+            {
+              "name": "lemon",
+              "confidence": 0.063518
+            },
+            {
+              "name": "lemon",
+              "confidence": 0.060862
+            },
+            {
+              "name": "lemon",
+              "confidence": 0.055381
+            },
+            {
+              "name": "lemon",
+              "confidence": 0.051432
+            }
+          ],
+          "thresholds": {
+            "0.05": {
+              "targetDetected": true,
+              "knownAbsentPredicted": [
+                "mango",
+                "pea"
+              ]
+            },
+            "0.1": {
+              "targetDetected": true,
+              "knownAbsentPredicted": [
+                "mango"
+              ]
+            },
+            "0.15": {
+              "targetDetected": true,
+              "knownAbsentPredicted": [
+                "mango"
+              ]
+            },
+            "0.2": {
+              "targetDetected": true,
+              "knownAbsentPredicted": [
+                "mango"
+              ]
+            },
+            "0.25": {
+              "targetDetected": true,
+              "knownAbsentPredicted": [
+                "mango"
+              ]
+            }
+          }
+        },
+        "center": {
+          "wallMs": 1911.82,
+          "predictions": [
+            {
+              "name": "lemon",
+              "confidence": 0.879224
+            },
+            {
+              "name": "lemon",
+              "confidence": 0.620175
+            },
+            {
+              "name": "lemon",
+              "confidence": 0.394184
+            },
+            {
+              "name": "mango",
+              "confidence": 0.225843
+            },
+            {
+              "name": "lemon",
+              "confidence": 0.186786
+            },
+            {
+              "name": "lemon",
+              "confidence": 0.119329
+            },
+            {
+              "name": "mango",
+              "confidence": 0.118614
+            },
+            {
+              "name": "mango",
+              "confidence": 0.090915
+            },
+            {
+              "name": "lemon",
+              "confidence": 0.059502
+            },
+            {
+              "name": "mango",
+              "confidence": 0.051988
+            }
+          ],
+          "thresholds": {
+            "0.05": {
+              "targetDetected": true,
+              "knownAbsentPredicted": [
+                "mango"
+              ]
+            },
+            "0.1": {
+              "targetDetected": true,
+              "knownAbsentPredicted": [
+                "mango"
+              ]
+            },
+            "0.15": {
+              "targetDetected": true,
+              "knownAbsentPredicted": [
+                "mango"
+              ]
+            },
+            "0.2": {
+              "targetDetected": true,
+              "knownAbsentPredicted": [
+                "mango"
+              ]
+            },
+            "0.25": {
+              "targetDetected": true,
+              "knownAbsentPredicted": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "CHICKEN-03",
+      "role": "positive",
+      "target": "chicken",
+      "views": {
+        "center": {
+          "wallMs": 1948.14,
+          "predictions": [
+            {
+              "name": "pork",
+              "confidence": 0.575325
+            },
+            {
+              "name": "chicken",
+              "confidence": 0.234475
+            },
+            {
+              "name": "pork",
+              "confidence": 0.147249
+            },
+            {
+              "name": "pork",
+              "confidence": 0.132709
+            },
+            {
+              "name": "pork",
+              "confidence": 0.1274
+            },
+            {
+              "name": "pork",
+              "confidence": 0.075102
+            },
+            {
+              "name": "chicken",
+              "confidence": 0.059347
+            },
+            {
+              "name": "chicken",
+              "confidence": 0.056752
+            },
+            {
+              "name": "pork",
+              "confidence": 0.051723
+            }
+          ],
+          "thresholds": {
+            "0.05": {
+              "targetDetected": true,
+              "knownAbsentPredicted": [
+                "pork"
+              ]
+            },
+            "0.1": {
+              "targetDetected": true,
+              "knownAbsentPredicted": [
+                "pork"
+              ]
+            },
+            "0.15": {
+              "targetDetected": true,
+              "knownAbsentPredicted": [
+                "pork"
+              ]
+            },
+            "0.2": {
+              "targetDetected": true,
+              "knownAbsentPredicted": [
+                "pork"
+              ]
+            },
+            "0.25": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "pork"
+              ]
+            }
+          }
+        },
+        "full": {
+          "wallMs": 2092.36,
+          "predictions": [
+            {
+              "name": "chicken",
+              "confidence": 0.754108
+            },
+            {
+              "name": "beef",
+              "confidence": 0.163826
+            }
+          ],
+          "thresholds": {
+            "0.05": {
+              "targetDetected": true,
+              "knownAbsentPredicted": [
+                "beef"
+              ]
+            },
+            "0.1": {
+              "targetDetected": true,
+              "knownAbsentPredicted": [
+                "beef"
+              ]
+            },
+            "0.15": {
+              "targetDetected": true,
+              "knownAbsentPredicted": [
+                "beef"
+              ]
+            },
+            "0.2": {
+              "targetDetected": true,
+              "knownAbsentPredicted": []
+            },
+            "0.25": {
+              "targetDetected": true,
+              "knownAbsentPredicted": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "RICE-03",
+      "role": "positive",
+      "target": "rice",
+      "views": {
+        "full": {
+          "wallMs": 2118.43,
+          "predictions": [
+            {
+              "name": "pea",
+              "confidence": 0.131833
+            },
+            {
+              "name": "rice",
+              "confidence": 0.114456
+            }
+          ],
+          "thresholds": {
+            "0.05": {
+              "targetDetected": true,
+              "knownAbsentPredicted": [
+                "pea"
+              ]
+            },
+            "0.1": {
+              "targetDetected": true,
+              "knownAbsentPredicted": [
+                "pea"
+              ]
+            },
+            "0.15": {
+              "targetDetected": false,
+              "knownAbsentPredicted": []
+            },
+            "0.2": {
+              "targetDetected": false,
+              "knownAbsentPredicted": []
+            },
+            "0.25": {
+              "targetDetected": false,
+              "knownAbsentPredicted": []
+            }
+          }
+        },
+        "center": {
+          "wallMs": 2291.65,
+          "predictions": [
+            {
+              "name": "rice",
+              "confidence": 0.371696
+            },
+            {
+              "name": "pea",
+              "confidence": 0.285125
+            }
+          ],
+          "thresholds": {
+            "0.05": {
+              "targetDetected": true,
+              "knownAbsentPredicted": [
+                "pea"
+              ]
+            },
+            "0.1": {
+              "targetDetected": true,
+              "knownAbsentPredicted": [
+                "pea"
+              ]
+            },
+            "0.15": {
+              "targetDetected": true,
+              "knownAbsentPredicted": [
+                "pea"
+              ]
+            },
+            "0.2": {
+              "targetDetected": true,
+              "knownAbsentPredicted": [
+                "pea"
+              ]
+            },
+            "0.25": {
+              "targetDetected": true,
+              "knownAbsentPredicted": [
+                "pea"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "NEG-LEMON-01",
+      "role": "hard_negative",
+      "target": "lemon",
+      "views": {
+        "center": {
+          "wallMs": 1904.3,
+          "predictions": [
+            {
+              "name": "lemon",
+              "confidence": 0.352888
+            },
+            {
+              "name": "lemon",
+              "confidence": 0.099447
+            },
+            {
+              "name": "pea",
+              "confidence": 0.088931
+            },
+            {
+              "name": "lemon",
+              "confidence": 0.064359
+            },
+            {
+              "name": "lemon",
+              "confidence": 0.061707
+            },
+            {
+              "name": "pea",
+              "confidence": 0.052676
+            }
+          ],
+          "thresholds": {
+            "0.05": {
+              "targetDetected": true,
+              "knownAbsentPredicted": [
+                "lemon",
+                "pea"
+              ]
+            },
+            "0.1": {
+              "targetDetected": true,
+              "knownAbsentPredicted": [
+                "lemon"
+              ]
+            },
+            "0.15": {
+              "targetDetected": true,
+              "knownAbsentPredicted": [
+                "lemon"
+              ]
+            },
+            "0.2": {
+              "targetDetected": true,
+              "knownAbsentPredicted": [
+                "lemon"
+              ]
+            },
+            "0.25": {
+              "targetDetected": true,
+              "knownAbsentPredicted": [
+                "lemon"
+              ]
+            }
+          }
+        },
+        "full": {
+          "wallMs": 1803.08,
+          "predictions": [
+            {
+              "name": "pea",
+              "confidence": 0.497866
+            },
+            {
+              "name": "lemon",
+              "confidence": 0.06024
+            },
+            {
+              "name": "pea",
+              "confidence": 0.058517
+            },
+            {
+              "name": "pea",
+              "confidence": 0.051037
+            },
+            {
+              "name": "pea",
+              "confidence": 0.050765
+            }
+          ],
+          "thresholds": {
+            "0.05": {
+              "targetDetected": true,
+              "knownAbsentPredicted": [
+                "lemon",
+                "pea"
+              ]
+            },
+            "0.1": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "pea"
+              ]
+            },
+            "0.15": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "pea"
+              ]
+            },
+            "0.2": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "pea"
+              ]
+            },
+            "0.25": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "pea"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "OOS-CHICKEN-01",
+      "role": "form_oos",
+      "target": "chicken",
+      "views": {
+        "full": {
+          "wallMs": 1981.3,
+          "predictions": [
+            {
+              "name": "crab",
+              "confidence": 0.754859
+            }
+          ],
+          "thresholds": {
+            "0.05": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "crab"
+              ]
+            },
+            "0.1": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "crab"
+              ]
+            },
+            "0.15": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "crab"
+              ]
+            },
+            "0.2": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "crab"
+              ]
+            },
+            "0.25": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "crab"
+              ]
+            }
+          }
+        },
+        "center": {
+          "wallMs": 2102.69,
+          "predictions": [
+            {
+              "name": "crab",
+              "confidence": 0.470745
+            },
+            {
+              "name": "oyster",
+              "confidence": 0.090688
+            },
+            {
+              "name": "crab",
+              "confidence": 0.082649
+            }
+          ],
+          "thresholds": {
+            "0.05": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "crab",
+                "oyster"
+              ]
+            },
+            "0.1": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "crab"
+              ]
+            },
+            "0.15": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "crab"
+              ]
+            },
+            "0.2": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "crab"
+              ]
+            },
+            "0.25": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "crab"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "OOS-BUTTER-01",
+      "role": "oos_control",
+      "target": "ALL_THREE",
+      "views": {
+        "center": {
+          "wallMs": 1602.72,
+          "predictions": [
+            {
+              "name": "tofu",
+              "confidence": 0.863933
+            },
+            {
+              "name": "tofu",
+              "confidence": 0.459805
+            }
+          ],
+          "thresholds": {
+            "0.05": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "tofu"
+              ]
+            },
+            "0.1": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "tofu"
+              ]
+            },
+            "0.15": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "tofu"
+              ]
+            },
+            "0.2": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "tofu"
+              ]
+            },
+            "0.25": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "tofu"
+              ]
+            }
+          }
+        },
+        "full": {
+          "wallMs": 1698.9,
+          "predictions": [
+            {
+              "name": "tofu",
+              "confidence": 0.806572
+            },
+            {
+              "name": "tofu",
+              "confidence": 0.212835
+            },
+            {
+              "name": "tofu",
+              "confidence": 0.120324
+            }
+          ],
+          "thresholds": {
+            "0.05": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "tofu"
+              ]
+            },
+            "0.1": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "tofu"
+              ]
+            },
+            "0.15": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "tofu"
+              ]
+            },
+            "0.2": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "tofu"
+              ]
+            },
+            "0.25": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "tofu"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "OOS-MILK-01",
+      "role": "oos_control",
+      "target": "ALL_THREE",
+      "views": {
+        "full": {
+          "wallMs": 1593.9,
+          "predictions": [
+            {
+              "name": "mushroom",
+              "confidence": 0.137643
+            },
+            {
+              "name": "crab",
+              "confidence": 0.116814
+            },
+            {
+              "name": "mushroom",
+              "confidence": 0.07354
+            },
+            {
+              "name": "mushroom",
+              "confidence": 0.071666
+            }
+          ],
+          "thresholds": {
+            "0.05": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "crab",
+                "mushroom"
+              ]
+            },
+            "0.1": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "crab",
+                "mushroom"
+              ]
+            },
+            "0.15": {
+              "targetDetected": false,
+              "knownAbsentPredicted": []
+            },
+            "0.2": {
+              "targetDetected": false,
+              "knownAbsentPredicted": []
+            },
+            "0.25": {
+              "targetDetected": false,
+              "knownAbsentPredicted": []
+            }
+          }
+        },
+        "center": {
+          "wallMs": 1621.29,
+          "predictions": [],
+          "thresholds": {
+            "0.05": {
+              "targetDetected": false,
+              "knownAbsentPredicted": []
+            },
+            "0.1": {
+              "targetDetected": false,
+              "knownAbsentPredicted": []
+            },
+            "0.15": {
+              "targetDetected": false,
+              "knownAbsentPredicted": []
+            },
+            "0.2": {
+              "targetDetected": false,
+              "knownAbsentPredicted": []
+            },
+            "0.25": {
+              "targetDetected": false,
+              "knownAbsentPredicted": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "OOS-BREAD-01",
+      "role": "oos_control",
+      "target": "ALL_THREE",
+      "views": {
+        "center": {
+          "wallMs": 1401.26,
+          "predictions": [
+            {
+              "name": "beef",
+              "confidence": 0.230772
+            },
+            {
+              "name": "potato",
+              "confidence": 0.060236
+            }
+          ],
+          "thresholds": {
+            "0.05": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "beef",
+                "potato"
+              ]
+            },
+            "0.1": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "beef"
+              ]
+            },
+            "0.15": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "beef"
+              ]
+            },
+            "0.2": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "beef"
+              ]
+            },
+            "0.25": {
+              "targetDetected": false,
+              "knownAbsentPredicted": []
+            }
+          }
+        },
+        "full": {
+          "wallMs": 1994.7,
+          "predictions": [
+            {
+              "name": "mushroom",
+              "confidence": 0.143216
+            },
+            {
+              "name": "potato",
+              "confidence": 0.091611
+            },
+            {
+              "name": "ginger",
+              "confidence": 0.07697
+            },
+            {
+              "name": "ginger",
+              "confidence": 0.072045
+            },
+            {
+              "name": "mushroom",
+              "confidence": 0.069037
+            },
+            {
+              "name": "potato",
+              "confidence": 0.06084
+            },
+            {
+              "name": "crab",
+              "confidence": 0.058638
+            },
+            {
+              "name": "mushroom",
+              "confidence": 0.058493
+            },
+            {
+              "name": "ginger",
+              "confidence": 0.057302
+            },
+            {
+              "name": "potato",
+              "confidence": 0.054749
+            }
+          ],
+          "thresholds": {
+            "0.05": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "crab",
+                "ginger",
+                "mushroom",
+                "potato"
+              ]
+            },
+            "0.1": {
+              "targetDetected": false,
+              "knownAbsentPredicted": [
+                "mushroom"
+              ]
+            },
+            "0.15": {
+              "targetDetected": false,
+              "knownAbsentPredicted": []
+            },
+            "0.2": {
+              "targetDetected": false,
+              "knownAbsentPredicted": []
+            },
+            "0.25": {
+              "targetDetected": false,
+              "knownAbsentPredicted": []
+            }
+          }
+        }
+      }
+    }
+  ]
+}

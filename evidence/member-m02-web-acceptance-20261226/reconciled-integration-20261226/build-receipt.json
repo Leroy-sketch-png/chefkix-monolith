@@ -1,0 +1,10 @@
+{
+  "backendHead": "6db2f1e3612b1c5279a0135eb050ae145aff8af1",
+  "backendJarSha256": "b03cb337d7e4b4e66c0d350a61bee24b8726ac7bf3424836da8e87cddd68b2ac",
+  "feHead": "7827afd383013b2e6c6b5f16ee57564053bf43f5",
+  "feImageId": "sha256:664a9c9f00c34e436fa02f760e8674248676d0c0d16358e70a232aca6b28d223",
+  "aiHead": "5ab52021a52dfbe60e703edf7d9777260386d92b",
+  "aiImageId": "sha256:e3cf1f73a2879060cc93e66fd5c7f1b6862384978a16f31e4dde1a1b1969dd24",
+  "privateVisionGuardEnabled": false,
+  "scope": "Two local isolated Docker browser runs with historical images; no deployment."
+}

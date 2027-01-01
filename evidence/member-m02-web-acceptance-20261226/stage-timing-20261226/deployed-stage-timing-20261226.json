@@ -1,0 +1,234 @@
+{
+  "recordedUtc": "2026-12-26T01:32:45.673Z",
+  "scope": "Historical fixtures on deployed UI. Browser-event timing, no server traces or revision attestation.",
+  "cases": [
+    {
+      "trial": 1,
+      "id": "CHICKEN-01",
+      "sha256": "eb8dd6b8ce398ae6a2659f3dd6ee2bdff330e63897d30bb8a5f7352053d0bc59",
+      "requests": [
+        {
+          "path": "/api/ingredient-detection",
+          "startMs": 19,
+          "headersMs": 5669,
+          "http": 200,
+          "endMs": 5672
+        },
+        {
+          "path": "/api/photo-intelligence/photo-substitutions",
+          "startMs": 5774,
+          "headersMs": 5995,
+          "http": 200,
+          "endMs": 6001
+        }
+      ],
+      "detectionHeadersMs": 5670,
+      "detectionHttp": 200,
+      "labels": [
+        {
+          "name": "chicken",
+          "confidence": 0.8678,
+          "method": null
+        }
+      ],
+      "readyMs": 5700,
+      "confirmMs": 5701,
+      "graphHeadersMs": 5996,
+      "graphHttp": 200,
+      "visibleMs": 6034,
+      "activeMs": 6033,
+      "confirmationWaitMs": 1,
+      "outcome": "visible"
+    },
+    {
+      "trial": 2,
+      "id": "RICE-01",
+      "sha256": "22e95fa3a53c13ed92fe3aed64336e00cd27ae9ab371abd1482ea4df5565e36c",
+      "requests": [
+        {
+          "path": "/api/ingredient-detection",
+          "startMs": 116,
+          "headersMs": 6317,
+          "http": 200,
+          "endMs": 6318
+        },
+        {
+          "path": "/api/photo-intelligence/photo-substitutions",
+          "startMs": 6425,
+          "headersMs": 6791,
+          "http": 200,
+          "endMs": 6793
+        }
+      ],
+      "detectionHeadersMs": 6317,
+      "detectionHttp": 200,
+      "labels": [
+        {
+          "name": "rice",
+          "confidence": 0,
+          "method": null
+        }
+      ],
+      "readyMs": 6351,
+      "confirmMs": 6351,
+      "graphHeadersMs": 6792,
+      "graphHttp": 200,
+      "visibleMs": 6831,
+      "activeMs": 6831,
+      "confirmationWaitMs": 0,
+      "outcome": "visible"
+    },
+    {
+      "trial": 3,
+      "id": "CHICKEN-01",
+      "sha256": "eb8dd6b8ce398ae6a2659f3dd6ee2bdff330e63897d30bb8a5f7352053d0bc59",
+      "requests": [
+        {
+          "path": "/api/ingredient-detection",
+          "startMs": 32,
+          "headersMs": 5906,
+          "http": 200,
+          "endMs": 5907
+        },
+        {
+          "path": "/api/photo-intelligence/photo-substitutions",
+          "startMs": 6012,
+          "headersMs": 6229,
+          "http": 200,
+          "endMs": 6232
+        }
+      ],
+      "detectionHeadersMs": 5906,
+      "detectionHttp": 200,
+      "labels": [
+        {
+          "name": "chicken",
+          "confidence": 0.8678,
+          "method": null
+        }
+      ],
+      "readyMs": 5945,
+      "confirmMs": 5945,
+      "graphHeadersMs": 6230,
+      "graphHttp": 200,
+      "visibleMs": 6266,
+      "activeMs": 6266,
+      "confirmationWaitMs": 0,
+      "outcome": "visible"
+    },
+    {
+      "trial": 4,
+      "id": "RICE-01",
+      "sha256": "22e95fa3a53c13ed92fe3aed64336e00cd27ae9ab371abd1482ea4df5565e36c",
+      "requests": [
+        {
+          "path": "/api/ingredient-detection",
+          "startMs": 27,
+          "headersMs": 6348,
+          "http": 200,
+          "endMs": 6350
+        },
+        {
+          "path": "/api/photo-intelligence/photo-substitutions",
+          "startMs": 6458,
+          "headersMs": 6674,
+          "http": 200,
+          "endMs": 6678
+        }
+      ],
+      "detectionHeadersMs": 6349,
+      "detectionHttp": 200,
+      "labels": [
+        {
+          "name": "rice",
+          "confidence": 0,
+          "method": null
+        }
+      ],
+      "readyMs": 6383,
+      "confirmMs": 6384,
+      "graphHeadersMs": 6674,
+      "graphHttp": 200,
+      "visibleMs": 6717,
+      "activeMs": 6716,
+      "confirmationWaitMs": 1,
+      "outcome": "visible"
+    },
+    {
+      "trial": 5,
+      "id": "CHICKEN-01",
+      "sha256": "eb8dd6b8ce398ae6a2659f3dd6ee2bdff330e63897d30bb8a5f7352053d0bc59",
+      "requests": [
+        {
+          "path": "/api/ingredient-detection",
+          "startMs": 80,
+          "headersMs": 5874,
+          "http": 200,
+          "endMs": 5875
+        },
+        {
+          "path": "/api/photo-intelligence/photo-substitutions",
+          "startMs": 5972,
+          "headersMs": 6188,
+          "http": 200,
+          "endMs": 6274
+        }
+      ],
+      "detectionHeadersMs": 5874,
+      "detectionHttp": 200,
+      "labels": [
+        {
+          "name": "chicken",
+          "confidence": 0.8678,
+          "method": null
+        }
+      ],
+      "readyMs": 5907,
+      "confirmMs": 5908,
+      "graphHeadersMs": 6188,
+      "graphHttp": 200,
+      "visibleMs": 6296,
+      "activeMs": 6295,
+      "confirmationWaitMs": 1,
+      "outcome": "visible"
+    },
+    {
+      "trial": 6,
+      "id": "RICE-01",
+      "sha256": "22e95fa3a53c13ed92fe3aed64336e00cd27ae9ab371abd1482ea4df5565e36c",
+      "requests": [
+        {
+          "path": "/api/ingredient-detection",
+          "startMs": 25,
+          "headersMs": 6541,
+          "http": 200,
+          "endMs": 6542
+        },
+        {
+          "path": "/api/photo-intelligence/photo-substitutions",
+          "startMs": 6635,
+          "headersMs": 6861,
+          "http": 200,
+          "endMs": 6868
+        }
+      ],
+      "detectionHeadersMs": 6541,
+      "detectionHttp": 200,
+      "labels": [
+        {
+          "name": "rice",
+          "confidence": 0,
+          "method": null
+        }
+      ],
+      "readyMs": 6571,
+      "confirmMs": 6571,
+      "graphHeadersMs": 6862,
+      "graphHttp": 200,
+      "visibleMs": 6899,
+      "activeMs": 6899,
+      "confirmationWaitMs": 0,
+      "outcome": "visible"
+    }
+  ]
+}

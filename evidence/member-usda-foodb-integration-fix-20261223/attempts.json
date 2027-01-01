@@ -1,0 +1,8 @@
+{
+  "earlyFocusedTest": "One new fixture initially overwrote its injected invalid row ID; fixture corrected, final relevant and full suites pass",
+  "nodeRunnerDiscovery": "The Node generator contract was initially named .test.mjs and Jest discovered it as an empty Jest suite; renamed .contract.mjs and added explicit Node CI step. Final default Jest has no failed suites",
+  "sourceWhitespaceFollowup": "Two real source descriptions have trailing spaces; normalized lookup gates consistently and added two UI cases before the final full suite",
+  "hostClock": "Host wall clock advanced during earlier orchestration. A waiting disposable stack was stopped and restarted after build, with longer-lived synthetic JWTs. No production auth setting changed; viewport latency uses monotonic time",
+  "screenshots": "First capture kept the basis label in DOM but scrolled it out of the cropped inner list. Recaptured native UI and required full viewport/ancestor-clip visibility for the basis in all four final images. No image pixels were edited",
+  "modelEvidence": "Kept Butter → Melted coconut oil unresolved; the explicit Coconut oil/17-compound retest is separately labeled as a fixed suggestion. No provider retry was used to force a proposal"
+}

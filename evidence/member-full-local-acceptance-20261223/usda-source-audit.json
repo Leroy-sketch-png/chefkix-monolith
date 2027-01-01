@@ -1,0 +1,251 @@
+{
+  "scope": "All committed USDA Foundation index rows compared to pinned source JSON and archive; read-only audit authorized by current request",
+  "checks": {
+    "source_json_pin_matches": true,
+    "source_archive_pin_matches": true,
+    "source_id_unique": true,
+    "food_count_matches": true,
+    "archive_contains_exact_json": true,
+    "label_inventory_matches": true,
+    "all_selected_nutrient_fields_match": true
+  },
+  "source_records": 424,
+  "indexed_records": 424,
+  "all_source_nutrient_rows": 22138,
+  "all_source_nutrient_ids": 235,
+  "selected_nutrient_ids": [
+    1003,
+    1004,
+    1005,
+    1008,
+    1089,
+    1093
+  ],
+  "stats": {
+    "fields_checked": 22473,
+    "nutrient_rows": 2043,
+    "reported_zero": 171
+  },
+  "source_loq_fields": {},
+  "differences": [],
+  "ui_reference_samples": [
+    {
+      "fdcId": 330458,
+      "description": "Oil, coconut",
+      "nutrients": {
+        "1003": {
+          "foodNutrientId": 2254832,
+          "nutrientId": 1003,
+          "name": "Protein",
+          "unitName": "g",
+          "amount": 0.0,
+          "dataPoints": null,
+          "min": 0.0,
+          "max": 0.0,
+          "median": 0.0,
+          "derivation": "Calculated",
+          "limitOfQuantification": null
+        },
+        "1089": {
+          "foodNutrientId": 2254834,
+          "nutrientId": 1089,
+          "name": "Iron, Fe",
+          "unitName": "mg",
+          "amount": 0.05,
+          "dataPoints": 4,
+          "min": 0.04,
+          "max": 0.09,
+          "median": 0.04,
+          "derivation": "Analytical",
+          "limitOfQuantification": null
+        },
+        "1004": {
+          "foodNutrientId": 2254841,
+          "nutrientId": 1004,
+          "name": "Total lipid (fat)",
+          "unitName": "g",
+          "amount": 99.1,
+          "dataPoints": 6,
+          "min": 98.6,
+          "max": 99.4,
+          "median": 99.1,
+          "derivation": "Analytical",
+          "limitOfQuantification": null
+        },
+        "1008": {
+          "foodNutrientId": 2254843,
+          "nutrientId": 1008,
+          "name": "Energy",
+          "unitName": "kcal",
+          "amount": 833,
+          "dataPoints": null,
+          "min": null,
+          "max": null,
+          "median": null,
+          "derivation": "Calculated",
+          "limitOfQuantification": null
+        },
+        "1005": {
+          "foodNutrientId": 2254870,
+          "nutrientId": 1005,
+          "name": "Carbohydrate, by difference",
+          "unitName": "g",
+          "amount": 0.84,
+          "dataPoints": null,
+          "min": null,
+          "max": null,
+          "median": null,
+          "derivation": "Calculated",
+          "limitOfQuantification": null
+        },
+        "1093": {
+          "foodNutrientId": 2254874,
+          "nutrientId": 1093,
+          "name": "Sodium, Na",
+          "unitName": "mg",
+          "amount": 0.0,
+          "dataPoints": 4,
+          "min": 0.0,
+          "max": 0.0,
+          "median": 0.0,
+          "derivation": "Analytical",
+          "limitOfQuantification": null
+        }
+      }
+    },
+    {
+      "fdcId": 748608,
+      "description": "Oil, olive, extra virgin",
+      "nutrients": {}
+    },
+    {
+      "fdcId": 1104647,
+      "description": "Garlic, raw",
+      "nutrients": {
+        "1004": {
+          "foodNutrientId": 13335660,
+          "nutrientId": 1004,
+          "name": "Total lipid (fat)",
+          "unitName": "g",
+          "amount": 0.38,
+          "dataPoints": 6,
+          "min": 0.3,
+          "max": 0.5,
+          "median": 0.4,
+          "derivation": "Analytical",
+          "limitOfQuantification": null
+        },
+        "1003": {
+          "foodNutrientId": 13335662,
+          "nutrientId": 1003,
+          "name": "Protein",
+          "unitName": "g",
+          "amount": 6.62,
+          "dataPoints": null,
+          "min": 5.31,
+          "max": 7.94,
+          "median": 6.66,
+          "derivation": "Calculated",
+          "limitOfQuantification": null
+        },
+        "1005": {
+          "foodNutrientId": 13335663,
+          "nutrientId": 1005,
+          "name": "Carbohydrate, by difference",
+          "unitName": "g",
+          "amount": 28.2,
+          "dataPoints": null,
+          "min": null,
+          "max": null,
+          "median": null,
+          "derivation": "Calculated",
+          "limitOfQuantification": null
+        },
+        "1008": {
+          "foodNutrientId": 13335664,
+          "nutrientId": 1008,
+          "name": "Energy",
+          "unitName": "kcal",
+          "amount": 143,
+          "dataPoints": null,
+          "min": null,
+          "max": null,
+          "median": null,
+          "derivation": "Calculated",
+          "limitOfQuantification": null
+        }
+      }
+    },
+    {
+      "fdcId": 2346386,
+      "description": "Cream, heavy",
+      "nutrients": {
+        "1089": {
+          "foodNutrientId": 28912345,
+          "nutrientId": 1089,
+          "name": "Iron, Fe",
+          "unitName": "mg",
+          "amount": 0.0,
+          "dataPoints": 8,
+          "min": 0.0,
+          "max": 0.0,
+          "median": 0.0,
+          "derivation": "Analytical",
+          "limitOfQuantification": null
+        },
+        "1093": {
+          "foodNutrientId": 28912349,
+          "nutrientId": 1093,
+          "name": "Sodium, Na",
+          "unitName": "mg",
+          "amount": 20.6,
+          "dataPoints": 8,
+          "min": 17.4,
+          "max": 23.0,
+          "median": 20.4,
+          "derivation": "Analytical",
+          "limitOfQuantification": null
+        },
+        "1004": {
+          "foodNutrientId": 28912366,
+          "nutrientId": 1004,
+          "name": "Total lipid (fat)",
+          "unitName": "g",
+          "amount": 35.6,
+          "dataPoints": 8,
+          "min": 32.8,
+          "max": 37.4,
+          "median": 35.4,
+          "derivation": "Analytical",
+          "limitOfQuantification": null
+        },
+        "1003": {
+          "foodNutrientId": 28912762,
+          "nutrientId": 1003,
+          "name": "Protein",
+          "unitName": "g",
+          "amount": 2.02,
+          "dataPoints": null,
+          "min": 1.98,
+          "max": 2.17,
+          "median": 1.98,
+          "derivation": "Calculated",
+          "limitOfQuantification": null
+        },
+        "1005": {
+          "foodNutrientId": 28912763,
+          "nutrientId": 1005,
+          "name": "Carbohydrate, by difference",
+          "unitName": "g",
+          "amount": 3.8,
+          "dataPoints": null,
+          "min": null,
+          "max": null,
+          "median": null,
+          "derivation": "Calculated",
+          "limitOfQuantification": null
+        }
+      }
+    }
+  ]
+}

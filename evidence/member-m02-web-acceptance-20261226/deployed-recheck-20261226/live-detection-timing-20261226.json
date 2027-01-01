@@ -1,0 +1,69 @@
+{
+  "recordedUtc": "2026-12-26T03:21:13.679603+00:00",
+  "scope": "Three historical images, direct authenticated detection API through FE. No UI timing, no revision attestation.",
+  "cases": [
+    {
+      "case": "chicken",
+      "imageSha256": "eb8dd6b8ce398ae6a2659f3dd6ee2bdff330e63897d30bb8a5f7352053d0bc59",
+      "http": 200,
+      "requestMs": 8757,
+      "model": "yolov8_food_ingredients+local-vision-guard",
+      "speed": {
+        "preprocess_ms": 9.36,
+        "inference_ms": 513.35,
+        "postprocess_ms": 5.76,
+        "total_ms": 7139.94
+      },
+      "detections": [
+        {
+          "name": "chicken",
+          "confidence": 0.8678,
+          "method": "local_vision_guard",
+          "hasYoloEvidence": true
+        }
+      ]
+    },
+    {
+      "case": "rice",
+      "imageSha256": "b4abba8be1e833a233ea9ee7e6340fdf5447510de2da477202a9090bbbfb323c",
+      "http": 200,
+      "requestMs": 8545,
+      "model": "yolov8_food_ingredients+local-vision-guard",
+      "speed": {
+        "preprocess_ms": 3.58,
+        "inference_ms": 468.07,
+        "postprocess_ms": 0.82,
+        "total_ms": 6934.59
+      },
+      "detections": [
+        {
+          "name": "rice",
+          "confidence": 0,
+          "method": "local_vision_guard",
+          "hasYoloEvidence": false
+        }
+      ]
+    },
+    {
+      "case": "lemon",
+      "imageSha256": "96db18d709412be732c6b8d815ccddc5feb554ece27a4b9aa7f4e47c2809a751",
+      "http": 200,
+      "requestMs": 9107,
+      "model": "yolov8_food_ingredients+local-vision-guard",
+      "speed": {
+        "preprocess_ms": 2.51,
+        "inference_ms": 524.99,
+        "postprocess_ms": 0.82,
+        "total_ms": 8143.94
+      },
+      "detections": [
+        {
+          "name": "lemon",
+          "confidence": 0.9701,
+          "method": "local_vision_guard",
+          "hasYoloEvidence": true
+        }
+      ]
+    }
+  ]
+}

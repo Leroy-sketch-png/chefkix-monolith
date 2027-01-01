@@ -1,0 +1,44 @@
+{
+  "base_revision": "9bb43bf7546aaa826cbf7086fa495f6b041ba302",
+  "totals": {
+    "tests": 1071,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 18
+  },
+  "passed": 1053,
+  "modules": {
+    "application": {
+      "tests": 82,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 8
+    },
+    "culinary": {
+      "tests": 689,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 5
+    },
+    "identity": {
+      "tests": 124,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "notification": {
+      "tests": 59,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "social": {
+      "tests": 117,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 5
+    }
+  },
+  "build": "Current isolated reactor verify SUCCESS",
+  "jar_sha256": "197ad261724e5de18337bdf69e6baadc352882d6b78eb69bc3f6b874acf29a3f"
+}

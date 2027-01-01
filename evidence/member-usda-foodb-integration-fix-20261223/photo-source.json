@@ -1,0 +1,12 @@
+{
+  "scope": "Input photo appearing in the local scanner screenshots; existing descriptive fixture, no new human adjudication",
+  "caseId": "LEMON-01",
+  "imageSha256": "96db18d709412be732c6b8d815ccddc5feb554ece27a4b9aa7f4e47c2809a751",
+  "frozenManifestSha256": "03e03577b32d6006f69bc7ae3e9f78020ba1df2052f37b5c88572eb0451d9e6a",
+  "source_title": "Whole-Lemon.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Whole-Lemon.jpg",
+  "source_creator": "Evan-Amos",
+  "source_license": "CC0",
+  "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_pixel_dimensions": "2460x2040"
+}

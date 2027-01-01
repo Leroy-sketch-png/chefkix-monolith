@@ -1,0 +1,917 @@
+{
+  "scope": "Existing 14 diagnostic images; real local current API, unchanged checkpoint and threshold; no new independent evaluation or E2E benchmark",
+  "cases": [
+    {
+      "case": "LEMON-01",
+      "file_sha256": "96db18d709412be732c6b8d815ccddc5feb554ece27a4b9aa7f4e47c2809a751",
+      "target": "lemon",
+      "role": "positive",
+      "http": 200,
+      "payload": {
+        "success": true,
+        "data": {
+          "detections": [
+            {
+              "id": "detection-1",
+              "name": "lemon",
+              "confidence": 0.9701,
+              "boundingBox": {
+                "x": 0.013,
+                "y": 0.0203,
+                "width": 0.987,
+                "height": 0.9508
+              }
+            }
+          ]
+        },
+        "detections": [
+          {
+            "id": "detection-1",
+            "name": "lemon",
+            "confidence": 0.9701,
+            "boundingBox": {
+              "x": 0.013,
+              "y": 0.0203,
+              "width": 0.987,
+              "height": 0.9508
+            }
+          }
+        ],
+        "meta": {
+          "source": "real",
+          "model": "yolov8_food_ingredients",
+          "count": 1,
+          "speed": {
+            "preprocess_ms": 8.59,
+            "inference_ms": 550.62,
+            "postprocess_ms": 2.56,
+            "total_ms": 591.09
+          }
+        },
+        "message": "Detected 1 item(s) successfully."
+      }
+    },
+    {
+      "case": "CHICKEN-01",
+      "file_sha256": "eb8dd6b8ce398ae6a2659f3dd6ee2bdff330e63897d30bb8a5f7352053d0bc59",
+      "target": "chicken",
+      "role": "positive",
+      "http": 200,
+      "payload": {
+        "success": true,
+        "data": {
+          "detections": [
+            {
+              "id": "detection-1",
+              "name": "chicken",
+              "confidence": 0.8678,
+              "boundingBox": {
+                "x": 0.1826,
+                "y": 0.1787,
+                "width": 0.6352,
+                "height": 0.7514
+              }
+            }
+          ]
+        },
+        "detections": [
+          {
+            "id": "detection-1",
+            "name": "chicken",
+            "confidence": 0.8678,
+            "boundingBox": {
+              "x": 0.1826,
+              "y": 0.1787,
+              "width": 0.6352,
+              "height": 0.7514
+            }
+          }
+        ],
+        "meta": {
+          "source": "real",
+          "model": "yolov8_food_ingredients",
+          "count": 1,
+          "speed": {
+            "preprocess_ms": 3.58,
+            "inference_ms": 412.42,
+            "postprocess_ms": 1.07,
+            "total_ms": 432.16
+          }
+        },
+        "message": "Detected 1 item(s) successfully."
+      }
+    },
+    {
+      "case": "RICE-01",
+      "file_sha256": "22e95fa3a53c13ed92fe3aed64336e00cd27ae9ab371abd1482ea4df5565e36c",
+      "target": "rice",
+      "role": "positive",
+      "http": 200,
+      "payload": {
+        "success": true,
+        "data": {
+          "detections": [
+            {
+              "id": "detection-1",
+              "name": "lemon",
+              "confidence": 0.7051,
+              "boundingBox": {
+                "x": 0.035,
+                "y": 0.0,
+                "width": 0.781,
+                "height": 1.0
+              }
+            },
+            {
+              "id": "detection-2",
+              "name": "kiwi",
+              "confidence": 0.212,
+              "boundingBox": {
+                "x": 0.0378,
+                "y": 0.0,
+                "width": 0.7761,
+                "height": 1.0
+              }
+            }
+          ]
+        },
+        "detections": [
+          {
+            "id": "detection-1",
+            "name": "lemon",
+            "confidence": 0.7051,
+            "boundingBox": {
+              "x": 0.035,
+              "y": 0.0,
+              "width": 0.781,
+              "height": 1.0
+            }
+          },
+          {
+            "id": "detection-2",
+            "name": "kiwi",
+            "confidence": 0.212,
+            "boundingBox": {
+              "x": 0.0378,
+              "y": 0.0,
+              "width": 0.7761,
+              "height": 1.0
+            }
+          }
+        ],
+        "meta": {
+          "source": "real",
+          "model": "yolov8_food_ingredients",
+          "count": 2,
+          "speed": {
+            "preprocess_ms": 7.11,
+            "inference_ms": 455.9,
+            "postprocess_ms": 1.0,
+            "total_ms": 485.53
+          }
+        },
+        "message": "Detected 2 item(s) successfully."
+      }
+    },
+    {
+      "case": "LEMON-02",
+      "file_sha256": "8c236871e7bd4d56bdb7b7e1327fa95f8a8b6c81772c5171c9411894766afd74",
+      "target": "lemon",
+      "role": "positive",
+      "http": 200,
+      "payload": {
+        "success": true,
+        "data": {
+          "detections": [
+            {
+              "id": "detection-1",
+              "name": "lemon",
+              "confidence": 0.9609,
+              "boundingBox": {
+                "x": 0.0069,
+                "y": 0.0,
+                "width": 0.9931,
+                "height": 0.9994
+              }
+            }
+          ]
+        },
+        "detections": [
+          {
+            "id": "detection-1",
+            "name": "lemon",
+            "confidence": 0.9609,
+            "boundingBox": {
+              "x": 0.0069,
+              "y": 0.0,
+              "width": 0.9931,
+              "height": 0.9994
+            }
+          }
+        ],
+        "meta": {
+          "source": "real",
+          "model": "yolov8_food_ingredients",
+          "count": 1,
+          "speed": {
+            "preprocess_ms": 4.62,
+            "inference_ms": 525.48,
+            "postprocess_ms": 1.55,
+            "total_ms": 552.37
+          }
+        },
+        "message": "Detected 1 item(s) successfully."
+      }
+    },
+    {
+      "case": "CHICKEN-02",
+      "file_sha256": "c33452414a88aa5f3ffaea8bacda5c810238f19dc76d9b5f4867f34f18da21b4",
+      "target": "chicken",
+      "role": "positive",
+      "http": 200,
+      "payload": {
+        "success": true,
+        "data": {
+          "detections": [
+            {
+              "id": "detection-1",
+              "name": "beef",
+              "confidence": 0.406,
+              "boundingBox": {
+                "x": 0.001,
+                "y": 0.5137,
+                "width": 0.2705,
+                "height": 0.4801
+              }
+            },
+            {
+              "id": "detection-2",
+              "name": "garlic",
+              "confidence": 0.359,
+              "boundingBox": {
+                "x": 0.684,
+                "y": 0.0788,
+                "width": 0.068,
+                "height": 0.0954
+              }
+            },
+            {
+              "id": "detection-3",
+              "name": "garlic",
+              "confidence": 0.3571,
+              "boundingBox": {
+                "x": 0.8256,
+                "y": 0.1649,
+                "width": 0.0781,
+                "height": 0.0946
+              }
+            },
+            {
+              "id": "detection-4",
+              "name": "garlic",
+              "confidence": 0.2733,
+              "boundingBox": {
+                "x": 0.6078,
+                "y": 0.1623,
+                "width": 0.1265,
+                "height": 0.0767
+              }
+            },
+            {
+              "id": "detection-5",
+              "name": "garlic",
+              "confidence": 0.2475,
+              "boundingBox": {
+                "x": 0.5523,
+                "y": 0.2862,
+                "width": 0.1053,
+                "height": 0.1657
+              }
+            },
+            {
+              "id": "detection-6",
+              "name": "garlic",
+              "confidence": 0.2266,
+              "boundingBox": {
+                "x": 0.6272,
+                "y": 0.288,
+                "width": 0.0569,
+                "height": 0.1048
+              }
+            },
+            {
+              "id": "detection-7",
+              "name": "garlic",
+              "confidence": 0.2171,
+              "boundingBox": {
+                "x": 0.9629,
+                "y": 0.3475,
+                "width": 0.0365,
+                "height": 0.1364
+              }
+            },
+            {
+              "id": "detection-8",
+              "name": "garlic",
+              "confidence": 0.215,
+              "boundingBox": {
+                "x": 0.5317,
+                "y": 0.7825,
+                "width": 0.1094,
+                "height": 0.2159
+              }
+            },
+            {
+              "id": "detection-9",
+              "name": "garlic",
+              "confidence": 0.2012,
+              "boundingBox": {
+                "x": 0.7218,
+                "y": 0.4793,
+                "width": 0.0924,
+                "height": 0.1543
+              }
+            }
+          ]
+        },
+        "detections": [
+          {
+            "id": "detection-1",
+            "name": "beef",
+            "confidence": 0.406,
+            "boundingBox": {
+              "x": 0.001,
+              "y": 0.5137,
+              "width": 0.2705,
+              "height": 0.4801
+            }
+          },
+          {
+            "id": "detection-2",
+            "name": "garlic",
+            "confidence": 0.359,
+            "boundingBox": {
+              "x": 0.684,
+              "y": 0.0788,
+              "width": 0.068,
+              "height": 0.0954
+            }
+          },
+          {
+            "id": "detection-3",
+            "name": "garlic",
+            "confidence": 0.3571,
+            "boundingBox": {
+              "x": 0.8256,
+              "y": 0.1649,
+              "width": 0.0781,
+              "height": 0.0946
+            }
+          },
+          {
+            "id": "detection-4",
+            "name": "garlic",
+            "confidence": 0.2733,
+            "boundingBox": {
+              "x": 0.6078,
+              "y": 0.1623,
+              "width": 0.1265,
+              "height": 0.0767
+            }
+          },
+          {
+            "id": "detection-5",
+            "name": "garlic",
+            "confidence": 0.2475,
+            "boundingBox": {
+              "x": 0.5523,
+              "y": 0.2862,
+              "width": 0.1053,
+              "height": 0.1657
+            }
+          },
+          {
+            "id": "detection-6",
+            "name": "garlic",
+            "confidence": 0.2266,
+            "boundingBox": {
+              "x": 0.6272,
+              "y": 0.288,
+              "width": 0.0569,
+              "height": 0.1048
+            }
+          },
+          {
+            "id": "detection-7",
+            "name": "garlic",
+            "confidence": 0.2171,
+            "boundingBox": {
+              "x": 0.9629,
+              "y": 0.3475,
+              "width": 0.0365,
+              "height": 0.1364
+            }
+          },
+          {
+            "id": "detection-8",
+            "name": "garlic",
+            "confidence": 0.215,
+            "boundingBox": {
+              "x": 0.5317,
+              "y": 0.7825,
+              "width": 0.1094,
+              "height": 0.2159
+            }
+          },
+          {
+            "id": "detection-9",
+            "name": "garlic",
+            "confidence": 0.2012,
+            "boundingBox": {
+              "x": 0.7218,
+              "y": 0.4793,
+              "width": 0.0924,
+              "height": 0.1543
+            }
+          }
+        ],
+        "meta": {
+          "source": "real",
+          "model": "yolov8_food_ingredients",
+          "count": 9,
+          "speed": {
+            "preprocess_ms": 2.46,
+            "inference_ms": 381.46,
+            "postprocess_ms": 1.01,
+            "total_ms": 399.13
+          }
+        },
+        "message": "Detected 9 item(s) successfully."
+      }
+    },
+    {
+      "case": "RICE-02",
+      "file_sha256": "b4abba8be1e833a233ea9ee7e6340fdf5447510de2da477202a9090bbbfb323c",
+      "target": "rice",
+      "role": "positive",
+      "http": 200,
+      "payload": {
+        "success": true,
+        "data": {
+          "detections": []
+        },
+        "detections": [],
+        "meta": {
+          "source": "real",
+          "model": "yolov8_food_ingredients",
+          "count": 0,
+          "speed": {
+            "preprocess_ms": 6.11,
+            "inference_ms": 442.48,
+            "postprocess_ms": 0.56,
+            "total_ms": 473.8
+          }
+        },
+        "message": "Detected 0 item(s) successfully."
+      }
+    },
+    {
+      "case": "LEMON-03",
+      "file_sha256": "33667d5427137a4a10ab87bb3180747dc0e99f8431d2015a2b1b63d553518f2e",
+      "target": "lemon",
+      "role": "positive",
+      "http": 200,
+      "payload": {
+        "success": true,
+        "data": {
+          "detections": [
+            {
+              "id": "detection-1",
+              "name": "lemon",
+              "confidence": 0.9425,
+              "boundingBox": {
+                "x": 0.7307,
+                "y": 0.2814,
+                "width": 0.152,
+                "height": 0.2362
+              }
+            },
+            {
+              "id": "detection-2",
+              "name": "lemon",
+              "confidence": 0.9305,
+              "boundingBox": {
+                "x": 0.4111,
+                "y": 0.3993,
+                "width": 0.1563,
+                "height": 0.2406
+              }
+            },
+            {
+              "id": "detection-3",
+              "name": "lemon",
+              "confidence": 0.3537,
+              "boundingBox": {
+                "x": 0.6763,
+                "y": 0.4002,
+                "width": 0.0676,
+                "height": 0.1526
+              }
+            },
+            {
+              "id": "detection-4",
+              "name": "mango",
+              "confidence": 0.2632,
+              "boundingBox": {
+                "x": 0.4296,
+                "y": 0.638,
+                "width": 0.0611,
+                "height": 0.0893
+              }
+            },
+            {
+              "id": "detection-5",
+              "name": "mango",
+              "confidence": 0.2113,
+              "boundingBox": {
+                "x": 0.7285,
+                "y": 0.3798,
+                "width": 0.0656,
+                "height": 0.1271
+              }
+            }
+          ]
+        },
+        "detections": [
+          {
+            "id": "detection-1",
+            "name": "lemon",
+            "confidence": 0.9425,
+            "boundingBox": {
+              "x": 0.7307,
+              "y": 0.2814,
+              "width": 0.152,
+              "height": 0.2362
+            }
+          },
+          {
+            "id": "detection-2",
+            "name": "lemon",
+            "confidence": 0.9305,
+            "boundingBox": {
+              "x": 0.4111,
+              "y": 0.3993,
+              "width": 0.1563,
+              "height": 0.2406
+            }
+          },
+          {
+            "id": "detection-3",
+            "name": "lemon",
+            "confidence": 0.3537,
+            "boundingBox": {
+              "x": 0.6763,
+              "y": 0.4002,
+              "width": 0.0676,
+              "height": 0.1526
+            }
+          },
+          {
+            "id": "detection-4",
+            "name": "mango",
+            "confidence": 0.2632,
+            "boundingBox": {
+              "x": 0.4296,
+              "y": 0.638,
+              "width": 0.0611,
+              "height": 0.0893
+            }
+          },
+          {
+            "id": "detection-5",
+            "name": "mango",
+            "confidence": 0.2113,
+            "boundingBox": {
+              "x": 0.7285,
+              "y": 0.3798,
+              "width": 0.0656,
+              "height": 0.1271
+            }
+          }
+        ],
+        "meta": {
+          "source": "real",
+          "model": "yolov8_food_ingredients",
+          "count": 5,
+          "speed": {
+            "preprocess_ms": 5.27,
+            "inference_ms": 380.3,
+            "postprocess_ms": 1.01,
+            "total_ms": 402.71
+          }
+        },
+        "message": "Detected 5 item(s) successfully."
+      }
+    },
+    {
+      "case": "CHICKEN-03",
+      "file_sha256": "3e3f24ceca72845b2501684438fe402ef6f46283495085d0f4ec0499e3ec05a5",
+      "target": "chicken",
+      "role": "positive",
+      "http": 200,
+      "payload": {
+        "success": true,
+        "data": {
+          "detections": [
+            {
+              "id": "detection-1",
+              "name": "chicken",
+              "confidence": 0.7541,
+              "boundingBox": {
+                "x": 0.1865,
+                "y": 0.0024,
+                "width": 0.7026,
+                "height": 0.9927
+              }
+            }
+          ]
+        },
+        "detections": [
+          {
+            "id": "detection-1",
+            "name": "chicken",
+            "confidence": 0.7541,
+            "boundingBox": {
+              "x": 0.1865,
+              "y": 0.0024,
+              "width": 0.7026,
+              "height": 0.9927
+            }
+          }
+        ],
+        "meta": {
+          "source": "real",
+          "model": "yolov8_food_ingredients",
+          "count": 1,
+          "speed": {
+            "preprocess_ms": 4.29,
+            "inference_ms": 439.24,
+            "postprocess_ms": 1.32,
+            "total_ms": 680.07
+          }
+        },
+        "message": "Detected 1 item(s) successfully."
+      }
+    },
+    {
+      "case": "RICE-03",
+      "file_sha256": "0d579b32abcb12257aa7df8ce1a7b076b76dc71a4d9fa821c883dc392f93a5c6",
+      "target": "rice",
+      "role": "positive",
+      "http": 200,
+      "payload": {
+        "success": true,
+        "data": {
+          "detections": []
+        },
+        "detections": [],
+        "meta": {
+          "source": "real",
+          "model": "yolov8_food_ingredients",
+          "count": 0,
+          "speed": {
+            "preprocess_ms": 4.58,
+            "inference_ms": 555.9,
+            "postprocess_ms": 1.54,
+            "total_ms": 576.62
+          }
+        },
+        "message": "Detected 0 item(s) successfully."
+      }
+    },
+    {
+      "case": "NEG-LEMON-01",
+      "file_sha256": "c0b029fcbefcd0cd9ca1df7c49449d5e1d383662a595ebffd6a99a58071f7965",
+      "target": "lemon",
+      "role": "hard_negative",
+      "http": 200,
+      "payload": {
+        "success": true,
+        "data": {
+          "detections": [
+            {
+              "id": "detection-1",
+              "name": "pea",
+              "confidence": 0.4979,
+              "boundingBox": {
+                "x": 0.0016,
+                "y": 0.1535,
+                "width": 0.9888,
+                "height": 0.8357
+              }
+            }
+          ]
+        },
+        "detections": [
+          {
+            "id": "detection-1",
+            "name": "pea",
+            "confidence": 0.4979,
+            "boundingBox": {
+              "x": 0.0016,
+              "y": 0.1535,
+              "width": 0.9888,
+              "height": 0.8357
+            }
+          }
+        ],
+        "meta": {
+          "source": "real",
+          "model": "yolov8_food_ingredients",
+          "count": 1,
+          "speed": {
+            "preprocess_ms": 32.69,
+            "inference_ms": 515.18,
+            "postprocess_ms": 1.29,
+            "total_ms": 787.78
+          }
+        },
+        "message": "Detected 1 item(s) successfully."
+      }
+    },
+    {
+      "case": "OOS-CHICKEN-01",
+      "file_sha256": "d9b0829ab6928b2d716b9fe3c095f4e7b8f301bfe6aaa954d28f3c03ae5d8c30",
+      "target": "chicken",
+      "role": "form_oos",
+      "http": 200,
+      "payload": {
+        "success": true,
+        "data": {
+          "detections": [
+            {
+              "id": "detection-1",
+              "name": "crab",
+              "confidence": 0.7549,
+              "boundingBox": {
+                "x": 0.0892,
+                "y": 0.2098,
+                "width": 0.7558,
+                "height": 0.6184
+              }
+            }
+          ]
+        },
+        "detections": [
+          {
+            "id": "detection-1",
+            "name": "crab",
+            "confidence": 0.7549,
+            "boundingBox": {
+              "x": 0.0892,
+              "y": 0.2098,
+              "width": 0.7558,
+              "height": 0.6184
+            }
+          }
+        ],
+        "meta": {
+          "source": "real",
+          "model": "yolov8_food_ingredients",
+          "count": 1,
+          "speed": {
+            "preprocess_ms": 2.59,
+            "inference_ms": 503.42,
+            "postprocess_ms": 2.16,
+            "total_ms": 526.73
+          }
+        },
+        "message": "Detected 1 item(s) successfully."
+      }
+    },
+    {
+      "case": "OOS-BUTTER-01",
+      "file_sha256": "a767a86e55488d08a62c697a12c7deb74b66be4f46cbe989d897264d872792ac",
+      "target": "ALL_THREE",
+      "role": "oos_control",
+      "http": 200,
+      "payload": {
+        "success": true,
+        "data": {
+          "detections": [
+            {
+              "id": "detection-1",
+              "name": "tofu",
+              "confidence": 0.8066,
+              "boundingBox": {
+                "x": 0.1363,
+                "y": 0.3187,
+                "width": 0.4614,
+                "height": 0.5686
+              }
+            },
+            {
+              "id": "detection-2",
+              "name": "tofu",
+              "confidence": 0.2128,
+              "boundingBox": {
+                "x": 0.1362,
+                "y": 0.192,
+                "width": 0.6982,
+                "height": 0.7066
+              }
+            }
+          ]
+        },
+        "detections": [
+          {
+            "id": "detection-1",
+            "name": "tofu",
+            "confidence": 0.8066,
+            "boundingBox": {
+              "x": 0.1363,
+              "y": 0.3187,
+              "width": 0.4614,
+              "height": 0.5686
+            }
+          },
+          {
+            "id": "detection-2",
+            "name": "tofu",
+            "confidence": 0.2128,
+            "boundingBox": {
+              "x": 0.1362,
+              "y": 0.192,
+              "width": 0.6982,
+              "height": 0.7066
+            }
+          }
+        ],
+        "meta": {
+          "source": "real",
+          "model": "yolov8_food_ingredients",
+          "count": 2,
+          "speed": {
+            "preprocess_ms": 10.37,
+            "inference_ms": 457.77,
+            "postprocess_ms": 1.36,
+            "total_ms": 488.56
+          }
+        },
+        "message": "Detected 2 item(s) successfully."
+      }
+    },
+    {
+      "case": "OOS-MILK-01",
+      "file_sha256": "ec686b1901da6dbe852ef06b2879fc8c4e78af5a87f602a19d4ebf37f8fdcbe4",
+      "target": "ALL_THREE",
+      "role": "oos_control",
+      "http": 200,
+      "payload": {
+        "success": true,
+        "data": {
+          "detections": []
+        },
+        "detections": [],
+        "meta": {
+          "source": "real",
+          "model": "yolov8_food_ingredients",
+          "count": 0,
+          "speed": {
+            "preprocess_ms": 7.07,
+            "inference_ms": 412.24,
+            "postprocess_ms": 1.29,
+            "total_ms": 439.28
+          }
+        },
+        "message": "Detected 0 item(s) successfully."
+      }
+    },
+    {
+      "case": "OOS-BREAD-01",
+      "file_sha256": "5db3737e5e9f322784e3c5386a1136a3882a7fb50b448807782657bde1837ff7",
+      "target": "ALL_THREE",
+      "role": "oos_control",
+      "http": 200,
+      "payload": {
+        "success": true,
+        "data": {
+          "detections": []
+        },
+        "detections": [],
+        "meta": {
+          "source": "real",
+          "model": "yolov8_food_ingredients",
+          "count": 0,
+          "speed": {
+            "preprocess_ms": 1.99,
+            "inference_ms": 345.88,
+            "postprocess_ms": 0.5,
+            "total_ms": 359.1
+          }
+        },
+        "message": "Detected 0 item(s) successfully."
+      }
+    }
+  ]
+}

@@ -95,6 +95,39 @@ class RecipeServiceTest {
     }
 
     @Test
+    void platformAttributionIsPublicOnlyAndNeverMatchesAnAnonymousOwner() {
+        var recipe = Recipe.builder().id("platform-recipe").editorialAuthorKey(PlatformEditorialAuthor.KEY)
+                .status(RecipeStatus.DRAFT).build();
+        when(recipeRepository.findById("platform-recipe")).thenReturn(Optional.of(recipe));
+        SecurityContextHolder.clearContext();
+        org.junit.jupiter.api.Assertions.assertThrows(com.chefkix.shared.exception.AppException.class,
+                () -> recipeService.getRecipeById("platform-recipe"));
+        recipe.setStatus(RecipeStatus.PUBLISHED);
+        recipe.setRecipeVisibility(RecipeVisibility.PUBLIC);
+        SecurityContextHolder.getContext().setAuthentication(
+                new UsernamePasswordAuthenticationToken("anonymousUser", null, List.of()));
+        when(recipeMapper.toRecipeDetailResponse(recipe)).thenReturn(new RecipeDetailResponse());
+        var response = recipeService.getRecipeById("platform-recipe");
+        assertThat(response.getAuthor().getType()).isEqualTo(PlatformEditorialAuthor.TYPE);
+        assertThat(response.getAuthor().getDisplayName()).isEqualTo("Bếp ChefKix");
+        assertThat(response.getAuthor().getUserId()).isNull();
+        verifyNoInteractions(asyncHelper);
+    }
+
+    @Test
+    void platformRecipeCannotBeEditedByAnOrdinaryUser() {
+        var recipe = Recipe.builder().id("platform-recipe").editorialAuthorKey(PlatformEditorialAuthor.KEY)
+                .status(RecipeStatus.DRAFT).build();
+        when(recipeRepository.findById("platform-recipe")).thenReturn(Optional.of(recipe));
+        SecurityContextHolder.getContext().setAuthentication(
+                UsernamePasswordAuthenticationToken.authenticated("ordinary-user", null, List.of()));
+        var error = org.junit.jupiter.api.Assertions.assertThrows(com.chefkix.shared.exception.AppException.class,
+                () -> recipeService.updateRecipe("platform-recipe", null));
+        assertThat(error.getErrorCode()).isEqualTo(com.chefkix.shared.exception.ErrorCode.UNAUTHORIZED);
+        verify(recipeRepository, never()).save(recipe);
+    }
+
+    @Test
     void updateRecipeThrowsRecipeConcurrentUpdateOnOptimisticLockingFailure() {
         SecurityContextHolder.getContext().setAuthentication(
                 new UsernamePasswordAuthenticationToken("author-1", null, List.of()));

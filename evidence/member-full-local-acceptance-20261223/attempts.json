@@ -1,0 +1,32 @@
+{
+  "setup": [
+    "Disposable seed index initially conflicted with Spring-managed Recipe_TextIndex; seed corrected before final tests",
+    "Production standalone requires same-origin ingress for backend-owned routes; local adapter added",
+    "Required proxy subject/pseudonym secrets and local graph flag configured"
+  ],
+  "m02_attempt1": {
+    "outcomes": {
+      "error": 13,
+      "wrong_or_out_of_scope": 4,
+      "no_candidate": 9,
+      "constraint_evidence_incomplete": 1
+    },
+    "cause": "Post-suggestion evidence module require path was not relocated with the harness; 13 cards had already appeared",
+    "disposition": "All 27 attempts rerun with corrected probe dependency; no application source edit"
+  },
+  "m02_final": {
+    "outcomes": {
+      "suggestion_visible": 13,
+      "wrong_or_out_of_scope": 4,
+      "no_candidate": 9,
+      "constraint_evidence_incomplete": 1
+    },
+    "receipt": "m02-cohort.json"
+  },
+  "usda_earlier": [
+    "Combobox locator corrected to accessible label",
+    "Cream/olive oil expected-positive oracle corrected after checking empty selected nutrient set; this pair is now an explicit negative test"
+  ],
+  "cook_earlier": "Exact Start Cooking accessible-name locator missed additional Enter shortcut text; regex locator rerun, current receipt verifies saved progress",
+  "final_focused_runtime_exit": 0
+}

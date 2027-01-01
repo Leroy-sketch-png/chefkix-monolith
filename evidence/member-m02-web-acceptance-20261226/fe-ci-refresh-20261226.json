@@ -1,0 +1,13 @@
+{
+  "repository": "Leroy-sketch-png/chefkix-fe",
+  "head": "ac39bd150598462cf1a8084aa36cee260a7759ec",
+  "pull_request": 104,
+  "workflow_run": 51860732722,
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": [
+    {"name": "Lint, Test & Build", "conclusion": "success"},
+    {"name": "Build & Publish Staging Image", "conclusion": "skipped"}
+  ],
+  "scope": "PR CI only. The staging image was not published by this run."
+}

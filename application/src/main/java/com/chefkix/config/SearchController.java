@@ -196,6 +196,13 @@ public class SearchController {
             String query, int limit, int page, String filterBy) {
         String queryBy = "title,description,ingredients,cuisine,tags";
 
+        // Editorial aliases are resolved from public records without requesting an embedding.
+        if (PublicRecipeDiscovery.hasEditorialAlias(mongoTemplate, query)) {
+            var params = recipeSearchParams(query, queryBy, limit, page);
+            if (StringUtils.hasText(filterBy)) params.put("filter_by", filterBy);
+            return typesenseService.searchOrEmpty("recipes", params);
+        }
+
         long wordCount = query.trim().split("\\s+").length;
         if (wordCount < NATURAL_LANGUAGE_WORD_THRESHOLD) {
             Map<String, String> params = recipeSearchParams(query, queryBy, limit, page);

@@ -1,0 +1,235 @@
+{
+  "recordedUtc": "2026-12-26T10:34:28.025Z",
+  "origin": "https://desktop-buiavs5.tail3c6ec8.ts.net",
+  "scope": "Unmocked browser session. Images are supplied by the operator. No server revision attestation.",
+  "cases": [
+    {
+      "id": "historical-chicken",
+      "label": "chicken",
+      "expectation": "suggestion",
+      "failures": [
+        "Expected label was not returned for this image",
+        "No matching YOLO box in the same response",
+        "Execution failed at confirmation (TimeoutError)"
+      ],
+      "imageSha256": "3e3f24ceca72845b2501684438fe402ef6f46283495085d0f4ec0499e3ec05a5",
+      "detectionHttp": 200,
+      "detectorSource": "real",
+      "matchingYoloBox": false,
+      "graphRequestsBeforeConfirmation": 0,
+      "errorCategory": "timeout",
+      "passed": false
+    },
+    {
+      "id": "historical-rice",
+      "label": "rice",
+      "expectation": "suggestion",
+      "failures": [
+        "No matching YOLO box in the same response",
+        "Source visibility latency target exceeded"
+      ],
+      "imageSha256": "b4abba8be1e833a233ea9ee7e6340fdf5447510de2da477202a9090bbbfb323c",
+      "detectionHttp": 200,
+      "detectorSource": "real",
+      "matchingYoloBox": false,
+      "graphRequestsBeforeConfirmation": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "graphCandidates": [
+        {
+          "alternative": "cauliflower rice",
+          "resolved": true,
+          "sourceCount": 1
+        },
+        {
+          "alternative": "quinoa",
+          "resolved": true,
+          "sourceCount": 1
+        }
+      ],
+      "firstCandidate": "cauliflower rice",
+      "source": {
+        "kind": "RECIPE_EXAMPLE",
+        "title": "Oregon State University Extension — Sautéed Cauliflower Rice",
+        "url": "https://extension.oregonstate.edu/imported-publication/sauteed-cauliflower-rice"
+      },
+      "sourceInViewport": true,
+      "timingMs": {
+        "scanToReady": 6210,
+        "confirmationWait": 44,
+        "confirmToVisible": 219,
+        "machineTotal": 6429,
+        "confirmToVisibleSource": 220,
+        "machineToVisibleSource": 6430
+      },
+      "unconfirmClearedGraph": true,
+      "passed": false
+    },
+    {
+      "id": "historical-lemon",
+      "label": "lemon",
+      "expectation": "suggestion",
+      "failures": [
+        "Graph returned no resolved candidate with a usable source"
+      ],
+      "imageSha256": "96db18d709412be732c6b8d815ccddc5feb554ece27a4b9aa7f4e47c2809a751",
+      "detectionHttp": 200,
+      "detectorSource": "real",
+      "matchingYoloBox": true,
+      "graphRequestsBeforeConfirmation": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "graphCandidates": [
+        {
+          "alternative": "Lime",
+          "resolved": true,
+          "sourceCount": 0
+        },
+        {
+          "alternative": "Rice vinegar",
+          "resolved": true,
+          "sourceCount": 0
+        }
+      ],
+      "unconfirmClearedGraph": true,
+      "passed": false
+    },
+    {
+      "id": "existing-bell-pepper",
+      "label": "bell pepper",
+      "expectation": "suggestion",
+      "failures": [
+        "Graph returned no resolved candidate with a usable source"
+      ],
+      "imageSha256": "c92b6ac18b7b6b569edd9de71d9bd896627c1d627faca45953fca459a441de35",
+      "detectionHttp": 200,
+      "detectorSource": "real",
+      "matchingYoloBox": true,
+      "graphRequestsBeforeConfirmation": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "graphCandidates": [
+        {
+          "alternative": "Poblano pepper",
+          "resolved": true,
+          "sourceCount": 0
+        }
+      ],
+      "unconfirmClearedGraph": true,
+      "passed": false
+    },
+    {
+      "id": "existing-egg",
+      "label": "egg",
+      "expectation": "suggestion",
+      "failures": [
+        "Graph returned no resolved candidate with a usable source"
+      ],
+      "imageSha256": "d8b320fce416d490db6b156fd319a312a24db63acd95719b2664aa0fb2fc915c",
+      "detectionHttp": 200,
+      "detectorSource": "real",
+      "matchingYoloBox": true,
+      "graphRequestsBeforeConfirmation": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "graphCandidates": [
+        {
+          "alternative": "Flax egg (1 tbsp ground flax + 3 tbsp water)",
+          "resolved": true,
+          "sourceCount": 0
+        },
+        {
+          "alternative": "Aquafaba (3 tbsp)",
+          "resolved": true,
+          "sourceCount": 0
+        }
+      ],
+      "unconfirmClearedGraph": true,
+      "passed": false
+    },
+    {
+      "id": "existing-garlic",
+      "label": "garlic",
+      "expectation": "suggestion",
+      "failures": [
+        "Source visibility latency target exceeded"
+      ],
+      "imageSha256": "820a326444ecd67ef205ff2644dbc75d085c0ff6f6f478d6d7a896657179c43c",
+      "detectionHttp": 200,
+      "detectorSource": "real",
+      "matchingYoloBox": true,
+      "graphRequestsBeforeConfirmation": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "graphCandidates": [
+        {
+          "alternative": "Garlic powder",
+          "resolved": true,
+          "sourceCount": 2
+        },
+        {
+          "alternative": "Shallot",
+          "resolved": true,
+          "sourceCount": 0
+        }
+      ],
+      "firstCandidate": "Garlic powder",
+      "source": {
+        "kind": "SUBSTITUTION_GUIDE",
+        "title": "NDSU Extension — Ingredient Substitutions",
+        "url": "https://www.ndsu.edu/agriculture/extension/publications/ingredient-substitutions"
+      },
+      "sourceInViewport": true,
+      "timingMs": {
+        "scanToReady": 8228,
+        "confirmationWait": 38,
+        "confirmToVisible": 1559,
+        "machineTotal": 9787,
+        "confirmToVisibleSource": 1560,
+        "machineToVisibleSource": 9788
+      },
+      "unconfirmClearedGraph": true,
+      "passed": false
+    },
+    {
+      "id": "existing-potato",
+      "label": "potato",
+      "expectation": "suggestion",
+      "failures": [
+        "Source visibility latency target exceeded"
+      ],
+      "imageSha256": "0cbe23b393ed26417f65ee4ae0e587d7dcb2a4f278d833ff9642f5376bddd621",
+      "detectionHttp": 200,
+      "detectorSource": "real",
+      "matchingYoloBox": true,
+      "graphRequestsBeforeConfirmation": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "graphCandidates": [
+        {
+          "alternative": "sweet potato",
+          "resolved": true,
+          "sourceCount": 1
+        }
+      ],
+      "firstCandidate": "sweet potato",
+      "source": {
+        "kind": "RECIPE_EXAMPLE",
+        "title": "Virginia Cooperative Extension — Sweet Potatoes",
+        "url": "https://ext.vt.edu/content/pubs_ext_vt_edu/en/HNFE/HNFE-320/HNFE-320-6/HNFE-320-6.html"
+      },
+      "sourceInViewport": true,
+      "timingMs": {
+        "scanToReady": 7881,
+        "confirmationWait": 35,
+        "confirmToVisible": 244,
+        "machineTotal": 8124,
+        "confirmToVisibleSource": 244,
+        "machineToVisibleSource": 8125
+      },
+      "unconfirmClearedGraph": true,
+      "passed": false
+    }
+  ],
+  "passed": false
+}

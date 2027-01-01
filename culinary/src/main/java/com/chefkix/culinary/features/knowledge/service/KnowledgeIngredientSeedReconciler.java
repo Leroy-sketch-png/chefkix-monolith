@@ -7,11 +7,29 @@ import org.springframework.dao.DuplicateKeyException;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Additive seed migration. Never replaces authored relations or existing metadata. */
+/** Additive migration except for the explicitly retired fresh/canned alias collision. */
 @Slf4j
 final class KnowledgeIngredientSeedReconciler {
     private final KnowledgeIngredientRepository repository;
     KnowledgeIngredientSeedReconciler(KnowledgeIngredientRepository repository) { this.repository=repository; }
+
+    // Earlier releases seeded the processed form on the fresh node. Match
+    // only that owner and pull the exact stored spellings, never a whole array.
+    void retireMisplacedTomatoAliases() {
+        var owners = repository.findAll().stream()
+                .filter(n -> "tomato".equals(KnowledgeIngredientIdentityIndex.normalize(n.getCanonicalName())))
+                .toList();
+        if (owners.size() != 1) return;
+        var node = owners.getFirst();
+        if (node.getAliases() == null) return;
+        var retired = node.getAliases().stream()
+                .filter(a -> List.of("canned tomato", "canned tomatoes")
+                        .contains(KnowledgeIngredientIdentityIndex.normalize(a)))
+                .toList();
+        if (!retired.isEmpty()) {
+            repository.removeRetiredTomatoAliases(node.getId(), node.getCanonicalName(), retired);
+        }
+    }
 
     void reconcile(List<KnowledgeIngredient> seeds) {
         var nodes=new ArrayList<>(repository.findAll());

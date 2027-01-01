@@ -1,0 +1,19 @@
+{
+  "scope": "Extracted success metadata only; no request bodies, keys or provider identifiers",
+  "calls": [
+    {
+      "timestamp_local": "2026-12-23 17:18:06",
+      "provider": "gemini",
+      "requested_model": "gemini-3.5-flash-lite",
+      "response_length": "495",
+      "returned_model": "gemini-3.5-flash-lite"
+    },
+    {
+      "timestamp_local": "2026-12-23 17:18:14",
+      "provider": "gemini",
+      "requested_model": "gemini-3.5-flash-lite",
+      "response_length": "492",
+      "returned_model": "gemini-3.5-flash-lite"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "recordedUtc": "2026-12-26T01:27:06.0164239Z",
+  "scope": "Public ingredient records only. This response does not attest the deployed Git revision.",
+  "records": [
+    {
+      "query": "chicken",
+      "name": "Chicken",
+      "canonicalName": "chicken",
+      "category": "protein",
+      "commonUnits": [
+        "piece",
+        "lb",
+        "g",
+        "kg",
+        "oz"
+      ],
+      "allergenFlags": [],
+      "isCommon": true,
+      "substitutions": [
+        {
+          "alternative": "tofu",
+          "context": "vegetarian alternative, press well",
+          "ratio": 1.0,
+          "culinaryUses": null,
+          "techniqueEvidence": null
+        },
+        {
+          "alternative": "turkey",
+          "context": "leaner, similar cooking times",
+          "ratio": 1.0,
+          "culinaryUses": null,
+          "techniqueEvidence": null
+        }
+      ]
+    },
+    {
+      "query": "rice",
+      "name": "Rice",
+      "canonicalName": "rice",
+      "category": "grain",
+      "commonUnits": [
+        "cup",
+        "g",
+        "oz"
+      ],
+      "allergenFlags": [],
+      "isCommon": true,
+      "substitutions": [
+        {
+          "alternative": "cauliflower rice",
+          "context": "low-carb alternative",
+          "ratio": 1.0,
+          "culinaryUses": null,
+          "techniqueEvidence": null
+        },
+        {
+          "alternative": "quinoa",
+          "context": "higher protein, similar cooking method",
+          "ratio": 1.0,
+          "culinaryUses": null,
+          "techniqueEvidence": null
+        }
+      ]
+    }
+  ]
+}

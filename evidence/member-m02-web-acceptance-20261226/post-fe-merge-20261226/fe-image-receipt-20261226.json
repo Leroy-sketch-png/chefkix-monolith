@@ -1,0 +1,10 @@
+{
+  "recordedUtc": "2026-12-26T07:28:35.612452+00:00",
+  "mergeSha": "1d1c71f48731a6bd654388298c9992a4c39cbed4",
+  "workflow": "https://github.com/Leroy-sketch-png/chefkix-fe/actions/runs/51914526502",
+  "workflowConclusion": "success",
+  "imageTag": "ghcr.io/leroy-sketch-png/chefkix-fe:1d1c71f48731a6bd654388298c9992a4c39cbed4",
+  "indexDigest": "sha256:37ce7c16c2aef857d8361ee7baee4f11c29d0d7173c574033c05f7d66c042c00",
+  "linuxAmd64Present": true,
+  "scope": "Registry tag and workflow verified. This does not attest the running deployment."
+}

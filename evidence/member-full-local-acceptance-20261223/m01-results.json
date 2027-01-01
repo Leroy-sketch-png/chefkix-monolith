@@ -1,0 +1,131 @@
+{
+  "scope": "Fresh default-branch builds; disposable account and authored recipes; real backend, FooDB and USDA; real AI through frontend proxy for M01; separately marked UI fixtures for USDA",
+  "provider": "Gemini, gemini-3.5-flash-lite; two real calls through FE proxy",
+  "m01": [
+    {
+      "title": "Cucumber salad",
+      "ingredient": "Cucumber",
+      "pairs": [
+        {
+          "candidate": "Zucchini",
+          "text": "Pinned FooDB check for this suggestion\n\nNo trusted FooDB IDs are resolved for this exact pair, so no compound comparison was made.",
+          "identity": {
+            "status": "unresolved",
+            "originalFoodId": "65",
+            "candidateFoodId": null
+          },
+          "pass": true
+        },
+        {
+          "candidate": "Jicama",
+          "text": "Pinned FooDB check for this suggestion\n\nCucumber · foodb:1.0:food-id:65 (FOOD00065) → Jicama · foodb:1.0:food-id:520 (FOOD00509)\n\n169 shared listed compounds matched by exact source compound ID.\n\nShow shared compound IDs\nShow source provenance\n\nListed presence does not establish amount, recipe fit, nutrition, flavor, allergen status, or safety.",
+          "identity": {
+            "status": "resolved",
+            "originalFoodId": "65",
+            "candidateFoodId": "520"
+          },
+          "expectedShared": 169,
+          "actualShared": 169,
+          "pass": true
+        },
+        {
+          "candidate": "Celery",
+          "text": "Pinned FooDB check for this suggestion\n\nNo trusted FooDB IDs are resolved for this exact pair, so no compound comparison was made.",
+          "identity": {
+            "status": "unresolved",
+            "originalFoodId": "65",
+            "candidateFoodId": null
+          },
+          "pass": true
+        }
+      ],
+      "http": 200,
+      "suggestions": [
+        "Zucchini",
+        "Jicama",
+        "Celery"
+      ],
+      "dialog": "Swap: Cucumber\nUnavailable\nAllergy\nPreference\n\nThese AI suggestions are not independently verified for this recipe's technique. Choosing one does not change the recipe; check the original instructions yourself.\n\nIngredient details\n\nFooDB checks are separate for each ingredient pair. See each option below for its status. These checks do not rank substitutes.\n\nZucchini\n\nSlice thinly to mimic the crisp texture and mild flavor of cucumbers in a salad.\n\nCheck\n\nAdd an allergen profile for a personalized safety check. Verify the product label.\n\nIngredient details\nCompare explicit USDA reference forms\nJicama\n\nOffers a very crisp texture and neutral flavor that absorbs dressings well.\n\nCheck\n\nAdd an allergen profile for a personalized safety check. Verify the product label.\n\nIngredient details\nCompare explicit USDA reference forms\nCelery\n\nProvides a similar crunch, though with a more pronounced savory and earthy flavor.\n\nCheck\n\nAdd an allergen profile for a personalized safety check. Verify the product label.\n\nIngredient details\nCompare explicit USDA reference forms"
+    },
+    {
+      "title": "Banana Bread",
+      "ingredient": "Butter",
+      "pairs": [
+        {
+          "candidate": "Coconut oil",
+          "text": "Pinned FooDB check for this suggestion\n\nButter · foodb:1.0:food-id:667 (FOOD00648) → Coconut oil · foodb:1.0:food-id:973 (FOOD00941)\n\n17 shared listed compounds matched by exact source compound ID.\n\nShow shared compound IDs\nShow source provenance\n\nListed presence does not establish amount, recipe fit, nutrition, flavor, allergen status, or safety.",
+          "identity": {
+            "status": "resolved",
+            "originalFoodId": "667",
+            "candidateFoodId": "973"
+          },
+          "expectedShared": 17,
+          "actualShared": 17,
+          "pass": true
+        },
+        {
+          "candidate": "Vegetable oil",
+          "text": "Pinned FooDB check for this suggestion\n\nNo trusted FooDB IDs are resolved for this exact pair, so no compound comparison was made.",
+          "identity": {
+            "status": "unresolved",
+            "originalFoodId": "667",
+            "candidateFoodId": null
+          },
+          "pass": true
+        },
+        {
+          "candidate": "Applesauce",
+          "text": "Pinned FooDB check for this suggestion\n\nNo trusted FooDB IDs are resolved for this exact pair, so no compound comparison was made.",
+          "identity": {
+            "status": "unresolved",
+            "originalFoodId": "667",
+            "candidateFoodId": null
+          },
+          "pass": true
+        }
+      ],
+      "http": 200,
+      "suggestions": [
+        "Coconut oil",
+        "Vegetable oil",
+        "Applesauce"
+      ],
+      "dialog": "Swap: Butter\nUnavailable\nAllergy\nPreference\n\nThese AI suggestions are not independently verified for this recipe's technique. Choosing one does not change the recipe; check the original instructions yourself.\n\nIngredient details\n\nFooDB checks are separate for each ingredient pair. See each option below for its status. These checks do not rank substitutes.\n\nCoconut oil\n\nCan be used in a 1:1 proportion as a direct replacement in baked goods.\n\nCheck\n\nAdd an allergen profile for a personalized safety check. Verify the product label.\n\nIngredient details\nCompare explicit USDA reference forms\nVegetable oil\n\nWorks well as a direct liquid fat substitute in quick breads.\n\nCheck\n\nAdd an allergen profile for a personalized safety check. Verify the product label.\n\nIngredient details\nCompare explicit USDA reference forms\nApplesauce\n\nCan replace all or part of the fat to reduce oil content, resulting in a denser texture.\n\nCheck\n\nAdd an allergen profile for a personalized safety check. Verify the product label.\n\nIngredient details\nCompare explicit USDA reference forms"
+    }
+  ],
+  "exactPairDisplayed": true,
+  "unresolvedPairWithheld": true,
+  "usdaAutomatic": [
+    {
+      "label": "automatic-14",
+      "origin": "deterministic suggestion fixture; real indexed data and recipe amount",
+      "expectedAuto": true,
+      "pass": true,
+      "text": "Chicken, breast, boneless, skinless, raw\n↔\nChicken, thigh, boneless, skinless, raw\n22.5 g (reported)\nProtein\nΔ -3.9 (candidate − source)\n18.6 g (reported)\n1.93 g (reported)\nTotal lipid (fat)\nΔ +5.99 (candidate − source)\n7.92 g (reported)\nShow more nutrients\nSource details"
+    },
+    {
+      "label": "automatic-15",
+      "origin": "deterministic suggestion fixture; real indexed data and recipe amount",
+      "expectedAuto": false,
+      "pass": true
+    },
+    {
+      "label": "automatic-16",
+      "origin": "deterministic suggestion fixture; real indexed data and recipe amount",
+      "expectedAuto": false,
+      "pass": true
+    }
+  ],
+  "graphBrowser": {
+    "fooDBCompare": true,
+    "text": "A\n\nSELECTED FOOD\n\nLemon\n\nChange\nB\n\nSELECTED FOOD\n\nLime\n\nChange\n\nWe match the same source compound IDs—not similar-sounding names.\n\nShow what they share\n\nFIRST FOOD\n\nLemon\nfoodb:1.0:food-id:54\n\nSECOND FOOD\n\nLime\nfoodb:1.0:food-id:53\n\nTake either food into recipe search\n\nSearch recipes for Lemon\nSearch recipes for Lime\n\nListed in both records\n\n192matching compounds\n\n192 shared listed compounds found.\n\nThe source export withheld additional known links for one or both foods. This overlap may be incomplete.\n\nIn Lemon’s returned list, not Lime’s\n\n1\n\nIn Lime’s returned list, not Lemon’s\n\n2\n\nFind a listed compound\n\nFilters names in these returned lists; it does not add meaning beyond the source records.\n\nBrowse 192 matching compound names\n›\nBrowse 1 compound listed for Lemon, not Lime\n›\nBrowse 2 compounds listed for Lime, not Lemon\n›\n\nThis comparison covers listed compound presence in a selected FooDB subset only. It does not describe amounts, nutrition, flavor, safety, allergens, or whether one food can replace another.",
+    "research": {
+      "http": 200
+    },
+    "researchUi": {
+      "pinsVisible": true,
+      "text": "Pinned observations\nT395 directed training observation\n726 → 1351 · 106 TRAIN_PAIRS\nFooDB compound presence\n667 → 973 · 17 shared listed compounds\n\nFooDB graph: a187fe108dc2e716169344f3cb120c881a8e481b923351acfd49881cf5a6a01f\nT395 bundle: ade85c3312b8d72c851c525d34869e70d759aec144b0d1c2d6d2be6f114c1ef1\nT395 snapshot: 6,633 nodes · 23,185 edges\n\nIdentity crosswalk source: FooDB 1.0 JSON 2020-04-07 · FooDB Food.json SHA-256 c8a0bcd193ea37b11f7a2e5ade6306fe27309a4bda2e390924548483ec7c881e",
+      "outsidePairRefused": true
+    }
+  }
+}

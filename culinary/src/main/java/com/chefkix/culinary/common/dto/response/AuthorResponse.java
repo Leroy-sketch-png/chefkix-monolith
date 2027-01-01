@@ -14,6 +14,7 @@ import lombok.NoArgsConstructor;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class AuthorResponse {
     private String userId;
+    private String type;
     private String username;
     private String displayName;
     private String avatarUrl;

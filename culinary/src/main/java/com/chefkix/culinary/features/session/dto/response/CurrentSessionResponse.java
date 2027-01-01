@@ -32,6 +32,8 @@ private Integer remainingXpAwarded;
     private String postId;
     private LocalDateTime postDeadline;
     private Integer daysRemaining;
+    private long recoveryRevision;
+    private CookingSession.RecoveryDecision recoveryDecision;
 
     @Data
     @Builder

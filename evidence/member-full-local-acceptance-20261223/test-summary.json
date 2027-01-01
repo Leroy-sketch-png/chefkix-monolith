@@ -1,0 +1,105 @@
+{
+  "source": {
+    "monolith": "b143276d7638ea56d9d503db24b212017fc489d6",
+    "frontend": "d920581a9b816b1d4b117dffa1dafec0ec22a4f2",
+    "ai": "d217fe897be88edb6e5767b42d84d62efb656fc3"
+  },
+  "runtime": {
+    "os": "Windows",
+    "python": "3.11.9",
+    "jdk": "21.0.13.1",
+    "maven": "3.9.9",
+    "node": "24.24.0",
+    "viewport_main": [
+      1440,
+      1000
+    ],
+    "m02_viewport": [
+      1600,
+      1050
+    ],
+    "auth": "synthetic locally signed identity, backend JWKS validation; no Keycloak login",
+    "mongo": "7.0.50 disposable loopback",
+    "redis": "7.4.7 disposable loopback",
+    "kafka": "not provisioned; asynchronous platform features not accepted"
+  },
+  "tests": {
+    "monolith": {
+      "suites": 146,
+      "tests": 1063,
+      "skipped": 20,
+      "failures": 0,
+      "errors": 0,
+      "passed": 1043
+    },
+    "frontend": {
+      "numTotalTestSuites": 354,
+      "numPassedTestSuites": 351,
+      "numPendingTestSuites": 3,
+      "numTotalTests": 2070,
+      "numPassedTests": 2049,
+      "numPendingTests": 21,
+      "numFailedTests": 0,
+      "numFailedTestSuites": 0
+    },
+    "ai": {
+      "tests": 1071,
+      "skipped": 21,
+      "failures": 0,
+      "errors": 0,
+      "passed": 1050
+    },
+    "usda_additional": {
+      "tests": 6,
+      "passed": 4,
+      "failed": 2
+    }
+  },
+  "commands": {
+    "monolith": "mvn -o -Dmaven.repo.local=<existing-local-maven-cache> verify",
+    "frontend_typecheck": "node node_modules/typescript/bin/tsc --noEmit --incremental false",
+    "frontend_tests": "node node_modules/jest/bin/jest.js --runInBand --ci --json --outputFile=<receipt>; .next ignored to avoid generated duplicates",
+    "frontend_build": "npm run build; node scripts/prepare-standalone-e2e.mjs",
+    "ai": "python -m pytest -q -o addopts= -p no:cacheprovider --junitxml=<receipt>",
+    "usda_boundary": "copy evidence/tools/usda-acceptance-boundaries.test.tsx.txt to src/components/recipe/__tests__/usda-acceptance-boundaries.test.tsx in a disposable FE checkout, then jest --runInBand --runTestsByPath <test>; expected current result 4 PASS, 2 FAIL"
+  },
+  "builds": {
+    "frontend": {
+      "fe-install-offline": 0,
+      "fe-typecheck": 0,
+      "fe-jest": 0,
+      "fe-build": 0
+    },
+    "monolith": {
+      "backend-verify": 0
+    },
+    "ai": {
+      "ai-pytest": 0
+    },
+    "nextBuildId": "SKHuPGmiwdu9s-BqIi--y",
+    "jarSha256": "0dbda2629a19984f8217f84915634e61b4247c1d5324aa9325b5c42b3e3f3e56"
+  },
+  "artifacts": {
+    "yoloSha256": "06e0965c4ab1530a3e2e82914c204556f4e3f9ad653775874e1e46344272311f",
+    "photoManifests": [
+      "03e03577b32d6006f69bc7ae3e9f78020ba1df2052f37b5c88572eb0451d9e6a",
+      "1da2201386e0143a6a724540662db31f8c31c35f5074fdefcd016d45a99bf18a"
+    ],
+    "graphPins": {
+      "foodb": "a187fe108dc2e716169344f3cb120c881a8e481b923351acfd49881cf5a6a01f",
+      "t395": "ade85c3312b8d72c851c525d34869e70d759aec144b0d1c2d6d2be6f114c1ef1",
+      "crosswalk": "c3cbfc549d467af14b19917b0a54f9497e20b6a36a4556744d695b8b6a0312d2",
+      "archive": "3a37305b2a46d7fbd41969bdc5c3f9233bd837cde7c6f46e34316d08879a999c"
+    },
+    "usdaJSONSha256": "990E7731DCEC30CECBBB212896A0FE4333F38C65CE7F525E2B679F0DC27658A1",
+    "usdaArchiveSha256": "DD414CC9F1A132626BAD354EF6655972C78B44AFF14F16114DC899708663C579"
+  },
+  "scopes": {
+    "full_signed_30_class_cohort": "NOT_RUN: no newly admitted/frozen inventory supplied",
+    "direct_FDC_network_API": "NOT_RUN: product consumer uses the pinned static Foundation index",
+    "calibration_runtime": "NOT_RUN: vacuous/ok/uninformative/missing state artifact injection not performed",
+    "keycloak_login": "NOT_RUN",
+    "staging": "NOT_RUN",
+    "cook_final_completion_XP_post": "NOT_RUN"
+  }
+}

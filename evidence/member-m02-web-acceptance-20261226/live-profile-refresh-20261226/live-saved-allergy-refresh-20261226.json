@@ -1,0 +1,19 @@
+{
+  "recordedUtc": "2026-12-26T08:37:39.035Z",
+  "scope": "Authenticated UI and server-saved test allergy, with restoration.",
+  "initialListsEmpty": true,
+  "testProfileSaved": true,
+  "requestsBeforeConfirmation": 0,
+  "graph": {
+    "http": 200,
+    "status": "constraint_evidence_incomplete",
+    "savedSoyApplied": true,
+    "requestExplicitlyIncludedSoy": false,
+    "candidates": 0,
+    "visibleCards": 0,
+    "statusVisible": true
+  },
+  "unconfirmCleared": true,
+  "behaviorVerified": true,
+  "profileRestored": true
+}

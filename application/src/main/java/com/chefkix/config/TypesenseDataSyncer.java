@@ -193,6 +193,9 @@ public class TypesenseDataSyncer {
         Object tags = invokeNoArg(recipe, "getDietaryTags");
         doc.put("tags", tags instanceof Collection<?> ? tags : List.of());
         doc.put("authorId", getStringValue(recipe, "getUserId"));
+        if (invokeNoArg(recipe, "getUserId") == null
+                && com.chefkix.culinary.features.recipe.service.PlatformEditorialAuthor.KEY.equals(
+                        getStringValue(recipe, "getEditorialAuthorKey"))) putPlatformAuthor(doc);
 
         Object coverImages = invokeNoArg(recipe, "getCoverImageUrl");
         if (coverImages instanceof List<?> list && !list.isEmpty() && list.get(0) != null) {
@@ -239,6 +242,9 @@ public class TypesenseDataSyncer {
         Object tags = recipe.get("dietaryTags");
         doc.put("tags", tags instanceof Collection<?> ? tags : List.of());
         doc.put("authorId", Objects.toString(recipe.get("userId"), ""));
+        if (recipe.get("userId") == null
+                && com.chefkix.culinary.features.recipe.service.PlatformEditorialAuthor.KEY.equals(
+                        recipe.get("editorialAuthorKey"))) putPlatformAuthor(doc);
 
         Object coverImages = recipe.get("coverImageUrl");
         if (coverImages instanceof List<?> list && !list.isEmpty() && list.get(0) != null) {
@@ -445,6 +451,11 @@ public class TypesenseDataSyncer {
             document.put("authorVerified", author.verified());
         }
         return document;
+    }
+
+    private static void putPlatformAuthor(Map<String, Object> document) {
+        document.put("authorName", com.chefkix.culinary.features.recipe.service.PlatformEditorialAuthor.DISPLAY_NAME);
+        document.put("authorVerified", false);
     }
 
     record PublicAuthor(String userId, String name, String avatarUrl, boolean verified) {}

@@ -6,6 +6,7 @@ import com.chefkix.shared.dto.PaginationMeta;
 import com.chefkix.culinary.common.dto.response.LoggedResponse;
 import com.chefkix.culinary.features.session.dto.request.*;
 import com.chefkix.culinary.features.session.dto.response.*;
+import com.chefkix.culinary.features.session.entity.CookingSession;
 import com.chefkix.culinary.features.session.service.CookingSessionService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -122,6 +123,22 @@ public class CookingSessionController {
     ) {
         String userId = SecurityContextHolder.getContext().getAuthentication().getName();
         return ApiResponse.success(sessionService.getBySessionId(sessionId, userId));
+    }
+
+    @PostMapping("/{sessionId}/recovery")
+    public ApiResponse<CookingSession.RecoveryDecision> saveRecoveryDecision(
+            @PathVariable String sessionId,
+            @Valid @RequestBody RecoveryDecisionRequest request) {
+        String userId = SecurityContextHolder.getContext().getAuthentication().getName();
+        return ApiResponse.success(sessionService.saveRecoveryDecision(userId, sessionId, request));
+    }
+
+    @PostMapping("/{sessionId}/recovery/undo")
+    public ApiResponse<CookingSession.RecoveryDecision> undoRecoveryDecision(
+            @PathVariable String sessionId,
+            @Valid @RequestBody RecoveryUndoRequest request) {
+        String userId = SecurityContextHolder.getContext().getAuthentication().getName();
+        return ApiResponse.success(sessionService.undoRecoveryDecision(userId, sessionId, request));
     }
 
     @PostMapping("/{sessionId}/pause")

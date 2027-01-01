@@ -1,0 +1,7 @@
+{
+  "head": "5ab52021a52dfbe60e703edf7d9777260386d92b",
+  "imageId": "sha256:e3cf1f73a2879060cc93e66fd5c7f1b6862384978a16f31e4dde1a1b1969dd24",
+  "baseImageId": "sha256:bb25262f978618298abd44754a1f985ab7342115efd5216c22ac6949e75fa711",
+  "verifiedSourceFiles": 97,
+  "scope": "Exact tracked src files over a local base image. No publishing or deployment."
+}

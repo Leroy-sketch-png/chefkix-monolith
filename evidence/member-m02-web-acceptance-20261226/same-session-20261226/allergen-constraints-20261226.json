@@ -1,0 +1,113 @@
+{
+  "recordedUtc": "2026-12-26T07:11:45.549274+00:00",
+  "scope": "Read-only API requests with explicit constraints. No profile changes or food-safety validation.",
+  "cases": [
+    {
+      "ingredient": "chicken",
+      "requestedConstraint": null,
+      "http": 200,
+      "status": "recommendations",
+      "appliedConstraints": [],
+      "candidates": [
+        "tofu",
+        "turkey"
+      ],
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "passed": true
+    },
+    {
+      "ingredient": "chicken",
+      "requestedConstraint": "soy",
+      "http": 200,
+      "status": "constraint_evidence_incomplete",
+      "appliedConstraints": [
+        "soy"
+      ],
+      "candidates": [],
+      "withheldCount": 1,
+      "blockedCount": 1,
+      "passed": true
+    },
+    {
+      "ingredient": "chicken",
+      "requestedConstraint": "peanut",
+      "http": 200,
+      "status": "constraint_evidence_incomplete",
+      "appliedConstraints": [
+        "peanut"
+      ],
+      "candidates": [],
+      "withheldCount": 2,
+      "blockedCount": 0,
+      "passed": true
+    },
+    {
+      "ingredient": "chicken",
+      "requestedConstraint": "milk",
+      "http": 200,
+      "status": "constraint_evidence_incomplete",
+      "appliedConstraints": [
+        "milk"
+      ],
+      "candidates": [],
+      "withheldCount": 2,
+      "blockedCount": 0,
+      "passed": true
+    },
+    {
+      "ingredient": "rice",
+      "requestedConstraint": null,
+      "http": 200,
+      "status": "recommendations",
+      "appliedConstraints": [],
+      "candidates": [
+        "cauliflower rice",
+        "quinoa"
+      ],
+      "withheldCount": 0,
+      "blockedCount": 0,
+      "passed": true
+    },
+    {
+      "ingredient": "rice",
+      "requestedConstraint": "soy",
+      "http": 200,
+      "status": "constraint_evidence_incomplete",
+      "appliedConstraints": [
+        "soy"
+      ],
+      "candidates": [],
+      "withheldCount": 2,
+      "blockedCount": 0,
+      "passed": true
+    },
+    {
+      "ingredient": "rice",
+      "requestedConstraint": "peanut",
+      "http": 200,
+      "status": "constraint_evidence_incomplete",
+      "appliedConstraints": [
+        "peanut"
+      ],
+      "candidates": [],
+      "withheldCount": 2,
+      "blockedCount": 0,
+      "passed": true
+    },
+    {
+      "ingredient": "rice",
+      "requestedConstraint": "milk",
+      "http": 200,
+      "status": "constraint_evidence_incomplete",
+      "appliedConstraints": [
+        "milk"
+      ],
+      "candidates": [],
+      "withheldCount": 2,
+      "blockedCount": 0,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

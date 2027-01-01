@@ -226,4 +226,33 @@ class TypesenseDataSyncerTest {
         verify(typesenseService, never()).listDocumentIds("recipes");
         verify(typesenseService, never()).deleteDocument(eq("recipes"), any());
     }
+
+    @Test
+    void platformRecipeDocumentHasAttributionWithoutUserIdentity() {
+        var source = new Document("_id", "platform-recipe")
+                .append("editorialAuthorKey", "chefkix-platform");
+        var indexed = TypesenseDataSyncer.mongoRecipeToDocument(source);
+        org.junit.jupiter.api.Assertions.assertEquals("", indexed.get("authorId"));
+        org.junit.jupiter.api.Assertions.assertEquals("Bếp ChefKix", indexed.get("authorName"));
+        org.junit.jupiter.api.Assertions.assertEquals(false, indexed.get("authorVerified"));
+        source.put("userId", "real-user");
+        org.junit.jupiter.api.Assertions.assertFalse(TypesenseDataSyncer.mongoRecipeToDocument(source)
+                .containsKey("authorName"));
+    }
+
+    @Test
+    void realtimePlatformRecipeIndexesWithoutProfileLookup() {
+        var recipe = Recipe.builder().id("platform-recipe").title("Bánh xèo")
+                .editorialAuthorKey("chefkix-platform").status(RecipeStatus.PUBLISHED)
+                .recipeVisibility(RecipeVisibility.PUBLIC).build();
+        when(typesenseService.isHealthy()).thenReturn(true);
+        when(typesenseService.upsertDocument(eq("recipes"), any())).thenReturn(true);
+        syncer.onRecipeIndexEvent(com.chefkix.culinary.features.recipe.events.RecipeIndexEvent.index(recipe));
+        @SuppressWarnings("unchecked")
+        ArgumentCaptor<Map<String, Object>> document = ArgumentCaptor.forClass(Map.class);
+        verify(typesenseService).upsertDocument(eq("recipes"), document.capture());
+        org.junit.jupiter.api.Assertions.assertEquals("Bếp ChefKix", document.getValue().get("authorName"));
+        org.junit.jupiter.api.Assertions.assertEquals("", document.getValue().get("authorId"));
+        verify(mongoTemplate, never()).findOne(any(Query.class), eq(Document.class), eq("user_profiles"));
+    }
 }

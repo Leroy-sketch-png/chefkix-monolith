@@ -1,0 +1,110 @@
+{
+  "recordedUtc": "2026-12-26T07:23:42.229Z",
+  "origin": "https://desktop-buiavs5.tail3c6ec8.ts.net",
+  "scope": "Unmocked UI and loaded public assets. Marker absence does not establish a Git revision.",
+  "cases": [
+    {
+      "id": "LEMON-01",
+      "assets": [],
+      "imageSha256": "96db18d709412be732c6b8d815ccddc5feb554ece27a4b9aa7f4e47c2809a751",
+      "htmlMarkers": [],
+      "detectionHttp": 200,
+      "responseMethods": [
+        {
+          "name": "lemon",
+          "method": "local_vision_guard",
+          "matchingBox": true
+        }
+      ],
+      "matchingBoxLabelVisible": false,
+      "noBoxLabelVisible": false,
+      "graphStatus": "recommendations",
+      "candidates": [
+        {
+          "name": "Lime",
+          "resolved": true,
+          "sourceCount": 0
+        },
+        {
+          "name": "Rice vinegar",
+          "resolved": true,
+          "sourceCount": 0
+        }
+      ],
+      "displayedCards": 2,
+      "statusTexts": [
+        "Exact FooDB IDs are not resolved for both foods; no compound comparison was made."
+      ],
+      "assetReadCount": 48,
+      "assetReadFailures": 0
+    },
+    {
+      "id": "CHICKEN-01",
+      "assets": [],
+      "imageSha256": "eb8dd6b8ce398ae6a2659f3dd6ee2bdff330e63897d30bb8a5f7352053d0bc59",
+      "htmlMarkers": [],
+      "detectionHttp": 200,
+      "responseMethods": [
+        {
+          "name": "chicken",
+          "method": "local_vision_guard",
+          "matchingBox": true
+        }
+      ],
+      "matchingBoxLabelVisible": false,
+      "noBoxLabelVisible": false,
+      "graphStatus": "recommendations",
+      "candidates": [
+        {
+          "name": "tofu",
+          "resolved": true,
+          "sourceCount": 1
+        },
+        {
+          "name": "turkey",
+          "resolved": true,
+          "sourceCount": 1
+        }
+      ],
+      "displayedCards": 2,
+      "statusTexts": [],
+      "assetReadCount": 48,
+      "assetReadFailures": 0
+    },
+    {
+      "id": "RICE-01",
+      "assets": [],
+      "imageSha256": "22e95fa3a53c13ed92fe3aed64336e00cd27ae9ab371abd1482ea4df5565e36c",
+      "htmlMarkers": [],
+      "detectionHttp": 200,
+      "responseMethods": [
+        {
+          "name": "rice",
+          "method": "local_vision_guard",
+          "matchingBox": false
+        }
+      ],
+      "matchingBoxLabelVisible": false,
+      "noBoxLabelVisible": false,
+      "graphStatus": "recommendations",
+      "candidates": [
+        {
+          "name": "cauliflower rice",
+          "resolved": true,
+          "sourceCount": 1
+        },
+        {
+          "name": "quinoa",
+          "resolved": true,
+          "sourceCount": 1
+        }
+      ],
+      "displayedCards": 2,
+      "statusTexts": [
+        "Exact FooDB IDs are not resolved for both foods; no compound comparison was made."
+      ],
+      "assetReadCount": 48,
+      "assetReadFailures": 0
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "scope": "Historical images; two actual local embedding views per run. Excludes YOLO, private proposal/confirmation, reference-bank matching, network and UI. First embedding includes cold model load. Not web acceptance.",
+  "imageId": "sha256:bb25262f978618298abd44754a1f985ab7342115efd5216c22ac6949e75fa711",
+  "cases": [
+    {
+      "case_id": "CHICKEN-01",
+      "file": "chicken_raw_slices.jpg",
+      "sha256": "eb8dd6b8ce398ae6a2659f3dd6ee2bdff330e63897d30bb8a5f7352053d0bc59"
+    },
+    {
+      "case_id": "RICE-01",
+      "file": "rice_bowl_raw.jpg",
+      "sha256": "22e95fa3a53c13ed92fe3aed64336e00cd27ae9ab371abd1482ea4df5565e36c"
+    }
+  ],
+  "rows": [
+    {
+      "case": "CHICKEN-01",
+      "repetition": 1,
+      "views": [
+        {
+          "embedMs": 870.51,
+          "scoreMs": 4.41,
+          "grainEvidencePresent": false
+        },
+        {
+          "embedMs": 266.41,
+          "scoreMs": 0.39,
+          "grainEvidencePresent": false
+        }
+      ]
+    },
+    {
+      "case": "CHICKEN-01",
+      "repetition": 2,
+      "views": [
+        {
+          "embedMs": 270.0,
+          "scoreMs": 0.41,
+          "grainEvidencePresent": false
+        },
+        {
+          "embedMs": 270.51,
+          "scoreMs": 0.53,
+          "grainEvidencePresent": false
+        }
+      ]
+    },
+    {
+      "case": "CHICKEN-01",
+      "repetition": 3,
+      "views": [
+        {
+          "embedMs": 284.77,
+          "scoreMs": 0.36,
+          "grainEvidencePresent": false
+        },
+        {
+          "embedMs": 255.96,
+          "scoreMs": 0.76,
+          "grainEvidencePresent": false
+        }
+      ]
+    },
+    {
+      "case": "RICE-01",
+      "repetition": 1,
+      "views": [
+        {
+          "embedMs": 245.49,
+          "scoreMs": 0.54,
+          "grainEvidencePresent": true
+        },
+        {
+          "embedMs": 238.96,
+          "scoreMs": 0.57,
+          "grainEvidencePresent": true
+        }
+      ]
+    },
+    {
+      "case": "RICE-01",
+      "repetition": 2,
+      "views": [
+        {
+          "embedMs": 261.14,
+          "scoreMs": 0.49,
+          "grainEvidencePresent": true
+        },
+        {
+          "embedMs": 279.45,
+          "scoreMs": 0.48,
+          "grainEvidencePresent": true
+        }
+      ]
+    },
+    {
+      "case": "RICE-01",
+      "repetition": 3,
+      "views": [
+        {
+          "embedMs": 248.71,
+          "scoreMs": 0.59,
+          "grainEvidencePresent": true
+        },
+        {
+          "embedMs": 251.65,
+          "scoreMs": 0.53,
+          "grainEvidencePresent": true
+        }
+      ]
+    }
+  ]
+}

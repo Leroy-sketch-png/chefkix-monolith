@@ -1,0 +1,7 @@
+{
+  "image_id": "sha256:0c7e4370d290f119967c37b9432172d3cea0692a3b92463ef1cc39f9b307b79f",
+  "local_tag_at_pin": "chefkix-m02-ai-current:8994bed",
+  "source_revision": "8994bede298f9489867c8983997504fa0564e4fe",
+  "excluded_sha256": "cf66fd7edc4ef79da5b3cc94a2ba7309d2a0147eeb738ba0fbd46c98ece6e010",
+  "scope": "Offline YOLO-only CPU diagnostic, not the deployed hybrid service."
+}

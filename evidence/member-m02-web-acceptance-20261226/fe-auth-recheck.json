@@ -1,0 +1,37 @@
+{
+  "scope": "local frontend regression, not deployed acceptance",
+  "sourceSha256": {
+    "src/lib/axios.ts": "747df3c758945bc78c5978386ec9b9040b8093151f7470d63302d884cab00e50",
+    "src/lib/error-utils.ts": "6721ffceff4c473d504b84ce27a574fbf616b937cdcb07d3a02b9dd49ecdece7",
+    "src/lib/tokenManager.ts": "747fa5581d419809c96b439bdc1a6fe8b3c595aea746ffccd7c9b6e6d98b1d80",
+    "src/lib/__tests__/token-refresh-concurrency.test.ts": "f4bfc11e84d7fe163ba2f915a86410b1b4ee4e49749ad0960b738fc261337d07",
+    "src/services/__tests__/ingredient-scan-session.test.ts": "ca1cb5641c5612615f2403350e34522f71e88bac468febbefff3d524e268dc04"
+  },
+  "checks": [
+    {
+      "name": "jest",
+      "exitCode": 0,
+      "seconds": 93.92,
+      "counts": {
+        "numTotalTestSuites": 371,
+        "numPassedTestSuites": 368,
+        "numFailedTestSuites": 0,
+        "numPendingTestSuites": 3,
+        "numTotalTests": 2299,
+        "numPassedTests": 2278,
+        "numFailedTests": 0,
+        "numPendingTests": 21
+      }
+    },
+    {
+      "name": "typecheck",
+      "exitCode": 0,
+      "seconds": 56.72
+    },
+    {
+      "name": "build",
+      "exitCode": 0,
+      "seconds": 160.11
+    }
+  ]
+}

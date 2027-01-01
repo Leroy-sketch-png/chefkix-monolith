@@ -29,6 +29,8 @@ import com.chefkix.culinary.features.room.model.RoomParticipant;
 import com.chefkix.culinary.features.session.dto.request.CompleteSessionRequest;
 import com.chefkix.culinary.features.session.dto.request.CompleteStepRequest;
 import com.chefkix.culinary.features.session.dto.request.SessionLinkingRequest;
+import com.chefkix.culinary.features.session.dto.request.RecoveryDecisionRequest;
+import com.chefkix.culinary.features.session.dto.request.RecoveryUndoRequest;
 import com.chefkix.culinary.features.session.dto.response.CompleteStepResponse;
 import com.chefkix.culinary.features.session.dto.response.SessionAbandonResponse;
 import com.chefkix.culinary.features.session.dto.response.SessionCompletionResponse;
@@ -504,6 +506,44 @@ class CookingSessionServiceTest {
         assertThat(response.getBaseXpAwarded()).isPositive();
         verify(profileProvider).updateAfterCompletion(any(CompletionRequest.class));
         verify(postProvider, never()).createRecentCookPost(any());
+    }
+
+    @Test
+    void platformRecipeCompletesWithoutInventingACreator() {
+        String userId = "cook";
+        String sessionId = "session";
+        Recipe recipe = buildRecipe("recipe", "Platform recipe", 0);
+        recipe.setUserId(null);
+        recipe.setEditorialAuthorKey("chefkix-platform");
+        recipe.setRecipeVisibility(RecipeVisibility.PUBLIC);
+        CookingSession session = buildActiveSession(userId, sessionId, recipe.getId());
+        when(sessionRepository.findById(sessionId)).thenReturn(Optional.of(session));
+        when(recipeRepository.findById(recipe.getId())).thenReturn(Optional.of(recipe));
+        when(helper.calculateMasteryMultiplier(userId, recipe.getId())).thenReturn(1.0);
+        when(profileProvider.isShowCookingActivity(userId)).thenReturn(false);
+        when(profileProvider.updateAfterCompletion(any(CompletionRequest.class)))
+                .thenReturn(CompletionResult.builder().userId(userId).build());
+        var result = cookingSessionService.completeSession(userId, sessionId, buildCompletionRequest());
+        assertThat(result.getStatus()).isEqualTo("COMPLETED");
+        verify(helper, never()).processCreatorBonus(any(), any(), any());
+    }
+
+    @Test
+    void linkingPlatformRecipeDoesNotSendCreatorBonus() {
+        CookingSession session = CookingSession.builder().id("s").userId("u").recipeId("r")
+                .status(SessionStatus.COMPLETED).baseXpAwarded(0.0).pendingXp(0.0).build();
+        Recipe recipe = Recipe.builder().id("r").editorialAuthorKey("chefkix-platform").build();
+        SessionLinkingRequest request = new SessionLinkingRequest();
+        request.setPostId("p");
+        when(helper.validateSessionForLinking("s", "u", "p")).thenReturn(session);
+        when(helper.validateAndGetPost("p", "u")).thenReturn(PostLinkInfo.builder()
+                .postId("p").userId("u").sessionId("s").postType("RECENT_COOK")
+                .manualCookingPost(true).build());
+        when(recipeRepository.findById("r")).thenReturn(Optional.of(recipe));
+        when(helper.calculateFinalXpForLinking(session, helper.validateAndGetPost("p", "u"))).thenReturn(0);
+        var response = cookingSessionService.linkSession("u", "s", request);
+        assertThat(response.isCreatorBonusAwarded()).isFalse();
+        verify(helper, never()).processCreatorBonus(any(), any(), any());
     }
 
     @Test
@@ -1242,6 +1282,8 @@ class CookingSessionServiceTest {
         String sessionId = "session-step-1";
         CookingSession session = buildActiveSession(userId, sessionId, "recipe-multi-step");
         session.setCompletedSteps(new ArrayList<>());
+        session.setActiveTimers(new ArrayList<>(List.of(
+            CookingSession.ActiveTimer.builder().stepNumber(1).remainingSeconds(10).build())));
         Recipe recipe = buildRecipeWithSteps("recipe-multi-step", "Two Step Stew", 2);
 
         when(sessionRepository.findById(sessionId)).thenReturn(Optional.of(session));
@@ -1256,6 +1298,7 @@ class CookingSessionServiceTest {
         assertThat(resp1.getCompletedSteps()).containsExactly(1);
         assertThat(resp1.getTotalSteps()).isEqualTo(2);
         assertThat(resp1.isAllStepsComplete()).isFalse();
+        assertThat(session.getActiveTimers()).isEmpty();
         assertThat(resp1.isAlreadyCompleted()).isFalse();
         verify(sessionRepository, times(1)).save(session);
 
@@ -1978,5 +2021,87 @@ class CookingSessionServiceTest {
         assertThat(card.getAvatarUrl()).isEqualTo("avatar.png");
         assertThat(card.getCookingTimeMinutes()).isEqualTo(45L);
         assertThat(card.getShareUrl()).isEqualTo("https://chefkix.app/recipes/" + recipeId);
+    }
+
+    private RecoveryDecisionRequest recoveryRequest(Recipe recipe) {
+        RecoveryDecisionRequest request = new RecoveryDecisionRequest();
+        request.setOperationId(java.util.UUID.randomUUID().toString());
+        request.setRecipeRevision(com.chefkix.culinary.features.session.entity.RecoveryRecipe.from(recipe).revision());
+        request.setCurrentStep(2);
+        request.setIntent("oversalted");
+        request.setSupplyIndexes(List.of(0));
+        request.setSupplyQualifiers(List.of("unseasoned"));
+        request.setExpectedDecisionRevision(0L);
+        return request;
+    }
+
+    private Recipe recoveryRecipe() {
+        Recipe recipe = buildRecipe("r", "Filling", 100);
+        recipe.setSteps(List.of(new Step(), new Step(), new Step()));
+        recipe.setFullIngredientList(List.of(new com.chefkix.culinary.features.recipe.entity.Ingredient("Cabbage", "1", "")));
+        when(recipeRepository.findById("r")).thenReturn(Optional.of(recipe));
+        return recipe;
+    }
+
+    @Test
+    void recoveryGuardsVersionsIncludingAfterUndo() {
+        CookingSession session = buildActiveSession("owner", "s", "r");
+        session.setCurrentStep(2);
+        when(sessionRepository.findById("s")).thenReturn(Optional.of(session));
+        Recipe recipe = recoveryRecipe();
+        var request = recoveryRequest(recipe);
+        assertThrows(AppException.class, () -> cookingSessionService.saveRecoveryDecision("other", "s", request));
+        request.setRecipeRevision("stale");
+        assertThrows(AppException.class, () -> cookingSessionService.saveRecoveryDecision("owner", "s", request));
+        var first = recoveryRequest(recipe);
+        var saved = cookingSessionService.saveRecoveryDecision("owner", "s", first);
+        assertThat(cookingSessionService.saveRecoveryDecision("owner", "s", first)).isSameAs(saved);
+        verify(sessionRepository, times(1)).save(session);
+        var undo = new RecoveryUndoRequest();
+        undo.setOperationId(java.util.UUID.randomUUID().toString());
+        undo.setExpectedDecisionRevision(1L);
+        assertThrows(AppException.class, () -> cookingSessionService.undoRecoveryDecision("other", "s", undo));
+        cookingSessionService.undoRecoveryDecision("owner", "s", undo);
+        cookingSessionService.undoRecoveryDecision("owner", "s", undo);
+        assertThrows(AppException.class, () -> cookingSessionService.saveRecoveryDecision("owner", "s", first));
+        var second = recoveryRequest(recipe);
+        second.setExpectedDecisionRevision(2L);
+        assertThat(cookingSessionService.saveRecoveryDecision("owner", "s", second).getDecisionRevision()).isEqualTo(3);
+        assertThrows(AppException.class, () -> cookingSessionService.undoRecoveryDecision("owner", "s", undo));
+        session.setStatus(SessionStatus.COMPLETED);
+        assertThrows(AppException.class, () -> cookingSessionService.saveRecoveryDecision("owner", "s", second));
+    }
+
+    @Test
+    @org.junit.jupiter.api.condition.EnabledIfSystemProperty(named = "recovery.mongo", matches = "true")
+    void recoveryMongoRoundTripThroughAuthenticatedController() {
+        try (var client = com.mongodb.client.MongoClients.create("mongodb://127.0.0.1:37266/?serverSelectionTimeoutMS=3000")) {
+            var mongo = new org.springframework.data.mongodb.core.MongoTemplate(client, "recovery_" + System.nanoTime());
+            var session = buildActiveSession("owner", "s", "r");
+            session.setCurrentStep(2);
+            mongo.insert(session);
+            when(sessionRepository.findById("s")).thenAnswer(i -> Optional.ofNullable(mongo.findById("s", CookingSession.class)));
+            when(sessionRepository.save(any(CookingSession.class))).thenAnswer(i -> mongo.save((CookingSession) i.getArgument(0)));
+            var recipe = recoveryRecipe();
+            when(helper.mapToCurrentSessionResponse(any(), any())).thenCallRealMethod();
+            var controller = new com.chefkix.culinary.features.session.controller.CookingSessionController(cookingSessionService);
+            setAuthenticatedUser("owner");
+            var request = recoveryRequest(recipe);
+            controller.saveRecoveryDecision("s", request);
+            assertThrows(org.springframework.dao.OptimisticLockingFailureException.class, () -> mongo.save(session));
+            var loaded = controller.getSessionBySessionId("s").getData();
+            assertThat(loaded.getRecoveryDecision().getSupplyQualifiers()).containsExactly("unseasoned");
+            assertThat(loaded.getRecoveryRevision()).isEqualTo(1);
+            setAuthenticatedUser("other");
+            assertThrows(AppException.class, () -> controller.getSessionBySessionId("s"));
+            setAuthenticatedUser("owner");
+            var undo = new RecoveryUndoRequest();
+            undo.setOperationId(java.util.UUID.randomUUID().toString());
+            undo.setExpectedDecisionRevision(1L);
+            controller.undoRecoveryDecision("s", undo);
+            var cleared = controller.getSessionBySessionId("s").getData();
+            assertThat(cleared.getRecoveryDecision()).isNull();
+            assertThat(cleared.getRecoveryRevision()).isEqualTo(2);
+        }
     }
 }

@@ -1,0 +1,3 @@
+protocol/m02_fresh_cohort.py text eol=lf
+protocol/run_local_yolo.py text eol=lf
+protocol/excluded-historical-sha256.txt -text

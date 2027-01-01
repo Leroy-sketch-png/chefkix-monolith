@@ -1,0 +1,328 @@
+{
+  "recordedUtc": "2026-12-26T01:08:19.431Z",
+  "site": "https://desktop-buiavs5.tail3c6ec8.ts.net",
+  "scope": "Historical diagnostic; not a fresh cohort or revision attestation",
+  "cases": [
+    {
+      "id": "CHICKEN-01",
+      "target": "chicken",
+      "role": "positive",
+      "sha256": "eb8dd6b8ce398ae6a2659f3dd6ee2bdff330e63897d30bb8a5f7352053d0bc59",
+      "graphRequestsBeforeConfirmation": 0,
+      "detection": {
+        "http": 200,
+        "model": "yolov8_food_ingredients+local-vision-guard",
+        "labels": [
+          {
+            "id": "verified-ingredient",
+            "name": "chicken",
+            "confidence": 0.8678,
+            "method": null
+          }
+        ]
+      },
+      "graph": {
+        "http": 200,
+        "status": "recommendations",
+        "candidates": [
+          {
+            "name": "tofu",
+            "targetResolved": true,
+            "sources": [
+              {
+                "kind": "RECIPE_EXAMPLE",
+                "title": "MIT Dining — Chicken Cutlets + Tofu",
+                "url": "https://dh.mit.edu/recipes/868/"
+              }
+            ]
+          },
+          {
+            "name": "turkey",
+            "targetResolved": true,
+            "sources": [
+              {
+                "kind": "RECIPE_EXAMPLE",
+                "title": "U.S. Department of Veterans Affairs — Rosemary Chicken Salad Sandwiches",
+                "url": "https://www.nutrition.va.gov/NUTRITION/docs/Recipes/MainDishes/Rosemary-Chicken-Salad-Sandwiches2020.pdf"
+              }
+            ]
+          }
+        ]
+      },
+      "firstVisibleCandidate": "tofu",
+      "timingMs": {
+        "uploadToReady": 1845,
+        "confirmationWait": 313,
+        "confirmToVisible": 407,
+        "excludingWait": 2252
+      },
+      "outcome": "suggestion_visible",
+      "unconfirmClearedGraph": true
+    },
+    {
+      "id": "CHICKEN-02",
+      "target": "chicken",
+      "role": "positive",
+      "sha256": "c33452414a88aa5f3ffaea8bacda5c810238f19dc76d9b5f4867f34f18da21b4",
+      "graphRequestsBeforeConfirmation": 0,
+      "detection": {
+        "http": 200,
+        "model": "yolov8_food_ingredients+local-vision-guard",
+        "labels": [
+          {
+            "id": "verified-ingredient",
+            "name": "chicken",
+            "confidence": 0,
+            "method": null
+          }
+        ]
+      },
+      "graph": {
+        "http": 200,
+        "status": "recommendations",
+        "candidates": [
+          {
+            "name": "tofu",
+            "targetResolved": true,
+            "sources": [
+              {
+                "kind": "RECIPE_EXAMPLE",
+                "title": "MIT Dining — Chicken Cutlets + Tofu",
+                "url": "https://dh.mit.edu/recipes/868/"
+              }
+            ]
+          },
+          {
+            "name": "turkey",
+            "targetResolved": true,
+            "sources": [
+              {
+                "kind": "RECIPE_EXAMPLE",
+                "title": "U.S. Department of Veterans Affairs — Rosemary Chicken Salad Sandwiches",
+                "url": "https://www.nutrition.va.gov/NUTRITION/docs/Recipes/MainDishes/Rosemary-Chicken-Salad-Sandwiches2020.pdf"
+              }
+            ]
+          }
+        ]
+      },
+      "firstVisibleCandidate": "tofu",
+      "timingMs": {
+        "uploadToReady": 5145,
+        "confirmationWait": 1,
+        "confirmToVisible": 341,
+        "excludingWait": 5487
+      },
+      "outcome": "suggestion_visible",
+      "unconfirmClearedGraph": true
+    },
+    {
+      "id": "CHICKEN-03",
+      "target": "chicken",
+      "role": "positive",
+      "sha256": "3e3f24ceca72845b2501684438fe402ef6f46283495085d0f4ec0499e3ec05a5",
+      "graphRequestsBeforeConfirmation": 0,
+      "detection": {
+        "http": 200,
+        "model": "yolov8_food_ingredients+local-vision-guard",
+        "labels": []
+      },
+      "outcome": "target_not_suggested"
+    },
+    {
+      "id": "RICE-01",
+      "target": "rice",
+      "role": "positive",
+      "sha256": "22e95fa3a53c13ed92fe3aed64336e00cd27ae9ab371abd1482ea4df5565e36c",
+      "graphRequestsBeforeConfirmation": 0,
+      "detection": {
+        "http": 200,
+        "model": "yolov8_food_ingredients+local-vision-guard",
+        "labels": [
+          {
+            "id": "verified-ingredient",
+            "name": "rice",
+            "confidence": 0,
+            "method": null
+          }
+        ]
+      },
+      "graph": {
+        "http": 200,
+        "status": "recommendations",
+        "candidates": [
+          {
+            "name": "cauliflower rice",
+            "targetResolved": true,
+            "sources": []
+          },
+          {
+            "name": "quinoa",
+            "targetResolved": true,
+            "sources": []
+          }
+        ]
+      },
+      "firstVisibleCandidate": "cauliflower rice",
+      "timingMs": {
+        "uploadToReady": 6284,
+        "confirmationWait": 224,
+        "confirmToVisible": 302,
+        "excludingWait": 6587
+      },
+      "outcome": "suggestion_visible",
+      "unconfirmClearedGraph": true
+    },
+    {
+      "id": "RICE-02",
+      "target": "rice",
+      "role": "positive",
+      "sha256": "b4abba8be1e833a233ea9ee7e6340fdf5447510de2da477202a9090bbbfb323c",
+      "graphRequestsBeforeConfirmation": 0,
+      "detection": {
+        "http": 200,
+        "model": "yolov8_food_ingredients+local-vision-guard",
+        "labels": [
+          {
+            "id": "verified-ingredient",
+            "name": "rice",
+            "confidence": 0,
+            "method": null
+          }
+        ]
+      },
+      "graph": {
+        "http": 200,
+        "status": "recommendations",
+        "candidates": [
+          {
+            "name": "cauliflower rice",
+            "targetResolved": true,
+            "sources": []
+          },
+          {
+            "name": "quinoa",
+            "targetResolved": true,
+            "sources": []
+          }
+        ]
+      },
+      "firstVisibleCandidate": "cauliflower rice",
+      "timingMs": {
+        "uploadToReady": 6852,
+        "confirmationWait": 1,
+        "confirmToVisible": 470,
+        "excludingWait": 7322
+      },
+      "outcome": "suggestion_visible",
+      "unconfirmClearedGraph": true
+    },
+    {
+      "id": "RICE-03",
+      "target": "rice",
+      "role": "positive",
+      "sha256": "0d579b32abcb12257aa7df8ce1a7b076b76dc71a4d9fa821c883dc392f93a5c6",
+      "graphRequestsBeforeConfirmation": 0,
+      "detection": {
+        "http": 200,
+        "model": "yolov8_food_ingredients+local-vision-guard",
+        "labels": [
+          {
+            "id": "verified-ingredient",
+            "name": "rice",
+            "confidence": 0,
+            "method": null
+          }
+        ]
+      },
+      "graph": {
+        "http": 200,
+        "status": "recommendations",
+        "candidates": [
+          {
+            "name": "cauliflower rice",
+            "targetResolved": true,
+            "sources": []
+          },
+          {
+            "name": "quinoa",
+            "targetResolved": true,
+            "sources": []
+          }
+        ]
+      },
+      "firstVisibleCandidate": "cauliflower rice",
+      "timingMs": {
+        "uploadToReady": 6752,
+        "confirmationWait": 0,
+        "confirmToVisible": 314,
+        "excludingWait": 7066
+      },
+      "outcome": "suggestion_visible",
+      "unconfirmClearedGraph": true
+    },
+    {
+      "id": "LEMON-01",
+      "target": "lemon",
+      "role": "positive",
+      "sha256": "96db18d709412be732c6b8d815ccddc5feb554ece27a4b9aa7f4e47c2809a751",
+      "graphRequestsBeforeConfirmation": 0,
+      "detection": {
+        "http": 200,
+        "model": "yolov8_food_ingredients+local-vision-guard",
+        "labels": [
+          {
+            "id": "verified-ingredient",
+            "name": "lemon",
+            "confidence": 0.9701,
+            "method": null
+          }
+        ]
+      },
+      "graph": {
+        "http": 200,
+        "status": "recommendations",
+        "candidates": [
+          {
+            "name": "Lime",
+            "targetResolved": true,
+            "sources": [
+              {
+                "kind": "RECIPE_EXAMPLE",
+                "title": "Utah State University Extension — Canned Lemon Curd",
+                "url": "https://extension.usu.edu/utah/files/recipes-cooking-canning/FruitSaucesSyrups.pdf"
+              }
+            ]
+          },
+          {
+            "name": "Rice vinegar",
+            "targetResolved": true,
+            "sources": []
+          }
+        ]
+      },
+      "firstVisibleCandidate": "Lime",
+      "timingMs": {
+        "uploadToReady": 7580,
+        "confirmationWait": 1,
+        "confirmToVisible": 328,
+        "excludingWait": 7908
+      },
+      "outcome": "suggestion_visible",
+      "unconfirmClearedGraph": true
+    },
+    {
+      "id": "OOS-BUTTER-01",
+      "target": "ALL_THREE",
+      "role": "oos_control",
+      "sha256": "a767a86e55488d08a62c697a12c7deb74b66be4f46cbe989d897264d872792ac",
+      "graphRequestsBeforeConfirmation": 0,
+      "detection": {
+        "http": 200,
+        "model": "yolov8_food_ingredients+local-vision-guard",
+        "labels": []
+      },
+      "outcome": "control_not_confirmed"
+    }
+  ],
+  "loginHttp": 200
+}

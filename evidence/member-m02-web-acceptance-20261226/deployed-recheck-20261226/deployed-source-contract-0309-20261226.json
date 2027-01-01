@@ -1,0 +1,94 @@
+{
+  "recordedUtc": "2026-12-26T03:09:51.809678+00:00",
+  "scope": "Read-only graph resolution via deployed FE. This does not attest a Git revision or test image detection.",
+  "cases": [
+    {
+      "ingredient": "rice",
+      "http": 200,
+      "status": "recommendations",
+      "candidates": [
+        {
+          "alternative": "cauliflower rice",
+          "targetResolved": true,
+          "sources": [
+            {
+              "kind": "RECIPE_EXAMPLE",
+              "url": "https://extension.oregonstate.edu/imported-publication/sauteed-cauliflower-rice"
+            }
+          ]
+        },
+        {
+          "alternative": "quinoa",
+          "targetResolved": true,
+          "sources": [
+            {
+              "kind": "SUBSTITUTION_GUIDE",
+              "url": "https://nutritionsource.hsph.harvard.edu/food-features/quinoa/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ingredient": "lemon",
+      "http": 200,
+      "status": "recommendations",
+      "candidates": [
+        {
+          "alternative": "Lime",
+          "targetResolved": true,
+          "sources": []
+        },
+        {
+          "alternative": "Rice vinegar",
+          "targetResolved": true,
+          "sources": []
+        }
+      ]
+    },
+    {
+      "ingredient": "chicken",
+      "http": 200,
+      "status": "recommendations",
+      "candidates": [
+        {
+          "alternative": "tofu",
+          "targetResolved": true,
+          "sources": [
+            {
+              "kind": "RECIPE_EXAMPLE",
+              "url": "https://dh.mit.edu/recipes/868/"
+            }
+          ]
+        },
+        {
+          "alternative": "turkey",
+          "targetResolved": true,
+          "sources": [
+            {
+              "kind": "RECIPE_EXAMPLE",
+              "url": "https://www.nutrition.va.gov/NUTRITION/docs/Recipes/MainDishes/Rosemary-Chicken-Salad-Sandwiches2020.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ingredient": "butter",
+      "http": 200,
+      "status": "recommendations",
+      "candidates": [
+        {
+          "alternative": "Ghee",
+          "targetResolved": true,
+          "sources": []
+        },
+        {
+          "alternative": "Coconut oil",
+          "targetResolved": true,
+          "sources": []
+        }
+      ]
+    }
+  ]
+}

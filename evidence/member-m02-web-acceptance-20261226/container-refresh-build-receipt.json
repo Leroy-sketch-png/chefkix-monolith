@@ -1,0 +1,9 @@
+{
+  "recorded_utc": "2026-12-25T23:02:27.559674+00:00",
+  "frontend_commit": "ac39bd150598462cf1a8084aa36cee260a7759ec",
+  "image_id": "sha256:11584194660ecb1cbb04141193da9051b1d336a698c85026d973610f2d139df9",
+  "timing_build_argument": true,
+  "dockerfile_sha256": "c17d1ce8049f2ba4a2c8f0f9597fa0dffcb72e1374117d8ee7f050e00eea3c9f",
+  "build_result": "success",
+  "scope": "Local production container build, not published or deployed"
+}

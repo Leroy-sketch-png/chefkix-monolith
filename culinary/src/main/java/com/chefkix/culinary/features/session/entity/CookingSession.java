@@ -98,6 +98,25 @@ String flagReason;
     boolean userDeleted;
     LocalDateTime userDeletedAt;
 
+    /** Persisted, bounded recovery acceptance. Never store raw user/model text here. */
+    long recoveryRevision;
+    String lastUndoId;
+    RecoveryDecision recoveryDecision;
+
+    @Data
+    @NoArgsConstructor
+    @AllArgsConstructor
+    @Builder
+    public static class RecoveryDecision {
+        String operationId;
+        String recipeRevision;
+        Integer currentStep;
+        String intent;
+        List<Integer> supplyIndexes;
+        List<String> supplyQualifiers;
+        Long decisionRevision;
+    }
+
 
     @Data
     @NoArgsConstructor

@@ -13,10 +13,18 @@ import java.util.Optional;
 
 public interface KnowledgeIngredientRepository extends MongoRepository<KnowledgeIngredient, String> {
 
+    @Query("{ '_id': ?0, 'canonicalName': ?1, 'category': 'reference', 'isCommon': false, 'substitutions': { '$size': 0 } }")
+    @Update("{ '$push': { 'substitutions': ?2 } }")
+    long appendExampleToEmptySeed(String id, String canonicalName, KnowledgeIngredient.Substitution example);
+
     /** Atomic additive migration; does not overwrite curated properties or timestamps. */
     @Query("{ '_id': ?0 }")
     @Update(pipeline = "{ '$set': { 'aliases': { '$setUnion': [ { '$ifNull': [ '$aliases', [] ] }, { '$literal': ?1 } ] } } }")
     long addReviewedAliasesById(String id, List<String> aliases);
+
+    @Query("{ '_id': ?0, 'canonicalName': ?1 }")
+    @Update("{ '$pull': { 'aliases': { '$in': ?2 } } }")
+    long removeRetiredTomatoAliases(String id, String canonicalName, List<String> aliases);
 
     Optional<KnowledgeIngredient> findByCanonicalName(String canonicalName);
 

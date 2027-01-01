@@ -1,0 +1,177 @@
+{
+  "scope": "Observed browser diagnostics only. No frozen-label accuracy or deployed acceptance claim.",
+  "attempts": 14,
+  "outcome_counts": {
+    "suggestion_visible": 12,
+    "no_suggestion": 0,
+    "withheld": 2,
+    "request_error": 0,
+    "timeout": 0,
+    "unclassified": 0
+  },
+  "assertion_failures": 0,
+  "visible_under_3000_ms": 11,
+  "visible_at_or_over_3000_ms": 1,
+  "cases": [
+    {
+      "run": 1,
+      "case": "chicken",
+      "assertions_passed": true,
+      "outcome": "suggestion_visible",
+      "timing_ms": {
+        "scan_to_visible": 3089,
+        "confirmation_wait": 48,
+        "active": 3041
+      },
+      "under_3000_ms": false
+    },
+    {
+      "run": 1,
+      "case": "rice",
+      "assertions_passed": true,
+      "outcome": "suggestion_visible",
+      "timing_ms": {
+        "scan_to_visible": 1158,
+        "confirmation_wait": 48,
+        "active": 1110
+      },
+      "under_3000_ms": true
+    },
+    {
+      "run": 1,
+      "case": "soy-allergy",
+      "assertions_passed": true,
+      "outcome": "withheld",
+      "timing_ms": null,
+      "under_3000_ms": false
+    },
+    {
+      "run": 1,
+      "case": "corrected-butter",
+      "assertions_passed": true,
+      "outcome": "withheld",
+      "timing_ms": null,
+      "under_3000_ms": false
+    },
+    {
+      "run": 2,
+      "case": "chicken-1",
+      "assertions_passed": true,
+      "outcome": "suggestion_visible",
+      "timing_ms": {
+        "scan_to_visible": 2914,
+        "confirmation_wait": 53,
+        "active": 2861
+      },
+      "under_3000_ms": true
+    },
+    {
+      "run": 2,
+      "case": "rice-1",
+      "assertions_passed": true,
+      "outcome": "suggestion_visible",
+      "timing_ms": {
+        "scan_to_visible": 1105,
+        "confirmation_wait": 41,
+        "active": 1064
+      },
+      "under_3000_ms": true
+    },
+    {
+      "run": 2,
+      "case": "rice-2",
+      "assertions_passed": true,
+      "outcome": "suggestion_visible",
+      "timing_ms": {
+        "scan_to_visible": 1079,
+        "confirmation_wait": 43,
+        "active": 1037
+      },
+      "under_3000_ms": true
+    },
+    {
+      "run": 2,
+      "case": "chicken-2",
+      "assertions_passed": true,
+      "outcome": "suggestion_visible",
+      "timing_ms": {
+        "scan_to_visible": 1308,
+        "confirmation_wait": 44,
+        "active": 1264
+      },
+      "under_3000_ms": true
+    },
+    {
+      "run": 2,
+      "case": "chicken-3",
+      "assertions_passed": true,
+      "outcome": "suggestion_visible",
+      "timing_ms": {
+        "scan_to_visible": 1250,
+        "confirmation_wait": 39,
+        "active": 1212
+      },
+      "under_3000_ms": true
+    },
+    {
+      "run": 2,
+      "case": "rice-3",
+      "assertions_passed": true,
+      "outcome": "suggestion_visible",
+      "timing_ms": {
+        "scan_to_visible": 1007,
+        "confirmation_wait": 36,
+        "active": 971
+      },
+      "under_3000_ms": true
+    },
+    {
+      "run": 2,
+      "case": "rice-4",
+      "assertions_passed": true,
+      "outcome": "suggestion_visible",
+      "timing_ms": {
+        "scan_to_visible": 1001,
+        "confirmation_wait": 41,
+        "active": 960
+      },
+      "under_3000_ms": true
+    },
+    {
+      "run": 2,
+      "case": "chicken-4",
+      "assertions_passed": true,
+      "outcome": "suggestion_visible",
+      "timing_ms": {
+        "scan_to_visible": 1169,
+        "confirmation_wait": 39,
+        "active": 1130
+      },
+      "under_3000_ms": true
+    },
+    {
+      "run": 2,
+      "case": "chicken-5",
+      "assertions_passed": true,
+      "outcome": "suggestion_visible",
+      "timing_ms": {
+        "scan_to_visible": 1176,
+        "confirmation_wait": 50,
+        "active": 1127
+      },
+      "under_3000_ms": true
+    },
+    {
+      "run": 2,
+      "case": "rice-5",
+      "assertions_passed": true,
+      "outcome": "suggestion_visible",
+      "timing_ms": {
+        "scan_to_visible": 1011,
+        "confirmation_wait": 48,
+        "active": 963
+      },
+      "under_3000_ms": true
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "recordedUtc": "2026-12-25T22:31:43.348Z",
+  "scope": "Local production FE container, private Docker network, real AI and Mongo-backed API, test issuer, historical photos",
+  "images": {
+    "frontend": "sha256:6335621cc49ed8483119cf927b04c71879bc4522557dd311e346b814838bc02f",
+    "ai": "sha256:0c7e4370d290f119967c37b9432172d3cea0692a3b92463ef1cc39f9b307b79f",
+    "backend": "sha256:0c9d285b83bd627d9da2e8c35642499a9a305adcea693b705d858a670dbed8c6",
+    "backendJarSha256": "eb4ddbfaf2506f0bfb52badc196aad8da2258ab94addd78db3281ab7a7d8b660"
+  },
+  "detectorEndpoint": "http://ai-service:8000/api/v1/ingredient-detection",
+  "timingMethod": "Application User Timing measures are recorded alongside independent browser event and viewport measurements. Active time subtracts confirmation wait from scan to visible. Automation scroll time included.",
+  "cases": [
+    {
+      "name": "chicken-1",
+      "imageSha256": "3e3f24ceca72845b2501684438fe402ef6f46283495085d0f4ec0499e3ec05a5",
+      "detection": {
+        "http": 200,
+        "model": "yolov8_food_ingredients+siglip2-grain-v2",
+        "labels": [
+          {
+            "id": "detection-1",
+            "name": "chicken",
+            "confidence": 0.7571,
+            "boundingBox": {
+              "x": 0.1894,
+              "y": 0.0021,
+              "width": 0.6988,
+              "height": 0.9796
+            },
+            "origin": "yolo_box"
+          }
+        ]
+      },
+      "confirmedDetection": {
+        "id": "detection-1",
+        "name": "chicken",
+        "confidence": 0.7571,
+        "boundingBox": {
+          "x": 0.1894,
+          "y": 0.0021,
+          "width": 0.6988,
+          "height": 0.9796
+        },
+        "origin": "yolo_box"
+      },
+      "graph": {
+        "http": 200,
+        "status": "recommendations",
+        "candidates": [
+          {
+            "alternative": "tofu",
+            "resolved": true,
+            "sourceCount": 1,
+            "usableSourceCount": 1
+          },
+          {
+            "alternative": "turkey",
+            "resolved": true,
+            "sourceCount": 1,
+            "usableSourceCount": 1
+          }
+        ]
+      },
+      "timingMs": {
+        "total": 3002,
+        "detectionToReady": 2529,
+        "confirmationWait": 66,
+        "active": 2936,
+        "afterConfirm": 407
+      },
+      "appTimingMs": {
+        "m02.scan_to_detection": 2535,
+        "m02.scan_to_visible": 2887,
+        "m02.confirmation_wait": 61,
+        "m02.confirm_to_visible": 291,
+        "active": 2826
+      },
+      "firstVisibleCandidate": "tofu",
+      "unconfirmCleared": true,
+      "passed": true
+    },
+    {
+      "name": "rice-1",
+      "imageSha256": "b4abba8be1e833a233ea9ee7e6340fdf5447510de2da477202a9090bbbfb323c",
+      "detection": {
+        "http": 200,
+        "model": "yolov8_food_ingredients+siglip2-grain-v2",
+        "labels": [
+          {
+            "id": "dry-grain-evidence",
+            "name": "rice",
+            "confidence": 1,
+            "boundingBox": {
+              "x": 0,
+              "y": 0,
+              "width": 1,
+              "height": 1
+            },
+            "origin": "semantic_grain"
+          }
+        ]
+      },
+      "confirmedDetection": {
+        "id": "dry-grain-evidence",
+        "name": "rice",
+        "confidence": 1,
+        "boundingBox": {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        "origin": "semantic_grain"
+      },
+      "graph": {
+        "http": 200,
+        "status": "recommendations",
+        "candidates": [
+          {
+            "alternative": "cauliflower rice",
+            "resolved": true,
+            "sourceCount": 1,
+            "usableSourceCount": 1
+          },
+          {
+            "alternative": "quinoa",
+            "resolved": true,
+            "sourceCount": 1,
+            "usableSourceCount": 1
+          }
+        ]
+      },
+      "timingMs": {
+        "total": 1355,
+        "detectionToReady": 1027,
+        "confirmationWait": 73,
+        "active": 1282,
+        "afterConfirm": 255
+      },
+      "appTimingMs": {
+        "m02.scan_to_detection": 1033,
+        "m02.scan_to_visible": 1257,
+        "m02.confirmation_wait": 67,
+        "m02.confirm_to_visible": 157,
+        "active": 1189
+      },
+      "firstVisibleCandidate": "cauliflower rice",
+      "unconfirmCleared": true,
+      "passed": true
+    }
+  ]
+}

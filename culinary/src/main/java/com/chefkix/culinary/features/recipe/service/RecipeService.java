@@ -85,7 +85,7 @@ public class RecipeService {
             Recipe existingRecipe = recipeRepository.findById(recipeId)
                     .orElseThrow(() -> new AppException(ErrorCode.RECIPE_NOT_FOUND));
 
-            if (!existingRecipe.getUserId().equals(currentUserId)) {
+            if (currentUserId == null || !currentUserId.equals(existingRecipe.getUserId())) {
                 throw new AppException(ErrorCode.UNAUTHORIZED);
             }
 
@@ -127,7 +127,7 @@ public class RecipeService {
         Recipe recipe = recipeRepository.findById(recipeId)
                 .orElseThrow(() -> new AppException(ErrorCode.RECIPE_NOT_FOUND));
 
-        if (!recipe.getUserId().equals(currentUserId)) {
+        if (currentUserId == null || !currentUserId.equals(recipe.getUserId())) {
             throw new AppException(ErrorCode.UNAUTHORIZED);
         }
 
@@ -144,14 +144,20 @@ public class RecipeService {
     }
 
     public RecipeDetailResponse getRecipeById(String recipeId) {
-        String viewerId = SecurityContextHolder.getContext().getAuthentication().getName();
+        var authentication = SecurityContextHolder.getContext().getAuthentication();
+        String viewerId = authentication == null ? null : authentication.getName();
 
         Recipe recipe = recipeRepository.findById(recipeId)
                 .orElseThrow(() -> new AppException(ErrorCode.RECIPE_NOT_FOUND));
 
         requireVisible(recipe, viewerId);
 
-        CompletableFuture<AuthorResponse> authorFuture = asyncHelper.getProfileAsync(recipe.getUserId())
+        AuthorResponse platformAuthor = PlatformEditorialAuthor.response(recipe);
+        CompletableFuture<AuthorResponse> authorFuture = platformAuthor != null
+                ? CompletableFuture.completedFuture(platformAuthor)
+                : recipe.getUserId() == null ? CompletableFuture.completedFuture(
+                        AuthorResponse.builder().displayName("Unknown Chef").build())
+                : asyncHelper.getProfileAsync(recipe.getUserId())
                 .exceptionally(ex -> {
                     log.error("[AUTHOR] Failed to fetch profile ({})",
                             ex.getClass().getSimpleName());
@@ -161,7 +167,7 @@ public class RecipeService {
         boolean isLiked = false;
         boolean isSaved = false;
 
-        if (!"anonymousUser".equals(viewerId)) {
+        if (viewerId != null && !viewerId.isBlank() && !"anonymousUser".equals(viewerId)) {
             isLiked = interactionService.isLiked(recipeId, viewerId);
             isSaved = interactionService.isSaved(recipeId, viewerId);
         }
@@ -181,7 +187,7 @@ public class RecipeService {
         if (signedIn && viewerId.equals(recipe.getUserId())) return;
         if (recipe.getStatus() == RecipeStatus.PUBLISHED) {
             if (recipe.getRecipeVisibility() == RecipeVisibility.PUBLIC) return;
-            if (signedIn && recipe.getRecipeVisibility() == RecipeVisibility.FRIENDS_ONLY) {
+            if (signedIn && recipe.getUserId() != null && recipe.getRecipeVisibility() == RecipeVisibility.FRIENDS_ONLY) {
                 var friends = profileProvider.getFriendIds(viewerId);
                 if (friends != null && friends.contains(recipe.getUserId())) return;
             }
@@ -194,7 +200,7 @@ public class RecipeService {
         query.setFriendIds(List.of());
         try {
             String currentUserId = SecurityContextHolder.getContext().getAuthentication().getName();
-            if (currentUserId != null && !"anonymousUser".equals(currentUserId)) {
+            if (currentUserId != null && !currentUserId.isBlank() && !"anonymousUser".equals(currentUserId)) {
                 query.setCurrentUserId(currentUserId);
                 query.setFriendIds(profileProvider.getFriendIds(currentUserId));
             }
@@ -767,7 +773,7 @@ difficultyScore = 0.5;
         Recipe recipe = recipeRepository.findById(recipeId)
                 .orElseThrow(() -> new AppException(ErrorCode.RECIPE_NOT_FOUND));
 
-        if (!recipe.getUserId().equals(userId)) {
+        if (userId == null || !userId.equals(recipe.getUserId())) {
             throw new AppException(ErrorCode.UNAUTHORIZED);
         }
 

@@ -1,0 +1,74 @@
+[
+  {
+    "run": 1,
+    "item": "chicken",
+    "mode": "standard",
+    "utc": "2026-12-25T23:29:53.271Z",
+    "status": "card_visible",
+    "uploadToReviewMs": 3096,
+    "confirmationAutomationMs": 307,
+    "afterConfirmationToCardMs": 346,
+    "activeObservedUpperBoundMs": 3442,
+    "totalMs": 3749
+  },
+  {
+    "run": 1,
+    "item": "rice",
+    "mode": "single",
+    "utc": "2026-12-25T23:29:57.428Z",
+    "status": "card_visible",
+    "uploadToReviewMs": 7623,
+    "confirmationAutomationMs": 305,
+    "afterConfirmationToCardMs": 145,
+    "activeObservedUpperBoundMs": 7768,
+    "totalMs": 8073
+  },
+  {
+    "run": 2,
+    "item": "chicken",
+    "mode": "standard",
+    "utc": "2026-12-25T23:30:06.423Z",
+    "status": "card_visible",
+    "uploadToReviewMs": 5703,
+    "confirmationAutomationMs": 316,
+    "afterConfirmationToCardMs": 457,
+    "activeObservedUpperBoundMs": 6160,
+    "totalMs": 6476
+  },
+  {
+    "run": 2,
+    "item": "rice",
+    "mode": "single",
+    "utc": "2026-12-25T23:30:13.840Z",
+    "status": "card_visible",
+    "uploadToReviewMs": 3186,
+    "confirmationAutomationMs": 296,
+    "afterConfirmationToCardMs": 40,
+    "activeObservedUpperBoundMs": 3226,
+    "totalMs": 3522
+  },
+  {
+    "run": 3,
+    "item": "chicken",
+    "mode": "standard",
+    "utc": "2026-12-25T23:30:18.320Z",
+    "status": "card_visible",
+    "uploadToReviewMs": 6211,
+    "confirmationAutomationMs": 311,
+    "afterConfirmationToCardMs": 451,
+    "activeObservedUpperBoundMs": 6662,
+    "totalMs": 6973
+  },
+  {
+    "run": 3,
+    "item": "rice",
+    "mode": "single",
+    "utc": "2026-12-25T23:30:26.234Z",
+    "status": "card_visible",
+    "uploadToReviewMs": 3891,
+    "confirmationAutomationMs": 295,
+    "afterConfirmationToCardMs": 145,
+    "activeObservedUpperBoundMs": 4036,
+    "totalMs": 4331
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "scope": "Local Jest regression with mocked detector and graph responses",
+  "tests": [
+    "src/components/scan/__tests__/ScanIngredientCorrection.integration.test.tsx",
+    "src/components/scan/__tests__/PhotoSubstitutionEvidenceGate.test.tsx"
+  ],
+  "sourceSha256": {
+    "src/components/scan/__tests__/ScanIngredientCorrection.integration.test.tsx": "bc74a0541237cf5b5b0e735dc4834cccf082431073f5f85cb3d343e99c7899d2",
+    "src/components/scan/__tests__/PhotoSubstitutionEvidenceGate.test.tsx": "893795190e28b31a49f8c53a612fd61d87552668ce29f854c0d26f7c92da8f02"
+  },
+  "exitCode": 0,
+  "seconds": 12.61,
+  "counts": {
+    "numTotalTestSuites": 2,
+    "numPassedTestSuites": 2,
+    "numFailedTestSuites": 0,
+    "numTotalTests": 19,
+    "numPassedTests": 19,
+    "numFailedTests": 0
+  }
+}

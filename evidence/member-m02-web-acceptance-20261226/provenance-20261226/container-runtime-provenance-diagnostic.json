@@ -1,0 +1,68 @@
+{
+  "scope": "Read-only connectivity and rejected empty requests or invalid credentials. No image inference or authenticated acceptance.",
+  "checks": [
+    {
+      "check": "detector_configuration",
+      "result": "pass"
+    },
+    {
+      "check": "ai_liveness",
+      "result": "pass",
+      "http": 200,
+      "elapsed_ms": 145
+    },
+    {
+      "check": "detector_rejects_missing_key",
+      "result": "pass",
+      "http": 401,
+      "elapsed_ms": 21
+    },
+    {
+      "check": "detector_auth_and_route",
+      "result": "pass",
+      "http": 400,
+      "elapsed_ms": 23
+    },
+    {
+      "check": "backend_configuration",
+      "result": "pass"
+    },
+    {
+      "check": "graph_read_endpoint",
+      "result": "pass",
+      "http": 200,
+      "elapsed_ms": 50
+    },
+    {
+      "check": "backend_rejects_invalid_bearer",
+      "result": "pass",
+      "http": 401,
+      "elapsed_ms": 184
+    },
+    {
+      "check": "frontend_detector_invalid_bearer",
+      "result": "pass",
+      "http": 401,
+      "elapsed_ms": 91
+    },
+    {
+      "check": "frontend_graph_invalid_bearer",
+      "result": "pass",
+      "http": 401,
+      "elapsed_ms": 43
+    },
+    {
+      "check": "frontend_detector_auth_boundary",
+      "result": "pass",
+      "http": 401,
+      "elapsed_ms": 19
+    },
+    {
+      "check": "frontend_graph_auth_boundary",
+      "result": "pass",
+      "http": 401,
+      "elapsed_ms": 41
+    }
+  ],
+  "passed": true
+}

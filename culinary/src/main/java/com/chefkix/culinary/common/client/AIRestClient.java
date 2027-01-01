@@ -159,7 +159,7 @@ public class AIRestClient {
         log.debug("Calling AI service: POST /api/v1/validate_recipe");
         try {
             AIServiceResponse<AIValidationResponse> wrapper = webClient.post()
-                    .uri("/api/v1/validate_recipe")
+                    .uri(request.isRulesOnly() ? "/api/v1/validate_recipe/rules-only" : "/api/v1/validate_recipe")
                     .contentType(MediaType.APPLICATION_JSON)
                     .bodyValue(request)
                     .retrieve()
@@ -187,10 +187,14 @@ throw e;
      *
      */
     public AIModerationResponse moderateContent(AIModerationRequest request) {
+        return moderateContent(request, false);
+    }
+
+    public AIModerationResponse moderateContent(AIModerationRequest request, boolean rulesOnly) {
         log.debug("Calling AI service: POST /api/v1/moderate");
         try {
             AIServiceResponse<AIModerationResponse> wrapper = webClient.post()
-                    .uri("/api/v1/moderate")
+                    .uri(rulesOnly ? "/api/v1/moderate/rules-only" : "/api/v1/moderate")
                     .contentType(MediaType.APPLICATION_JSON)
                     .bodyValue(request)
                     .retrieve()

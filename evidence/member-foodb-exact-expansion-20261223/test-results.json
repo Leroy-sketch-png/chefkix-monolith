@@ -1,0 +1,69 @@
+{
+  "scope": "clean checkout, culinary reactor and dependency modules",
+  "java": {
+    "tests": 681,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 7,
+    "passed": 674
+  },
+  "focused_suites": [
+    {
+      "suite": "com.chefkix.culinary.features.knowledge.product.FoodbExactNameExpansionTest",
+      "tests": 338,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.chefkix.culinary.features.knowledge.product.FoodbIngredientIdentityCatalogTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.chefkix.culinary.features.knowledge.product.FoodbProductGraphControllerTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.chefkix.culinary.features.knowledge.product.FoodbProductGraphServiceTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 2
+    },
+    {
+      "suite": "com.chefkix.culinary.features.recipe.service.RecipeIngredientIdentityAuditTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.chefkix.culinary.features.recipe.service.RecipeIngredientIdentityResolverTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "python": {
+    "tests": 5,
+    "passed": 5,
+    "failures": 0,
+    "source_records_verified": 335
+  },
+  "generated_artifact_byte_check": "PASS",
+  "deployment_tested": false,
+  "initial_workspace_run": "One maintained-seed digest failure due to ambient sibling infrastructure; clean-checkout rerun passes.",
+  "optional_integration_skips": [
+    "T395 private candidate artifact",
+    "Two real FooDB bundle opt-in checks",
+    "Three Mongo cases",
+    "Local browser bridge"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "scope": "All 971 pinned source Food nodes compared via actual backend API to independent node/edge and source-archive oracle; hashes and normalized relation identities/names/supports checked",
+  "total": 971,
+  "passed": 971,
+  "failed": [],
+  "statusCounts": {
+    "AVAILABLE": 772,
+    "UNKNOWN_OR_OUT_OF_SCOPE": 184,
+    "NO_ELIGIBLE_RELATION_UNKNOWN": 15
+  },
+  "eligibleRelationsChecked": 107496,
+  "sourceHashes": {
+    "Food": "c8a0bcd193ea37b11f7a2e5ade6306fe27309a4bda2e390924548483ec7c881e",
+    "Compound": "c0ae95bfb179336299fb2d3e54b49336abb86cb01af4aafc65495f6f926de072"
+  },
+  "manifest": "a187fe108dc2e716169344f3cb120c881a8e481b923351acfd49881cf5a6a01f"
+}

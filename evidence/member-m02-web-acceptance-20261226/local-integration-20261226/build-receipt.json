@@ -1,0 +1,11 @@
+{
+  "feHead": "7827afd383013b2e6c6b5f16ee57564053bf43f5",
+  "feImageId": "sha256:664a9c9f00c34e436fa02f760e8674248676d0c0d16358e70a232aca6b28d223",
+  "aiHead": "5ab52021a52dfbe60e703edf7d9777260386d92b",
+  "aiImageId": "sha256:e3cf1f73a2879060cc93e66fd5c7f1b6862384978a16f31e4dde1a1b1969dd24",
+  "aiVerifiedSourceFiles": 97,
+  "backendHead": "989aa03873d207ef2fa1fccf0fe6ea33622961dd",
+  "backendJarSha256": "f0d92af465c75abc2d360f9d9559b3adb0b57f166ca65d4fc711e7a8f825ce91",
+  "privateVisionGuardEnabled": false,
+  "scope": "Local isolated integration only; no deployment or published image."
+}

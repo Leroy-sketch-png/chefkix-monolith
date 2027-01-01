@@ -47,10 +47,14 @@ final class MemberPhotoGraphCatalog {
     );
 
     static List<ContextSource> references(KnowledgeIngredient source, KnowledgeIngredient.Substitution edge) {
-        if (source == null || edge == null || !VERSION.equals(edge.getMemberCatalogVersion())
+        if (source == null || edge == null
                 || edge.getRatio() != null || edge.getTechniqueEvidence() != null
                 || (edge.getCulinaryUses() != null && !edge.getCulinaryUses().isEmpty())) return List.of();
-        return ENTRIES.stream().filter(entry -> entry.source().equals(source.getCanonicalName())
+        List<Entry> entries;
+        if (VERSION.equals(edge.getMemberCatalogVersion())) entries = ENTRIES;
+        else if (DetectorGraphCatalog.VERSION.equals(edge.getMemberCatalogVersion())) entries = DetectorGraphCatalog.EXAMPLES;
+        else return List.of();
+        return entries.stream().filter(entry -> entry.source().equals(source.getCanonicalName())
                         && entry.target().equals(edge.getAlternative())
                         && Objects.equals(entry.context(), edge.getContext()))
                 .map(Entry::reference).toList();

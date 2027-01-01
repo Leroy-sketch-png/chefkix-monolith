@@ -107,16 +107,90 @@ class PhotoSubstitutionContextSourcesTest {
     }
 
     @Test
-    void lemonExampleIsLimitedToTheSourceRecipeAndRejectsChangedRecords() {
+    void juiceAndZestRecipeDoesNotEstablishWholeLemonSubstitution() {
         var lemon = KnowledgeIngredient.builder().canonicalName("lemon").name("Lemon")
                 .aliases(List.of()).category("produce").commonUnits(List.of("whole", "tbsp juice", "tsp zest"))
                 .allergenFlags(List.of()).substitutions(List.of(KnowledgeIngredient.Substitution.builder()
                         .alternative("Lime").context("general").ratio(1.0).build())).build();
         var edge = lemon.getSubstitutions().getFirst();
-        assertThat(PhotoSubstitutionContextSources.forRelation(lemon, edge))
-                .extracting(source -> source.url())
-                .containsExactly("https://extension.usu.edu/utah/files/recipes-cooking-canning/FruitSaucesSyrups.pdf");
+        assertThat(PhotoSubstitutionContextSources.forRelation(lemon, edge)).isEmpty();
         edge.setRatio(0.5);
         assertThat(PhotoSubstitutionContextSources.forRelation(lemon, edge)).isEmpty();
+    }
+
+    @Test
+    void lemonLimeGuideIsBoundToTheObservedProduceRelationAndDisclosesLimits() {
+        var lemon = KnowledgeIngredient.builder().canonicalName("lemon").name("Lemon")
+                .aliases(List.of("fresh lemon", "lemon juice", "lemon zest")).category("produce")
+                .commonUnits(List.of("whole", "tbsp juice", "tsp zest")).allergenFlags(List.of()).isCommon(true)
+                .substitutions(List.of(KnowledgeIngredient.Substitution.builder()
+                        .alternative("Lime").context("general").ratio(1.0).build())).build();
+        var edge = lemon.getSubstitutions().getFirst();
+        var sources = PhotoSubstitutionContextSources.forRelation(lemon, edge);
+        assertThat(sources).hasSize(1);
+        assertThat(sources.getFirst().kind()).isEqualTo("SUBSTITUTION_GUIDE");
+        assertThat(sources.getFirst().url()).isEqualTo(
+                "https://manoa.hawaii.edu/ctahr/pacificfoodguide/index.php/grown-from-the-ground/citrus-fruits/");
+        assertThat(sources.getFirst().description()).contains("fish", "unverified");
+        edge.setContext("preserving");
+        assertThat(PhotoSubstitutionContextSources.forRelation(lemon, edge)).isEmpty();
+        edge.setContext("general");
+        edge.setRatio(0.5);
+        assertThat(PhotoSubstitutionContextSources.forRelation(lemon, edge)).isEmpty();
+        edge.setRatio(1.0);
+        edge.setAlternative("Rice vinegar");
+        assertThat(PhotoSubstitutionContextSources.forRelation(lemon, edge)).isEmpty();
+        edge.setAlternative("Lime");
+        lemon.setAllergenFlags(List.of("citrus"));
+        assertThat(PhotoSubstitutionContextSources.forRelation(lemon, edge)).isEmpty();
+    }
+
+    @Test
+    void lemonLimeSourceReachesOnlyTheResolvedCandidateWithoutOverridingConstraints() {
+        var lemon = KnowledgeIngredient.builder().canonicalName("lemon").name("Lemon")
+                .aliases(List.of("fresh lemon", "lemon juice", "lemon zest")).category("produce")
+                .commonUnits(List.of("whole", "tbsp juice", "tsp zest")).allergenFlags(List.of()).isCommon(true)
+                .substitutions(List.of(KnowledgeIngredient.Substitution.builder()
+                        .alternative("Lime").context("general").ratio(1.0).build(),
+                        KnowledgeIngredient.Substitution.builder()
+                                .alternative("Rice vinegar").context("for acidity").ratio(0.5).build())).build();
+        var lime = KnowledgeIngredient.builder().canonicalName("lime").name("Lime")
+                .category("produce").allergenFlags(List.of()).build();
+        var repo = mock(KnowledgeIngredientRepository.class);
+        when(repo.findAll()).thenReturn(List.of(lemon, lime));
+        var service = new KnowledgeGraphService(repo, mock(KnowledgeTechniqueRepository.class));
+        var response = service.resolvePhotoSubstitutions(new PhotoSubstitutionRequest(
+                "Lemon", "", List.of("Lemon"), List.of(), List.of()));
+        assertThat(response.candidates()).hasSize(2);
+        var limeCandidate = response.candidates().getFirst();
+        assertThat(limeCandidate.targetResolved()).isTrue();
+        assertThat(limeCandidate.contextSources()).extracting(source -> source.kind())
+                .containsExactly("SUBSTITUTION_GUIDE");
+        assertThat(response.candidates().get(1).contextSources()).isEmpty();
+        var constrained = service.resolvePhotoSubstitutions(new PhotoSubstitutionRequest(
+                "Lemon", "", List.of("Lemon"), List.of("peanuts"), List.of()));
+        assertThat(constrained.status()).isEqualTo("constraint_evidence_incomplete");
+        assertThat(constrained.candidates()).isEmpty();
+    }
+
+    @Test
+    void riceExamplesRequireExactRelationsAndDiscloseTheirLimitedUse() {
+        var rice = KnowledgeIngredient.builder().canonicalName("rice").name("Rice")
+                .category("grain").commonUnits(List.of("cup", "g", "oz")).allergenFlags(List.of())
+                .substitutions(List.of(
+                        KnowledgeIngredient.Substitution.builder().alternative("cauliflower rice")
+                                .context("low-carb alternative").ratio(1.0).build(),
+                        KnowledgeIngredient.Substitution.builder().alternative("quinoa")
+                                .context("higher protein, similar cooking method").ratio(1.0).build())).build();
+        var cauliflower = rice.getSubstitutions().get(0);
+        var quinoa = rice.getSubstitutions().get(1);
+        assertThat(PhotoSubstitutionContextSources.forRelation(rice, cauliflower)).extracting(source -> source.url())
+                .containsExactly("https://extension.oregonstate.edu/imported-publication/sauteed-cauliflower-rice");
+        assertThat(PhotoSubstitutionContextSources.forRelation(rice, quinoa)).extracting(source -> source.url())
+                .containsExactly("https://nutritionsource.hsph.harvard.edu/food-features/quinoa/");
+        cauliflower.setContext("raw grain");
+        quinoa.setRatio(2.0);
+        assertThat(PhotoSubstitutionContextSources.forRelation(rice, cauliflower)).isEmpty();
+        assertThat(PhotoSubstitutionContextSources.forRelation(rice, quinoa)).isEmpty();
     }
 }

@@ -1,0 +1,409 @@
+{
+  "recordedUtc": "2026-12-26T10:00:39.600Z",
+  "scope": "Local production candidates, real YOLO and backend, synthetic issuer. Private vision is disabled; not deployed-web evidence.",
+  "revisions": {
+    "ai": "6208d148f732419b2f6bde0d24bbe1c94b2f5498",
+    "backend": "9d536ab1e9f5c1414e175f7c883a0dd26b57a5f4",
+    "frontend": "6fcc70f8458586495807949bbae6f6ef9bcbf878"
+  },
+  "images": {
+    "frontend": "sha256:517a37d12cc7b55773d8c100c69d9c0305bf3a87f94f269961382920fedd3fef",
+    "ai": "sha256:fb222760769b1a7cd8de0e737897500570c76418e7dc2520a16b9d2c2d7fe070",
+    "backendBase": "sha256:0c9d285b83bd627d9da2e8c35642499a9a305adcea693b705d858a670dbed8c6",
+    "backendJarSha256": "d51e2103b86f5aba9a2f70186f5a12a46d9eada26091a7aa21a83757108a7094"
+  },
+  "cases": [
+    {
+      "id": "historical-chicken",
+      "label": "chicken",
+      "scenario": "suggestion",
+      "failures": [],
+      "imageSha256": "3e3f24ceca72845b2501684438fe402ef6f46283495085d0f4ec0499e3ec05a5",
+      "detectionHttp": 200,
+      "methods": [
+        {
+          "name": "chicken",
+          "method": "yolo",
+          "matchingYoloBox": true
+        }
+      ],
+      "graphBeforeConfirm": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "candidates": [
+        {
+          "alternative": "tofu",
+          "resolved": true,
+          "usableSources": 1
+        },
+        {
+          "alternative": "turkey",
+          "resolved": true,
+          "usableSources": 1
+        }
+      ],
+      "sourceInViewport": true,
+      "timingMs": {
+        "scanToReady": 2517,
+        "confirmationWait": 44,
+        "confirmToVisible": 192,
+        "machineTotal": 2709
+      },
+      "unconfirmCleared": true,
+      "passed": true
+    },
+    {
+      "id": "historical-rice",
+      "label": "rice",
+      "scenario": "suggestion",
+      "failures": [
+        "No matching YOLO box"
+      ],
+      "imageSha256": "b4abba8be1e833a233ea9ee7e6340fdf5447510de2da477202a9090bbbfb323c",
+      "detectionHttp": 200,
+      "methods": [
+        {
+          "name": "rice",
+          "method": "grain_evidence",
+          "matchingYoloBox": false
+        }
+      ],
+      "graphBeforeConfirm": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "candidates": [
+        {
+          "alternative": "cauliflower rice",
+          "resolved": true,
+          "usableSources": 1
+        },
+        {
+          "alternative": "quinoa",
+          "resolved": true,
+          "usableSources": 1
+        }
+      ],
+      "sourceInViewport": true,
+      "timingMs": {
+        "scanToReady": 928,
+        "confirmationWait": 46,
+        "confirmToVisible": 147,
+        "machineTotal": 1075
+      },
+      "unconfirmCleared": true,
+      "passed": false
+    },
+    {
+      "id": "historical-lemon",
+      "label": "lemon",
+      "scenario": "suggestion",
+      "failures": [],
+      "imageSha256": "96db18d709412be732c6b8d815ccddc5feb554ece27a4b9aa7f4e47c2809a751",
+      "detectionHttp": 200,
+      "methods": [
+        {
+          "name": "lemon",
+          "method": "yolo",
+          "matchingYoloBox": true
+        }
+      ],
+      "graphBeforeConfirm": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "candidates": [
+        {
+          "alternative": "Lime",
+          "resolved": true,
+          "usableSources": 1
+        },
+        {
+          "alternative": "Rice vinegar",
+          "resolved": true,
+          "usableSources": 0
+        }
+      ],
+      "sourceInViewport": true,
+      "timingMs": {
+        "scanToReady": 577,
+        "confirmationWait": 43,
+        "confirmToVisible": 110,
+        "machineTotal": 687
+      },
+      "unconfirmCleared": true,
+      "passed": true
+    },
+    {
+      "id": "existing-bell-pepper",
+      "label": "bell pepper",
+      "scenario": "suggestion",
+      "failures": [],
+      "imageSha256": "c92b6ac18b7b6b569edd9de71d9bd896627c1d627faca45953fca459a441de35",
+      "detectionHttp": 200,
+      "methods": [
+        {
+          "name": "bell pepper",
+          "method": "yolo",
+          "matchingYoloBox": true
+        },
+        {
+          "name": "bell pepper",
+          "method": "yolo",
+          "matchingYoloBox": true
+        },
+        {
+          "name": "bell pepper",
+          "method": "yolo",
+          "matchingYoloBox": true
+        },
+        {
+          "name": "bell pepper",
+          "method": "yolo",
+          "matchingYoloBox": true
+        },
+        {
+          "name": "bell pepper",
+          "method": "yolo",
+          "matchingYoloBox": true
+        }
+      ],
+      "graphBeforeConfirm": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "candidates": [
+        {
+          "alternative": "Poblano pepper",
+          "resolved": true,
+          "usableSources": 1
+        }
+      ],
+      "sourceInViewport": true,
+      "timingMs": {
+        "scanToReady": 611,
+        "confirmationWait": 52,
+        "confirmToVisible": 93,
+        "machineTotal": 704
+      },
+      "unconfirmCleared": true,
+      "passed": true
+    },
+    {
+      "id": "existing-egg",
+      "label": "egg",
+      "scenario": "suggestion",
+      "failures": [],
+      "imageSha256": "d8b320fce416d490db6b156fd319a312a24db63acd95719b2664aa0fb2fc915c",
+      "detectionHttp": 200,
+      "methods": [
+        {
+          "name": "egg",
+          "method": "yolo",
+          "matchingYoloBox": true
+        },
+        {
+          "name": "egg",
+          "method": "yolo",
+          "matchingYoloBox": true
+        },
+        {
+          "name": "egg",
+          "method": "yolo",
+          "matchingYoloBox": true
+        },
+        {
+          "name": "egg",
+          "method": "yolo",
+          "matchingYoloBox": true
+        },
+        {
+          "name": "egg",
+          "method": "yolo",
+          "matchingYoloBox": true
+        },
+        {
+          "name": "egg",
+          "method": "yolo",
+          "matchingYoloBox": true
+        },
+        {
+          "name": "egg",
+          "method": "yolo",
+          "matchingYoloBox": true
+        },
+        {
+          "name": "egg",
+          "method": "yolo",
+          "matchingYoloBox": true
+        },
+        {
+          "name": "egg",
+          "method": "yolo",
+          "matchingYoloBox": true
+        },
+        {
+          "name": "egg",
+          "method": "yolo",
+          "matchingYoloBox": true
+        },
+        {
+          "name": "egg",
+          "method": "yolo",
+          "matchingYoloBox": true
+        },
+        {
+          "name": "egg",
+          "method": "yolo",
+          "matchingYoloBox": true
+        },
+        {
+          "name": "egg",
+          "method": "yolo",
+          "matchingYoloBox": true
+        },
+        {
+          "name": "onion",
+          "method": "yolo",
+          "matchingYoloBox": true
+        },
+        {
+          "name": "egg",
+          "method": "yolo",
+          "matchingYoloBox": true
+        }
+      ],
+      "graphBeforeConfirm": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "candidates": [
+        {
+          "alternative": "Flax egg (1 tbsp ground flax + 3 tbsp water)",
+          "resolved": true,
+          "usableSources": 1
+        },
+        {
+          "alternative": "Aquafaba (3 tbsp)",
+          "resolved": true,
+          "usableSources": 1
+        }
+      ],
+      "sourceInViewport": true,
+      "timingMs": {
+        "scanToReady": 589,
+        "confirmationWait": 44,
+        "confirmToVisible": 96,
+        "machineTotal": 685
+      },
+      "unconfirmCleared": true,
+      "passed": true
+    },
+    {
+      "id": "existing-garlic",
+      "label": "garlic",
+      "scenario": "suggestion",
+      "failures": [
+        "Failed at confirm (TimeoutError)"
+      ],
+      "imageSha256": "820a326444ecd67ef205ff2644dbc75d085c0ff6f6f478d6d7a896657179c43c",
+      "detectionHttp": 200,
+      "methods": [
+        {
+          "name": "mushroom",
+          "method": "yolo",
+          "matchingYoloBox": true
+        },
+        {
+          "name": "garlic",
+          "method": "yolo",
+          "matchingYoloBox": true
+        },
+        {
+          "name": "garlic",
+          "method": "yolo",
+          "matchingYoloBox": true
+        }
+      ],
+      "graphBeforeConfirm": 0,
+      "passed": false
+    },
+    {
+      "id": "existing-potato",
+      "label": "potato",
+      "scenario": "suggestion",
+      "failures": [],
+      "imageSha256": "0cbe23b393ed26417f65ee4ae0e587d7dcb2a4f278d833ff9642f5376bddd621",
+      "detectionHttp": 200,
+      "methods": [
+        {
+          "name": "potato",
+          "method": "yolo",
+          "matchingYoloBox": true
+        },
+        {
+          "name": "potato",
+          "method": "yolo",
+          "matchingYoloBox": true
+        }
+      ],
+      "graphBeforeConfirm": 0,
+      "graphHttp": 200,
+      "graphStatus": "recommendations",
+      "candidates": [
+        {
+          "alternative": "sweet potato",
+          "resolved": true,
+          "usableSources": 1
+        }
+      ],
+      "sourceInViewport": true,
+      "timingMs": {
+        "scanToReady": 630,
+        "confirmationWait": 36,
+        "confirmToVisible": 78,
+        "machineTotal": 707
+      },
+      "unconfirmCleared": true,
+      "passed": true
+    },
+    {
+      "id": "soy-restriction",
+      "label": "chicken",
+      "scenario": "soy",
+      "failures": [],
+      "imageSha256": "3e3f24ceca72845b2501684438fe402ef6f46283495085d0f4ec0499e3ec05a5",
+      "detectionHttp": 200,
+      "methods": [
+        {
+          "name": "chicken",
+          "method": "yolo",
+          "matchingYoloBox": true
+        }
+      ],
+      "graphBeforeConfirm": 0,
+      "graphHttp": 200,
+      "graphStatus": "constraint_evidence_incomplete",
+      "candidates": [],
+      "unconfirmCleared": true,
+      "passed": true
+    },
+    {
+      "id": "unsupported-correction",
+      "label": "chicken",
+      "scenario": "correct-unsupported",
+      "failures": [],
+      "imageSha256": "3e3f24ceca72845b2501684438fe402ef6f46283495085d0f4ec0499e3ec05a5",
+      "detectionHttp": 200,
+      "methods": [
+        {
+          "name": "chicken",
+          "method": "yolo",
+          "matchingYoloBox": true
+        }
+      ],
+      "graphBeforeConfirm": 0,
+      "graphHttp": 200,
+      "graphStatus": "source_not_in_graph",
+      "candidates": [],
+      "unconfirmCleared": true,
+      "passed": true
+    }
+  ]
+}

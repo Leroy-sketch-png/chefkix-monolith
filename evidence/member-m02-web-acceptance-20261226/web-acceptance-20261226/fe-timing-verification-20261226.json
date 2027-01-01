@@ -1,0 +1,29 @@
+{
+  "scope": "Local production build with mocked detector and graph; not deployed web",
+  "sourceCommit": "f5d1ed2c0f2b68331a52cf029ad754e18f3aa7ba",
+  "committedFileSha256": {
+    "src/lib/scan/m02-timing.ts": "4544bf3c27827c6551ae0c387feb061eb4ad03b09076c7121d5726e5ec7e9416",
+    "src/lib/scan/__tests__/m02-timing.test.ts": "43f1923e57f07f3302642d74a666657f2da0e2f44b3b79d6d288650c0508ae5c",
+    "src/components/scan/IngredientScanner.tsx": "0801f2bcaac78b49e919f8a55b55f702595c3d4e02ab7f5f163caa3b6f07ab99",
+    "src/components/scan/PhotoIngredientGraphSubstitution.tsx": "173ad7adfcdf7ee2bf54ccf7b309e7cabd4e4fe6f6ab72ab86aa8a160ec10f7f",
+    "tests/e2e/m02-timing.spec.ts": "55f65af51d0a9d7d2fdacb4ba1cc6d474b2848b42820a4ad0d2f0e7e6cfb2b71"
+  },
+  "jest": {
+    "numPassedTestSuites": 3,
+    "numPassedTests": 23,
+    "numFailedTests": 0
+  },
+  "eslint": "pass",
+  "playwright": {
+    "expected": 4,
+    "unexpected": 0,
+    "skipped": 0
+  },
+  "playwrightProjects": [
+    "desktop-chromium",
+    "mobile-iphone"
+  ],
+  "productionBuild": "passed separately with NEXT_PUBLIC_M02_TIMING_ENABLED=true",
+  "typecheck": "passed separately with tsc --noEmit",
+  "timing": "Separates confirmation wait, graph-open wait and request-to-visible; first visible card only"
+}

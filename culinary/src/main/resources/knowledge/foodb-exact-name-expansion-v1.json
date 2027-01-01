@@ -1,0 +1,4141 @@
+{
+  "version": "1.0.0",
+  "sourceRelease": "FooDB 1.0 JSON 2020-04-07",
+  "sourceFoodSha256": "c8a0bcd193ea37b11f7a2e5ade6306fe27309a4bda2e390924548483ec7c881e",
+  "matchPolicy": "exact_normalized_source_name",
+  "meaning": "Source-record reference only. No synonym, form equivalence, suitability or safety inference.",
+  "entries": [
+    {
+      "name": "abalone",
+      "foodId": "280",
+      "officialName": "Abalone",
+      "publicId": "FOOD00279",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "abalone"
+        }
+      ]
+    },
+    {
+      "name": "acorn",
+      "foodId": "283",
+      "officialName": "Acorn",
+      "publicId": "FOOD00282",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "acorn"
+        }
+      ]
+    },
+    {
+      "name": "acorn squash",
+      "foodId": "1004",
+      "officialName": "Acorn squash",
+      "publicId": "FOOD00972",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "acorn_squash"
+        }
+      ]
+    },
+    {
+      "name": "adzuki bean",
+      "foodId": "198",
+      "officialName": "Adzuki bean",
+      "publicId": "FOOD00198",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "adzuki_bean"
+        }
+      ]
+    },
+    {
+      "name": "agar",
+      "foodId": "285",
+      "officialName": "Agar",
+      "publicId": "FOOD00284",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "agar"
+        }
+      ]
+    },
+    {
+      "name": "agave",
+      "foodId": "577",
+      "officialName": "Agave",
+      "publicId": "FOOD00563",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "agave"
+        }
+      ]
+    },
+    {
+      "name": "albacore tuna",
+      "foodId": "525",
+      "officialName": "Albacore tuna",
+      "publicId": "FOOD00514",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "albacore_tuna"
+        }
+      ]
+    },
+    {
+      "name": "alfalfa",
+      "foodId": "287",
+      "officialName": "Alfalfa",
+      "publicId": "FOOD00286",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "alfalfa"
+        }
+      ]
+    },
+    {
+      "name": "allspice",
+      "foodId": "288",
+      "officialName": "Allspice",
+      "publicId": "FOOD00287",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "allspice"
+        },
+        {
+          "scope": "maintained_recipes_v1",
+          "label": "Allspice"
+        }
+      ]
+    },
+    {
+      "name": "almond",
+      "foodId": "148",
+      "officialName": "Almond",
+      "publicId": "FOOD00148",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "almond"
+        }
+      ]
+    },
+    {
+      "name": "amaranth",
+      "foodId": "289",
+      "officialName": "Amaranth",
+      "publicId": "FOOD00288",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "amaranth"
+        }
+      ]
+    },
+    {
+      "name": "anchovy",
+      "foodId": "580",
+      "officialName": "Anchovy",
+      "publicId": "FOOD00566",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "anchovy"
+        }
+      ]
+    },
+    {
+      "name": "angelica",
+      "foodId": "1",
+      "officialName": "Angelica",
+      "publicId": "FOOD00001",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "angelica"
+        }
+      ]
+    },
+    {
+      "name": "anise",
+      "foodId": "137",
+      "officialName": "Anise",
+      "publicId": "FOOD00137",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "anise"
+        }
+      ]
+    },
+    {
+      "name": "apple",
+      "foodId": "105",
+      "officialName": "Apple",
+      "publicId": "FOOD00105",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "apple"
+        }
+      ]
+    },
+    {
+      "name": "apple cider",
+      "foodId": "629",
+      "officialName": "Apple cider",
+      "publicId": "FOOD00615",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "apple_cider"
+        }
+      ]
+    },
+    {
+      "name": "apricot",
+      "foodId": "144",
+      "officialName": "Apricot",
+      "publicId": "FOOD00144",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "apricot"
+        }
+      ]
+    },
+    {
+      "name": "arrowroot",
+      "foodId": "291",
+      "officialName": "Arrowroot",
+      "publicId": "FOOD00290",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "arrowroot"
+        }
+      ]
+    },
+    {
+      "name": "asian pear",
+      "foodId": "292",
+      "officialName": "Asian pear",
+      "publicId": "FOOD00291",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "asian_pear"
+        }
+      ]
+    },
+    {
+      "name": "asparagus",
+      "foodId": "21",
+      "officialName": "Asparagus",
+      "publicId": "FOOD00021",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "asparagus"
+        }
+      ]
+    },
+    {
+      "name": "avocado",
+      "foodId": "130",
+      "officialName": "Avocado",
+      "publicId": "FOOD00130",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "avocado"
+        },
+        {
+          "scope": "maintained_recipes_v1",
+          "label": "Avocado"
+        }
+      ]
+    },
+    {
+      "name": "baby food",
+      "foodId": "690",
+      "officialName": "Baby food",
+      "publicId": "FOOD00668",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "baby_food"
+        }
+      ]
+    },
+    {
+      "name": "bagel",
+      "foodId": "831",
+      "officialName": "Bagel",
+      "publicId": "FOOD00804",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "bagel"
+        }
+      ]
+    },
+    {
+      "name": "banana",
+      "foodId": "208",
+      "officialName": "Banana",
+      "publicId": "FOOD00208",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "banana"
+        }
+      ]
+    },
+    {
+      "name": "barley",
+      "foodId": "88",
+      "officialName": "Barley",
+      "publicId": "FOOD00088",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "barley"
+        }
+      ]
+    },
+    {
+      "name": "bean",
+      "foodId": "638",
+      "officialName": "Bean",
+      "publicId": "FOOD00621",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "bean"
+        }
+      ]
+    },
+    {
+      "name": "beer",
+      "foodId": "268",
+      "officialName": "Beer",
+      "publicId": "FOOD00268",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "beer"
+        }
+      ]
+    },
+    {
+      "name": "biscuit",
+      "foodId": "275",
+      "officialName": "Biscuit",
+      "publicId": "FOOD00274",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "biscuit"
+        }
+      ]
+    },
+    {
+      "name": "black plum",
+      "foodId": "998",
+      "officialName": "Black plum",
+      "publicId": "FOOD00966",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "black_plum"
+        }
+      ]
+    },
+    {
+      "name": "black raspberry",
+      "foodId": "163",
+      "officialName": "Black raspberry",
+      "publicId": "FOOD00163",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "black_raspberry"
+        }
+      ]
+    },
+    {
+      "name": "black tea",
+      "foodId": "939",
+      "officialName": "Black tea",
+      "publicId": "FOOD00907",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "black_tea"
+        }
+      ]
+    },
+    {
+      "name": "black walnut",
+      "foodId": "93",
+      "officialName": "Black walnut",
+      "publicId": "FOOD00093",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "black_walnut"
+        }
+      ]
+    },
+    {
+      "name": "blackberry",
+      "foodId": "938",
+      "officialName": "Blackberry",
+      "publicId": "FOOD00906",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "blackberry"
+        }
+      ]
+    },
+    {
+      "name": "blue cheese",
+      "foodId": "983",
+      "officialName": "Blue cheese",
+      "publicId": "FOOD00951",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "blue_cheese"
+        }
+      ]
+    },
+    {
+      "name": "blue crab",
+      "foodId": "306",
+      "officialName": "Blue crab",
+      "publicId": "FOOD00303",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "blue_crab"
+        }
+      ]
+    },
+    {
+      "name": "bluefish",
+      "foodId": "309",
+      "officialName": "Bluefish",
+      "publicId": "FOOD00306",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "bluefish"
+        }
+      ]
+    },
+    {
+      "name": "boysenberry",
+      "foodId": "556",
+      "officialName": "Boysenberry",
+      "publicId": "FOOD00542",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "boysenberry"
+        }
+      ]
+    },
+    {
+      "name": "brazil nut",
+      "foodId": "24",
+      "officialName": "Brazil nut",
+      "publicId": "FOOD00024",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "brazil_nut"
+        }
+      ]
+    },
+    {
+      "name": "breadfruit",
+      "foodId": "312",
+      "officialName": "Breadfruit",
+      "publicId": "FOOD00309",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "breadfruit"
+        }
+      ]
+    },
+    {
+      "name": "breakfast cereal",
+      "foodId": "270",
+      "officialName": "Breakfast cereal",
+      "publicId": "FOOD00270",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "breakfast_cereal"
+        }
+      ]
+    },
+    {
+      "name": "broad bean",
+      "foodId": "197",
+      "officialName": "Broad bean",
+      "publicId": "FOOD00197",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "broad_bean"
+        }
+      ]
+    },
+    {
+      "name": "broccoli",
+      "foodId": "34",
+      "officialName": "Broccoli",
+      "publicId": "FOOD00034",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "broccoli"
+        }
+      ]
+    },
+    {
+      "name": "buffalo",
+      "foodId": "316",
+      "officialName": "Buffalo",
+      "publicId": "FOOD00312",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "buffalo"
+        }
+      ]
+    },
+    {
+      "name": "bulgur",
+      "foodId": "766",
+      "officialName": "Bulgur",
+      "publicId": "FOOD00741",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "bulgur"
+        }
+      ]
+    },
+    {
+      "name": "burrito",
+      "foodId": "728",
+      "officialName": "Burrito",
+      "publicId": "FOOD00704",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "burrito"
+        }
+      ]
+    },
+    {
+      "name": "butter substitute",
+      "foodId": "668",
+      "officialName": "Butter substitute",
+      "publicId": "FOOD00649",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "butter_substitute"
+        }
+      ]
+    },
+    {
+      "name": "butternut squash",
+      "foodId": "321",
+      "officialName": "Butternut squash",
+      "publicId": "FOOD00317",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "butternut_squash"
+        }
+      ]
+    },
+    {
+      "name": "cabbage",
+      "foodId": "881",
+      "officialName": "Cabbage",
+      "publicId": "FOOD00851",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "cabbage"
+        },
+        {
+          "scope": "maintained_recipes_v1",
+          "label": "Cabbage"
+        }
+      ]
+    },
+    {
+      "name": "cake",
+      "foodId": "654",
+      "officialName": "Cake",
+      "publicId": "FOOD00636",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "cake"
+        }
+      ]
+    },
+    {
+      "name": "candy bar",
+      "foodId": "870",
+      "officialName": "Candy bar",
+      "publicId": "FOOD00841",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "candy_bar"
+        }
+      ]
+    },
+    {
+      "name": "cannellini bean",
+      "foodId": "1001",
+      "officialName": "Cannellini bean",
+      "publicId": "FOOD00969",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "cannellini_bean"
+        }
+      ]
+    },
+    {
+      "name": "canola oil",
+      "foodId": "954",
+      "officialName": "Canola oil",
+      "publicId": "FOOD00922",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "canola_oil"
+        }
+      ]
+    },
+    {
+      "name": "cardamom",
+      "foodId": "74",
+      "officialName": "Cardamom",
+      "publicId": "FOOD00074",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "cardamom"
+        }
+      ]
+    },
+    {
+      "name": "cardoon",
+      "foodId": "323",
+      "officialName": "Cardoon",
+      "publicId": "FOOD00319",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "cardoon"
+        }
+      ]
+    },
+    {
+      "name": "carrot",
+      "foodId": "245",
+      "officialName": "Carrot",
+      "publicId": "FOOD00245",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "carrot"
+        },
+        {
+          "scope": "maintained_recipes_v1",
+          "label": "Carrot"
+        }
+      ]
+    },
+    {
+      "name": "cashew nut",
+      "foodId": "11",
+      "officialName": "Cashew nut",
+      "publicId": "FOOD00011",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "cashew_nut"
+        }
+      ]
+    },
+    {
+      "name": "cassava",
+      "foodId": "328",
+      "officialName": "Cassava",
+      "publicId": "FOOD00323",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "cassava"
+        }
+      ]
+    },
+    {
+      "name": "catfish",
+      "foodId": "619",
+      "officialName": "Catfish",
+      "publicId": "FOOD00605",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "catfish"
+        }
+      ]
+    },
+    {
+      "name": "cauliflower",
+      "foodId": "31",
+      "officialName": "Cauliflower",
+      "publicId": "FOOD00031",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "cauliflower"
+        }
+      ]
+    },
+    {
+      "name": "celeriac",
+      "foodId": "214",
+      "officialName": "Celeriac",
+      "publicId": "FOOD00214",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "celeriac"
+        }
+      ]
+    },
+    {
+      "name": "cheddar cheese",
+      "foodId": "967",
+      "officialName": "Cheddar Cheese",
+      "publicId": "FOOD00935",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "cheddar_cheese"
+        }
+      ]
+    },
+    {
+      "name": "cheese",
+      "foodId": "631",
+      "officialName": "Cheese",
+      "publicId": "FOOD00617",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "cheese"
+        }
+      ]
+    },
+    {
+      "name": "chervil",
+      "foodId": "332",
+      "officialName": "Chervil",
+      "publicId": "FOOD00327",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "chervil"
+        }
+      ]
+    },
+    {
+      "name": "chestnut",
+      "foodId": "45",
+      "officialName": "Chestnut",
+      "publicId": "FOOD00045",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "chestnut"
+        }
+      ]
+    },
+    {
+      "name": "chickpea",
+      "foodId": "47",
+      "officialName": "Chickpea",
+      "publicId": "FOOD00047",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "chickpea"
+        }
+      ]
+    },
+    {
+      "name": "chinese cabbage",
+      "foodId": "35",
+      "officialName": "Chinese cabbage",
+      "publicId": "FOOD00035",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "chinese_cabbage"
+        }
+      ]
+    },
+    {
+      "name": "chinese mustard",
+      "foodId": "27",
+      "officialName": "Chinese mustard",
+      "publicId": "FOOD00027",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "chinese_mustard"
+        }
+      ]
+    },
+    {
+      "name": "chocolate",
+      "foodId": "709",
+      "officialName": "Chocolate",
+      "publicId": "FOOD00687",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "chocolate"
+        }
+      ]
+    },
+    {
+      "name": "chocolate spread",
+      "foodId": "698",
+      "officialName": "Chocolate spread",
+      "publicId": "FOOD00676",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "chocolate_spread"
+        }
+      ]
+    },
+    {
+      "name": "cinnamon",
+      "foodId": "586",
+      "officialName": "Cinnamon",
+      "publicId": "FOOD00572",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "cinnamon"
+        }
+      ]
+    },
+    {
+      "name": "clam",
+      "foodId": "984",
+      "officialName": "Clam",
+      "publicId": "FOOD00952",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "clam"
+        }
+      ]
+    },
+    {
+      "name": "clementine",
+      "foodId": "991",
+      "officialName": "Clementine",
+      "publicId": "FOOD00959",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "clementine"
+        }
+      ]
+    },
+    {
+      "name": "cocoa butter",
+      "foodId": "706",
+      "officialName": "Cocoa butter",
+      "publicId": "FOOD00684",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "cocoa_butter"
+        }
+      ]
+    },
+    {
+      "name": "cocoa powder",
+      "foodId": "707",
+      "officialName": "Cocoa powder",
+      "publicId": "FOOD00685",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "cocoa_powder"
+        }
+      ]
+    },
+    {
+      "name": "coconut",
+      "foodId": "341",
+      "officialName": "Coconut",
+      "publicId": "FOOD00336",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "coconut"
+        }
+      ]
+    },
+    {
+      "name": "coffee",
+      "foodId": "58",
+      "officialName": "Coffee",
+      "publicId": "FOOD00058",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "coffee"
+        }
+      ]
+    },
+    {
+      "name": "conch",
+      "foodId": "625",
+      "officialName": "Conch",
+      "publicId": "FOOD00611",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "conch"
+        }
+      ]
+    },
+    {
+      "name": "condensed milk",
+      "foodId": "871",
+      "officialName": "Condensed milk",
+      "publicId": "FOOD00842",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "condensed_milk"
+        }
+      ]
+    },
+    {
+      "name": "cooking oil",
+      "foodId": "804",
+      "officialName": "Cooking oil",
+      "publicId": "FOOD00779",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "cooking_oil"
+        }
+      ]
+    },
+    {
+      "name": "corn",
+      "foodId": "205",
+      "officialName": "Corn",
+      "publicId": "FOOD00205",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "corn"
+        }
+      ]
+    },
+    {
+      "name": "corn chip",
+      "foodId": "747",
+      "officialName": "Corn chip",
+      "publicId": "FOOD00722",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "corn_chip"
+        }
+      ]
+    },
+    {
+      "name": "corn oil",
+      "foodId": "976",
+      "officialName": "Corn oil",
+      "publicId": "FOOD00944",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "corn_oil"
+        }
+      ]
+    },
+    {
+      "name": "cornbread",
+      "foodId": "840",
+      "officialName": "Cornbread",
+      "publicId": "FOOD00812",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "cornbread"
+        }
+      ]
+    },
+    {
+      "name": "cottage cheese",
+      "foodId": "982",
+      "officialName": "Cottage cheese",
+      "publicId": "FOOD00950",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "cottage_cheese"
+        }
+      ]
+    },
+    {
+      "name": "couscous",
+      "foodId": "765",
+      "officialName": "Couscous",
+      "publicId": "FOOD00740",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "couscous"
+        }
+      ]
+    },
+    {
+      "name": "crab",
+      "foodId": "587",
+      "officialName": "Crab",
+      "publicId": "FOOD00573",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "crab"
+        }
+      ]
+    },
+    {
+      "name": "cracker",
+      "foodId": "812",
+      "officialName": "Cracker",
+      "publicId": "FOOD00787",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "cracker"
+        }
+      ]
+    },
+    {
+      "name": "crayfish",
+      "foodId": "547",
+      "officialName": "Crayfish",
+      "publicId": "FOOD00534",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "crayfish"
+        }
+      ]
+    },
+    {
+      "name": "cream",
+      "foodId": "669",
+      "officialName": "Cream",
+      "publicId": "FOOD00650",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "cream"
+        },
+        {
+          "scope": "maintained_recipes_v1",
+          "label": "Cream"
+        }
+      ]
+    },
+    {
+      "name": "cubanelle pepper",
+      "foodId": "1003",
+      "officialName": "Cubanelle pepper",
+      "publicId": "FOOD00971",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "cubanelle_pepper"
+        }
+      ]
+    },
+    {
+      "name": "cucumber",
+      "foodId": "65",
+      "officialName": "Cucumber",
+      "publicId": "FOOD00065",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "cucumber"
+        },
+        {
+          "scope": "maintained_recipes_v1",
+          "label": "Cucumber"
+        }
+      ]
+    },
+    {
+      "name": "cumin",
+      "foodId": "67",
+      "officialName": "Cumin",
+      "publicId": "FOOD00067",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "cumin"
+        },
+        {
+          "scope": "maintained_recipes_v1",
+          "label": "Cumin"
+        }
+      ]
+    },
+    {
+      "name": "curry powder",
+      "foodId": "700",
+      "officialName": "Curry powder",
+      "publicId": "FOOD00678",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "curry_powder"
+        }
+      ]
+    },
+    {
+      "name": "cuttlefish",
+      "foodId": "352",
+      "officialName": "Cuttlefish",
+      "publicId": "FOOD00347",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "cuttlefish"
+        }
+      ]
+    },
+    {
+      "name": "daikon radish",
+      "foodId": "261",
+      "officialName": "Daikon radish",
+      "publicId": "FOOD00261",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "daikon_radish"
+        }
+      ]
+    },
+    {
+      "name": "date",
+      "foodId": "135",
+      "officialName": "Date",
+      "publicId": "FOOD00135",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "date"
+        }
+      ]
+    },
+    {
+      "name": "deer",
+      "foodId": "535",
+      "officialName": "Deer",
+      "publicId": "FOOD00524",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "deer"
+        }
+      ]
+    },
+    {
+      "name": "dill",
+      "foodId": "13",
+      "officialName": "Dill",
+      "publicId": "FOOD00013",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "dill"
+        }
+      ]
+    },
+    {
+      "name": "dripping",
+      "foodId": "857",
+      "officialName": "Dripping",
+      "publicId": "FOOD00828",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "dripping"
+        }
+      ]
+    },
+    {
+      "name": "dulce de leche",
+      "foodId": "738",
+      "officialName": "Dulce de leche",
+      "publicId": "FOOD00714",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "dulce_de_leche"
+        }
+      ]
+    },
+    {
+      "name": "dumpling",
+      "foodId": "691",
+      "officialName": "Dumpling",
+      "publicId": "FOOD00669",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "dumpling"
+        }
+      ]
+    },
+    {
+      "name": "dungeness crab",
+      "foodId": "359",
+      "officialName": "Dungeness crab",
+      "publicId": "FOOD00354",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "dungeness_crab"
+        }
+      ]
+    },
+    {
+      "name": "egg substitute",
+      "foodId": "778",
+      "officialName": "Egg substitute",
+      "publicId": "FOOD00753",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "egg_substitute"
+        }
+      ]
+    },
+    {
+      "name": "egg yolk",
+      "foodId": "951",
+      "officialName": "Egg yolk",
+      "publicId": "FOOD00919",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "egg_yolk"
+        }
+      ]
+    },
+    {
+      "name": "eggplant",
+      "foodId": "174",
+      "officialName": "Eggplant",
+      "publicId": "FOOD00174",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "eggplant"
+        },
+        {
+          "scope": "maintained_recipes_v1",
+          "label": "Eggplant"
+        }
+      ]
+    },
+    {
+      "name": "elderberry",
+      "foodId": "363",
+      "officialName": "Elderberry",
+      "publicId": "FOOD00358",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "elderberry"
+        }
+      ]
+    },
+    {
+      "name": "endive",
+      "foodId": "48",
+      "officialName": "Endive",
+      "publicId": "FOOD00048",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "endive"
+        }
+      ]
+    },
+    {
+      "name": "epazote",
+      "foodId": "566",
+      "officialName": "Epazote",
+      "publicId": "FOOD00552",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "epazote"
+        }
+      ]
+    },
+    {
+      "name": "evaporated milk",
+      "foodId": "824",
+      "officialName": "Evaporated milk",
+      "publicId": "FOOD00798",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "evaporated_milk"
+        }
+      ]
+    },
+    {
+      "name": "fennel",
+      "foodId": "82",
+      "officialName": "Fennel",
+      "publicId": "FOOD00082",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "fennel"
+        }
+      ]
+    },
+    {
+      "name": "fig",
+      "foodId": "81",
+      "officialName": "Fig",
+      "publicId": "FOOD00081",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "fig"
+        }
+      ]
+    },
+    {
+      "name": "frozen yogurt",
+      "foodId": "854",
+      "officialName": "Frozen yogurt",
+      "publicId": "FOOD00825",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "frozen_yogurt"
+        }
+      ]
+    },
+    {
+      "name": "fruit juice",
+      "foodId": "788",
+      "officialName": "Fruit juice",
+      "publicId": "FOOD00763",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "fruit_juice"
+        }
+      ]
+    },
+    {
+      "name": "fruit preserve",
+      "foodId": "681",
+      "officialName": "Fruit preserve",
+      "publicId": "FOOD00660",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "fruit_preserve"
+        }
+      ]
+    },
+    {
+      "name": "fruit salad",
+      "foodId": "791",
+      "officialName": "Fruit salad",
+      "publicId": "FOOD00766",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "fruit_salad"
+        }
+      ]
+    },
+    {
+      "name": "fudge",
+      "foodId": "869",
+      "officialName": "Fudge",
+      "publicId": "FOOD00840",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "fudge"
+        }
+      ]
+    },
+    {
+      "name": "gelatin",
+      "foodId": "684",
+      "officialName": "Gelatin",
+      "publicId": "FOOD00663",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "gelatin"
+        }
+      ]
+    },
+    {
+      "name": "gin",
+      "foodId": "642",
+      "officialName": "Gin",
+      "publicId": "FOOD00625",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "gin"
+        }
+      ]
+    },
+    {
+      "name": "gooseberry",
+      "foodId": "157",
+      "officialName": "Gooseberry",
+      "publicId": "FOOD00157",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "gooseberry"
+        }
+      ]
+    },
+    {
+      "name": "grape",
+      "foodId": "374",
+      "officialName": "Grape",
+      "publicId": "FOOD00369",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "grape"
+        }
+      ]
+    },
+    {
+      "name": "grapefruit",
+      "foodId": "256",
+      "officialName": "Grapefruit",
+      "publicId": "FOOD00256",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "grapefruit"
+        }
+      ]
+    },
+    {
+      "name": "grapeseed oil",
+      "foodId": "978",
+      "officialName": "Grapeseed oil",
+      "publicId": "FOOD00946",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "grapeseed_oil"
+        }
+      ]
+    },
+    {
+      "name": "greek feta cheese",
+      "foodId": "988",
+      "officialName": "Greek feta cheese",
+      "publicId": "FOOD00956",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "greek_feta_cheese"
+        }
+      ]
+    },
+    {
+      "name": "green apple",
+      "foodId": "992",
+      "officialName": "Green apple",
+      "publicId": "FOOD00960",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "green_apple"
+        }
+      ]
+    },
+    {
+      "name": "green bean",
+      "foodId": "915",
+      "officialName": "Green bean",
+      "publicId": "FOOD00883",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "green_bean"
+        }
+      ]
+    },
+    {
+      "name": "green bell pepper",
+      "foodId": "909",
+      "officialName": "Green bell pepper",
+      "publicId": "FOOD00877",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "green_bell_pepper"
+        }
+      ]
+    },
+    {
+      "name": "green cabbage",
+      "foodId": "999",
+      "officialName": "Green cabbage",
+      "publicId": "FOOD00967",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "green_cabbage"
+        }
+      ]
+    },
+    {
+      "name": "green grape",
+      "foodId": "996",
+      "officialName": "Green grape",
+      "publicId": "FOOD00964",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "green_grape"
+        }
+      ]
+    },
+    {
+      "name": "green lentil",
+      "foodId": "1002",
+      "officialName": "Green lentil",
+      "publicId": "FOOD00970",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "green_lentil"
+        }
+      ]
+    },
+    {
+      "name": "green onion",
+      "foodId": "995",
+      "officialName": "Green onion",
+      "publicId": "FOOD00963",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "green_onion"
+        },
+        {
+          "scope": "maintained_recipes_v1",
+          "label": "Green onion"
+        }
+      ]
+    },
+    {
+      "name": "green tea",
+      "foodId": "940",
+      "officialName": "Green tea",
+      "publicId": "FOOD00908",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "green_tea"
+        }
+      ]
+    },
+    {
+      "name": "green zucchini",
+      "foodId": "907",
+      "officialName": "Green zucchini",
+      "publicId": "FOOD00875",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "green_zucchini"
+        }
+      ]
+    },
+    {
+      "name": "grouper",
+      "foodId": "377",
+      "officialName": "Grouper",
+      "publicId": "FOOD00372",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "grouper"
+        }
+      ]
+    },
+    {
+      "name": "guava",
+      "foodId": "150",
+      "officialName": "Guava",
+      "publicId": "FOOD00150",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "guava"
+        }
+      ]
+    },
+    {
+      "name": "haddock",
+      "foodId": "379",
+      "officialName": "Haddock",
+      "publicId": "FOOD00374",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "haddock"
+        }
+      ]
+    },
+    {
+      "name": "hamburger",
+      "foodId": "729",
+      "officialName": "Hamburger",
+      "publicId": "FOOD00705",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "hamburger"
+        }
+      ]
+    },
+    {
+      "name": "hazelnut",
+      "foodId": "381",
+      "officialName": "Hazelnut",
+      "publicId": "FOOD00376",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "hazelnut"
+        }
+      ]
+    },
+    {
+      "name": "horseradish",
+      "foodId": "18",
+      "officialName": "Horseradish",
+      "publicId": "FOOD00018",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "horseradish"
+        }
+      ]
+    },
+    {
+      "name": "hot dog",
+      "foodId": "775",
+      "officialName": "Hot dog",
+      "publicId": "FOOD00750",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "hot_dog"
+        }
+      ]
+    },
+    {
+      "name": "hummus",
+      "foodId": "874",
+      "officialName": "Hummus",
+      "publicId": "FOOD00845",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "hummus"
+        }
+      ]
+    },
+    {
+      "name": "ice cream",
+      "foodId": "641",
+      "officialName": "Ice cream",
+      "publicId": "FOOD00624",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "ice_cream"
+        }
+      ]
+    },
+    {
+      "name": "ice cream cone",
+      "foodId": "810",
+      "officialName": "Ice cream cone",
+      "publicId": "FOOD00785",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "ice_cream_cone"
+        }
+      ]
+    },
+    {
+      "name": "iceberg lettuce",
+      "foodId": "1005",
+      "officialName": "Iceberg lettuce",
+      "publicId": "FOOD00973",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "iceberg_lettuce"
+        }
+      ]
+    },
+    {
+      "name": "icing",
+      "foodId": "724",
+      "officialName": "Icing",
+      "publicId": "FOOD00700",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "icing"
+        }
+      ]
+    },
+    {
+      "name": "irish moss",
+      "foodId": "387",
+      "officialName": "Irish moss",
+      "publicId": "FOOD00382",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "irish_moss"
+        }
+      ]
+    },
+    {
+      "name": "jackfruit",
+      "foodId": "389",
+      "officialName": "Jackfruit",
+      "publicId": "FOOD00384",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "jackfruit"
+        }
+      ]
+    },
+    {
+      "name": "jalapeno pepper",
+      "foodId": "987",
+      "officialName": "Jalapeno pepper",
+      "publicId": "FOOD00955",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "jalapeno_pepper"
+        }
+      ]
+    },
+    {
+      "name": "jerusalem artichoke",
+      "foodId": "392",
+      "officialName": "Jerusalem artichoke",
+      "publicId": "FOOD00387",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "jerusalem_artichoke"
+        }
+      ]
+    },
+    {
+      "name": "jicama",
+      "foodId": "520",
+      "officialName": "Jicama",
+      "publicId": "FOOD00509",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "jicama"
+        }
+      ]
+    },
+    {
+      "name": "kale",
+      "foodId": "395",
+      "officialName": "Kale",
+      "publicId": "FOOD00390",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "kale"
+        },
+        {
+          "scope": "maintained_recipes_v1",
+          "label": "Kale"
+        }
+      ]
+    },
+    {
+      "name": "kefir",
+      "foodId": "713",
+      "officialName": "Kefir",
+      "publicId": "FOOD00691",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "kefir"
+        }
+      ]
+    },
+    {
+      "name": "kelp",
+      "foodId": "396",
+      "officialName": "Kelp",
+      "publicId": "FOOD00391",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "kelp"
+        }
+      ]
+    },
+    {
+      "name": "kiwi",
+      "foodId": "4",
+      "officialName": "Kiwi",
+      "publicId": "FOOD00004",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "kiwi"
+        }
+      ]
+    },
+    {
+      "name": "kohlrabi",
+      "foodId": "33",
+      "officialName": "Kohlrabi",
+      "publicId": "FOOD00033",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "kohlrabi"
+        }
+      ]
+    },
+    {
+      "name": "kombu",
+      "foodId": "616",
+      "officialName": "Kombu",
+      "publicId": "FOOD00602",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "kombu"
+        }
+      ]
+    },
+    {
+      "name": "kumquat",
+      "foodId": "398",
+      "officialName": "Kumquat",
+      "publicId": "FOOD00393",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "kumquat"
+        }
+      ]
+    },
+    {
+      "name": "lard",
+      "foodId": "703",
+      "officialName": "Lard",
+      "publicId": "FOOD00681",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "lard"
+        },
+        {
+          "scope": "maintained_recipes_v1",
+          "label": "Lard"
+        }
+      ]
+    },
+    {
+      "name": "leek",
+      "foodId": "7",
+      "officialName": "Leek",
+      "publicId": "FOOD00007",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "leek"
+        }
+      ]
+    },
+    {
+      "name": "lemon balm",
+      "foodId": "108",
+      "officialName": "Lemon balm",
+      "publicId": "FOOD00108",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "lemon_balm"
+        }
+      ]
+    },
+    {
+      "name": "lemon thyme",
+      "foodId": "238",
+      "officialName": "Lemon thyme",
+      "publicId": "FOOD00238",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "lemon_thyme"
+        }
+      ]
+    },
+    {
+      "name": "lemon verbena",
+      "foodId": "10",
+      "officialName": "Lemon verbena",
+      "publicId": "FOOD00010",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "lemon_verbena"
+        }
+      ]
+    },
+    {
+      "name": "lettuce",
+      "foodId": "95",
+      "officialName": "Lettuce",
+      "publicId": "FOOD00095",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "lettuce"
+        }
+      ]
+    },
+    {
+      "name": "lima bean",
+      "foodId": "133",
+      "officialName": "Lima bean",
+      "publicId": "FOOD00133",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "lima_bean"
+        }
+      ]
+    },
+    {
+      "name": "lingonberry",
+      "foodId": "194",
+      "officialName": "Lingonberry",
+      "publicId": "FOOD00194",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "lingonberry"
+        }
+      ]
+    },
+    {
+      "name": "liquor",
+      "foodId": "630",
+      "officialName": "Liquor",
+      "publicId": "FOOD00616",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "liquor"
+        }
+      ]
+    },
+    {
+      "name": "lovage",
+      "foodId": "100",
+      "officialName": "Lovage",
+      "publicId": "FOOD00100",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "lovage"
+        }
+      ]
+    },
+    {
+      "name": "macadamia nut",
+      "foodId": "536",
+      "officialName": "Macadamia nut",
+      "publicId": "FOOD00525",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "macadamia_nut"
+        }
+      ]
+    },
+    {
+      "name": "madeira wine",
+      "foodId": "650",
+      "officialName": "Madeira wine",
+      "publicId": "FOOD00633",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "madeira_wine"
+        }
+      ]
+    },
+    {
+      "name": "mango",
+      "foodId": "106",
+      "officialName": "Mango",
+      "publicId": "FOOD00106",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "mango"
+        }
+      ]
+    },
+    {
+      "name": "margarine",
+      "foodId": "872",
+      "officialName": "Margarine",
+      "publicId": "FOOD00843",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "margarine"
+        }
+      ]
+    },
+    {
+      "name": "marshmallow",
+      "foodId": "683",
+      "officialName": "Marshmallow",
+      "publicId": "FOOD00662",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "marshmallow"
+        }
+      ]
+    },
+    {
+      "name": "marzipan",
+      "foodId": "663",
+      "officialName": "Marzipan",
+      "publicId": "FOOD00644",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "marzipan"
+        }
+      ]
+    },
+    {
+      "name": "meatball",
+      "foodId": "672",
+      "officialName": "Meatball",
+      "publicId": "FOOD00653",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "meatball"
+        }
+      ]
+    },
+    {
+      "name": "meatloaf",
+      "foodId": "762",
+      "officialName": "Meatloaf",
+      "publicId": "FOOD00737",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "meatloaf"
+        }
+      ]
+    },
+    {
+      "name": "meringue",
+      "foodId": "702",
+      "officialName": "Meringue",
+      "publicId": "FOOD00680",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "meringue"
+        }
+      ]
+    },
+    {
+      "name": "mexican oregano",
+      "foodId": "102",
+      "officialName": "Mexican oregano",
+      "publicId": "FOOD00102",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "mexican_oregano"
+        }
+      ]
+    },
+    {
+      "name": "millet",
+      "foodId": "126",
+      "officialName": "Millet",
+      "publicId": "FOOD00126",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "millet"
+        }
+      ]
+    },
+    {
+      "name": "miso",
+      "foodId": "717",
+      "officialName": "Miso",
+      "publicId": "FOOD00695",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "miso"
+        }
+      ]
+    },
+    {
+      "name": "molasses",
+      "foodId": "811",
+      "officialName": "Molasses",
+      "publicId": "FOOD00786",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "molasses"
+        }
+      ]
+    },
+    {
+      "name": "monterey jack cheese",
+      "foodId": "980",
+      "officialName": "Monterey Jack cheese",
+      "publicId": "FOOD00948",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "monterey_jack_cheese"
+        }
+      ]
+    },
+    {
+      "name": "mozzarella cheese",
+      "foodId": "965",
+      "officialName": "Mozzarella cheese",
+      "publicId": "FOOD00933",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "mozzarella_cheese"
+        }
+      ]
+    },
+    {
+      "name": "mulberry",
+      "foodId": "116",
+      "officialName": "Mulberry",
+      "publicId": "FOOD00116",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "mulberry"
+        }
+      ]
+    },
+    {
+      "name": "multigrain bread",
+      "foodId": "842",
+      "officialName": "Multigrain bread",
+      "publicId": "FOOD00814",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "multigrain_bread"
+        }
+      ]
+    },
+    {
+      "name": "mung bean",
+      "foodId": "200",
+      "officialName": "Mung bean",
+      "publicId": "FOOD00200",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "mung_bean"
+        }
+      ]
+    },
+    {
+      "name": "mushrooms",
+      "foodId": "883",
+      "officialName": "Mushrooms",
+      "publicId": "FOOD00853",
+      "origins": [
+        {
+          "scope": "local_v1",
+          "label": "Mushrooms"
+        },
+        {
+          "scope": "maintained_recipes_v1",
+          "label": "Mushrooms"
+        }
+      ]
+    },
+    {
+      "name": "mustard",
+      "foodId": "673",
+      "officialName": "Mustard",
+      "publicId": "FOOD00654",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "mustard"
+        }
+      ]
+    },
+    {
+      "name": "napa cabbage",
+      "foodId": "253",
+      "officialName": "Napa cabbage",
+      "publicId": "FOOD00253",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "napa_cabbage"
+        },
+        {
+          "scope": "maintained_recipes_v1",
+          "label": "Napa cabbage"
+        }
+      ]
+    },
+    {
+      "name": "nectarine",
+      "foodId": "229",
+      "officialName": "Nectarine",
+      "publicId": "FOOD00229",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "nectarine"
+        }
+      ]
+    },
+    {
+      "name": "nutmeg",
+      "foodId": "118",
+      "officialName": "Nutmeg",
+      "publicId": "FOOD00118",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "nutmeg"
+        },
+        {
+          "scope": "maintained_recipes_v1",
+          "label": "Nutmeg"
+        }
+      ]
+    },
+    {
+      "name": "oat",
+      "foodId": "22",
+      "officialName": "Oat",
+      "publicId": "FOOD00022",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "oat"
+        }
+      ]
+    },
+    {
+      "name": "okra",
+      "foodId": "427",
+      "officialName": "Okra",
+      "publicId": "FOOD00420",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "okra"
+        }
+      ]
+    },
+    {
+      "name": "olive",
+      "foodId": "121",
+      "officialName": "Olive",
+      "publicId": "FOOD00121",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "olive"
+        }
+      ]
+    },
+    {
+      "name": "orange bell pepper",
+      "foodId": "911",
+      "officialName": "Orange bell pepper",
+      "publicId": "FOOD00879",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "orange_bell_pepper"
+        }
+      ]
+    },
+    {
+      "name": "orange roughy",
+      "foodId": "458",
+      "officialName": "Orange roughy",
+      "publicId": "FOOD00448",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "orange_roughy"
+        }
+      ]
+    },
+    {
+      "name": "oyster mushroom",
+      "foodId": "567",
+      "officialName": "Oyster mushroom",
+      "publicId": "FOOD00553",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "oyster_mushroom"
+        }
+      ]
+    },
+    {
+      "name": "pancake",
+      "foodId": "757",
+      "officialName": "Pancake",
+      "publicId": "FOOD00732",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "pancake"
+        }
+      ]
+    },
+    {
+      "name": "papaya",
+      "foodId": "41",
+      "officialName": "Papaya",
+      "publicId": "FOOD00041",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "papaya"
+        }
+      ]
+    },
+    {
+      "name": "parsnip",
+      "foodId": "129",
+      "officialName": "Parsnip",
+      "publicId": "FOOD00129",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "parsnip"
+        }
+      ]
+    },
+    {
+      "name": "passion fruit",
+      "foodId": "128",
+      "officialName": "Passion fruit",
+      "publicId": "FOOD00128",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "passion_fruit"
+        }
+      ]
+    },
+    {
+      "name": "pate",
+      "foodId": "674",
+      "officialName": "Pate",
+      "publicId": "FOOD00655",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "pate"
+        },
+        {
+          "scope": "maintained_recipes_v1",
+          "label": "Pate"
+        }
+      ]
+    },
+    {
+      "name": "peach",
+      "foodId": "149",
+      "officialName": "Peach",
+      "publicId": "FOOD00149",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "peach"
+        }
+      ]
+    },
+    {
+      "name": "peanut",
+      "foodId": "16",
+      "officialName": "Peanut",
+      "publicId": "FOOD00016",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "peanut"
+        }
+      ]
+    },
+    {
+      "name": "peanut oil",
+      "foodId": "974",
+      "officialName": "Peanut oil",
+      "publicId": "FOOD00942",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "peanut_oil"
+        }
+      ]
+    },
+    {
+      "name": "pear",
+      "foodId": "152",
+      "officialName": "Pear",
+      "publicId": "FOOD00152",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "pear"
+        }
+      ]
+    },
+    {
+      "name": "pecan nut",
+      "foodId": "44",
+      "officialName": "Pecan nut",
+      "publicId": "FOOD00044",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "pecan_nut"
+        }
+      ]
+    },
+    {
+      "name": "pectin",
+      "foodId": "758",
+      "officialName": "Pectin",
+      "publicId": "FOOD00733",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "pectin"
+        }
+      ]
+    },
+    {
+      "name": "peppermint",
+      "foodId": "113",
+      "officialName": "Peppermint",
+      "publicId": "FOOD00113",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "peppermint"
+        }
+      ]
+    },
+    {
+      "name": "persimmon",
+      "foodId": "608",
+      "officialName": "Persimmon",
+      "publicId": "FOOD00594",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "persimmon"
+        }
+      ]
+    },
+    {
+      "name": "pheasant",
+      "foodId": "438",
+      "officialName": "Pheasant",
+      "publicId": "FOOD00430",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "pheasant"
+        }
+      ]
+    },
+    {
+      "name": "phyllo dough",
+      "foodId": "803",
+      "officialName": "Phyllo dough",
+      "publicId": "FOOD00778",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "phyllo_dough"
+        }
+      ]
+    },
+    {
+      "name": "pie crust",
+      "foodId": "805",
+      "officialName": "Pie crust",
+      "publicId": "FOOD00780",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "pie_crust"
+        }
+      ]
+    },
+    {
+      "name": "pie filling",
+      "foodId": "806",
+      "officialName": "Pie filling",
+      "publicId": "FOOD00781",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "pie_filling"
+        }
+      ]
+    },
+    {
+      "name": "pigeon pea",
+      "foodId": "37",
+      "officialName": "Pigeon pea",
+      "publicId": "FOOD00037",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "pigeon_pea"
+        }
+      ]
+    },
+    {
+      "name": "pine nut",
+      "foodId": "138",
+      "officialName": "Pine nut",
+      "publicId": "FOOD00138",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "pine_nut"
+        }
+      ]
+    },
+    {
+      "name": "pineapple",
+      "foodId": "12",
+      "officialName": "Pineapple",
+      "publicId": "FOOD00012",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "pineapple"
+        },
+        {
+          "scope": "maintained_recipes_v1",
+          "label": "Pineapple"
+        }
+      ]
+    },
+    {
+      "name": "pink salmon",
+      "foodId": "460",
+      "officialName": "Pink salmon",
+      "publicId": "FOOD00450",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "pink_salmon"
+        }
+      ]
+    },
+    {
+      "name": "pistachio",
+      "foodId": "140",
+      "officialName": "Pistachio",
+      "publicId": "FOOD00140",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "pistachio"
+        }
+      ]
+    },
+    {
+      "name": "pita bread",
+      "foodId": "829",
+      "officialName": "Pita bread",
+      "publicId": "FOOD00802",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "pita_bread"
+        }
+      ]
+    },
+    {
+      "name": "plantain",
+      "foodId": "990",
+      "officialName": "Plantain",
+      "publicId": "FOOD00958",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "plantain"
+        }
+      ]
+    },
+    {
+      "name": "pomegranate",
+      "foodId": "151",
+      "officialName": "Pomegranate",
+      "publicId": "FOOD00151",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "pomegranate"
+        }
+      ]
+    },
+    {
+      "name": "popcorn",
+      "foodId": "744",
+      "officialName": "Popcorn",
+      "publicId": "FOOD00719",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "popcorn"
+        }
+      ]
+    },
+    {
+      "name": "port wine",
+      "foodId": "647",
+      "officialName": "Port wine",
+      "publicId": "FOOD00630",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "port_wine"
+        }
+      ]
+    },
+    {
+      "name": "potato",
+      "foodId": "175",
+      "officialName": "Potato",
+      "publicId": "FOOD00175",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "potato"
+        },
+        {
+          "scope": "maintained_recipes_v1",
+          "label": "Potato"
+        }
+      ]
+    },
+    {
+      "name": "potato bread",
+      "foodId": "839",
+      "officialName": "Potato bread",
+      "publicId": "FOOD00811",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "potato_bread"
+        }
+      ]
+    },
+    {
+      "name": "potato chip",
+      "foodId": "745",
+      "officialName": "Potato chip",
+      "publicId": "FOOD00720",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "potato_chip"
+        }
+      ]
+    },
+    {
+      "name": "prickly pear",
+      "foodId": "449",
+      "officialName": "Prickly pear",
+      "publicId": "FOOD00440",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "prickly_pear"
+        }
+      ]
+    },
+    {
+      "name": "processed cheese",
+      "foodId": "735",
+      "officialName": "Processed cheese",
+      "publicId": "FOOD00711",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "processed_cheese"
+        }
+      ]
+    },
+    {
+      "name": "pudding",
+      "foodId": "759",
+      "officialName": "Pudding",
+      "publicId": "FOOD00734",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "pudding"
+        }
+      ]
+    },
+    {
+      "name": "purslane",
+      "foodId": "142",
+      "officialName": "Purslane",
+      "publicId": "FOOD00142",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "purslane"
+        }
+      ]
+    },
+    {
+      "name": "quail",
+      "foodId": "555",
+      "officialName": "Quail",
+      "publicId": "FOOD00541",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "quail"
+        }
+      ]
+    },
+    {
+      "name": "quince",
+      "foodId": "69",
+      "officialName": "Quince",
+      "publicId": "FOOD00069",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "quince"
+        }
+      ]
+    },
+    {
+      "name": "rabbit",
+      "foodId": "540",
+      "officialName": "Rabbit",
+      "publicId": "FOOD00528",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "rabbit"
+        }
+      ]
+    },
+    {
+      "name": "radish",
+      "foodId": "153",
+      "officialName": "Radish",
+      "publicId": "FOOD00153",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "radish"
+        }
+      ]
+    },
+    {
+      "name": "rainbow trout",
+      "foodId": "454",
+      "officialName": "Rainbow trout",
+      "publicId": "FOOD00444",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "rainbow_trout"
+        }
+      ]
+    },
+    {
+      "name": "raisin bread",
+      "foodId": "845",
+      "officialName": "Raisin bread",
+      "publicId": "FOOD00817",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "raisin_bread"
+        }
+      ]
+    },
+    {
+      "name": "rapeseed oil",
+      "foodId": "945",
+      "officialName": "Rapeseed oil",
+      "publicId": "FOOD00913",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "rapeseed_oil"
+        }
+      ]
+    },
+    {
+      "name": "rapini",
+      "foodId": "314",
+      "officialName": "Rapini",
+      "publicId": "FOOD00311",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "rapini"
+        }
+      ]
+    },
+    {
+      "name": "ravioli",
+      "foodId": "816",
+      "officialName": "Ravioli",
+      "publicId": "FOOD00791",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "ravioli"
+        }
+      ]
+    },
+    {
+      "name": "red bell pepper",
+      "foodId": "912",
+      "officialName": "Red bell pepper",
+      "publicId": "FOOD00880",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "red_bell_pepper"
+        }
+      ]
+    },
+    {
+      "name": "red grape",
+      "foodId": "997",
+      "officialName": "Red grape",
+      "publicId": "FOOD00965",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "red_grape"
+        }
+      ]
+    },
+    {
+      "name": "red raspberry",
+      "foodId": "162",
+      "officialName": "Red raspberry",
+      "publicId": "FOOD00162",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "red_raspberry"
+        }
+      ]
+    },
+    {
+      "name": "red rice",
+      "foodId": "235",
+      "officialName": "Red rice",
+      "publicId": "FOOD00235",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "red_rice"
+        }
+      ]
+    },
+    {
+      "name": "red wine",
+      "foodId": "943",
+      "officialName": "Red wine",
+      "publicId": "FOOD00911",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "red_wine"
+        }
+      ]
+    },
+    {
+      "name": "relish",
+      "foodId": "789",
+      "officialName": "Relish",
+      "publicId": "FOOD00764",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "relish"
+        }
+      ]
+    },
+    {
+      "name": "rice cake",
+      "foodId": "822",
+      "officialName": "Rice cake",
+      "publicId": "FOOD00796",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "rice_cake"
+        }
+      ]
+    },
+    {
+      "name": "romaine lettuce",
+      "foodId": "920",
+      "officialName": "Romaine lettuce",
+      "publicId": "FOOD00888",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "romaine_lettuce"
+        }
+      ]
+    },
+    {
+      "name": "rosemary",
+      "foodId": "159",
+      "officialName": "Rosemary",
+      "publicId": "FOOD00159",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "rosemary"
+        }
+      ]
+    },
+    {
+      "name": "rum",
+      "foodId": "646",
+      "officialName": "Rum",
+      "publicId": "FOOD00629",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "rum"
+        }
+      ]
+    },
+    {
+      "name": "rye bread",
+      "foodId": "837",
+      "officialName": "Rye bread",
+      "publicId": "FOOD00809",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "rye_bread"
+        }
+      ]
+    },
+    {
+      "name": "saffron",
+      "foodId": "63",
+      "officialName": "Saffron",
+      "publicId": "FOOD00063",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "saffron"
+        },
+        {
+          "scope": "maintained_recipes_v1",
+          "label": "Saffron"
+        }
+      ]
+    },
+    {
+      "name": "sake",
+      "foodId": "763",
+      "officialName": "Sake",
+      "publicId": "FOOD00738",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "sake"
+        },
+        {
+          "scope": "maintained_recipes_v1",
+          "label": "Sake"
+        }
+      ]
+    },
+    {
+      "name": "salad dressing",
+      "foodId": "664",
+      "officialName": "Salad dressing",
+      "publicId": "FOOD00645",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "salad_dressing"
+        }
+      ]
+    },
+    {
+      "name": "saskatoon berry",
+      "foodId": "916",
+      "officialName": "Saskatoon berry",
+      "publicId": "FOOD00884",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "saskatoon_berry"
+        }
+      ]
+    },
+    {
+      "name": "sausage",
+      "foodId": "671",
+      "officialName": "Sausage",
+      "publicId": "FOOD00652",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "sausage"
+        }
+      ]
+    },
+    {
+      "name": "savoy cabbage",
+      "foodId": "2",
+      "officialName": "Savoy cabbage",
+      "publicId": "FOOD00002",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "savoy_cabbage"
+        }
+      ]
+    },
+    {
+      "name": "scallop",
+      "foodId": "472",
+      "officialName": "Scallop",
+      "publicId": "FOOD00462",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "scallop"
+        }
+      ]
+    },
+    {
+      "name": "semolina",
+      "foodId": "770",
+      "officialName": "Semolina",
+      "publicId": "FOOD00745",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "semolina"
+        }
+      ]
+    },
+    {
+      "name": "sesame",
+      "foodId": "170",
+      "officialName": "Sesame",
+      "publicId": "FOOD00170",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "sesame"
+        }
+      ]
+    },
+    {
+      "name": "sesame oil",
+      "foodId": "979",
+      "officialName": "Sesame oil",
+      "publicId": "FOOD00947",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "sesame_oil"
+        },
+        {
+          "scope": "maintained_recipes_v1",
+          "label": "Sesame oil"
+        }
+      ]
+    },
+    {
+      "name": "shallot",
+      "foodId": "243",
+      "officialName": "Shallot",
+      "publicId": "FOOD00243",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "shallot"
+        }
+      ]
+    },
+    {
+      "name": "shortening",
+      "foodId": "808",
+      "officialName": "Shortening",
+      "publicId": "FOOD00783",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "shortening"
+        }
+      ]
+    },
+    {
+      "name": "shrimp",
+      "foodId": "546",
+      "officialName": "Shrimp",
+      "publicId": "FOOD00533",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "shrimp"
+        },
+        {
+          "scope": "maintained_recipes_v1",
+          "label": "Shrimp"
+        }
+      ]
+    },
+    {
+      "name": "smelt",
+      "foodId": "530",
+      "officialName": "Smelt",
+      "publicId": "FOOD00519",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "smelt"
+        }
+      ]
+    },
+    {
+      "name": "snail",
+      "foodId": "617",
+      "officialName": "Snail",
+      "publicId": "FOOD00603",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "snail"
+        }
+      ]
+    },
+    {
+      "name": "sockeye salmon",
+      "foodId": "463",
+      "officialName": "Sockeye salmon",
+      "publicId": "FOOD00453",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "sockeye_salmon"
+        }
+      ]
+    },
+    {
+      "name": "sorghum",
+      "foodId": "177",
+      "officialName": "Sorghum",
+      "publicId": "FOOD00177",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "sorghum"
+        }
+      ]
+    },
+    {
+      "name": "sorrel",
+      "foodId": "164",
+      "officialName": "Sorrel",
+      "publicId": "FOOD00164",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "sorrel"
+        }
+      ]
+    },
+    {
+      "name": "soup",
+      "foodId": "692",
+      "officialName": "Soup",
+      "publicId": "FOOD00670",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "soup"
+        }
+      ]
+    },
+    {
+      "name": "sour cherry",
+      "foodId": "146",
+      "officialName": "Sour cherry",
+      "publicId": "FOOD00146",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "sour_cherry"
+        }
+      ]
+    },
+    {
+      "name": "sour cream",
+      "foodId": "985",
+      "officialName": "Sour cream",
+      "publicId": "FOOD00953",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "sour_cream"
+        }
+      ]
+    },
+    {
+      "name": "soy yogurt",
+      "foodId": "792",
+      "officialName": "Soy yogurt",
+      "publicId": "FOOD00767",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "soy_yogurt"
+        }
+      ]
+    },
+    {
+      "name": "soybean oil",
+      "foodId": "946",
+      "officialName": "Soybean oil",
+      "publicId": "FOOD00914",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "soybean_oil"
+        }
+      ]
+    },
+    {
+      "name": "spearmint",
+      "foodId": "112",
+      "officialName": "Spearmint",
+      "publicId": "FOOD00112",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "spearmint"
+        }
+      ]
+    },
+    {
+      "name": "spelt",
+      "foodId": "489",
+      "officialName": "Spelt",
+      "publicId": "FOOD00479",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "spelt"
+        }
+      ]
+    },
+    {
+      "name": "spinach",
+      "foodId": "178",
+      "officialName": "Spinach",
+      "publicId": "FOOD00178",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "spinach"
+        },
+        {
+          "scope": "maintained_recipes_v1",
+          "label": "Spinach"
+        }
+      ]
+    },
+    {
+      "name": "spirulina",
+      "foodId": "490",
+      "officialName": "Spirulina",
+      "publicId": "FOOD00480",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "spirulina"
+        }
+      ]
+    },
+    {
+      "name": "squab",
+      "foodId": "491",
+      "officialName": "Squab",
+      "publicId": "FOOD00481",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "squab"
+        }
+      ]
+    },
+    {
+      "name": "squid",
+      "foodId": "545",
+      "officialName": "Squid",
+      "publicId": "FOOD00532",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "squid"
+        }
+      ]
+    },
+    {
+      "name": "star anise",
+      "foodId": "90",
+      "officialName": "Star anise",
+      "publicId": "FOOD00090",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "star_anise"
+        },
+        {
+          "scope": "maintained_recipes_v1",
+          "label": "Star anise"
+        }
+      ]
+    },
+    {
+      "name": "star fruit",
+      "foodId": "23",
+      "officialName": "Star fruit",
+      "publicId": "FOOD00023",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "star_fruit"
+        }
+      ]
+    },
+    {
+      "name": "strawberry",
+      "foodId": "83",
+      "officialName": "Strawberry",
+      "publicId": "FOOD00083",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "strawberry"
+        }
+      ]
+    },
+    {
+      "name": "striped bass",
+      "foodId": "299",
+      "officialName": "Striped bass",
+      "publicId": "FOOD00298",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "striped_bass"
+        }
+      ]
+    },
+    {
+      "name": "sugar substitute",
+      "foodId": "676",
+      "officialName": "Sugar substitute",
+      "publicId": "FOOD00656",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "sugar_substitute"
+        }
+      ]
+    },
+    {
+      "name": "summer savory",
+      "foodId": "167",
+      "officialName": "Summer savory",
+      "publicId": "FOOD00167",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "summer_savory"
+        }
+      ]
+    },
+    {
+      "name": "sunflower oil",
+      "foodId": "972",
+      "officialName": "Sunflower oil",
+      "publicId": "FOOD00940",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "sunflower_oil"
+        }
+      ]
+    },
+    {
+      "name": "swede",
+      "foodId": "28",
+      "officialName": "Swede",
+      "publicId": "FOOD00028",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "swede"
+        }
+      ]
+    },
+    {
+      "name": "sweet basil",
+      "foodId": "119",
+      "officialName": "Sweet basil",
+      "publicId": "FOOD00119",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "sweet_basil"
+        }
+      ]
+    },
+    {
+      "name": "sweet cherry",
+      "foodId": "145",
+      "officialName": "Sweet cherry",
+      "publicId": "FOOD00145",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "sweet_cherry"
+        }
+      ]
+    },
+    {
+      "name": "sweet marjoram",
+      "foodId": "122",
+      "officialName": "Sweet marjoram",
+      "publicId": "FOOD00122",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "sweet_marjoram"
+        }
+      ]
+    },
+    {
+      "name": "sweet potato",
+      "foodId": "92",
+      "officialName": "Sweet potato",
+      "publicId": "FOOD00092",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "sweet_potato"
+        },
+        {
+          "scope": "maintained_recipes_v1",
+          "label": "Sweet potato"
+        }
+      ]
+    },
+    {
+      "name": "swiss chard",
+      "foodId": "237",
+      "officialName": "Swiss chard",
+      "publicId": "FOOD00237",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "swiss_chard"
+        }
+      ]
+    },
+    {
+      "name": "swiss cheese",
+      "foodId": "981",
+      "officialName": "Swiss cheese",
+      "publicId": "FOOD00949",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "swiss_cheese"
+        }
+      ]
+    },
+    {
+      "name": "swordfish",
+      "foodId": "498",
+      "officialName": "Swordfish",
+      "publicId": "FOOD00487",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "swordfish"
+        }
+      ]
+    },
+    {
+      "name": "syrup",
+      "foodId": "695",
+      "officialName": "Syrup",
+      "publicId": "FOOD00673",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "syrup"
+        }
+      ]
+    },
+    {
+      "name": "taco shell",
+      "foodId": "1023",
+      "officialName": "Taco shell",
+      "publicId": "FOOD00991",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "taco_shell"
+        }
+      ]
+    },
+    {
+      "name": "tamale",
+      "foodId": "820",
+      "officialName": "Tamale",
+      "publicId": "FOOD00795",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "tamale"
+        }
+      ]
+    },
+    {
+      "name": "tarragon",
+      "foodId": "19",
+      "officialName": "Tarragon",
+      "publicId": "FOOD00019",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "tarragon"
+        }
+      ]
+    },
+    {
+      "name": "tea",
+      "foodId": "38",
+      "officialName": "Tea",
+      "publicId": "FOOD00038",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "tea"
+        }
+      ]
+    },
+    {
+      "name": "teff",
+      "foodId": "500",
+      "officialName": "Teff",
+      "publicId": "FOOD00489",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "teff"
+        }
+      ]
+    },
+    {
+      "name": "tortilla",
+      "foodId": "733",
+      "officialName": "Tortilla",
+      "publicId": "FOOD00709",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "tortilla"
+        }
+      ]
+    },
+    {
+      "name": "tortilla chip",
+      "foodId": "746",
+      "officialName": "Tortilla chip",
+      "publicId": "FOOD00721",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "tortilla_chip"
+        }
+      ]
+    },
+    {
+      "name": "tostada",
+      "foodId": "772",
+      "officialName": "Tostada",
+      "publicId": "FOOD00747",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "tostada"
+        }
+      ]
+    },
+    {
+      "name": "trail mix",
+      "foodId": "848",
+      "officialName": "Trail mix",
+      "publicId": "FOOD00819",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "trail_mix"
+        }
+      ]
+    },
+    {
+      "name": "turbot",
+      "foodId": "369",
+      "officialName": "Turbot",
+      "publicId": "FOOD00364",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "turbot"
+        }
+      ]
+    },
+    {
+      "name": "turmeric",
+      "foodId": "68",
+      "officialName": "Turmeric",
+      "publicId": "FOOD00068",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "turmeric"
+        },
+        {
+          "scope": "maintained_recipes_v1",
+          "label": "Turmeric"
+        }
+      ]
+    },
+    {
+      "name": "turnip",
+      "foodId": "36",
+      "officialName": "Turnip",
+      "publicId": "FOOD00036",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "turnip"
+        }
+      ]
+    },
+    {
+      "name": "vanilla",
+      "foodId": "195",
+      "officialName": "Vanilla",
+      "publicId": "FOOD00195",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "vanilla"
+        }
+      ]
+    },
+    {
+      "name": "vegetable juice",
+      "foodId": "851",
+      "officialName": "Vegetable juice",
+      "publicId": "FOOD00822",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "vegetable_juice"
+        }
+      ]
+    },
+    {
+      "name": "veggie burger",
+      "foodId": "794",
+      "officialName": "Veggie burger",
+      "publicId": "FOOD00769",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "veggie_burger"
+        }
+      ]
+    },
+    {
+      "name": "vermouth",
+      "foodId": "648",
+      "officialName": "Vermouth",
+      "publicId": "FOOD00631",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "vermouth"
+        }
+      ]
+    },
+    {
+      "name": "vinegar",
+      "foodId": "645",
+      "officialName": "Vinegar",
+      "publicId": "FOOD00628",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "vinegar"
+        }
+      ]
+    },
+    {
+      "name": "vodka",
+      "foodId": "639",
+      "officialName": "Vodka",
+      "publicId": "FOOD00622",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "vodka"
+        }
+      ]
+    },
+    {
+      "name": "waffle",
+      "foodId": "760",
+      "officialName": "Waffle",
+      "publicId": "FOOD00735",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "waffle"
+        }
+      ]
+    },
+    {
+      "name": "walleye",
+      "foodId": "507",
+      "officialName": "Walleye",
+      "publicId": "FOOD00496",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "walleye"
+        }
+      ]
+    },
+    {
+      "name": "walnut",
+      "foodId": "622",
+      "officialName": "Walnut",
+      "publicId": "FOOD00608",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "walnut"
+        }
+      ]
+    },
+    {
+      "name": "wasabi",
+      "foodId": "509",
+      "officialName": "Wasabi",
+      "publicId": "FOOD00498",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "wasabi"
+        }
+      ]
+    },
+    {
+      "name": "water",
+      "foodId": "685",
+      "officialName": "Water",
+      "publicId": "FOOD00664",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "water"
+        },
+        {
+          "scope": "maintained_recipes_v1",
+          "label": "Water"
+        }
+      ]
+    },
+    {
+      "name": "watercress",
+      "foodId": "158",
+      "officialName": "Watercress",
+      "publicId": "FOOD00158",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "watercress"
+        }
+      ]
+    },
+    {
+      "name": "watermelon",
+      "foodId": "52",
+      "officialName": "Watermelon",
+      "publicId": "FOOD00052",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "watermelon"
+        }
+      ]
+    },
+    {
+      "name": "wheat",
+      "foodId": "575",
+      "officialName": "Wheat",
+      "publicId": "FOOD00561",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "wheat"
+        }
+      ]
+    },
+    {
+      "name": "whey",
+      "foodId": "679",
+      "officialName": "Whey",
+      "publicId": "FOOD00658",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "whey"
+        }
+      ]
+    },
+    {
+      "name": "white bread",
+      "foodId": "1019",
+      "officialName": "White bread",
+      "publicId": "FOOD00987",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "white_bread"
+        }
+      ]
+    },
+    {
+      "name": "white cabbage",
+      "foodId": "919",
+      "officialName": "White cabbage",
+      "publicId": "FOOD00887",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "white_cabbage"
+        }
+      ]
+    },
+    {
+      "name": "white grape juice",
+      "foodId": "960",
+      "officialName": "White grape juice",
+      "publicId": "FOOD00928",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "white_grape_juice"
+        }
+      ]
+    },
+    {
+      "name": "white wine",
+      "foodId": "949",
+      "officialName": "White wine",
+      "publicId": "FOOD00917",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "white_wine"
+        },
+        {
+          "scope": "maintained_recipes_v1",
+          "label": "White wine"
+        }
+      ]
+    },
+    {
+      "name": "whole wheat bread",
+      "foodId": "986",
+      "officialName": "Whole wheat bread",
+      "publicId": "FOOD00954",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "whole_wheat_bread"
+        }
+      ]
+    },
+    {
+      "name": "wild rice",
+      "foodId": "516",
+      "officialName": "Wild rice",
+      "publicId": "FOOD00505",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "wild_rice"
+        }
+      ]
+    },
+    {
+      "name": "winter savory",
+      "foodId": "168",
+      "officialName": "Winter savory",
+      "publicId": "FOOD00168",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "winter_savory"
+        }
+      ]
+    },
+    {
+      "name": "winter squash",
+      "foodId": "284",
+      "officialName": "Winter squash",
+      "publicId": "FOOD00283",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "winter_squash"
+        }
+      ]
+    },
+    {
+      "name": "wonton wrapper",
+      "foodId": "846",
+      "officialName": "Wonton wrapper",
+      "publicId": "FOOD00818",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "wonton_wrapper"
+        }
+      ]
+    },
+    {
+      "name": "yam",
+      "foodId": "519",
+      "officialName": "Yam",
+      "publicId": "FOOD00508",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "yam"
+        }
+      ]
+    },
+    {
+      "name": "yellow bell pepper",
+      "foodId": "910",
+      "officialName": "Yellow bell pepper",
+      "publicId": "FOOD00878",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "yellow_bell_pepper"
+        }
+      ]
+    },
+    {
+      "name": "yellow wax bean",
+      "foodId": "914",
+      "officialName": "Yellow wax bean",
+      "publicId": "FOOD00882",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "yellow_wax_bean"
+        }
+      ]
+    },
+    {
+      "name": "yellow zucchini",
+      "foodId": "908",
+      "officialName": "Yellow zucchini",
+      "publicId": "FOOD00876",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "yellow_zucchini"
+        }
+      ]
+    },
+    {
+      "name": "yogurt",
+      "foodId": "634",
+      "officialName": "Yogurt",
+      "publicId": "FOOD00620",
+      "origins": [
+        {
+          "scope": "native_v4",
+          "label": "yogurt"
+        },
+        {
+          "scope": "maintained_recipes_v1",
+          "label": "Yogurt"
+        }
+      ]
+    }
+  ]
+}

@@ -6,6 +6,7 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.verifyNoInteractions;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.List;
@@ -13,8 +14,26 @@ import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.query.Query;
+import org.springframework.test.util.ReflectionTestUtils;
+import org.springframework.web.client.RestClient;
 
 class SearchControllerTest {
+
+    @Test
+    void editorialVietnameseAliasUsesKeywordSearchWithoutEmbedding() {
+        TypesenseService typesense = mock(TypesenseService.class);
+        MongoTemplate mongo = mock(MongoTemplate.class);
+        RestClient ai = mock(RestClient.class);
+        when(mongo.exists(org.mockito.ArgumentMatchers.any(Query.class), eq("recipes"))).thenReturn(true);
+        when(typesense.searchOrEmpty(eq("recipes"), org.mockito.ArgumentMatchers.any()))
+                .thenReturn(Map.of("found", 0, "hits", List.of()));
+        SearchController controller = new SearchController(typesense, mongo, new ObjectMapper(), "http://ai.test", "");
+        ReflectionTestUtils.setField(controller, "aiRestClient", ai);
+        controller.unifiedSearch("Cà phê sữa đá", "recipes", 10, 1, null, null, null, null, null, null);
+        verify(typesense).searchOrEmpty(eq("recipes"), org.mockito.ArgumentMatchers.any());
+        verifyNoInteractions(ai);
+    }
 
     @Test
     void combinedRecipeSearchAppliesEveryVisibleConstraint() {

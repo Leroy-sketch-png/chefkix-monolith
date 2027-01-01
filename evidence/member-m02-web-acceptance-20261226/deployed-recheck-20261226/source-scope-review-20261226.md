@@ -1,0 +1,5 @@
+# M-02 — rà soát phạm vi nguồn ngày 26/12/2026
+
+Nguồn hợp lệ về cấu trúc chưa đủ để xác nhận khả năng thay thế trong món. Biên bản web có 5/8 thẻ đầu kèm nguồn đúng cấu trúc. Trong đó 3 thẻ chanh → chanh xanh trỏ đến [công thức chanh đóng hộp của Utah State](https://extension.usu.edu/utah/files/recipes-cooking-canning/FruitSaucesSyrups.pdf), phần biến thể chỉ dùng nước cốt và vỏ chanh xanh. Không dùng nguồn này để xác minh cặp quả nguyên. Hai thẻ gà có ví dụ cùng cặp nguyên liệu. Ba thẻ gạo không có nguồn riêng ở bản web đã kiểm tra.
+
+Mã đề xuất giữ các thay đổi ánh xạ mới nhất của LEAD và chỉ gắn nguồn cho hai cạnh gạo đã đối chiếu với [Oregon State Extension](https://extension.oregonstate.edu/imported-publication/sauteed-cauliflower-rice) và [Harvard T.H. Chan](https://nutritionsource.hsph.harvard.edu/food-features/quinoa/). [Đối chiếu gà và gạo](source-verification-20261226.md) ghi phạm vi từng nguồn. Các ví dụ chưa xác nhận tỉ lệ, an toàn dị ứng hay độ phù hợp với món đã chụp. Kết quả trên web sẽ thay đổi sau triển khai và cần kiểm tra lại.

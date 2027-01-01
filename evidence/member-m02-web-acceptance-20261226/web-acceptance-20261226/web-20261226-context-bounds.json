@@ -1,0 +1,18 @@
+{
+  "chicken": {
+    "x": 282.6667,
+    "y": 379.5417,
+    "width": 282.6667,
+    "height": 137.3333,
+    "viewportWidth": 1280,
+    "viewportHeight": 720
+  },
+  "butter": {
+    "height": 261.32293701171875,
+    "viewportHeight": 720,
+    "viewportWidth": 1280,
+    "width": 308,
+    "x": 270,
+    "y": 373.5416870117187
+  }
+}
