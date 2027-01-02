@@ -7,6 +7,7 @@ import java.util.List;
 public class RecoveryDecisionRequest {
     private String operationId;
     private String recipeRevision;
+    private String profileRevision;
     private Integer currentStep;
     private String intent;
     private List<Integer> supplyIndexes;

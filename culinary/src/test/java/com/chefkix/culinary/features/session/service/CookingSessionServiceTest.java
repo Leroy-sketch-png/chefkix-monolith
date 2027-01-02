@@ -2023,6 +2023,67 @@ class CookingSessionServiceTest {
         assertThat(card.getShareUrl()).isEqualTo("https://chefkix.app/recipes/" + recipeId);
     }
 
+    @Test
+    void reviewedSupplyFreeRecoveryVerifiesSourceProfileRoomAndPersistedReplay() {
+        var steps = List.of(
+                "Wash the cucumber, trim the ends and peel it lengthwise into thin ribbons. Place the ribbons in a bowl.",
+                "Whisk the lime juice, sesame oil, honey and salt in a small cup until blended.",
+                "Pour the dressing over the cucumber ribbons, toss gently and divide between two plates. Serve immediately.");
+        var recipe = Recipe.builder().id("6b22661193280c328018af8d").fullIngredientList(List.of(
+                new com.chefkix.culinary.features.recipe.entity.Ingredient("cucumber", "1", "large"),
+                new com.chefkix.culinary.features.recipe.entity.Ingredient("fresh lime juice", "1", "tablespoon"),
+                new com.chefkix.culinary.features.recipe.entity.Ingredient("toasted sesame oil", "1", "teaspoon"),
+                new com.chefkix.culinary.features.recipe.entity.Ingredient("honey", "1", "teaspoon"),
+                new com.chefkix.culinary.features.recipe.entity.Ingredient("salt", "1", "pinch")))
+                .steps(java.util.stream.IntStream.range(0, steps.size()).mapToObj(i -> {
+                    var step = new com.chefkix.culinary.features.recipe.entity.Step();
+                    step.setStepNumber(i + 1);
+                    step.setDescription(steps.get(i));
+                    return step;
+                }).toList()).build();
+        var session = CookingSession.builder().id("s").recipeId(recipe.getId()).userId("owner")
+                .status(SessionStatus.IN_PROGRESS).currentStep(2).completedSteps(List.of(1)).build();
+        var allowed = new ProfileProvider.PantryRestrictions(List.of(), List.of(), List.of("eggs", "cereals_gluten"));
+        when(sessionRepository.findById("s")).thenReturn(Optional.of(session));
+        when(recipeRepository.findById(recipe.getId())).thenReturn(Optional.of(recipe));
+        when(profileProvider.findPantryRestrictions("owner")).thenReturn(Optional.of(allowed));
+        var request = recoveryRequest(recipe);
+        request.setIntent(ReviewedRecoveryTechnique.RE_EMULSIFY);
+        request.setSupplyIndexes(List.of());
+        request.setSupplyQualifiers(List.of());
+        request.setProfileRevision(cookingSessionService.getReviewedRecoveryTechnique("owner", "s").profileRevision());
+        when(profileProvider.findPantryRestrictions("owner")).thenReturn(Optional.empty());
+        assertThrows(AppException.class, () -> cookingSessionService.saveRecoveryDecision("other", "s", request));
+        assertThat(cookingSessionService.getReviewedRecoveryTechnique("owner", "s")).isNull();
+        assertThrows(AppException.class, () -> cookingSessionService.saveRecoveryDecision("owner", "s", request));
+        when(profileProvider.findPantryRestrictions("owner")).thenReturn(Optional.of(allowed));
+        session.setRoomCode("ROOM");
+        assertThrows(AppException.class, () -> cookingSessionService.saveRecoveryDecision("owner", "s", request));
+        session.setRoomCode(null);
+        recipe.getSteps().get(2).setMicroSteps(List.of("Add egg"));
+        assertThrows(AppException.class, () -> cookingSessionService.saveRecoveryDecision("owner", "s", request));
+        recipe.getSteps().get(2).setMicroSteps(null);
+        assertThat(cookingSessionService.getReviewedRecoveryTechnique("owner", "s").futureStep()).isEqualTo(3);
+        var subset = new ProfileProvider.PantryRestrictions(List.of(), List.of(), List.of("eggs"));
+        when(profileProvider.findPantryRestrictions("owner")).thenReturn(Optional.of(subset));
+        assertThat(cookingSessionService.getReviewedRecoveryTechnique("owner", "s")).isNotNull();
+        assertThrows(AppException.class, () -> cookingSessionService.saveRecoveryDecision("owner", "s", request));
+        when(profileProvider.findPantryRestrictions("owner")).thenReturn(Optional.of(allowed));
+        assertThat(cookingSessionService.saveRecoveryDecision("owner", "s", request).getSupplyIndexes()).isEmpty();
+        session.setCurrentStep(3);
+        assertThat(cookingSessionService.getReviewedRecoveryTechnique("owner", "s")).isNotNull();
+        when(profileProvider.findPantryRestrictions("owner")).thenReturn(Optional.of(subset));
+        assertThat(cookingSessionService.getReviewedRecoveryTechnique("owner", "s")).isNull();
+        when(profileProvider.findPantryRestrictions("owner")).thenReturn(Optional.of(
+                new ProfileProvider.PantryRestrictions(List.of(), List.of(), List.of("eggs", "cereals_gluten", "sesame"))));
+        assertThat(cookingSessionService.getReviewedRecoveryTechnique("owner", "s")).isNull();
+        var undo = new RecoveryUndoRequest();
+        undo.setOperationId(java.util.UUID.randomUUID().toString());
+        undo.setExpectedDecisionRevision(1L);
+        cookingSessionService.undoRecoveryDecision("owner", "s", undo);
+        assertThat(session.getRecoveryDecision()).isNull();
+    }
+
     private RecoveryDecisionRequest recoveryRequest(Recipe recipe) {
         RecoveryDecisionRequest request = new RecoveryDecisionRequest();
         request.setOperationId(java.util.UUID.randomUUID().toString());

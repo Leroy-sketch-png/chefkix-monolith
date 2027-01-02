@@ -125,6 +125,13 @@ public class CookingSessionController {
         return ApiResponse.success(sessionService.getBySessionId(sessionId, userId));
     }
 
+    @GetMapping("/{sessionId}/recovery/reviewed-technique")
+    public ResponseEntity<ApiResponse<?>> getReviewedRecoveryTechnique(@PathVariable String sessionId) {
+        String userId = SecurityContextHolder.getContext().getAuthentication().getName();
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore())
+                .body(ApiResponse.success(sessionService.getReviewedRecoveryTechnique(userId, sessionId)));
+    }
+
     @PostMapping("/{sessionId}/recovery")
     public ApiResponse<CookingSession.RecoveryDecision> saveRecoveryDecision(
             @PathVariable String sessionId,

@@ -71,6 +71,38 @@ public class CookingSessionService {
             "liquid_thin", "liquid_thick", "oversalted", "dry_dough", "early_grainy_cream");
     private static final List<String> RECOVERY_QUALIFIERS = List.of("unseasoned", "plain", "exact");
 
+    public ReviewedRecoveryTechnique.Offer getReviewedRecoveryTechnique(String userId, String sessionId) {
+        CookingSession session = sessionRepository.findById(sessionId)
+                .orElseThrow(() -> new AppException(ErrorCode.SESSION_NOT_FOUND));
+        requireRecoveryOwner(session, userId);
+        if (session.getRoomCode() != null) return null;
+        Recipe recipe = recipeRepository.findById(session.getRecipeId())
+                .orElseThrow(() -> new AppException(ErrorCode.RECIPE_NOT_FOUND));
+        return reviewedTechnique(session, recipe, RecoveryRecipe.from(recipe).revision(), userId);
+    }
+
+    private ReviewedRecoveryTechnique.Offer reviewedTechnique(CookingSession session, Recipe recipe,
+            String revision, String userId) {
+        if (session.getRoomCode() != null || session.getCompletedSteps() == null) return null;
+        var offer = ReviewedRecoveryTechnique.verify(recipe, revision,
+                profileProvider.findPantryRestrictions(userId).orElse(null));
+        if (offer == null || session.getCompletedSteps().contains(offer.futureStep())) return null;
+        for (int step = 1; step < offer.currentStep(); step++) {
+            if (!session.getCompletedSteps().contains(step)) return null;
+        }
+        var decision = session.getRecoveryDecision();
+        if (decision == null) {
+            return Objects.equals(session.getCurrentStep(), offer.currentStep()) &&
+                    !session.getCompletedSteps().contains(offer.currentStep()) ? offer : null;
+        }
+        return offer.intent().equals(decision.getIntent()) && offer.recipeRevision().equals(decision.getRecipeRevision()) &&
+                offer.profileRevision().equals(decision.getProfileRevision()) &&
+                Objects.equals(decision.getCurrentStep(), offer.currentStep()) &&
+                Objects.equals(decision.getDecisionRevision(), session.getRecoveryRevision()) &&
+                List.of().equals(decision.getSupplyIndexes()) && List.of().equals(decision.getSupplyQualifiers()) &&
+                List.of(offer.currentStep(), offer.futureStep()).contains(session.getCurrentStep()) ? offer : null;
+    }
+
     @Transactional
     public CookingSession.RecoveryDecision saveRecoveryDecision(
             String userId, String sessionId, RecoveryDecisionRequest request) {
@@ -83,6 +115,12 @@ public class CookingSessionService {
         RecoveryRecipe source = RecoveryRecipe.from(recipe);
         if (!source.revision().equals(request.getRecipeRevision()))
             throw new AppException(ErrorCode.RECIPE_CONCURRENT_UPDATE);
+        if (ReviewedRecoveryTechnique.RE_EMULSIFY.equals(request.getIntent())) {
+            var offer = reviewedTechnique(session, recipe, source.revision(), userId);
+            if (offer == null || !offer.profileRevision().equals(request.getProfileRevision()) ||
+                    !Objects.equals(request.getCurrentStep(), offer.currentStep()))
+                throw new AppException(ErrorCode.INVALID_ACTION);
+        }
         if (request.getSupplyIndexes().stream().anyMatch(i -> i >= source.ingredients().size()
                 || source.ingredients().get(i).isBlank())) throw new AppException(ErrorCode.INVALID_INPUT);
         CookingSession.RecoveryDecision existing = session.getRecoveryDecision();
@@ -98,6 +136,7 @@ public class CookingSessionService {
         CookingSession.RecoveryDecision next = CookingSession.RecoveryDecision.builder()
                 .operationId(request.getOperationId().trim())
                 .recipeRevision(request.getRecipeRevision().trim())
+                .profileRevision(request.getProfileRevision())
                 .currentStep(request.getCurrentStep())
                 .intent(request.getIntent().trim())
                 .supplyIndexes(List.copyOf(request.getSupplyIndexes()))
@@ -152,10 +191,13 @@ public class CookingSessionService {
     private void validateRecoveryRequest(RecoveryDecisionRequest request) {
         var indexes = request.getSupplyIndexes();
         var qualifiers = request.getSupplyQualifiers();
+        boolean technique = ReviewedRecoveryTechnique.RE_EMULSIFY.equals(request.getIntent());
         if (!validOperation(request.getOperationId()) || request.getCurrentStep() == null || request.getCurrentStep() < 1
-                || request.getIntent() == null || !RECOVERY_INTENTS.contains(request.getIntent())
+                || request.getIntent() == null || !technique && !RECOVERY_INTENTS.contains(request.getIntent())
+                || (technique ? request.getProfileRevision() == null || !request.getProfileRevision().matches("[a-f0-9]{64}")
+                              : request.getProfileRevision() != null)
                 || indexes == null || qualifiers == null || indexes.size() != qualifiers.size()
-                || indexes.size() > 10 || indexes.isEmpty() || new HashSet<>(indexes).size() != indexes.size()
+                || indexes.size() > 10 || (technique != indexes.isEmpty()) || new HashSet<>(indexes).size() != indexes.size()
                 || indexes.stream().anyMatch(i -> i == null || i < 0 || i > 100)
                 || qualifiers.stream().anyMatch(q -> q == null || !RECOVERY_QUALIFIERS.contains(q))
                 || (qualifiers.contains("unseasoned") && (!"oversalted".equals(request.getIntent())
@@ -165,6 +207,7 @@ public class CookingSessionService {
 
     private boolean sameRecovery(CookingSession.RecoveryDecision existing, RecoveryDecisionRequest request) {
         return Objects.equals(existing.getRecipeRevision(), request.getRecipeRevision())
+                && Objects.equals(existing.getProfileRevision(), request.getProfileRevision())
                 && Objects.equals(existing.getCurrentStep(), request.getCurrentStep())
                 && Objects.equals(existing.getIntent(), request.getIntent())
                 && Objects.equals(existing.getSupplyIndexes(), request.getSupplyIndexes())

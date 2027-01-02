@@ -110,6 +110,7 @@ String flagReason;
     public static class RecoveryDecision {
         String operationId;
         String recipeRevision;
+        String profileRevision;
         Integer currentStep;
         String intent;
         List<Integer> supplyIndexes;
