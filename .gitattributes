@@ -23,3 +23,7 @@
 
 # Preserve original diagnostic bytes referenced by the post-merge verification receipt.
 /evidence/member-post-merge-sync-20270101/*.log.txt -text whitespace=-blank-at-eol,cr-at-eol
+
+# Preserve the CKI handoff packet checksums across Windows and Linux checkouts.
+/evidence/member-cki-integration-20270102/** -text whitespace=cr-at-eol
+/culinary/src/main/resources/knowledge/chefkix-ingredient-identities-v2-draft.json text eol=lf

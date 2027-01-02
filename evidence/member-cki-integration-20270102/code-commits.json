@@ -1,0 +1,8 @@
+{
+  "scope": "Code commits tested locally before the report publication follow-up",
+  "commits": {
+    "chefkix-monolith": "d05d75fd6c1bcdff4316efa2c8801872462fafbf",
+    "chefkix-ai-service": "2e196b61f192d6486b6052fe97f958cd54933043",
+    "chefkix-fe": "be9f50f6f6e6b4a94a1f113858967e32d17cd915"
+  }
+}

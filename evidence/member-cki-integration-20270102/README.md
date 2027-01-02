@@ -2,6 +2,8 @@
 
 Đã triển khai trên app local và kiểm tra Scan, Cook Now với graph 229 nút, 284 cạnh. Phần bổ sung CKI và tương thích API đã có bằng chứng kiểm thử. Tích hợp còn mở vì 7 cạnh chưa có định danh đích đủ chính xác và mapping nguồn ngoài còn thiếu. Báo cáo này ghi nhận bản local trước khi đồng bộ Git, không phải biên bản triển khai production.
 
+Code được ghi tại [code-commits.json](code-commits.json), gồm monolith d05d75fd, AI 2e196b6 và frontend be9f50f6. Sau commit đã pull origin/master của monolith và origin/main của AI/frontend, cả ba đều báo đã cập nhật và không có conflict. Biên bản này và cấu hình giữ nguyên byte bằng chứng được bổ sung bằng commit tài liệu tiếp theo. Các thay đổi provider credential fallback có trong commit AI riêng 7ca0a9d.
+
 ## Đối chiếu yêu cầu của LEAD
 
 | Yêu cầu | Hiện trạng | Giới hạn |

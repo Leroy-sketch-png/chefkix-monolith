@@ -1,0 +1,8 @@
+PASS src/components/cooking/__tests__/cooking-substitution-feedback.test.tsx (39.473 s)
+PASS src/components/cooking/__tests__/cook-now-graph-first.test.tsx
+PASS src/services/__tests__/search-substitutions.test.ts
+
+Test Suites: 3 passed, 3 total
+Tests:       2 skipped, 160 passed, 162 total
+Snapshots:   0 total
+Time:        45.937 s, estimated 125 s
