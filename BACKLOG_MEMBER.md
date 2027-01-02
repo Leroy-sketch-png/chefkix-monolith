@@ -1,5 +1,13 @@
 # Iron Chef — MEMBER backlog
 
+## Cập nhật CKI ngày 02/01/2027
+
+Đọc [báo cáo CKI gửi LEAD](evidence/member-cki-integration-20270102/README.md) trước các biên bản lịch sử. App local có 229 nút và 284 cạnh, cả 229 nút có CKI, 277 cạnh phân giải được theo CKI. Bảy cạnh bị gán đích quá rộng hoặc sai trong lần backfill đã được đánh dấu cần rà và khóa. Sáu cạnh từng tra được qua alias nay bị ẩn khỏi gợi ý, vì vậy chưa đóng yêu cầu giữ nguyên toàn bộ hành vi. Còn 147 tên chưa có khóa quy tắc USDA trong bảng nối mới. Các mã đề xuất và mã dành chỗ vẫn có trạng thái tạm.
+
+Scan ảnh tỏi qua YOLO và các ca chicken/rice trên Scan, Cook Now đã chạy trên web local. Có 11 nhóm kiểm tra web đạt, Java 460 đạt và 3 bỏ qua, Python 82 đạt, TypeScript đạt, frontend CKI/USDA 50 đạt. Không đổi hồ sơ dị ứng người dùng thử. Đợt này chưa chạy lại benchmark 624, 89 lượt chuyển trạng thái hoặc 20 ca Cook Now và không tự đóng T-08/T-10. Hash, fixture và giới hạn nghiệm thu được ghi trong báo cáo kèm bằng chứng.
+
+Các mục còn mở gồm rà định danh đúng cho bảy đích, trả lý do loại cạnh rõ hơn qua API, và bổ sung mapping USDA có căn cứ. Commit không tự áp dụng migration MongoDB ở máy khác.
+
 ## Cập nhật hiện hành sau đồng bộ — 01/01/2027 (UTC)
 
 **Đọc mục này trước các biên bản lịch sử bên dưới.** Code đã commit, merge bản mới của LEAD và push: FE `a0bd2bfd`, AI `429a771`, monolith `97885e44`, infrastructure `8c550b6`. Xem [bàn giao sau merge, pin, logs và việc còn mở](evidence/member-post-merge-sync-20270101/README.md) cùng [biên nhận máy đọc được](evidence/member-post-merge-sync-20270101/verification.json). Lượt đồng bộ không triển khai lại app hoặc ghi DB; các ảnh/số đo web cũ vẫn thuộc image và graphRevision đã ghi khi đo.

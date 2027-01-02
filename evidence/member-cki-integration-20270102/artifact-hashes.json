@@ -1,0 +1,14 @@
+{
+  "api-check.json": "7150fd3d633a3e258ed8d64c600468f9181060a5a53c29a263282c2b7eeb5003",
+  "cki-usda-cki6.log": "8bd27235ac38b1955e24d2ae8a1585edafb3a97efe5aa1b4b1a63ff325da886a",
+  "cook-rice-noodles.png": "630459b1804ccbf20b465dd6335c5a46a6a7c5faeb8c48236e5de6163fdbf681",
+  "foodb-79-regression.json": "8a8607630f5745323cba4e577b68098a00b3b4a078e17b7a403fe82d7c5fa19d",
+  "graph-node-cki-fixture.json": "5e29c29e36694d6e8620d0fd7c0803252647464bbd060afe18d732ca91db2eaf",
+  "graph-verification-final.json": "3a9082faafaeb1ca55b889a5960602916ac85499a6bc39d73ec7312c25122cd1",
+  "java-test-summary.txt": "5938b0ffc09c27131a554adc403c254743f8947a5b620609ac1ba60d88d47e54",
+  "python-test-summary.txt": "48886a09221827917e73ea52b083758ed2e29e98d86a84d6efab9bd9f3ca7665",
+  "scan-garlic.png": "d5add59f6c87d550bd36fdc5780f83d996e1ba485c36b2269655fc6dc5623c0b",
+  "scan-ghee-blocked.png": "f967b34f9d3144317483b7a2b3040a655199778239676dbe03226a815a158078",
+  "ui-regression-final.log": "3a3d4a54378362d432d5b6629490af8778c98a21ba11d169c004268e9db076bc",
+  "web-regression-summary.json": "3268df80060fde44f5b3d04e1fda69df32cf7d5d89e1b13e3ec7a82c1818a811"
+}

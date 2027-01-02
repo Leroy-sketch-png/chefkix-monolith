@@ -6,6 +6,7 @@ import com.chefkix.culinary.features.recipe.entity.Ingredient;
 import com.chefkix.culinary.features.recipe.entity.IngredientIdentity;
 import com.chefkix.culinary.features.recipe.dto.response.IngredientIdentityResponse;
 import com.chefkix.culinary.features.recipe.service.RecipeIngredientIdentityResolver;
+import com.chefkix.culinary.features.knowledge.product.GraphCkiCatalog;
 import org.mapstruct.AfterMapping;
 import org.mapstruct.Mapper;
 import org.mapstruct.MappingTarget;
@@ -30,10 +31,14 @@ public interface IngredientMapper {
         IngredientIdentity identity = ingredient == null ? null
                 : RecipeIngredientIdentityResolver.resolve(ingredient.getName());
         if (identity != null) {
-            response.setIdentity(new IngredientIdentityResponse(
-                    identity.getCatalogId(), identity.getCatalogVersion(), identity.getResolution(),
-                    identity.getNativeGraphNodeId(), identity.getChefkixIdentityId(), identity.getFoodbFoodId(),
-                    identity.getFoodbOfficialName(), identity.getFoodbPublicId()));
+            var graph = GraphCkiCatalog.find(ingredient.getName()).orElse(null);
+            response.setIdentity(IngredientIdentityResponse.builder()
+                    .catalogId(identity.getCatalogId()).catalogVersion(identity.getCatalogVersion())
+                    .resolution(identity.getResolution()).nativeGraphNodeId(identity.getNativeGraphNodeId())
+                    .chefkixIdentityId(identity.getChefkixIdentityId()).foodbFoodId(identity.getFoodbFoodId())
+                    .foodbOfficialName(identity.getFoodbOfficialName()).foodbPublicId(identity.getFoodbPublicId())
+                    .graphCkiId(graph == null ? null : graph.ckiId())
+                    .graphCkiStatus(graph == null ? null : graph.status()).build());
         }
     }
 }

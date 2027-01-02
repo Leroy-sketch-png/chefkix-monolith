@@ -31,6 +31,35 @@ public final class FoodbIngredientIdentityCatalog {
         return FoodbExactNameExpansion.resolve(graphCanonicalName).or(() -> reviewed);
     }
 
+    /** Resolve a graph node through its CKI while retaining source-specific
+     * form restrictions. A shared CKI alone cannot prove an exact FooDB food.
+     */
+    public static Optional<Identity> resolveGraphNode(String ckiId, String sourceName) {
+        return resolveGraphNode(ckiId, sourceName, sourceName);
+    }
+
+    public static Optional<Identity> resolveGraphNode(String ckiId, String sourceName, String graphCanonicalName) {
+        if (ckiId == null || ckiId.isBlank()) return resolve(sourceName);
+        // A source-only FoodDB hit must never validate an unrelated graph CKI.
+        if (GraphCkiCatalog.find(graphCanonicalName).filter(binding -> ckiId.equals(binding.ckiId())).isEmpty())
+            return Optional.empty();
+        var byId = IngredientFoodbReferences.byCki(ckiId);
+        if (byId.isPresent()) {
+            // A graph alias may be absent from the older CKI name catalog but
+            // explicitly reviewed in the FooDB crosswalk (for example shallot).
+            // Prefer only that exact source alias when it agrees with the CKI.
+            var reviewed = IngredientFoodbReferences.resolve(sourceName)
+                    .filter(value -> ckiId.equals(value.chefkixIdentityId())
+                            && byId.get().foodId().equals(value.foodId()));
+            if (reviewed.isPresent()) return reviewed;
+            var named = resolve(sourceName);
+            return named.filter(value -> ckiId.equals(value.chefkixIdentityId())
+                    && byId.get().foodId().equals(value.foodId()));
+        }
+        // Exact source-only records have no reviewed ChefKix binding.
+        return resolve(sourceName).filter(value -> value.chefkixIdentityId() == null);
+    }
+
     /** Resolve both ends through the pinned canonical and source-synonym catalogs. */
     public static PhotoSubstitutionResponse.ProductGraphPairIdentity resolvePair(
             String originalName, String candidateName) {

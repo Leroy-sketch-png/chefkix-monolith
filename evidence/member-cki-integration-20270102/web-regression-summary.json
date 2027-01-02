@@ -1,0 +1,208 @@
+{
+  "started": "2027-01-02T09:37:54.187Z",
+  "finished": "2027-01-02T09:38:23.116Z",
+  "checks": [
+    {
+      "name": "Scan ảnh tỏi qua detector và đồ thị",
+      "pass": true,
+      "detail": {
+        "detections": [
+          {
+            "name": "garlic",
+            "method": "yolo"
+          },
+          {
+            "name": "garlic",
+            "method": "yolo"
+          }
+        ],
+        "graphHttp": 200
+      }
+    },
+    {
+      "name": "Scan bơ và chặn ghee theo hồ sơ sữa",
+      "pass": true,
+      "detail": {
+        "decision": "blocked",
+        "reason": "milk",
+        "usdaPanelOpened": true
+      }
+    },
+    {
+      "name": "Cook Now đối chiếu công thức và hồ sơ",
+      "pass": true,
+      "detail": {
+        "original": "Rice noodles",
+        "results": [
+          {
+            "name": "Glass noodles",
+            "decision": "unknown",
+            "amount": null,
+            "methodStatus": "system_procedure"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Đối chiếu FooDB của 79 tên với bản trước",
+      "pass": true,
+      "detail": {
+        "checked": 79,
+        "mapped": 30,
+        "differences": []
+      }
+    },
+    {
+      "name": "CKI chicken và rice qua API đang chạy",
+      "pass": true,
+      "detail": {
+        "originalCki": "CKI-0014",
+        "candidateCki": "CKI-0058",
+        "originalFoodId": "334",
+        "candidateFoodId": "125"
+      }
+    },
+    {
+      "name": "CKI nguồn đúng, sai và thiếu qua API",
+      "pass": true,
+      "detail": {
+        "valid": 200,
+        "conflict": 400,
+        "unknown": 400,
+        "legacyEquivalent": true
+      }
+    },
+    {
+      "name": "Scan tra chicken và rice trên web",
+      "pass": true,
+      "detail": [
+        {
+          "source": "chicken",
+          "expected": "turkey",
+          "cki": "CKI-0074"
+        },
+        {
+          "source": "rice",
+          "expected": "quinoa",
+          "cki": "CKI-0057"
+        }
+      ]
+    },
+    {
+      "name": "Cook Now tra chicken và basmati rice trên web",
+      "pass": true,
+      "detail": [
+        {
+          "original": "chicken",
+          "graphCkiId": "CKI-0014",
+          "candidates": [
+            {
+              "name": "tofu",
+              "decision": "allow_bounded"
+            },
+            {
+              "name": "turkey",
+              "decision": "allow_bounded"
+            }
+          ]
+        },
+        {
+          "original": "basmati rice",
+          "graphCkiId": "CKI-0096",
+          "candidates": [
+            {
+              "name": "Jasmine rice",
+              "decision": "allow_bounded"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bảy cạnh cần rà bị khóa ở cả hai điểm kiểm tra",
+      "pass": true,
+      "detail": [
+        {
+          "original": "doenjang",
+          "candidate": "Red miso",
+          "policy": {
+            "mode": "locked",
+            "reason": "conflict"
+          },
+          "scan": "graph_mapping_error"
+        },
+        {
+          "original": "goat meat",
+          "candidate": "Lamb",
+          "policy": {
+            "mode": "locked",
+            "reason": "graph_mapping_error"
+          },
+          "scan": "graph_mapping_error"
+        },
+        {
+          "original": "lemongrass",
+          "candidate": "Lemon zest",
+          "policy": {
+            "mode": "locked",
+            "reason": "graph_mapping_error"
+          },
+          "scan": "graph_mapping_error"
+        },
+        {
+          "original": "rock sugar",
+          "candidate": "White sugar",
+          "policy": {
+            "mode": "locked",
+            "reason": "graph_mapping_error"
+          },
+          "scan": "graph_mapping_error"
+        },
+        {
+          "original": "salt",
+          "candidate": "lemon juice",
+          "policy": {
+            "mode": "locked",
+            "reason": "graph_mapping_error"
+          },
+          "scan": "constraint_evidence_incomplete"
+        },
+        {
+          "original": "shallot",
+          "candidate": "Red onion",
+          "policy": {
+            "mode": "locked",
+            "reason": "graph_mapping_error"
+          },
+          "scan": "graph_mapping_error"
+        },
+        {
+          "original": "tipo 00 flour",
+          "candidate": "All-purpose flour",
+          "policy": {
+            "mode": "locked",
+            "reason": "graph_mapping_error"
+          },
+          "scan": "graph_mapping_error"
+        }
+      ]
+    },
+    {
+      "name": "Bí danh nguồn vẫn khóa cạnh cần rà, không gộp dạng",
+      "pass": true,
+      "detail": {
+        "checked": 4
+      }
+    },
+    {
+      "name": "Không đổi phiên nấu và hồ sơ",
+      "pass": true,
+      "detail": {
+        "sessionPreserved": true,
+        "profilePreserved": true
+      }
+    }
+  ],
+  "errors": [],
+  "pageErrors": []
+}

@@ -35,6 +35,23 @@ class KnowledgeGraphServiceTest {
     @InjectMocks KnowledgeGraphService service;
 
     @Test
+    void productComparisonUsesStoredGraphCkiAndRejectsAmbiguousNames() {
+        var chicken = ingredient("chicken", null, null);
+        chicken.setCkiId("CKI-0014");
+        var rice = ingredient("rice", null, null);
+        rice.setCkiId("CKI-0058");
+        var other = ingredient("other rice", null, null);
+        rice.setAliases(List.of("shared rice"));
+        other.setAliases(List.of("shared rice"));
+        when(ingredientRepo.findAll()).thenReturn(List.of(chicken, rice, other));
+        var results = service.resolveProductGraphPairs("chicken", List.of("rice", "shared rice"));
+        assertThat(results.get(0).originalChefKixIdentityId()).isEqualTo("CKI-0014");
+        assertThat(results.get(0).candidateChefKixIdentityId()).isEqualTo("CKI-0058");
+        assertThat(results.get(1).status()).isEqualTo("ambiguous");
+        assertThat(results.get(1).candidateFoodId()).isNull();
+    }
+
+    @Test
     void authoredAliasLoopIsNotOfferedAsAReplacement() {
         var node = ingredient("fixture", "Alias  Name", 1.0);
         node.setAliases(List.of("alias name"));

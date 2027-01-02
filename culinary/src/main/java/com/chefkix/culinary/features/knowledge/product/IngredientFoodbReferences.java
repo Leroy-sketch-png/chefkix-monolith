@@ -19,6 +19,11 @@ final class IngredientFoodbReferences {
                     + "milliliters?|liters?|pounds?|ounces?|cloves?)\\b\\.?\\s*(?:of\\s+)?)?");
     private static final Map<String, FoodbIngredientIdentityCatalog.Identity> BY_NAME = load();
 
+    static Optional<FoodbIngredientIdentityCatalog.Identity> byCki(String id) {
+        if (id == null || id.isBlank()) return Optional.empty();
+        return BY_NAME.values().stream().filter(value -> id.equals(value.chefkixIdentityId())).findFirst();
+    }
+
     private IngredientFoodbReferences() {}
 
     static Optional<FoodbIngredientIdentityCatalog.Identity> resolve(String input) {

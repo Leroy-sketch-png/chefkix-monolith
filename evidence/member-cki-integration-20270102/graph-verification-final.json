@@ -1,0 +1,68 @@
+{
+  "readOnly": true,
+  "oldRevision": "0e3cfc6a48ba8d9bac92a5fcc4f66d6d781d7291edf358b00a0565cf611b5232",
+  "revision": "772c2a431add3dcf511e2ab8c59af41025850d5f76be17f09b48f1779ceb9ee3",
+  "nodes": 229,
+  "nodesWithCki": 229,
+  "edges": 284,
+  "resolvedCkiEdges": 277,
+  "reviewRequiredEdges": [
+    {
+      "source": "doenjang",
+      "alternative": "Red miso",
+      "previousCkiId": "CKI-0162",
+      "previousCkiStatus": "reserved_needs_review",
+      "reason": "noncanonical_name"
+    },
+    {
+      "source": "goat meat",
+      "alternative": "Lamb",
+      "previousCkiId": "CKI-0139",
+      "previousCkiStatus": "proposed_new",
+      "reason": "noncanonical_name"
+    },
+    {
+      "source": "lemongrass",
+      "alternative": "Lemon zest",
+      "previousCkiId": "CKI-0039",
+      "previousCkiStatus": "existing_v1",
+      "reason": "noncanonical_name"
+    },
+    {
+      "source": "rock sugar",
+      "alternative": "White sugar",
+      "previousCkiId": "CKI-0066",
+      "previousCkiStatus": "existing_v1",
+      "reason": "noncanonical_name"
+    },
+    {
+      "source": "salt",
+      "alternative": "lemon juice",
+      "previousCkiId": "CKI-0039",
+      "previousCkiStatus": "existing_v1",
+      "reason": "noncanonical_name"
+    },
+    {
+      "source": "shallot",
+      "alternative": "Red onion",
+      "previousCkiId": "CKI-0050",
+      "previousCkiStatus": "existing_v1",
+      "reason": "noncanonical_name"
+    },
+    {
+      "source": "tipo 00 flour",
+      "alternative": "All-purpose flour",
+      "previousCkiId": "CKI-0026",
+      "previousCkiStatus": "existing_v1",
+      "reason": "noncanonical_name"
+    }
+  ],
+  "runtimeCounts": {
+    "ingredients": 229,
+    "edges": 284,
+    "terms": 543,
+    "sourceEntries": 1097,
+    "guides": 84
+  },
+  "allOtherDocumentFieldsUnchanged": true
+}

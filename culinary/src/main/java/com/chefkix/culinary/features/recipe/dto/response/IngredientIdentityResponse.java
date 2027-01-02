@@ -18,4 +18,7 @@ public class IngredientIdentityResponse {
     private String foodbFoodId;
     private String foodbOfficialName;
     private String foodbPublicId;
+    /** Exact graph-node identity, when the graph contains this label. */
+    private String graphCkiId;
+    private String graphCkiStatus;
 }

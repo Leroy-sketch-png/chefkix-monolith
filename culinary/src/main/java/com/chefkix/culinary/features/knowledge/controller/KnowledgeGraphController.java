@@ -76,6 +76,15 @@ public class KnowledgeGraphController {
                 .success(true).statusCode(200).data(subs).build();
     }
 
+    /** Query parameters also support ingredient names containing path separators. */
+    @GetMapping("/substitutions/resolve")
+    public ApiResponse<List<KnowledgeIngredient.Substitution>> resolveSubstitutions(
+            @RequestParam String name, @RequestParam String ckiId) {
+        var subs = knowledgeGraphService.getSubstitutions(name, ckiId);
+        return ApiResponse.<List<KnowledgeIngredient.Substitution>>builder()
+                .success(true).statusCode(200).data(subs).build();
+    }
+
     @PostMapping("/substitutions/from-photo")
     public ApiResponse<PhotoSubstitutionResponse> resolvePhotoSubstitutions(
             @Valid @RequestBody PhotoSubstitutionRequest request,

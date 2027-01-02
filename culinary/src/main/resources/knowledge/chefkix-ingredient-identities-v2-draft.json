@@ -1,0 +1,2606 @@
+{
+  "schema": "chefkix.ingredient-identity-draft.v2",
+  "status": "active_graph_bindings_provisional",
+  "scope": "229 graph labels. Existing 79 IDs preserved. New and reserved IDs are provisional pending review.",
+  "idPolicy": "Keep these draft allocations stable during review. Reserved IDs do not establish distinct food identities.",
+  "sourcePins": {
+    "v1Sha256": "687d0b8e2431085f0b193079d2fb10fa663861268b0aca5f504d1ee02f5ad24d",
+    "identityReviewSha256": "00e68846117a416a5c99ac842495267ac0faa3da9abe3a80061299ce2446b22a",
+    "graphMatrixSha256": "4ea2835d2de84bad0877be8e67f9b4fa9290db74a05ce46698e0cec6899144b8",
+    "graphRevision": "0e3cfc6a48ba8d9bac92a5fcc4f66d6d781d7291edf358b00a0565cf611b5232"
+  },
+  "identities": [
+    {
+      "id": "CKI-0001",
+      "canonicalName": "almond flour",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0002",
+      "canonicalName": "almond meal",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0003",
+      "canonicalName": "almond milk",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0004",
+      "canonicalName": "applesauce",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0005",
+      "canonicalName": "avocado oil",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0006",
+      "canonicalName": "black pepper",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0007",
+      "canonicalName": "breadcrumbs",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0008",
+      "canonicalName": "butter",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0009",
+      "canonicalName": "buttermilk",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0010",
+      "canonicalName": "canned tomatoes",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0011",
+      "canonicalName": "cashew cream",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0012",
+      "canonicalName": "cauliflower rice",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0013",
+      "canonicalName": "chia eggs",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0014",
+      "canonicalName": "chicken",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0015",
+      "canonicalName": "cilantro",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0016",
+      "canonicalName": "coconut aminos",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0017",
+      "canonicalName": "coconut cream",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0018",
+      "canonicalName": "coconut flour",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0019",
+      "canonicalName": "coconut milk",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0020",
+      "canonicalName": "coconut oil",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0021",
+      "canonicalName": "coconut sugar",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0022",
+      "canonicalName": "crushed crackers",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0023",
+      "canonicalName": "eggs",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0024",
+      "canonicalName": "fish sauce",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0025",
+      "canonicalName": "flax eggs",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0026",
+      "canonicalName": "flour",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0027",
+      "canonicalName": "garlic",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0028",
+      "canonicalName": "garlic paste",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0029",
+      "canonicalName": "garlic powder",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0030",
+      "canonicalName": "ginger",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0031",
+      "canonicalName": "gluten-free flour blend",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0032",
+      "canonicalName": "greek yogurt",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0033",
+      "canonicalName": "ghee",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0034",
+      "canonicalName": "ground ginger",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0035",
+      "canonicalName": "heavy cream",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0036",
+      "canonicalName": "honey",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0037",
+      "canonicalName": "ketchup",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0038",
+      "canonicalName": "leeks",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0039",
+      "canonicalName": "lemon",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0040",
+      "canonicalName": "lime",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0041",
+      "canonicalName": "liquid aminos",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0042",
+      "canonicalName": "maple syrup",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0043",
+      "canonicalName": "milk",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0044",
+      "canonicalName": "milk + lemon juice",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0045",
+      "canonicalName": "milk + vinegar",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0046",
+      "canonicalName": "nutritional yeast",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0047",
+      "canonicalName": "oat cream",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0048",
+      "canonicalName": "oat milk",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0049",
+      "canonicalName": "olive oil",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0050",
+      "canonicalName": "onion",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0051",
+      "canonicalName": "panko",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0052",
+      "canonicalName": "parmesan",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0053",
+      "canonicalName": "parsley",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0054",
+      "canonicalName": "pasta",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0055",
+      "canonicalName": "pecorino romano",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0056",
+      "canonicalName": "plain yogurt",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0057",
+      "canonicalName": "quinoa",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0058",
+      "canonicalName": "rice",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0059",
+      "canonicalName": "rice noodles",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0060",
+      "canonicalName": "roasted red peppers",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0061",
+      "canonicalName": "salt",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0062",
+      "canonicalName": "shallots",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0063",
+      "canonicalName": "soy sauce",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0064",
+      "canonicalName": "soy sauce + lime",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0065",
+      "canonicalName": "stevia",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0066",
+      "canonicalName": "sugar",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0067",
+      "canonicalName": "sun-dried tomatoes",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0068",
+      "canonicalName": "tamari",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0069",
+      "canonicalName": "thai basil",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0070",
+      "canonicalName": "tomato",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0071",
+      "canonicalName": "tomato paste",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0072",
+      "canonicalName": "tomato sauce (reduced)",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0073",
+      "canonicalName": "tofu",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0074",
+      "canonicalName": "turkey",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0075",
+      "canonicalName": "vegetable oil",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0076",
+      "canonicalName": "white pepper",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0077",
+      "canonicalName": "white vinegar",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0078",
+      "canonicalName": "worcestershire sauce",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0079",
+      "canonicalName": "zucchini noodles",
+      "status": "existing_v1"
+    },
+    {
+      "id": "CKI-0080",
+      "canonicalName": "agave nectar",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0081",
+      "canonicalName": "aleppo pepper + cayenne (3:1)",
+      "status": "reserved_needs_review",
+      "reviewCategory": "recipe_or_blend"
+    },
+    {
+      "id": "CKI-0082",
+      "canonicalName": "ancho chili powder",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0083",
+      "canonicalName": "annatto oil",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0084",
+      "canonicalName": "apple",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0085",
+      "canonicalName": "apple cider vinegar",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0086",
+      "canonicalName": "aquafaba (3 tbsp)",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0087",
+      "canonicalName": "arctic char",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0088",
+      "canonicalName": "arrowroot powder",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0089",
+      "canonicalName": "avocado",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0090",
+      "canonicalName": "baby spinach",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0091",
+      "canonicalName": "baking powder",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0092",
+      "canonicalName": "baking soda",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0093",
+      "canonicalName": "baking soda + cream of tartar (1:2)",
+      "status": "reserved_needs_review",
+      "reviewCategory": "recipe_or_blend"
+    },
+    {
+      "id": "CKI-0094",
+      "canonicalName": "banana",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0095",
+      "canonicalName": "banana blossom",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0096",
+      "canonicalName": "basmati rice",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0097",
+      "canonicalName": "bbq sauce + soy sauce (2:1)",
+      "status": "reserved_needs_review",
+      "reviewCategory": "recipe_or_blend"
+    },
+    {
+      "id": "CKI-0098",
+      "canonicalName": "bean sprouts",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "id": "CKI-0099",
+      "canonicalName": "beef",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0100",
+      "canonicalName": "beef bones",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0101",
+      "canonicalName": "bell pepper",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0102",
+      "canonicalName": "broccoli slaw",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "id": "CKI-0103",
+      "canonicalName": "brown sugar",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0104",
+      "canonicalName": "bucatini",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0105",
+      "canonicalName": "bulgur wheat",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0106",
+      "canonicalName": "butternut squash",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0107",
+      "canonicalName": "cabbage",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0108",
+      "canonicalName": "cacao powder",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "id": "CKI-0109",
+      "canonicalName": "caraway seeds",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0110",
+      "canonicalName": "carrot",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0111",
+      "canonicalName": "cashew cream cheese",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "id": "CKI-0112",
+      "canonicalName": "cayenne pepper",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0113",
+      "canonicalName": "chicken breast",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0114",
+      "canonicalName": "chicken thigh",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0115",
+      "canonicalName": "chili",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "id": "CKI-0116",
+      "canonicalName": "chili flakes",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0117",
+      "canonicalName": "chives",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0118",
+      "canonicalName": "cinnamon",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0119",
+      "canonicalName": "cocoa powder",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0120",
+      "canonicalName": "coconut yogurt",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "id": "CKI-0121",
+      "canonicalName": "cornstarch",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0122",
+      "canonicalName": "couscous",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0123",
+      "canonicalName": "crab",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0124",
+      "canonicalName": "cream cheese",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0125",
+      "canonicalName": "crushed cornflakes",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0126",
+      "canonicalName": "cumin",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0127",
+      "canonicalName": "cumin + coriander + cardamom blend",
+      "status": "reserved_needs_review",
+      "reviewCategory": "recipe_or_blend"
+    },
+    {
+      "id": "CKI-0128",
+      "canonicalName": "daikon",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0129",
+      "canonicalName": "doenjang",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "id": "CKI-0130",
+      "canonicalName": "dried bird eye chillies",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0131",
+      "canonicalName": "eggplant",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0132",
+      "canonicalName": "five spice powder (1/4 tsp per star)",
+      "status": "reserved_needs_review",
+      "reviewCategory": "recipe_or_blend"
+    },
+    {
+      "id": "CKI-0133",
+      "canonicalName": "flat-leaf parsley",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0134",
+      "canonicalName": "flax egg (1 tbsp ground flax + 3 tbsp water)",
+      "status": "reserved_needs_review",
+      "reviewCategory": "recipe_or_blend"
+    },
+    {
+      "id": "CKI-0135",
+      "canonicalName": "galangal",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0136",
+      "canonicalName": "garam masala",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "id": "CKI-0137",
+      "canonicalName": "glass noodles",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0138",
+      "canonicalName": "gluten-free spaghetti",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0139",
+      "canonicalName": "goat meat",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0140",
+      "canonicalName": "gochugaru",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0141",
+      "canonicalName": "gochujang",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "id": "CKI-0142",
+      "canonicalName": "granny smith apple",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0143",
+      "canonicalName": "green onion",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0144",
+      "canonicalName": "ground beef",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0145",
+      "canonicalName": "ground turkey",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0146",
+      "canonicalName": "gyoza wrappers",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0147",
+      "canonicalName": "halloumi",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0148",
+      "canonicalName": "hoisin sauce",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "id": "CKI-0149",
+      "canonicalName": "impossible meat",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "id": "CKI-0150",
+      "canonicalName": "jalapeno",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0151",
+      "canonicalName": "jasmine rice",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0152",
+      "canonicalName": "jicama",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0153",
+      "canonicalName": "kale",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0154",
+      "canonicalName": "kasuri methi",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "id": "CKI-0155",
+      "canonicalName": "kiwi",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "id": "CKI-0156",
+      "canonicalName": "korean radish",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0157",
+      "canonicalName": "leek",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0158",
+      "canonicalName": "lemongrass",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0159",
+      "canonicalName": "lettuce",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0160",
+      "canonicalName": "mango",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0161",
+      "canonicalName": "mascarpone",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "id": "CKI-0162",
+      "canonicalName": "miso paste",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "id": "CKI-0163",
+      "canonicalName": "miso paste + anchovy paste",
+      "status": "reserved_needs_review",
+      "reviewCategory": "recipe_or_blend"
+    },
+    {
+      "id": "CKI-0164",
+      "canonicalName": "monk fruit sweetener",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "id": "CKI-0165",
+      "canonicalName": "mozzarella",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "id": "CKI-0166",
+      "canonicalName": "mushroom oyster sauce",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "id": "CKI-0167",
+      "canonicalName": "mushrooms",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0168",
+      "canonicalName": "napa cabbage",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0169",
+      "canonicalName": "oyster",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0170",
+      "canonicalName": "oyster sauce",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "id": "CKI-0171",
+      "canonicalName": "paneer",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "id": "CKI-0172",
+      "canonicalName": "paprika",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "id": "CKI-0173",
+      "canonicalName": "paprika in oil",
+      "status": "reserved_needs_review",
+      "reviewCategory": "recipe_or_blend"
+    },
+    {
+      "id": "CKI-0174",
+      "canonicalName": "pea",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0175",
+      "canonicalName": "peach",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0176",
+      "canonicalName": "pear",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0177",
+      "canonicalName": "poblano pepper",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0178",
+      "canonicalName": "pork",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0179",
+      "canonicalName": "pork belly",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0180",
+      "canonicalName": "pork bones",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0181",
+      "canonicalName": "pork hock",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0182",
+      "canonicalName": "pork shoulder",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0183",
+      "canonicalName": "potato",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0184",
+      "canonicalName": "potato starch",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0185",
+      "canonicalName": "provolone",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0186",
+      "canonicalName": "ramen noodles",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0187",
+      "canonicalName": "regular breadcrumbs",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0188",
+      "canonicalName": "rice vinegar",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0189",
+      "canonicalName": "rock sugar",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0190",
+      "canonicalName": "saffron",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0191",
+      "canonicalName": "saffron + paprika",
+      "status": "reserved_needs_review",
+      "reviewCategory": "recipe_or_blend"
+    },
+    {
+      "id": "CKI-0192",
+      "canonicalName": "salmon",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0193",
+      "canonicalName": "sambal oelek",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "id": "CKI-0194",
+      "canonicalName": "savoy cabbage",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0195",
+      "canonicalName": "scallops",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0196",
+      "canonicalName": "serrano pepper",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0197",
+      "canonicalName": "sesame oil",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0198",
+      "canonicalName": "shiitake mushrooms",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0199",
+      "canonicalName": "shredded cabbage",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0200",
+      "canonicalName": "shrimp",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0201",
+      "canonicalName": "shrimp paste",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0202",
+      "canonicalName": "sour cream",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0203",
+      "canonicalName": "sourdough starter",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0204",
+      "canonicalName": "soy sauce (diluted)",
+      "status": "reserved_needs_review",
+      "reviewCategory": "recipe_or_blend"
+    },
+    {
+      "id": "CKI-0205",
+      "canonicalName": "soy sauce + pinch salt",
+      "status": "reserved_needs_review",
+      "reviewCategory": "recipe_or_blend"
+    },
+    {
+      "id": "CKI-0206",
+      "canonicalName": "spaghetti",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0207",
+      "canonicalName": "spinach",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0208",
+      "canonicalName": "sriracha",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "id": "CKI-0209",
+      "canonicalName": "sriracha + miso (2:1)",
+      "status": "reserved_needs_review",
+      "reviewCategory": "recipe_or_blend"
+    },
+    {
+      "id": "CKI-0210",
+      "canonicalName": "star anise",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0211",
+      "canonicalName": "sunflower seed butter",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0212",
+      "canonicalName": "sweet basil + mint",
+      "status": "reserved_needs_review",
+      "reviewCategory": "recipe_or_blend"
+    },
+    {
+      "id": "CKI-0213",
+      "canonicalName": "sweet potato",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0214",
+      "canonicalName": "swiss chard",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0215",
+      "canonicalName": "tahini",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0216",
+      "canonicalName": "tahini + soy sauce",
+      "status": "reserved_needs_review",
+      "reviewCategory": "recipe_or_blend"
+    },
+    {
+      "id": "CKI-0217",
+      "canonicalName": "tempeh",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0218",
+      "canonicalName": "tipo 00 flour",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0219",
+      "canonicalName": "trout",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0220",
+      "canonicalName": "turmeric",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0221",
+      "canonicalName": "turmeric + paprika",
+      "status": "reserved_needs_review",
+      "reviewCategory": "recipe_or_blend"
+    },
+    {
+      "id": "CKI-0222",
+      "canonicalName": "udon noodles",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0223",
+      "canonicalName": "vanilla bean paste",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0224",
+      "canonicalName": "vanilla extract",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0225",
+      "canonicalName": "white sugar + molasses (1 cup + 1 tbsp)",
+      "status": "reserved_needs_review",
+      "reviewCategory": "recipe_or_blend"
+    },
+    {
+      "id": "CKI-0226",
+      "canonicalName": "wonton wrappers",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "id": "CKI-0227",
+      "canonicalName": "yeast",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "id": "CKI-0228",
+      "canonicalName": "zucchini",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    }
+  ],
+  "graphBindings": [
+    {
+      "graphName": "agave nectar",
+      "ckiId": "CKI-0080",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "aleppo pepper + cayenne (3:1)",
+      "ckiId": "CKI-0081",
+      "status": "reserved_needs_review",
+      "reviewCategory": "recipe_or_blend"
+    },
+    {
+      "graphName": "almond flour",
+      "ckiId": "CKI-0001",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "almond meal",
+      "ckiId": "CKI-0002",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "almond milk",
+      "ckiId": "CKI-0003",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "ancho chili powder",
+      "ckiId": "CKI-0082",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "annatto oil",
+      "ckiId": "CKI-0083",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "apple",
+      "ckiId": "CKI-0084",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "apple cider vinegar",
+      "ckiId": "CKI-0085",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "applesauce",
+      "ckiId": "CKI-0004",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "aquafaba (3 tbsp)",
+      "ckiId": "CKI-0086",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "arctic char",
+      "ckiId": "CKI-0087",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "arrowroot powder",
+      "ckiId": "CKI-0088",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "avocado",
+      "ckiId": "CKI-0089",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "avocado oil",
+      "ckiId": "CKI-0005",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "baby spinach",
+      "ckiId": "CKI-0090",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "baking powder",
+      "ckiId": "CKI-0091",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "baking soda",
+      "ckiId": "CKI-0092",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "baking soda + cream of tartar (1:2)",
+      "ckiId": "CKI-0093",
+      "status": "reserved_needs_review",
+      "reviewCategory": "recipe_or_blend"
+    },
+    {
+      "graphName": "banana",
+      "ckiId": "CKI-0094",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "banana blossom",
+      "ckiId": "CKI-0095",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "basmati rice",
+      "ckiId": "CKI-0096",
+      "status": "proposed_new",
+      "reviewCategory": "new_form",
+      "currentBroadAliasId": "CKI-0058"
+    },
+    {
+      "graphName": "bbq sauce + soy sauce (2:1)",
+      "ckiId": "CKI-0097",
+      "status": "reserved_needs_review",
+      "reviewCategory": "recipe_or_blend"
+    },
+    {
+      "graphName": "bean sprouts",
+      "ckiId": "CKI-0098",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "graphName": "beef",
+      "ckiId": "CKI-0099",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "beef bones",
+      "ckiId": "CKI-0100",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "bell pepper",
+      "ckiId": "CKI-0101",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "black pepper",
+      "ckiId": "CKI-0006",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "breadcrumbs",
+      "ckiId": "CKI-0007",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "broccoli slaw",
+      "ckiId": "CKI-0102",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "graphName": "brown sugar",
+      "ckiId": "CKI-0103",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "bucatini",
+      "ckiId": "CKI-0104",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "bulgur wheat",
+      "ckiId": "CKI-0105",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "butter",
+      "ckiId": "CKI-0008",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "buttermilk",
+      "ckiId": "CKI-0009",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "butternut squash",
+      "ckiId": "CKI-0106",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "cabbage",
+      "ckiId": "CKI-0107",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "cacao powder",
+      "ckiId": "CKI-0108",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "graphName": "canned tomatoes",
+      "ckiId": "CKI-0010",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "caraway seeds",
+      "ckiId": "CKI-0109",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "carrot",
+      "ckiId": "CKI-0110",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "cashew cream",
+      "ckiId": "CKI-0011",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "cashew cream cheese",
+      "ckiId": "CKI-0111",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "graphName": "cauliflower rice",
+      "ckiId": "CKI-0012",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "cayenne pepper",
+      "ckiId": "CKI-0112",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "chia eggs",
+      "ckiId": "CKI-0013",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "chicken",
+      "ckiId": "CKI-0014",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "chicken breast",
+      "ckiId": "CKI-0113",
+      "status": "proposed_new",
+      "reviewCategory": "new_form",
+      "currentBroadAliasId": "CKI-0014"
+    },
+    {
+      "graphName": "chicken thigh",
+      "ckiId": "CKI-0114",
+      "status": "proposed_new",
+      "reviewCategory": "new_form",
+      "currentBroadAliasId": "CKI-0014"
+    },
+    {
+      "graphName": "chili",
+      "ckiId": "CKI-0115",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "graphName": "chili flakes",
+      "ckiId": "CKI-0116",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "chives",
+      "ckiId": "CKI-0117",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "cilantro",
+      "ckiId": "CKI-0015",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "cinnamon",
+      "ckiId": "CKI-0118",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "cocoa powder",
+      "ckiId": "CKI-0119",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "coconut aminos",
+      "ckiId": "CKI-0016",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "coconut cream",
+      "ckiId": "CKI-0017",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "coconut flour",
+      "ckiId": "CKI-0018",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "coconut milk",
+      "ckiId": "CKI-0019",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "coconut oil",
+      "ckiId": "CKI-0020",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "coconut sugar",
+      "ckiId": "CKI-0021",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "coconut yogurt",
+      "ckiId": "CKI-0120",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "graphName": "cornstarch",
+      "ckiId": "CKI-0121",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "couscous",
+      "ckiId": "CKI-0122",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "crab",
+      "ckiId": "CKI-0123",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "cream cheese",
+      "ckiId": "CKI-0124",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "crushed cornflakes",
+      "ckiId": "CKI-0125",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "crushed crackers",
+      "ckiId": "CKI-0022",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "cumin",
+      "ckiId": "CKI-0126",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "cumin + coriander + cardamom blend",
+      "ckiId": "CKI-0127",
+      "status": "reserved_needs_review",
+      "reviewCategory": "recipe_or_blend"
+    },
+    {
+      "graphName": "daikon",
+      "ckiId": "CKI-0128",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "doenjang",
+      "ckiId": "CKI-0129",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "graphName": "dried bird eye chillies",
+      "ckiId": "CKI-0130",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "eggplant",
+      "ckiId": "CKI-0131",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "eggs",
+      "ckiId": "CKI-0023",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "fish sauce",
+      "ckiId": "CKI-0024",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "five spice powder (1/4 tsp per star)",
+      "ckiId": "CKI-0132",
+      "status": "reserved_needs_review",
+      "reviewCategory": "recipe_or_blend"
+    },
+    {
+      "graphName": "flat-leaf parsley",
+      "ckiId": "CKI-0133",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "flax egg (1 tbsp ground flax + 3 tbsp water)",
+      "ckiId": "CKI-0134",
+      "status": "reserved_needs_review",
+      "reviewCategory": "recipe_or_blend",
+      "candidateExistingId": "CKI-0025"
+    },
+    {
+      "graphName": "flax eggs",
+      "ckiId": "CKI-0025",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "flour",
+      "ckiId": "CKI-0026",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "galangal",
+      "ckiId": "CKI-0135",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "garam masala",
+      "ckiId": "CKI-0136",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "graphName": "garlic",
+      "ckiId": "CKI-0027",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "garlic paste",
+      "ckiId": "CKI-0028",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "garlic powder",
+      "ckiId": "CKI-0029",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "ghee",
+      "ckiId": "CKI-0033",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "ginger",
+      "ckiId": "CKI-0030",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "glass noodles",
+      "ckiId": "CKI-0137",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "gluten-free flour blend",
+      "ckiId": "CKI-0031",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "gluten-free spaghetti",
+      "ckiId": "CKI-0138",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "goat meat",
+      "ckiId": "CKI-0139",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "gochugaru",
+      "ckiId": "CKI-0140",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "gochujang",
+      "ckiId": "CKI-0141",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "graphName": "granny smith apple",
+      "ckiId": "CKI-0142",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "greek yogurt",
+      "ckiId": "CKI-0032",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "green onion",
+      "ckiId": "CKI-0143",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "ground beef",
+      "ckiId": "CKI-0144",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "ground ginger",
+      "ckiId": "CKI-0034",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "ground turkey",
+      "ckiId": "CKI-0145",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "gyoza wrappers",
+      "ckiId": "CKI-0146",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "halloumi",
+      "ckiId": "CKI-0147",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "heavy cream",
+      "ckiId": "CKI-0035",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "hoisin sauce",
+      "ckiId": "CKI-0148",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "graphName": "honey",
+      "ckiId": "CKI-0036",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "impossible meat",
+      "ckiId": "CKI-0149",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "graphName": "jalapeno",
+      "ckiId": "CKI-0150",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "jasmine rice",
+      "ckiId": "CKI-0151",
+      "status": "proposed_new",
+      "reviewCategory": "new_form",
+      "currentBroadAliasId": "CKI-0058"
+    },
+    {
+      "graphName": "jicama",
+      "ckiId": "CKI-0152",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "kale",
+      "ckiId": "CKI-0153",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "kasuri methi",
+      "ckiId": "CKI-0154",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "graphName": "ketchup",
+      "ckiId": "CKI-0037",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "kiwi",
+      "ckiId": "CKI-0155",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "graphName": "korean radish",
+      "ckiId": "CKI-0156",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "leek",
+      "ckiId": "CKI-0157",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "leeks",
+      "ckiId": "CKI-0038",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "lemon",
+      "ckiId": "CKI-0039",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "lemongrass",
+      "ckiId": "CKI-0158",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "lettuce",
+      "ckiId": "CKI-0159",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "lime",
+      "ckiId": "CKI-0040",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "liquid aminos",
+      "ckiId": "CKI-0041",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "mango",
+      "ckiId": "CKI-0160",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "maple syrup",
+      "ckiId": "CKI-0042",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "mascarpone",
+      "ckiId": "CKI-0161",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "graphName": "milk",
+      "ckiId": "CKI-0043",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "milk + lemon juice",
+      "ckiId": "CKI-0044",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "milk + vinegar",
+      "ckiId": "CKI-0045",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "miso paste",
+      "ckiId": "CKI-0162",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "graphName": "miso paste + anchovy paste",
+      "ckiId": "CKI-0163",
+      "status": "reserved_needs_review",
+      "reviewCategory": "recipe_or_blend"
+    },
+    {
+      "graphName": "monk fruit sweetener",
+      "ckiId": "CKI-0164",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "graphName": "mozzarella",
+      "ckiId": "CKI-0165",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "graphName": "mushroom oyster sauce",
+      "ckiId": "CKI-0166",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "graphName": "mushrooms",
+      "ckiId": "CKI-0167",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "napa cabbage",
+      "ckiId": "CKI-0168",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "nutritional yeast",
+      "ckiId": "CKI-0046",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "oat cream",
+      "ckiId": "CKI-0047",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "oat milk",
+      "ckiId": "CKI-0048",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "olive oil",
+      "ckiId": "CKI-0049",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "onion",
+      "ckiId": "CKI-0050",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "oyster",
+      "ckiId": "CKI-0169",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "oyster sauce",
+      "ckiId": "CKI-0170",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "graphName": "paneer",
+      "ckiId": "CKI-0171",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "graphName": "panko",
+      "ckiId": "CKI-0051",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "paprika",
+      "ckiId": "CKI-0172",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "graphName": "paprika in oil",
+      "ckiId": "CKI-0173",
+      "status": "reserved_needs_review",
+      "reviewCategory": "recipe_or_blend"
+    },
+    {
+      "graphName": "parmesan",
+      "ckiId": "CKI-0052",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "parsley",
+      "ckiId": "CKI-0053",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "pasta",
+      "ckiId": "CKI-0054",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "pea",
+      "ckiId": "CKI-0174",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "peach",
+      "ckiId": "CKI-0175",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "pear",
+      "ckiId": "CKI-0176",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "pecorino romano",
+      "ckiId": "CKI-0055",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "plain yogurt",
+      "ckiId": "CKI-0056",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "poblano pepper",
+      "ckiId": "CKI-0177",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "pork",
+      "ckiId": "CKI-0178",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "pork belly",
+      "ckiId": "CKI-0179",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "pork bones",
+      "ckiId": "CKI-0180",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "pork hock",
+      "ckiId": "CKI-0181",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "pork shoulder",
+      "ckiId": "CKI-0182",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "potato",
+      "ckiId": "CKI-0183",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "potato starch",
+      "ckiId": "CKI-0184",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "provolone",
+      "ckiId": "CKI-0185",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "quinoa",
+      "ckiId": "CKI-0057",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "ramen noodles",
+      "ckiId": "CKI-0186",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "regular breadcrumbs",
+      "ckiId": "CKI-0187",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "rice",
+      "ckiId": "CKI-0058",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "rice noodles",
+      "ckiId": "CKI-0059",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "rice vinegar",
+      "ckiId": "CKI-0188",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "roasted red peppers",
+      "ckiId": "CKI-0060",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "rock sugar",
+      "ckiId": "CKI-0189",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "saffron",
+      "ckiId": "CKI-0190",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "saffron + paprika",
+      "ckiId": "CKI-0191",
+      "status": "reserved_needs_review",
+      "reviewCategory": "recipe_or_blend"
+    },
+    {
+      "graphName": "salmon",
+      "ckiId": "CKI-0192",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "salt",
+      "ckiId": "CKI-0061",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "sambal oelek",
+      "ckiId": "CKI-0193",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "graphName": "savoy cabbage",
+      "ckiId": "CKI-0194",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "scallops",
+      "ckiId": "CKI-0195",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "serrano pepper",
+      "ckiId": "CKI-0196",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "sesame oil",
+      "ckiId": "CKI-0197",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "shallot",
+      "ckiId": "CKI-0062",
+      "status": "proposed_alias",
+      "reviewCategory": "alias_existing"
+    },
+    {
+      "graphName": "shallots",
+      "ckiId": "CKI-0062",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "shiitake mushrooms",
+      "ckiId": "CKI-0198",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "shredded cabbage",
+      "ckiId": "CKI-0199",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "shrimp",
+      "ckiId": "CKI-0200",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "shrimp paste",
+      "ckiId": "CKI-0201",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "sour cream",
+      "ckiId": "CKI-0202",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "sourdough starter",
+      "ckiId": "CKI-0203",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "soy sauce",
+      "ckiId": "CKI-0063",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "soy sauce (diluted)",
+      "ckiId": "CKI-0204",
+      "status": "reserved_needs_review",
+      "reviewCategory": "recipe_or_blend"
+    },
+    {
+      "graphName": "soy sauce + lime",
+      "ckiId": "CKI-0064",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "soy sauce + pinch salt",
+      "ckiId": "CKI-0205",
+      "status": "reserved_needs_review",
+      "reviewCategory": "recipe_or_blend"
+    },
+    {
+      "graphName": "spaghetti",
+      "ckiId": "CKI-0206",
+      "status": "proposed_new",
+      "reviewCategory": "new_form",
+      "currentBroadAliasId": "CKI-0054"
+    },
+    {
+      "graphName": "spinach",
+      "ckiId": "CKI-0207",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "sriracha",
+      "ckiId": "CKI-0208",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "graphName": "sriracha + miso (2:1)",
+      "ckiId": "CKI-0209",
+      "status": "reserved_needs_review",
+      "reviewCategory": "recipe_or_blend"
+    },
+    {
+      "graphName": "star anise",
+      "ckiId": "CKI-0210",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "stevia",
+      "ckiId": "CKI-0065",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "sugar",
+      "ckiId": "CKI-0066",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "sun-dried tomatoes",
+      "ckiId": "CKI-0067",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "sunflower seed butter",
+      "ckiId": "CKI-0211",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "sweet basil + mint",
+      "ckiId": "CKI-0212",
+      "status": "reserved_needs_review",
+      "reviewCategory": "recipe_or_blend"
+    },
+    {
+      "graphName": "sweet potato",
+      "ckiId": "CKI-0213",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "swiss chard",
+      "ckiId": "CKI-0214",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "tahini",
+      "ckiId": "CKI-0215",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "tahini + soy sauce",
+      "ckiId": "CKI-0216",
+      "status": "reserved_needs_review",
+      "reviewCategory": "recipe_or_blend"
+    },
+    {
+      "graphName": "tamari",
+      "ckiId": "CKI-0068",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "tempeh",
+      "ckiId": "CKI-0217",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "thai basil",
+      "ckiId": "CKI-0069",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "tipo 00 flour",
+      "ckiId": "CKI-0218",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "tofu",
+      "ckiId": "CKI-0073",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "tomato",
+      "ckiId": "CKI-0070",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "tomato paste",
+      "ckiId": "CKI-0071",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "tomato sauce (reduced)",
+      "ckiId": "CKI-0072",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "trout",
+      "ckiId": "CKI-0219",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "turkey",
+      "ckiId": "CKI-0074",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "turmeric",
+      "ckiId": "CKI-0220",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "turmeric + paprika",
+      "ckiId": "CKI-0221",
+      "status": "reserved_needs_review",
+      "reviewCategory": "recipe_or_blend"
+    },
+    {
+      "graphName": "udon noodles",
+      "ckiId": "CKI-0222",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "vanilla bean paste",
+      "ckiId": "CKI-0223",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "vanilla extract",
+      "ckiId": "CKI-0224",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "vegetable oil",
+      "ckiId": "CKI-0075",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "white pepper",
+      "ckiId": "CKI-0076",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "white sugar + molasses (1 cup + 1 tbsp)",
+      "ckiId": "CKI-0225",
+      "status": "reserved_needs_review",
+      "reviewCategory": "recipe_or_blend"
+    },
+    {
+      "graphName": "white vinegar",
+      "ckiId": "CKI-0077",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "wonton wrappers",
+      "ckiId": "CKI-0226",
+      "status": "proposed_new",
+      "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "worcestershire sauce",
+      "ckiId": "CKI-0078",
+      "status": "existing_v1"
+    },
+    {
+      "graphName": "yeast",
+      "ckiId": "CKI-0227",
+      "status": "reserved_needs_review",
+      "reviewCategory": "review"
+    },
+    {
+      "graphName": "zucchini",
+      "ckiId": "CKI-0228",
+      "status": "proposed_new",
+      "reviewCategory": "new_identity"
+    },
+    {
+      "graphName": "zucchini noodles",
+      "ckiId": "CKI-0079",
+      "status": "existing_v1"
+    }
+  ]
+}

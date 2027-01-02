@@ -1,0 +1,37 @@
+[
+  {
+    "name": "chicken",
+    "ckiId": "CKI-0014",
+    "http": 200,
+    "expected": 200,
+    "success": true
+  },
+  {
+    "name": "chicken",
+    "ckiId": "CKI-0058",
+    "http": 400,
+    "expected": 400,
+    "success": false
+  },
+  {
+    "name": "chicken",
+    "ckiId": "CKI-9999",
+    "http": 400,
+    "expected": 400,
+    "success": false
+  },
+  {
+    "name": "basmati rice",
+    "ckiId": "CKI-0096",
+    "http": 200,
+    "expected": 200,
+    "success": true
+  },
+  {
+    "name": "basmati rice",
+    "ckiId": "CKI-0058",
+    "http": 400,
+    "expected": 400,
+    "success": false
+  }
+]

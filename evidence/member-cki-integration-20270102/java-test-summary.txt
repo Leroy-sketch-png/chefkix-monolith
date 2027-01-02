@@ -1,0 +1,12 @@
+[WARNING] Tests run: 72, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 8.041 s -- in com.chefkix.culinary.features.session.service.CookingSessionServiceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.848 s -- in com.chefkix.culinary.features.recipe.service.RecipeIngredientIdentityResolverTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.chefkix.culinary.features.recipe.service.RecipeIngredientSourceReferenceTest
+[WARNING] Tests run: 10, Failures: 0, Errors: 0, Skipped: 2, Time elapsed: 1.920 s -- in com.chefkix.culinary.features.knowledge.product.FoodbProductGraphServiceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.240 s -- in com.chefkix.culinary.features.knowledge.product.FoodbProductGraphControllerTest
+[INFO] Tests run: 338, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.444 s -- in com.chefkix.culinary.features.knowledge.product.FoodbExactNameExpansionTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in com.chefkix.culinary.features.knowledge.product.GraphCkiCatalogTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.086 s -- in com.chefkix.culinary.features.knowledge.service.GraphCkiSnapshotTest
+[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.610 s -- in com.chefkix.culinary.features.knowledge.service.KnowledgeGraphServiceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in com.chefkix.culinary.features.knowledge.service.GraphCkiEdgeIndexTest
+[WARNING] Tests run: 463, Failures: 0, Errors: 0, Skipped: 3
+[INFO] BUILD SUCCESS

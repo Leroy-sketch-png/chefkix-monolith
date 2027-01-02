@@ -71,17 +71,41 @@ public class KnowledgeGraphService {
 
     public List<KnowledgeIngredient.Substitution> getSubstitutions(String ingredientName) {
         return ingredientRepo.findByCanonicalName(ingredientName.toLowerCase().trim())
-                .map(ingredient -> {
-                    List<KnowledgeIngredient.Substitution> relations = KnowledgeIngredientSeedCatalog
-                            .projectExactLegacyButter(ingredient)
-                            .orElseGet(() -> ingredient.getSubstitutions() == null
-                                    ? Collections.emptyList()
-                                    : ingredient.getSubstitutions());
-                    return KnowledgeIngredientTechniqueEvidenceOverlay
-                            .projectReviewedButterGheeExample(ingredient, relations).stream()
-                            .filter(edge -> !isSelfSubstitution(ingredient, edge)).toList();
-                })
+                .map(this::substitutionsFor)
                 .orElse(Collections.emptyList());
+    }
+
+    /** An explicit CKI must agree with the supplied name. Never retry by name on conflict. */
+    public List<KnowledgeIngredient.Substitution> getSubstitutions(String ingredientName, String ckiId) {
+        if (ckiId == null || ckiId.isBlank()) return getSubstitutions(ingredientName);
+        var resolution = new GraphCkiEdgeIndex(ingredientRepo.findAll()).resolveSource(ingredientName, ckiId);
+        if (resolution.target() == null)
+            throw new AppException(ErrorCode.INVALID_INPUT, "Ingredient CKI does not match the graph name: " + resolution.reason());
+        return substitutionsFor(resolution.target());
+    }
+
+    private List<KnowledgeIngredient.Substitution> substitutionsFor(KnowledgeIngredient ingredient) {
+        List<KnowledgeIngredient.Substitution> relations = KnowledgeIngredientSeedCatalog
+                .projectExactLegacyButter(ingredient)
+                .orElseGet(() -> ingredient.getSubstitutions() == null
+                        ? Collections.emptyList() : ingredient.getSubstitutions());
+        if (!relations.isEmpty()) {
+            var index = new GraphCkiEdgeIndex(ingredientRepo.findAll());
+            relations = relations.stream().filter(edge -> {
+                // Preserve legacy source-only responses without asserting a graph target.
+                if ((edge.getAlternativeCkiId() == null || edge.getAlternativeCkiId().isBlank())
+                        && !"needs_review".equals(edge.getAlternativeCkiStatus())) return true;
+                var resolution = index.resolve(edge);
+                var target = resolution.target();
+                if (target == null) log.warn("[KG] Unresolved substitution {} -> {} ({})",
+                        ingredient.getCanonicalName(), edge.getAlternative(), resolution.reason());
+                return target != null && !java.util.Objects.equals(
+                        target.getCanonicalName(), ingredient.getCanonicalName());
+            }).toList();
+        }
+        return KnowledgeIngredientTechniqueEvidenceOverlay
+                .projectReviewedButterGheeExample(ingredient, relations).stream()
+                .filter(edge -> !isSelfSubstitution(ingredient, edge)).toList();
     }
 
     // Keep authored records intact; a source's own labels are never replacements.
@@ -104,6 +128,47 @@ public class KnowledgeGraphService {
                 request.ingredientToReplace().trim(), List.of(), List.of(), 0, 0);
     }
 
+    /** Keep source-specific name restrictions and reject a conflicting CKI.
+     * A source-only exact match without a CKI remains a source-only match.
+     */
+    private static PhotoSubstitutionResponse.ProductGraphPairIdentity sourcePair(
+            KnowledgeIngredient original, KnowledgeIngredient candidate, String originalName, String candidateName) {
+        String originalCki = original == null ? null : original.getCkiId();
+        String candidateCki = candidate == null ? null : candidate.getCkiId();
+        if (originalCki == null && candidateCki == null)
+            return FoodbIngredientIdentityCatalog.resolvePair(originalName, candidateName);
+        var legacy = FoodbIngredientIdentityCatalog.resolvePair(originalName, candidateName);
+        var from = FoodbIngredientIdentityCatalog.resolveGraphNode(originalCki, originalName,
+                original == null ? originalName : original.getCanonicalName()).orElse(null);
+        var to = FoodbIngredientIdentityCatalog.resolveGraphNode(candidateCki, candidateName,
+                candidate == null ? candidateName : candidate.getCanonicalName()).orElse(null);
+        return new PhotoSubstitutionResponse.ProductGraphPairIdentity(
+                from != null && to != null ? "resolved" : "unresolved",
+                originalCki != null ? originalCki : legacy.originalChefKixIdentityId(),
+                from == null ? null : from.foodId(), from == null ? null : from.officialName(),
+                from == null ? null : from.publicId(),
+                candidateCki != null ? candidateCki : legacy.candidateChefKixIdentityId(),
+                to == null ? null : to.foodId(), to == null ? null : to.officialName(),
+                to == null ? null : to.publicId(), FoodbIngredientIdentityCatalog.RELEASE,
+                FoodbIngredientIdentityCatalog.FOOD_JSON_SHA256);
+    }
+
+    /** Resolve a requested source comparison against the same graph identities
+     * used for substitution edges. Names remain available for legacy records. */
+    public List<PhotoSubstitutionResponse.ProductGraphPairIdentity> resolveProductGraphPairs(
+            String originalName, List<String> candidateNames) {
+        var index = new KnowledgeIngredientIdentityIndex(ingredientRepo.findAll());
+        var original = index.resolve(originalName);
+        return candidateNames.stream().map(name -> {
+            var candidate = index.resolve(name);
+            if (original.ambiguous() || candidate.ambiguous())
+                return new PhotoSubstitutionResponse.ProductGraphPairIdentity("ambiguous", null, null, null,
+                        null, null, null, null, null, FoodbIngredientIdentityCatalog.RELEASE,
+                        FoodbIngredientIdentityCatalog.FOOD_JSON_SHA256);
+            return sourcePair(original.ingredient(), candidate.ingredient(), originalName, name);
+        }).toList();
+    }
+
     public PhotoSubstitutionResponse resolvePhotoSubstitutions(
             PhotoSubstitutionRequest request, List<String> savedAllergens) {
         String sourceText = request.ingredientToReplace().trim();
@@ -115,7 +180,9 @@ public class KnowledgeGraphService {
                 ? List.of() : request.dietaryConstraints();
 
         // One consistent snapshot per request, including legacy Unicode and alias collisions.
-        var identities = new KnowledgeIngredientIdentityIndex(ingredientRepo.findAll());
+        var graphNodes = ingredientRepo.findAll();
+        var identities = new KnowledgeIngredientIdentityIndex(graphNodes);
+        var edgeIndex = new GraphCkiEdgeIndex(graphNodes);
         var source = identities.resolve(sourceText);
         if (source.ambiguous()) {
             return photoSubstitutionResult("ambiguous_source", dishName, sourceText, allergens,
@@ -139,12 +206,34 @@ public class KnowledgeGraphService {
                     List.of(), 0, 0);
         }
 
-        List<KnowledgeIngredient.Substitution> edges = KnowledgeIngredientSeedCatalog
+        List<KnowledgeIngredient.Substitution> rawEdges = KnowledgeIngredientSeedCatalog
                 .projectExactLegacyButter(source.ingredient())
                 .orElseGet(() -> source.ingredient().getSubstitutions() == null
-                        ? List.of() : source.ingredient().getSubstitutions()).stream()
-                .filter(edge -> !isSelfSubstitution(source.ingredient(), edge)).toList();
+                        ? List.of() : source.ingredient().getSubstitutions());
+        List<PhotoSubstitutionResponse.ExcludedCandidate> mappingErrors = new ArrayList<>();
+        List<KnowledgeIngredient.Substitution> edges = new ArrayList<>();
+        for (var edge : rawEdges) {
+            if (edge == null || isSelfSubstitution(source.ingredient(), edge)) continue;
+            var resolution = edgeIndex.resolve(edge);
+            if (resolution.target() == null) {
+                if ((edge.getAlternativeCkiId() == null || edge.getAlternativeCkiId().isBlank())
+                        && !"needs_review".equals(edge.getAlternativeCkiStatus())) {
+                    edges.add(edge); // Legacy source-only candidate, targetResolved remains false.
+                    continue;
+                }
+                log.warn("[KG] Unresolved substitution {} -> {} ({})",
+                        source.ingredient().getCanonicalName(), edge.getAlternative(), resolution.reason());
+                mappingErrors.add(new PhotoSubstitutionResponse.ExcludedCandidate(edge.getAlternative(),
+                        Map.of("decision", "unknown", "reasonCode", "graph_cki_mapping_error")));
+            } else if (!source.ingredient().getCanonicalName().equals(resolution.target().getCanonicalName())) {
+                edges.add(edge);
+            }
+        }
         if (edges.isEmpty()) {
+            if (!mappingErrors.isEmpty())
+                return new PhotoSubstitutionResponse("graph_mapping_error", dishName,
+                        source.ingredient().getCanonicalName(), allergens, List.of(), mappingErrors.size(),
+                        0, "ingredient_level", List.copyOf(mappingErrors));
             return photoSubstitutionResult("no_graph_edges", dishName,
                     source.ingredient().getCanonicalName(), allergens, List.of(), 0, 0);
         }
@@ -161,8 +250,8 @@ public class KnowledgeGraphService {
             Map<String, Map<String, Object>> byName = new LinkedHashMap<>();
             rows.forEach(row -> byName.put((String) row.get("candidate"), row));
             List<PhotoSubstitutionResponse.Candidate> accepted = new ArrayList<>();
-            List<PhotoSubstitutionResponse.ExcludedCandidate> excluded = new ArrayList<>();
-            int blocked = 0, withheld = 0;
+            List<PhotoSubstitutionResponse.ExcludedCandidate> excluded = new ArrayList<>(mappingErrors);
+            int blocked = 0, withheld = mappingErrors.size();
             for (KnowledgeIngredient.Substitution edge : edges) {
                 if (edge.getAlternative() == null || edge.getAlternative().isBlank()) continue;
                 Map<String, Object> row = byName.get(edge.getAlternative());
@@ -173,10 +262,10 @@ public class KnowledgeGraphService {
                     excluded.add(new PhotoSubstitutionResponse.ExcludedCandidate(edge.getAlternative(), assessment));
                     continue;
                 }
-                var target = identities.resolve(edge.getAlternative());
+                var target = edgeIndex.resolve(edge);
                 accepted.add(new PhotoSubstitutionResponse.Candidate(edge.getAlternative(), edge.getContext(),
-                        edge.getRatio(), target.ingredient() != null,
-                        FoodbIngredientIdentityCatalog.resolvePair(sourceText, edge.getAlternative()),
+                        edge.getRatio(), target.target() != null,
+                        sourcePair(source.ingredient(), target.target(), sourceText, edge.getAlternative()),
                         MemberPhotoGraphCatalog.culinaryUses(source.ingredient(), edge),
                         PhotoSubstitutionContextSources.forRelation(source.ingredient(), edge), row));
             }
@@ -190,17 +279,18 @@ public class KnowledgeGraphService {
             List<PhotoSubstitutionResponse.Candidate> candidates = edges.stream()
                     .filter(edge -> edge.getAlternative() != null && !edge.getAlternative().isBlank())
                     .map(edge -> {
-                        var target = identities.resolve(edge.getAlternative());
+                        var target = edgeIndex.resolve(edge);
                         return new PhotoSubstitutionResponse.Candidate(
                                 edge.getAlternative(), edge.getContext(), edge.getRatio(),
-                                target.ingredient() != null,
-                                FoodbIngredientIdentityCatalog.resolvePair(sourceText, edge.getAlternative()),
+                                target.target() != null,
+                                sourcePair(source.ingredient(), target.target(), sourceText, edge.getAlternative()),
                                 MemberPhotoGraphCatalog.culinaryUses(source.ingredient(), edge),
                                 PhotoSubstitutionContextSources.forRelation(source.ingredient(), edge));
                     })
                     .toList();
-            return photoSubstitutionResult("recommendations", dishName,
-                    source.ingredient().getCanonicalName(), allergens, candidates, 0, 0);
+            return new PhotoSubstitutionResponse("recommendations", dishName,
+                    source.ingredient().getCanonicalName(), allergens, candidates, mappingErrors.size(), 0,
+                    "ingredient_level", List.copyOf(mappingErrors));
         }
 
         Set<String> requestedGroups = allergens.stream()
@@ -212,18 +302,18 @@ public class KnowledgeGraphService {
         for (KnowledgeIngredient.Substitution edge : edges) {
             if (edge.getAlternative() == null || edge.getAlternative().isBlank()) continue;
             edgeCount++;
-            var target = identities.resolve(edge.getAlternative());
-            if (target.ingredient() != null && hasMatchingAllergenFlag(target.ingredient(), requestedGroups)) {
+            var target = edgeIndex.resolve(edge);
+            if (target.target() != null && hasMatchingAllergenFlag(target.target(), requestedGroups)) {
                 blockedCount++;
             }
         }
         // The current KG has no completeness marker for negative allergen or diet evidence.
         // Unknown candidates are withheld; an absent flag is never treated as a safe negative.
-        int withheldCount = Math.max(0, edgeCount - blockedCount);
+        int withheldCount = Math.max(0, edgeCount - blockedCount) + mappingErrors.size();
         String status = withheldCount == 0 && blockedCount > 0
                 ? "no_candidates_after_filter" : "constraint_evidence_incomplete";
-        return photoSubstitutionResult(status, dishName, source.ingredient().getCanonicalName(),
-                allergens, List.of(), withheldCount, blockedCount);
+        return new PhotoSubstitutionResponse(status, dishName, source.ingredient().getCanonicalName(),
+                allergens, List.of(), withheldCount, blockedCount, "ingredient_level", List.copyOf(mappingErrors));
     }
 
 
@@ -288,22 +378,30 @@ public class KnowledgeGraphService {
             hasMore = page.hasNext();
         }
 
-        IdentityIndex byIdentity = indexIdentities(ingredients);
+        boolean hasCkiEdges = ingredients.stream().filter(n -> n.getSubstitutions() != null)
+                .flatMap(n -> n.getSubstitutions().stream())
+                .anyMatch(e -> e.getAlternativeCkiId() != null && !e.getAlternativeCkiId().isBlank());
+        var edgeIndex = new GraphCkiEdgeIndex(hasCkiEdges ? ingredientRepo.findAll() : ingredients);
+        Set<String> included = ingredients.stream().map(KnowledgeIngredient::getCanonicalName)
+                .collect(java.util.stream.Collectors.toSet());
         List<KnowledgeGraphResponse.Node> nodes = ingredients.stream()
                 .map(ingredient -> new KnowledgeGraphResponse.Node(
                         ingredient.getCanonicalName(), ingredient.getName(), ingredient.getCategory(),
-                        ingredient.getAllergenFlags() == null ? List.of() : ingredient.getAllergenFlags()))
+                        ingredient.getAllergenFlags() == null ? List.of() : ingredient.getAllergenFlags(),
+                        ingredient.getCkiId(), ingredient.getCkiStatus()))
                 .toList();
         List<KnowledgeGraphResponse.Edge> edges = new ArrayList<>();
         for (KnowledgeIngredient ingredient : ingredients) {
             if (ingredient.getSubstitutions() == null) continue;
             for (KnowledgeIngredient.Substitution substitution : ingredient.getSubstitutions()) {
-                if (substitution.getAlternative() == null) continue;
-                KnowledgeIngredient target = byIdentity.resolve(substitution.getAlternative());
-                if (target != null && !isSelfSubstitution(ingredient, substitution)) {
+                KnowledgeIngredient target = edgeIndex.resolve(substitution).target();
+                if (target != null && included.contains(target.getCanonicalName())
+                        && !ingredient.getCanonicalName().equals(target.getCanonicalName())
+                        && !isSelfSubstitution(ingredient, substitution)) {
                     edges.add(new KnowledgeGraphResponse.Edge(
                             ingredient.getCanonicalName(), target.getCanonicalName(), "substitution",
-                            null, substitution.getContext(), substitution.getRatio()));
+                            null, substitution.getContext(), substitution.getRatio(),
+                            ingredient.getCkiId(), target.getCkiId()));
                 }
             }
         }
@@ -313,39 +411,61 @@ public class KnowledgeGraphService {
     private List<KnowledgeIngredient> neighborhood(String root, int depth, int limit) {
         KnowledgeIngredient start = ingredientRepo.findByCanonicalName(root)
                 .orElseThrow(() -> new AppException(ErrorCode.KNOWLEDGE_INGREDIENT_NOT_FOUND));
+        GraphCkiEdgeIndex edgeIndex = null;
         Map<String, KnowledgeIngredient> selected = new LinkedHashMap<>();
         selected.put(start.getCanonicalName(), start);
         Collection<KnowledgeIngredient> frontier = List.of(start);
         for (int level = 0; level < depth && selected.size() < limit; level++) {
-            Set<String> candidates = new LinkedHashSet<>();
+            boolean hasCki = frontier.stream().filter(n -> n.getSubstitutions() != null)
+                    .flatMap(n -> n.getSubstitutions().stream())
+                    .anyMatch(e -> e.getAlternativeCkiId() != null && !e.getAlternativeCkiId().isBlank());
+            if (!hasCki) {
+                Set<String> candidates = new LinkedHashSet<>();
+                for (var ingredient : frontier) {
+                    if (ingredient.getSubstitutions() == null) continue;
+                    for (var edge : ingredient.getSubstitutions()) {
+                        if (edge.getAlternative() == null) continue;
+                        String name = edge.getAlternative().trim().toLowerCase(Locale.ROOT);
+                        if (!name.isBlank() && !selected.containsKey(name)) candidates.add(name);
+                    }
+                }
+                var names = new ArrayList<>(candidates);
+                Collections.sort(names);
+                List<KnowledgeIngredient> next = new ArrayList<>();
+                for (int offset = 0; offset < names.size() && selected.size() < limit;) {
+                    int size = Math.min(limit - selected.size(), names.size() - offset);
+                    var batch = names.subList(offset, offset + size);
+                    Map<String, KnowledgeIngredient> found = new LinkedHashMap<>();
+                    ingredientRepo.findByCanonicalNameIn(batch).forEach(n -> found.put(n.getCanonicalName(), n));
+                    ingredientRepo.findByAliasesIn(batch).forEach(n -> found.putIfAbsent(n.getCanonicalName(), n));
+                    var legacy = indexIdentities(found.values());
+                    for (String name : batch) {
+                        var target = legacy.resolve(name);
+                        if (target != null && selected.size() < limit
+                                && selected.putIfAbsent(target.getCanonicalName(), target) == null) next.add(target);
+                    }
+                    offset += size;
+                }
+                frontier = next;
+                if (frontier.isEmpty()) break;
+                continue;
+            }
+            if (edgeIndex == null) edgeIndex = new GraphCkiEdgeIndex(ingredientRepo.findAll());
+            Map<String, KnowledgeIngredient> candidates = new java.util.TreeMap<>();
             for (KnowledgeIngredient ingredient : frontier) {
                 if (ingredient.getSubstitutions() == null) continue;
                 for (KnowledgeIngredient.Substitution substitution : ingredient.getSubstitutions()) {
-                    if (substitution.getAlternative() == null) continue;
-                    String name = substitution.getAlternative().trim().toLowerCase(Locale.ROOT);
-                    if (!name.isBlank() && !selected.containsKey(name)) candidates.add(name);
+                    var target = edgeIndex.resolve(substitution).target();
+                    if (target != null && !selected.containsKey(target.getCanonicalName()))
+                        candidates.putIfAbsent(target.getCanonicalName(), target);
                 }
             }
-            List<String> names = new ArrayList<>(candidates);
-            Collections.sort(names);
             List<KnowledgeIngredient> next = new ArrayList<>();
-            for (int offset = 0; offset < names.size() && selected.size() < limit;) {
-                int batchSize = Math.min(limit - selected.size(), names.size() - offset);
-                List<String> batch = names.subList(offset, offset + batchSize);
-                Map<String, KnowledgeIngredient> foundById = new LinkedHashMap<>();
-                ingredientRepo.findByCanonicalNameIn(batch)
-                        .forEach(ingredient -> foundById.put(ingredient.getCanonicalName(), ingredient));
-                ingredientRepo.findByAliasesIn(batch)
-                        .forEach(ingredient -> foundById.putIfAbsent(ingredient.getCanonicalName(), ingredient));
-                IdentityIndex byIdentity = indexIdentities(foundById.values());
-                for (String name : batch) {
-                    KnowledgeIngredient ingredient = byIdentity.resolve(name);
-                    if (ingredient != null && selected.size() < limit
-                            && selected.putIfAbsent(ingredient.getCanonicalName(), ingredient) == null) {
-                        next.add(ingredient);
-                    }
+            for (var ingredient : candidates.values()) {
+                if (selected.size() >= limit) break;
+                if (selected.putIfAbsent(ingredient.getCanonicalName(), ingredient) == null) {
+                    next.add(ingredient);
                 }
-                offset += batchSize;
             }
             frontier = next;
             if (frontier.isEmpty()) break;

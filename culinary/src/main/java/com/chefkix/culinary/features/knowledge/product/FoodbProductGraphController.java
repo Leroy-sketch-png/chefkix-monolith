@@ -2,13 +2,14 @@ package com.chefkix.culinary.features.knowledge.product;
 
 import com.chefkix.shared.dto.ApiResponse;
 import com.chefkix.culinary.features.knowledge.dto.PhotoSubstitutionResponse;
+import com.chefkix.culinary.features.knowledge.service.KnowledgeGraphService;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Size;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
@@ -24,11 +25,22 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/knowledge/product")
-@RequiredArgsConstructor
 @Validated
 @PreAuthorize("isAuthenticated()")
 public class FoodbProductGraphController {
     private final FoodbProductGraphService graphService;
+    private final KnowledgeGraphService knowledgeGraph;
+
+    @Autowired
+    public FoodbProductGraphController(FoodbProductGraphService graphService, KnowledgeGraphService knowledgeGraph) {
+        this.graphService = graphService;
+        this.knowledgeGraph = knowledgeGraph;
+    }
+
+    /** Standalone controller tests may use the legacy source-only resolver. */
+    public FoodbProductGraphController(FoodbProductGraphService graphService) {
+        this(graphService, null);
+    }
 
     /**
      * Attach trusted FooDB identities to names already proposed by a caller.
@@ -37,10 +49,12 @@ public class FoodbProductGraphController {
     @PostMapping("/pair-identities")
     public ResponseEntity<ApiResponse<PairIdentityResponse>> resolvePairIdentities(
             @Valid @RequestBody PairIdentityRequest request) {
-        List<PairIdentityCandidate> candidates = request.candidateIngredients().stream()
-                .map(name -> new PairIdentityCandidate(name,
-                        FoodbIngredientIdentityCatalog.resolvePair(request.originalIngredient(), name)))
-                .toList();
+        var names = request.candidateIngredients();
+        var identities = knowledgeGraph == null
+                ? names.stream().map(name -> FoodbIngredientIdentityCatalog.resolvePair(request.originalIngredient(), name)).toList()
+                : knowledgeGraph.resolveProductGraphPairs(request.originalIngredient(), names);
+        List<PairIdentityCandidate> candidates = java.util.stream.IntStream.range(0, names.size())
+                .mapToObj(i -> new PairIdentityCandidate(names.get(i), identities.get(i))).toList();
         var result = new PairIdentityResponse(request.originalIngredient(), candidates);
         return ResponseEntity.ok(ApiResponse.<PairIdentityResponse>builder()
                 .success(true).statusCode(200).data(result).build());

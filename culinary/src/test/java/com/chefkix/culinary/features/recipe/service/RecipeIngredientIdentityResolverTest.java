@@ -61,7 +61,19 @@ class RecipeIngredientIdentityResolverTest {
         var response = mapper.toIngredientResponse(ingredient);
         assertThat(response.getIdentity().getChefkixIdentityId()).isEqualTo("CKI-0008");
         assertThat(response.getIdentity().getFoodbFoodId()).isEqualTo("667");
+        assertThat(response.getIdentity().getGraphCkiId()).isEqualTo("CKI-0008");
         assertThat(response.getQuantity()).isEqualTo("100");
         assertThat(response.getUnit()).isEqualTo("g");
+    }
+
+    @Test
+    void exposesTheSpecificGraphFormWithoutChangingTheLegacySourceIdentity() {
+        var mapper = Mappers.getMapper(IngredientMapper.class);
+        var response = mapper.toIngredientResponse(new com.chefkix.culinary.features.recipe.entity.Ingredient(
+                "Basmati rice", "1", "cup"));
+        assertThat(response.getIdentity().getChefkixIdentityId()).isEqualTo("CKI-0058");
+        assertThat(response.getIdentity().getGraphCkiId()).isEqualTo("CKI-0096");
+        assertThat(response.getIdentity().getGraphCkiStatus()).isEqualTo("proposed_new");
+        assertThat(response.getIdentity().getFoodbFoodId()).isNull();
     }
 }

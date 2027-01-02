@@ -24,6 +24,11 @@ public class KnowledgeIngredient {
     @Id
     String id;
 
+    // Stable catalog binding. The status distinguishes provisional allocations
+    // from reviewed identities; neither field asserts a source-food mapping.
+    String ckiId;
+    String ckiStatus;
+
     @Indexed(unique = true)
     String canonicalName;
 
@@ -56,6 +61,8 @@ List<String> allergenFlags;
     @AllArgsConstructor
     public static class Substitution {
         String alternative;
+        String alternativeCkiId;
+        String alternativeCkiStatus;
 String context;
 Double ratio;
         List<CulinaryUse> culinaryUses;

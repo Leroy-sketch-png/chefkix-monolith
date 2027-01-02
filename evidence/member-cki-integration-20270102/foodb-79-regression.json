@@ -1,0 +1,476 @@
+[
+  {
+    "name": "almond flour",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0001"
+  },
+  {
+    "name": "almond meal",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0002"
+  },
+  {
+    "name": "almond milk",
+    "before": "969",
+    "after": "969",
+    "cki": "CKI-0003"
+  },
+  {
+    "name": "applesauce",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0004"
+  },
+  {
+    "name": "avocado oil",
+    "before": "977",
+    "after": "977",
+    "cki": "CKI-0005"
+  },
+  {
+    "name": "black pepper",
+    "before": "139",
+    "after": "139",
+    "cki": "CKI-0006"
+  },
+  {
+    "name": "breadcrumbs",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0007"
+  },
+  {
+    "name": "butter",
+    "before": "667",
+    "after": "667",
+    "cki": "CKI-0008"
+  },
+  {
+    "name": "buttermilk",
+    "before": "714",
+    "after": "714",
+    "cki": "CKI-0009"
+  },
+  {
+    "name": "canned tomatoes",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0010"
+  },
+  {
+    "name": "cashew cream",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0011"
+  },
+  {
+    "name": "cauliflower rice",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0012"
+  },
+  {
+    "name": "chia eggs",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0013"
+  },
+  {
+    "name": "chicken",
+    "before": "334",
+    "after": "334",
+    "cki": "CKI-0014"
+  },
+  {
+    "name": "cilantro",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0015"
+  },
+  {
+    "name": "coconut aminos",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0016"
+  },
+  {
+    "name": "coconut cream",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0017"
+  },
+  {
+    "name": "coconut flour",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0018"
+  },
+  {
+    "name": "coconut milk",
+    "before": "970",
+    "after": "970",
+    "cki": "CKI-0019"
+  },
+  {
+    "name": "coconut oil",
+    "before": "973",
+    "after": "973",
+    "cki": "CKI-0020"
+  },
+  {
+    "name": "coconut sugar",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0021"
+  },
+  {
+    "name": "crushed crackers",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0022"
+  },
+  {
+    "name": "eggs",
+    "before": "633",
+    "after": "633",
+    "cki": "CKI-0023"
+  },
+  {
+    "name": "fish sauce",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0024"
+  },
+  {
+    "name": "flax eggs",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0025"
+  },
+  {
+    "name": "flour",
+    "before": "825",
+    "after": "825",
+    "cki": "CKI-0026"
+  },
+  {
+    "name": "garlic",
+    "before": "8",
+    "after": "8",
+    "cki": "CKI-0027"
+  },
+  {
+    "name": "garlic paste",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0028"
+  },
+  {
+    "name": "garlic powder",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0029"
+  },
+  {
+    "name": "ginger",
+    "before": "206",
+    "after": "206",
+    "cki": "CKI-0030"
+  },
+  {
+    "name": "gluten-free flour blend",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0031"
+  },
+  {
+    "name": "greek yogurt",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0032"
+  },
+  {
+    "name": "ghee",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0033"
+  },
+  {
+    "name": "ground ginger",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0034"
+  },
+  {
+    "name": "heavy cream",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0035"
+  },
+  {
+    "name": "honey",
+    "before": "643",
+    "after": "643",
+    "cki": "CKI-0036"
+  },
+  {
+    "name": "ketchup",
+    "before": "781",
+    "after": "781",
+    "cki": "CKI-0037"
+  },
+  {
+    "name": "leeks",
+    "before": "7",
+    "after": "7",
+    "cki": "CKI-0038"
+  },
+  {
+    "name": "lemon",
+    "before": "54",
+    "after": "54",
+    "cki": "CKI-0039"
+  },
+  {
+    "name": "lime",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0040"
+  },
+  {
+    "name": "liquid aminos",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0041"
+  },
+  {
+    "name": "maple syrup",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0042"
+  },
+  {
+    "name": "milk",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0043"
+  },
+  {
+    "name": "milk + lemon juice",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0044"
+  },
+  {
+    "name": "milk + vinegar",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0045"
+  },
+  {
+    "name": "nutritional yeast",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0046"
+  },
+  {
+    "name": "oat cream",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0047"
+  },
+  {
+    "name": "oat milk",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0048"
+  },
+  {
+    "name": "olive oil",
+    "before": "941",
+    "after": "941",
+    "cki": "CKI-0049"
+  },
+  {
+    "name": "onion",
+    "before": "6",
+    "after": "6",
+    "cki": "CKI-0050"
+  },
+  {
+    "name": "panko",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0051"
+  },
+  {
+    "name": "parmesan",
+    "before": "968",
+    "after": "968",
+    "cki": "CKI-0052"
+  },
+  {
+    "name": "parsley",
+    "before": "131",
+    "after": "131",
+    "cki": "CKI-0053"
+  },
+  {
+    "name": "pasta",
+    "before": "274",
+    "after": "274",
+    "cki": "CKI-0054"
+  },
+  {
+    "name": "pecorino romano",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0055"
+  },
+  {
+    "name": "plain yogurt",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0056"
+  },
+  {
+    "name": "quinoa",
+    "before": "450",
+    "after": "450",
+    "cki": "CKI-0057"
+  },
+  {
+    "name": "rice",
+    "before": "125",
+    "after": "125",
+    "cki": "CKI-0058"
+  },
+  {
+    "name": "rice noodles",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0059"
+  },
+  {
+    "name": "roasted red peppers",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0060"
+  },
+  {
+    "name": "salt",
+    "before": "666",
+    "after": "666",
+    "cki": "CKI-0061"
+  },
+  {
+    "name": "shallots",
+    "before": "243",
+    "after": "243",
+    "cki": "CKI-0062"
+  },
+  {
+    "name": "soy sauce",
+    "before": "716",
+    "after": "716",
+    "cki": "CKI-0063"
+  },
+  {
+    "name": "soy sauce + lime",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0064"
+  },
+  {
+    "name": "stevia",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0065"
+  },
+  {
+    "name": "sugar",
+    "before": "670",
+    "after": "670",
+    "cki": "CKI-0066"
+  },
+  {
+    "name": "sun-dried tomatoes",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0067"
+  },
+  {
+    "name": "tamari",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0068"
+  },
+  {
+    "name": "thai basil",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0069"
+  },
+  {
+    "name": "tomato",
+    "before": "171",
+    "after": "171",
+    "cki": "CKI-0070"
+  },
+  {
+    "name": "tomato paste",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0071"
+  },
+  {
+    "name": "tomato sauce (reduced)",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0072"
+  },
+  {
+    "name": "tofu",
+    "before": "718",
+    "after": "718",
+    "cki": "CKI-0073"
+  },
+  {
+    "name": "turkey",
+    "before": "505",
+    "after": "505",
+    "cki": "CKI-0074"
+  },
+  {
+    "name": "vegetable oil",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0075"
+  },
+  {
+    "name": "white pepper",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0076"
+  },
+  {
+    "name": "white vinegar",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0077"
+  },
+  {
+    "name": "worcestershire sauce",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0078"
+  },
+  {
+    "name": "zucchini noodles",
+    "before": null,
+    "after": null,
+    "cki": "CKI-0079"
+  }
+]
