@@ -1,0 +1,239 @@
+{
+  "started": "2027-01-02T10:33:51.216Z",
+  "checks": [
+    {
+      "name": "Scan goat meat → Lamb",
+      "pass": true,
+      "detail": {
+        "source": "goat meat",
+        "candidate": "Lamb",
+        "cki": "CKI-0229",
+        "decision": "allow_bounded",
+        "foodId": null
+      }
+    },
+    {
+      "name": "Scan salt → lemon juice",
+      "pass": true,
+      "detail": {
+        "source": "salt",
+        "candidate": "lemon juice",
+        "cki": "CKI-0230",
+        "decision": "allow_bounded",
+        "foodId": null
+      }
+    },
+    {
+      "name": "Scan lemongrass → Lemon zest",
+      "pass": true,
+      "detail": {
+        "source": "lemongrass",
+        "candidate": "Lemon zest",
+        "cki": "CKI-0231",
+        "decision": "allow_bounded",
+        "foodId": null
+      }
+    },
+    {
+      "name": "Scan shallot → Red onion",
+      "pass": true,
+      "detail": {
+        "source": "shallot",
+        "candidate": "Red onion",
+        "cki": "CKI-0232",
+        "decision": "allow_bounded",
+        "foodId": null
+      }
+    },
+    {
+      "name": "Scan tipo 00 flour → All-purpose flour",
+      "pass": true,
+      "detail": {
+        "source": "tipo 00 flour",
+        "candidate": "All-purpose flour",
+        "cki": "CKI-0233",
+        "decision": "allow_bounded",
+        "foodId": null
+      }
+    },
+    {
+      "name": "Scan rock sugar → White sugar",
+      "pass": true,
+      "detail": {
+        "source": "rock sugar",
+        "candidate": "White sugar",
+        "cki": "CKI-0234",
+        "decision": "allow_bounded",
+        "foodId": null
+      }
+    },
+    {
+      "name": "Scan doenjang → Red miso",
+      "pass": true,
+      "detail": {
+        "source": "doenjang",
+        "candidate": "Red miso",
+        "cki": "CKI-0235",
+        "decision": "allow_bounded",
+        "foodId": null
+      }
+    },
+    {
+      "name": "Cook Now goat meat → Lamb",
+      "pass": true,
+      "detail": {
+        "source": "goat meat",
+        "candidate": "Lamb",
+        "cki": "CKI-0229",
+        "decision": "allow_bounded",
+        "amountStatus": "needs_evidence"
+      }
+    },
+    {
+      "name": "Cook Now salt → lemon juice",
+      "pass": true,
+      "detail": {
+        "source": "salt",
+        "candidate": "lemon juice",
+        "cki": "CKI-0230",
+        "decision": "allow_bounded",
+        "amountStatus": "needs_evidence"
+      }
+    },
+    {
+      "name": "Cook Now lemongrass → Lemon zest",
+      "pass": true,
+      "detail": {
+        "source": "lemongrass",
+        "candidate": "Lemon zest",
+        "cki": "CKI-0231",
+        "decision": "allow_bounded",
+        "amountStatus": "needs_evidence"
+      }
+    },
+    {
+      "name": "Cook Now shallot → Red onion",
+      "pass": true,
+      "detail": {
+        "source": "shallot",
+        "candidate": "Red onion",
+        "cki": "CKI-0232",
+        "decision": "allow_bounded",
+        "amountStatus": "needs_evidence"
+      }
+    },
+    {
+      "name": "Cook Now tipo 00 flour → All-purpose flour",
+      "pass": true,
+      "detail": {
+        "source": "tipo 00 flour",
+        "candidate": "All-purpose flour",
+        "cki": "CKI-0233",
+        "decision": "allow_bounded",
+        "amountStatus": "needs_evidence"
+      }
+    },
+    {
+      "name": "Cook Now rock sugar → White sugar",
+      "pass": true,
+      "detail": {
+        "source": "rock sugar",
+        "candidate": "White sugar",
+        "cki": "CKI-0234",
+        "decision": "allow_bounded",
+        "amountStatus": "needs_evidence"
+      }
+    },
+    {
+      "name": "Cook Now doenjang → Red miso",
+      "pass": true,
+      "detail": {
+        "source": "doenjang",
+        "candidate": "Red miso",
+        "cki": "CKI-0235",
+        "decision": "allow_bounded",
+        "amountStatus": "needs_evidence"
+      }
+    },
+    {
+      "name": "Dị ứng vẫn chặn lúa mì, đậu nành và sữa",
+      "pass": true,
+      "detail": [
+        {
+          "original": "tipo 00 flour",
+          "candidate": "All-purpose flour",
+          "allergy": "wheat",
+          "decision": "blocked"
+        },
+        {
+          "original": "doenjang",
+          "candidate": "Red miso",
+          "allergy": "soybeans",
+          "decision": "blocked"
+        },
+        {
+          "original": "butter",
+          "candidate": "ghee",
+          "allergy": "milk",
+          "decision": "blocked"
+        }
+      ]
+    },
+    {
+      "name": "Miso đỏ cần nhãn khi chưa rõ ngũ cốc",
+      "pass": true,
+      "detail": {
+        "decision": "unknown"
+      }
+    },
+    {
+      "name": "CKI cũ không ghép vào đích mới",
+      "pass": true,
+      "detail": [
+        {
+          "name": "Lamb",
+          "cki": "CKI-0229",
+          "foodId": null
+        },
+        {
+          "name": "lemon juice",
+          "cki": "CKI-0230",
+          "foodId": null
+        },
+        {
+          "name": "Lemon zest",
+          "cki": "CKI-0231",
+          "foodId": null
+        },
+        {
+          "name": "Red onion",
+          "cki": "CKI-0232",
+          "foodId": null
+        },
+        {
+          "name": "All-purpose flour",
+          "cki": "CKI-0233",
+          "foodId": null
+        },
+        {
+          "name": "White sugar",
+          "cki": "CKI-0234",
+          "foodId": null
+        },
+        {
+          "name": "Red miso",
+          "cki": "CKI-0235",
+          "foodId": null
+        }
+      ]
+    },
+    {
+      "name": "Hồ sơ dị ứng giữ nguyên",
+      "pass": true,
+      "detail": true
+    }
+  ],
+  "emptyProfile": true,
+  "pageErrors": [],
+  "finished": "2027-01-02T10:34:32.718Z"
+}

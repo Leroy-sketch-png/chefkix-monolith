@@ -1,0 +1,324 @@
+{
+  "started": "2027-01-02T10:34:45.490Z",
+  "checks": [
+    {
+      "name": "Scan ảnh tỏi qua detector và đồ thị",
+      "pass": true,
+      "detail": {
+        "detections": [
+          {
+            "name": "garlic",
+            "method": "yolo"
+          },
+          {
+            "name": "garlic",
+            "method": "yolo"
+          }
+        ],
+        "graphHttp": 200
+      }
+    },
+    {
+      "name": "Scan bơ và chặn ghee theo hồ sơ sữa",
+      "pass": true,
+      "detail": {
+        "decision": "blocked",
+        "reason": "milk",
+        "usdaPanelOpened": true
+      }
+    },
+    {
+      "name": "Cook Now đối chiếu công thức và hồ sơ",
+      "pass": true,
+      "detail": {
+        "original": "Rice noodles",
+        "results": [
+          {
+            "name": "Glass noodles",
+            "decision": "unknown",
+            "amount": null,
+            "methodStatus": "system_procedure"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Đối chiếu FooDB của 79 tên với bản trước",
+      "pass": true,
+      "detail": {
+        "checked": 79,
+        "mapped": 30,
+        "differences": []
+      }
+    },
+    {
+      "name": "CKI chicken và rice qua API đang chạy",
+      "pass": true,
+      "detail": {
+        "originalCki": "CKI-0014",
+        "candidateCki": "CKI-0058",
+        "originalFoodId": "334",
+        "candidateFoodId": "125"
+      }
+    },
+    {
+      "name": "CKI nguồn đúng, sai và thiếu qua API",
+      "pass": true,
+      "detail": {
+        "valid": 200,
+        "conflict": 400,
+        "unknown": 400,
+        "legacyEquivalent": true
+      }
+    },
+    {
+      "name": "Scan tra chicken và rice trên web",
+      "pass": true,
+      "detail": [
+        {
+          "source": "chicken",
+          "expected": "turkey",
+          "cki": "CKI-0074"
+        },
+        {
+          "source": "rice",
+          "expected": "quinoa",
+          "cki": "CKI-0057"
+        }
+      ]
+    },
+    {
+      "name": "Cook Now tra chicken và basmati rice trên web",
+      "pass": true,
+      "detail": [
+        {
+          "original": "chicken",
+          "graphCkiId": "CKI-0014",
+          "candidates": [
+            {
+              "name": "tofu",
+              "decision": "allow_bounded"
+            },
+            {
+              "name": "turkey",
+              "decision": "allow_bounded"
+            }
+          ]
+        },
+        {
+          "original": "basmati rice",
+          "graphCkiId": "CKI-0096",
+          "candidates": [
+            {
+              "name": "Jasmine rice",
+              "decision": "allow_bounded"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Không đổi phiên nấu và hồ sơ",
+      "pass": true,
+      "detail": {
+        "sessionPreserved": true,
+        "profilePreserved": true
+      }
+    }
+  ],
+  "requests": [
+    {
+      "path": "/api/ingredient-detection",
+      "http": 200,
+      "source": "real",
+      "model": "yolov8_food_ingredients+siglip2-grain-v2",
+      "detections": [
+        {
+          "name": "garlic",
+          "method": "yolo",
+          "confidence": 0.9762
+        },
+        {
+          "name": "garlic",
+          "method": "yolo",
+          "confidence": 0.8332
+        }
+      ]
+    },
+    {
+      "path": "/api/photo-intelligence/photo-substitutions",
+      "http": 200,
+      "status": "recommendations",
+      "candidates": [
+        {
+          "alternative": "Garlic powder",
+          "targetResolved": true,
+          "identity": {
+            "status": "unresolved",
+            "originalChefKixIdentityId": "CKI-0027",
+            "originalFoodId": "8",
+            "originalFoodName": "Garlic",
+            "originalFoodPublicId": "FOOD00008",
+            "candidateChefKixIdentityId": "CKI-0029",
+            "candidateFoodId": null,
+            "candidateFoodName": null,
+            "candidateFoodPublicId": null,
+            "sourceRelease": "FooDB 1.0 JSON 2020-04-07",
+            "sourceFoodJsonSha256": "c8a0bcd193ea37b11f7a2e5ade6306fe27309a4bda2e390924548483ec7c881e"
+          }
+        },
+        {
+          "alternative": "Shallot",
+          "targetResolved": true,
+          "identity": {
+            "status": "resolved",
+            "originalChefKixIdentityId": "CKI-0027",
+            "originalFoodId": "8",
+            "originalFoodName": "Garlic",
+            "originalFoodPublicId": "FOOD00008",
+            "candidateChefKixIdentityId": "CKI-0062",
+            "candidateFoodId": "243",
+            "candidateFoodName": "Shallot",
+            "candidateFoodPublicId": "FOOD00243",
+            "sourceRelease": "FooDB 1.0 JSON 2020-04-07",
+            "sourceFoodJsonSha256": "c8a0bcd193ea37b11f7a2e5ade6306fe27309a4bda2e390924548483ec7c881e"
+          }
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/knowledge/ingredient-policy/evaluate",
+      "http": 200
+    },
+    {
+      "path": "/api/photo-intelligence/photo-substitutions",
+      "http": 200,
+      "status": "recommendations",
+      "candidates": [
+        {
+          "alternative": "Coconut oil",
+          "targetResolved": true,
+          "identity": {
+            "status": "resolved",
+            "originalChefKixIdentityId": "CKI-0008",
+            "originalFoodId": "667",
+            "originalFoodName": "Butter",
+            "originalFoodPublicId": "FOOD00648",
+            "candidateChefKixIdentityId": "CKI-0020",
+            "candidateFoodId": "973",
+            "candidateFoodName": "Coconut oil",
+            "candidateFoodPublicId": "FOOD00941",
+            "sourceRelease": "FooDB 1.0 JSON 2020-04-07",
+            "sourceFoodJsonSha256": "c8a0bcd193ea37b11f7a2e5ade6306fe27309a4bda2e390924548483ec7c881e"
+          }
+        },
+        {
+          "alternative": "olive oil",
+          "targetResolved": true,
+          "identity": {
+            "status": "resolved",
+            "originalChefKixIdentityId": "CKI-0008",
+            "originalFoodId": "667",
+            "originalFoodName": "Butter",
+            "originalFoodPublicId": "FOOD00648",
+            "candidateChefKixIdentityId": "CKI-0049",
+            "candidateFoodId": "941",
+            "candidateFoodName": "Olive oil",
+            "candidateFoodPublicId": "FOOD00909",
+            "sourceRelease": "FooDB 1.0 JSON 2020-04-07",
+            "sourceFoodJsonSha256": "c8a0bcd193ea37b11f7a2e5ade6306fe27309a4bda2e390924548483ec7c881e"
+          }
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/knowledge/ingredient-policy/evaluate",
+      "http": 200
+    },
+    {
+      "path": "/api/v1/knowledge/ingredient-policy/evaluate",
+      "http": 200
+    },
+    {
+      "path": "/api/photo-intelligence/photo-substitutions",
+      "http": 200,
+      "status": "recommendations",
+      "candidates": [
+        {
+          "alternative": "turkey",
+          "targetResolved": true,
+          "identity": {
+            "status": "resolved",
+            "originalChefKixIdentityId": "CKI-0014",
+            "originalFoodId": "334",
+            "originalFoodName": "Chicken",
+            "originalFoodPublicId": "FOOD00329",
+            "candidateChefKixIdentityId": "CKI-0074",
+            "candidateFoodId": "505",
+            "candidateFoodName": "Turkey",
+            "candidateFoodPublicId": "FOOD00494",
+            "sourceRelease": "FooDB 1.0 JSON 2020-04-07",
+            "sourceFoodJsonSha256": "c8a0bcd193ea37b11f7a2e5ade6306fe27309a4bda2e390924548483ec7c881e"
+          }
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/knowledge/ingredient-policy/evaluate",
+      "http": 200
+    },
+    {
+      "path": "/api/photo-intelligence/photo-substitutions",
+      "http": 200,
+      "status": "recommendations",
+      "candidates": [
+        {
+          "alternative": "cauliflower rice",
+          "targetResolved": true,
+          "identity": {
+            "status": "unresolved",
+            "originalChefKixIdentityId": "CKI-0058",
+            "originalFoodId": "125",
+            "originalFoodName": "Rice",
+            "originalFoodPublicId": "FOOD00125",
+            "candidateChefKixIdentityId": "CKI-0012",
+            "candidateFoodId": null,
+            "candidateFoodName": null,
+            "candidateFoodPublicId": null,
+            "sourceRelease": "FooDB 1.0 JSON 2020-04-07",
+            "sourceFoodJsonSha256": "c8a0bcd193ea37b11f7a2e5ade6306fe27309a4bda2e390924548483ec7c881e"
+          }
+        },
+        {
+          "alternative": "quinoa",
+          "targetResolved": true,
+          "identity": {
+            "status": "resolved",
+            "originalChefKixIdentityId": "CKI-0058",
+            "originalFoodId": "125",
+            "originalFoodName": "Rice",
+            "originalFoodPublicId": "FOOD00125",
+            "candidateChefKixIdentityId": "CKI-0057",
+            "candidateFoodId": "450",
+            "candidateFoodName": "Quinoa",
+            "candidateFoodPublicId": "FOOD00441",
+            "sourceRelease": "FooDB 1.0 JSON 2020-04-07",
+            "sourceFoodJsonSha256": "c8a0bcd193ea37b11f7a2e5ade6306fe27309a4bda2e390924548483ec7c881e"
+          }
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/knowledge/ingredient-policy/evaluate",
+      "http": 200
+    }
+  ],
+  "errors": [],
+  "profileGroups": [
+    "sesame",
+    "soybeans",
+    "milk"
+  ],
+  "pageErrors": [],
+  "finished": "2027-01-02T10:35:10.250Z"
+}

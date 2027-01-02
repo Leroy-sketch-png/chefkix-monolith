@@ -8,6 +8,20 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 class GraphCkiEdgeIndexTest {
+    @Test void preciseTargetsCannotUseTheBroaderIngredientCki() {
+        var lemon = node("lemon", "CKI-0039");
+        var juice = node("lemon juice", "CKI-0230");
+        var zest = node("lemon zest", "CKI-0231");
+        var goat = node("goat meat", "CKI-0139");
+        var lamb = node("lamb", "CKI-0229");
+        var index = new GraphCkiEdgeIndex(List.of(lemon, juice, zest, goat, lamb));
+        assertSame(juice, index.resolve(edge("Lemon juice", "CKI-0230")).target());
+        assertSame(zest, index.resolve(edge("Lemon zest", "CKI-0231")).target());
+        assertSame(lamb, index.resolve(edge("Lamb", "CKI-0229")).target());
+        assertNull(index.resolve(edge("lemon juice", "CKI-0039")).target());
+        assertNull(index.resolve(edge("lemon zest", "CKI-0039")).target());
+        assertNull(index.resolve(edge("lamb", "CKI-0139")).target());
+    }
     private KnowledgeIngredient node(String name, String id) {
         return KnowledgeIngredient.builder().canonicalName(name).name(name).ckiId(id).build();
     }

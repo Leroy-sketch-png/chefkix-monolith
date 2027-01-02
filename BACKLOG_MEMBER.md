@@ -1,6 +1,16 @@
 # Iron Chef — MEMBER backlog
 
+## Cập nhật CKI — đã sửa 7 cạnh bị khóa (02/01/2027)
+
+Đọc [báo cáo sửa 7 cạnh và nghiệm thu Scan/Cook Now](evidence/member-cki-seven-targets-20270102/README.md). Bảy đích nay có CKI riêng, phân biệt nguyên liệu với dạng nguyên liệu. Graph local có 236 nút, 284 cạnh; 284/284 cạnh trỏ đến đúng nút CKI và không còn cạnh trong danh sách cần rà. Sáu gợi ý từng bị ẩn do CKI quá rộng đã hiện lại. Cạnh dê → cừu cũng được định danh riêng.
+
+Đã chạy 18/18 nhóm kiểm tra web cho bảy cặp trên Scan/Cook Now, thêm 9/9 nhóm hồi quy web; Java 461 đạt/3 bỏ qua, Python 83 đạt và frontend 51 đạt. Hồ sơ dị ứng cũ và kết quả nguồn của 229 tên cũ không đổi. Năm trong bảy đích mới vẫn chưa có khóa quy tắc USDA phù hợp; cả bảy chưa nhận FooDB Food.id. Không dùng mapping cha để kế thừa dinh dưỡng, lượng nấu hoặc kết luận an toàn. Bản push code không tự backfill database production.
+
+Các biên bản tiếp theo cần giữ nguyên giới hạn này. Việc mở gợi ý xác nhận đã sửa lỗi định danh graph, không xác nhận cặp thay thế dùng được cho mọi công thức hoặc có đủ căn cứ lượng/cách dùng.
+
 ## Cập nhật CKI ngày 02/01/2027
+
+Các số và trạng thái trong mục này là ảnh chụp trước khi sửa 7 cạnh; báo cáo mới phía trên thay thế phần hiện trạng, còn mục này được giữ làm lịch sử.
 
 Đọc [báo cáo CKI gửi LEAD](evidence/member-cki-integration-20270102/README.md) trước các biên bản lịch sử. App local có 229 nút và 284 cạnh, cả 229 nút có CKI, 277 cạnh phân giải được theo CKI. Bảy cạnh bị gán đích quá rộng hoặc sai trong lần backfill đã được đánh dấu cần rà và khóa. Sáu cạnh từng tra được qua alias nay bị ẩn khỏi gợi ý, vì vậy chưa đóng yêu cầu giữ nguyên toàn bộ hành vi. Còn 147 tên chưa có khóa quy tắc USDA trong bảng nối mới. Các mã đề xuất và mã dành chỗ vẫn có trạng thái tạm.
 

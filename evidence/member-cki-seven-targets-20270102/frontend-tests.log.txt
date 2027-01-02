@@ -1,0 +1,7 @@
+PASS src/lib/__tests__/usda-reference.test.ts
+PASS src/lib/__tests__/graph-cki-lookup.test.ts
+
+Test Suites: 2 passed, 2 total
+Tests:       51 passed, 51 total
+Snapshots:   0 total
+Time:        5.149 s

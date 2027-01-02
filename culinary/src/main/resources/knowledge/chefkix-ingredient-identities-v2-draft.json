@@ -1,7 +1,7 @@
 {
   "schema": "chefkix.ingredient-identity-draft.v2",
   "status": "active_graph_bindings_provisional",
-  "scope": "229 graph labels. Existing 79 IDs preserved. New and reserved IDs are provisional pending review.",
+  "scope": "236 graph labels. Existing IDs preserved. Seven distinct target labels added without inheriting parent source mappings.",
   "idPolicy": "Keep these draft allocations stable during review. Reserved IDs do not establish distinct food identities.",
   "sourcePins": {
     "v1Sha256": "687d0b8e2431085f0b193079d2fb10fa663861268b0aca5f504d1ee02f5ad24d",
@@ -1298,6 +1298,67 @@
       "canonicalName": "zucchini",
       "status": "proposed_new",
       "reviewCategory": "new_identity"
+    },
+    {
+      "id": "CKI-0229",
+      "canonicalName": "lamb",
+      "status": "proposed_new",
+      "kind": "ingredient",
+      "reviewScope": "Distinct graph target label reviewed; source-food mappings are independent."
+    },
+    {
+      "id": "CKI-0230",
+      "canonicalName": "lemon juice",
+      "status": "proposed_new",
+      "kind": "ingredient_form",
+      "reviewScope": "Distinct graph target label reviewed; source-food mappings are independent.",
+      "baseIngredientCkiId": "CKI-0039",
+      "form": "juice"
+    },
+    {
+      "id": "CKI-0231",
+      "canonicalName": "lemon zest",
+      "status": "proposed_new",
+      "kind": "ingredient_form",
+      "reviewScope": "Distinct graph target label reviewed; source-food mappings are independent.",
+      "baseIngredientCkiId": "CKI-0039",
+      "form": "zest"
+    },
+    {
+      "id": "CKI-0232",
+      "canonicalName": "red onion",
+      "status": "proposed_new",
+      "kind": "ingredient_form",
+      "reviewScope": "Distinct graph target label reviewed; source-food mappings are independent.",
+      "baseIngredientCkiId": "CKI-0050",
+      "form": "red cultivar"
+    },
+    {
+      "id": "CKI-0233",
+      "canonicalName": "all-purpose flour",
+      "status": "proposed_new",
+      "kind": "ingredient_form",
+      "reviewScope": "Distinct graph target label reviewed; source-food mappings are independent.",
+      "baseIngredientCkiId": "CKI-0026",
+      "form": "all-purpose wheat flour"
+    },
+    {
+      "id": "CKI-0234",
+      "canonicalName": "white sugar",
+      "status": "proposed_new",
+      "kind": "ingredient_form",
+      "reviewScope": "Distinct graph target label reviewed; source-food mappings are independent.",
+      "baseIngredientCkiId": "CKI-0066",
+      "form": "white sugar"
+    },
+    {
+      "id": "CKI-0235",
+      "canonicalName": "red miso",
+      "status": "proposed_new",
+      "kind": "ingredient_form",
+      "reviewScope": "Distinct graph target label reviewed; source-food mappings are independent.",
+      "baseIngredientCkiId": "CKI-0162",
+      "form": "red fermented paste"
     }
   ],
   "graphBindings": [
@@ -1312,6 +1373,11 @@
       "ckiId": "CKI-0081",
       "status": "reserved_needs_review",
       "reviewCategory": "recipe_or_blend"
+    },
+    {
+      "graphName": "all-purpose flour",
+      "ckiId": "CKI-0233",
+      "status": "proposed_new"
     },
     {
       "graphName": "almond flour",
@@ -1954,6 +2020,11 @@
       "reviewCategory": "new_form"
     },
     {
+      "graphName": "lamb",
+      "ckiId": "CKI-0229",
+      "status": "proposed_new"
+    },
+    {
       "graphName": "leek",
       "ckiId": "CKI-0157",
       "status": "proposed_new",
@@ -1968,6 +2039,16 @@
       "graphName": "lemon",
       "ckiId": "CKI-0039",
       "status": "existing_v1"
+    },
+    {
+      "graphName": "lemon juice",
+      "ckiId": "CKI-0230",
+      "status": "proposed_new"
+    },
+    {
+      "graphName": "lemon zest",
+      "ckiId": "CKI-0231",
+      "status": "proposed_new"
     },
     {
       "graphName": "lemongrass",
@@ -2232,6 +2313,16 @@
       "ckiId": "CKI-0186",
       "status": "proposed_new",
       "reviewCategory": "new_form"
+    },
+    {
+      "graphName": "red miso",
+      "ckiId": "CKI-0235",
+      "status": "proposed_new"
+    },
+    {
+      "graphName": "red onion",
+      "ckiId": "CKI-0232",
+      "status": "proposed_new"
     },
     {
       "graphName": "regular breadcrumbs",
@@ -2562,6 +2653,11 @@
       "graphName": "white pepper",
       "ckiId": "CKI-0076",
       "status": "existing_v1"
+    },
+    {
+      "graphName": "white sugar",
+      "ckiId": "CKI-0234",
+      "status": "proposed_new"
     },
     {
       "graphName": "white sugar + molasses (1 cup + 1 tbsp)",

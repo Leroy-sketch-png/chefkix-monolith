@@ -14,7 +14,8 @@ for (const row of catalog.graphBindings) {
     throw new Error('Invalid binding');
   bindings.set(key, row);
 }
-if (bindings.size !== 229 || ids.size !== 228) throw new Error('Unexpected catalog size');
+if (!bindings.size || bindings.size !== catalog.graphBindings.length
+    || ids.size !== catalog.identities.length) throw new Error('Unexpected catalog size');
 const collection = db.getSiblingDB('chefkix').getCollection('kg_ingredients');
 if (process.env.CKI_APPLY === '1' && db.getSiblingDB('chefkix').getCollection('kg_graph_release').findOne({ _id: 'active' }))
   throw new Error('Published graph is active. Use the versioned graph release migration.');

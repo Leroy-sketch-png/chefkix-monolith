@@ -1,0 +1,51 @@
+[
+  {
+    "name": "Lamb",
+    "correct": "CKI-0229",
+    "old": "CKI-0139",
+    "correctHttp": 200,
+    "oldHttp": 400
+  },
+  {
+    "name": "lemon juice",
+    "correct": "CKI-0230",
+    "old": "CKI-0039",
+    "correctHttp": 200,
+    "oldHttp": 400
+  },
+  {
+    "name": "Lemon zest",
+    "correct": "CKI-0231",
+    "old": "CKI-0039",
+    "correctHttp": 200,
+    "oldHttp": 400
+  },
+  {
+    "name": "Red onion",
+    "correct": "CKI-0232",
+    "old": "CKI-0050",
+    "correctHttp": 200,
+    "oldHttp": 400
+  },
+  {
+    "name": "All-purpose flour",
+    "correct": "CKI-0233",
+    "old": "CKI-0026",
+    "correctHttp": 200,
+    "oldHttp": 400
+  },
+  {
+    "name": "White sugar",
+    "correct": "CKI-0234",
+    "old": "CKI-0066",
+    "correctHttp": 200,
+    "oldHttp": 400
+  },
+  {
+    "name": "Red miso",
+    "correct": "CKI-0235",
+    "old": "CKI-0162",
+    "correctHttp": 200,
+    "oldHttp": 400
+  }
+]

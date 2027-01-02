@@ -26,4 +26,5 @@
 
 # Preserve the CKI handoff packet checksums across Windows and Linux checkouts.
 /evidence/member-cki-integration-20270102/** -text whitespace=cr-at-eol
+/evidence/member-cki-seven-targets-20270102/** -text whitespace=cr-at-eol
 /culinary/src/main/resources/knowledge/chefkix-ingredient-identities-v2-draft.json text eol=lf

@@ -1,0 +1,75 @@
+{
+  "beforeRevision": "772c2a431add3dcf511e2ab8c59af41025850d5f76be17f09b48f1779ceb9ee3",
+  "revision": "0fe04ddfb2e45c6d5be4b3344bdeab21127d7d813b5f7c97706c7f038a94106e",
+  "beforeNodes": 229,
+  "nodes": 236,
+  "edges": 284,
+  "ckiEdges": 284,
+  "reviewRequiredEdges": [],
+  "runtimeCounts": {
+    "ingredients": 236,
+    "edges": 284,
+    "terms": 536,
+    "sourceEntries": 1105,
+    "guides": 84
+  },
+  "exactMigrationRoundTrip": true,
+  "targets": [
+    {
+      "source": "goat meat",
+      "alternative": "Lamb",
+      "ckiId": "CKI-0229",
+      "kind": "ingredient",
+      "baseIngredientCkiId": null,
+      "form": null
+    },
+    {
+      "source": "salt",
+      "alternative": "lemon juice",
+      "ckiId": "CKI-0230",
+      "kind": "ingredient_form",
+      "baseIngredientCkiId": "CKI-0039",
+      "form": "juice"
+    },
+    {
+      "source": "lemongrass",
+      "alternative": "Lemon zest",
+      "ckiId": "CKI-0231",
+      "kind": "ingredient_form",
+      "baseIngredientCkiId": "CKI-0039",
+      "form": "zest"
+    },
+    {
+      "source": "shallot",
+      "alternative": "Red onion",
+      "ckiId": "CKI-0232",
+      "kind": "ingredient_form",
+      "baseIngredientCkiId": "CKI-0050",
+      "form": "red cultivar"
+    },
+    {
+      "source": "tipo 00 flour",
+      "alternative": "All-purpose flour",
+      "ckiId": "CKI-0233",
+      "kind": "ingredient_form",
+      "baseIngredientCkiId": "CKI-0026",
+      "form": "all-purpose wheat flour"
+    },
+    {
+      "source": "rock sugar",
+      "alternative": "White sugar",
+      "ckiId": "CKI-0234",
+      "kind": "ingredient_form",
+      "baseIngredientCkiId": "CKI-0066",
+      "form": "white sugar"
+    },
+    {
+      "source": "doenjang",
+      "alternative": "Red miso",
+      "ckiId": "CKI-0235",
+      "kind": "ingredient_form",
+      "baseIngredientCkiId": "CKI-0162",
+      "form": "red fermented paste"
+    }
+  ]
+}

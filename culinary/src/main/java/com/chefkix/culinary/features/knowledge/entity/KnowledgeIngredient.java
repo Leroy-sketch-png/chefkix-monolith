@@ -28,6 +28,9 @@ public class KnowledgeIngredient {
     // from reviewed identities; neither field asserts a source-food mapping.
     String ckiId;
     String ckiStatus;
+    String identityKind;
+    String baseIngredientCkiId;
+    String ingredientForm;
 
     @Indexed(unique = true)
     String canonicalName;
